@@ -126,6 +126,9 @@ def add_lora(model):
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
     if getattr(model, "is_loaded_in_4bit", False):
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+        # prepare_… passe tout le non-quantifié en fp32 ; les embeddings d'entrée (152 k × 4096, non
+        # entraînés) reviennent en fp16 : ≈ 1,2 Go libérés sur un T4 de 15 Go. lm_head reste en fp32.
+        model.get_input_embeddings().to(torch.float16)
     names = {n.split(".")[-1] for n, m in model.named_modules() if isinstance(m, torch.nn.Linear)}
     targets = [t for t in ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj") if t in names]
     cfg = LoraConfig(r=LORA_R, lora_alpha=2 * LORA_R, lora_dropout=0.05, target_modules=targets, task_type="CAUSAL_LM")
@@ -384,8 +387,21 @@ def main():
     if remaining <= 0:
         log(event="abort", reason="budget épuisé par l'évaluation AVANT", remaining_s=round(remaining))
         sys.exit(3)
-    cpt = train_phase(model, tok, packed_batches(tok, cpt_stream(train), SEQ), 0.78 * remaining, 1e-4, "cpt",
-                      accum=2 if SMOKE else 8)
+    t_cpt = time.time()
+    seq = SEQ
+    try:
+        cpt = train_phase(model, tok, packed_batches(tok, cpt_stream(train), seq), 0.78 * remaining, 1e-4, "cpt",
+                          accum=2 if SMOKE else 8)
+    except torch.cuda.OutOfMemoryError:
+        seq = SEQ // 2                       # repli consigné : séquences deux fois plus courtes, même budget
+        log(event="oom", phase="cpt", retry_seq=seq)
+        torch.cuda.empty_cache()
+        left = 0.78 * remaining - (time.time() - t_cpt)
+        cpt = train_phase(model, tok, packed_batches(tok, cpt_stream(train), seq), left, 1e-4, "cpt",
+                          accum=2 if SMOKE else 16)
+    cpt["seq"] = seq
+    model.save_pretrained(WORK / "l1_adapter_cpt")          # point de reprise si la suite échoue
+    (WORK / "l1_partial.json").write_text(json.dumps({"before": before, "cpt": cpt}, ensure_ascii=False, indent=1))
     sft = train_phase(model, tok, sft_examples(tok, rnd.sample(probes_tr, len(probes_tr))), 0.22 * remaining, 5e-5,
                       "sft", accum=1 if SMOKE else 2)
     after = evaluate(model, tok, val_s, ev_s, seen_s, "après")
