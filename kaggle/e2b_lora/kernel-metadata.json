@@ -1,0 +1,16 @@
+{
+  "id": "arsenegomez/karolin-e2b-lora",
+  "title": "karolin-e2b-lora",
+  "code_file": "e2b_lora.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "accelerator": "NvidiaTeslaT4",
+  "dataset_sources": ["arsenegomez/karolin-e2b-inputs"],
+  "competition_sources": [],
+  "kernel_sources": ["arsenegomez/karolin-d0-images"],
+  "model_sources": []
+}
