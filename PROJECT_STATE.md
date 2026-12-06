@@ -5,8 +5,8 @@ Dernière mise à jour : 2026-12-06 soir (session Claude Code, branche `claude/d
 ## Environnement
 ```
 source ~/.config/karolin/secrets.env && export PYTHONPATH=src
-python3 -m karolin.kb.build                       # reconstruit knowledge/karolin.db (~1,7 Go, ~40 s)
-python3 -m pytest -q tests                        # 34 tests
+python3 -m karolin.kb.build                       # reconstruit knowledge/karolin.db (~2,3 Go, ~55 s)
+python3 -m pytest -q tests                        # 40 tests (répertoires temporaires non conservés)
 python3 -m karolin.training.text_corpus --tokenizer Qwen/Qwen3-8B   # corpus v0 (~5 min)
 python3 -m karolin.training.probes                # sondes en livre fermé
 python3 -m karolin.compute.preflight check|push|quota kaggle/<noyau>
@@ -15,7 +15,7 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
 
 ## État réel (vérifié)
 - Mémoire exacte : 2 443 témoins, 96 types de sceaux, 139 souverains, 13 206 propositions éditoriales,
-  4 885 notices bibliographiques (3 677 uniques) ; **littérature en texte : 1 867 publications,
+  5 239 notices de publications ; **littérature en texte : 1 867 publications,
   224 891 pages** (dont éditions de sources et ouvrages de référence : 55 volumes, 43 666 pages —
   Sickel *Acta*, Böhmer-Mühlbacher, *Capitularia*, Bouquet *RHF* t. 1–24, MGH DD Germ. t. 1–4,
   Teulet, Delisle, Soehnée, Prou, Douët d'Arcq, Wailly, Giry, Bresslau, Mabillon, *Nouveau traité*…) (IA volumes entiers 229, articles des premiers volumes Persée 1 075, OpenAlex ~163,
@@ -29,7 +29,9 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
   - E2b (LoRA vision sur DINOv3-H+) : noyau `kaggle/e2b_lora`, préflight PRÊT, soumis (`arsenegomez/karolin-e2b-lora`, en file).
   - Vérificateur V1–V6, API, CLI, serveur MCP : vérifiés.
   - **Moteur explicatif R1** (`karolin.engine.dossier`, outils MCP `build_dossier`/`get_dossier`) :
-    dossier pilote `research/dossiers/P4_recognitions/v1` (citations toutes vérifiées ; H1 indécidable).
+    dossiers `research/dossiers/P4_recognitions/v2` (contrôle de contexte D-019 : citation éditoriale
+    Arnulfus écartée) et `P1_iconographie_feminine/v1` (contrôle de pertinence : sceau-gemme de Carloman,
+    antériorité Geib 1891).
 - Corpus texte v0 : `data/training/text_v0/` (non versionné) = jeu Kaggle privé `arsenegomez/karolin-text-v0`
   (≈ 168 M jetons en train ; partitions par publication sans fuite ; manifeste copié dans
   `research/training/text_v0_manifest.json`).
@@ -53,5 +55,8 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
 ## Limites connues (déclarées)
 - L1 v0 sur un seul T4 ne consomme qu'une petite part du corpus (quelques millions de jetons sur 168 M) :
   c'est une mesure de référence, pas l'entraînement final (voie suivante : 2×T4 DDP ou TPU 20 h/semaine).
-- Textes latins des actes et HTR absents ; moteur explicatif (R1) non construit.
+- Textes latins des actes (extraction acte par acte) et HTR absents ; moteur explicatif R1 en phase pilote
+  (contrôle de contexte mesuré sur échantillons annotés par l'agent, non validé par un spécialiste).
+- Audit complet exigence par exigence : `registers/REQUIREMENTS_MATRIX.md`.
+- Aucun poids publié sur Hugging Face (vérifié par API) ; L1 et E2b en file d'attente Kaggle, aucun résultat.
 - HAL : 136 textes mis à l'écart (robots.txt) ; option CORE écrite mais non exécutée (décision du commanditaire).

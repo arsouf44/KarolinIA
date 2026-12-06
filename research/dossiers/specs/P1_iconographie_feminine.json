@@ -1,0 +1,231 @@
+{
+ "id": "P1_iconographie_feminine",
+ "mode": "window",
+ "window": 140,
+ "question": "Pourquoi certaines empreintes attribuées à des souverains mérovingiens ou carolingiens présentent-elles une iconographie apparemment féminine ? Vérifier d'abord les attributions, les descriptions, les réemplois éventuels et les sources iconographiques, sans supposer la réponse.",
+ "scope": "Passages de la littérature acquise et fiches de la mémoire exacte (types de sceaux Douët d'Arcq, notices des témoins) où une description de sceau, d'empreinte ou de gemme emploie un vocabulaire d'APPARENCE féminine (tête ou buste de femme, féminin, weiblich, female) ; associations lexicales avec les rois mérovingiens et carolingiens, le réemploi de gemmes, la chevelure ou le voile, l'imberbe ou juvénile, et le doute d'attribution. Les mots « reine » et « femme de » (statut, mariage) sont exclus de la facette.",
+ "cdc_ref": "Cahier des charges §18.1, 1re question pilote ; §17.1",
+ "anchor": {
+  "regex": "\\b(?:sceaux?|empreintes?|bulles?|intailles?|gemmes?|cam[ée]es?|matrices?|sigill\\w*|siegel\\w*|seals?|anul[io]s?|annul[io]s?)\\b",
+  "prefilter_like": [
+   "%sceau%",
+   "%empreinte%",
+   "%intaille%",
+   "%gemme%",
+   "%sigill%",
+   "%Siegel%",
+   "% seal%",
+   "%anul%"
+  ]
+ },
+ "facets": {
+  "female_look": "(?:\\b(?:t[êe]tes?|bustes?|figures?|visages?|profils?|personnages?|traits?)\\s+(?:de\\s+femmes?|f[ée]minin\\w*)|\\bf[ée]minin\\w*|\\beff[ée]min[ée]\\w*|\\bweiblich\\w*|\\bfemale\\b|\\bfeminine\\b|\\beffeminate\\b|\\bandrogyn\\w*|\\bm[ée]nades?\\b|\\bm[äa]naden?\\b|\\bmaenad\\w*|\\bbacchantes?\\b|\\bd[ée]esses?\\b|\\bg[öo]ttin\\w*|\\bgoddess\\w*|\\bv[ée]nus\\b|\\bminerv\\w*|\\bjunon\\b|\\bjuno\\b)",
+  "beardless_youth": "\\b(?:imberbes?|juv[ée]nile?s?|jeune\\s+homme|jugendlich\\w*|bartlos\\w*|beardless|youthful)\\b",
+  "early_king": "\\b(?:m[ée]rovingien\\w*|carolingien\\w*|merowing\\w*|karoling\\w*|merovingian|carolingian|childebert\\w*|childeric\\w*|child[ée]ric|clotaire|chlothar\\w*|dagobert\\w*|thierry|theuderic\\w*|clovis|chlodov\\w*|chilp[ée]ric\\w*|p[ée]pin\\w*|pippin\\w*|charlemagne|carloman\\w*|karlmann|lothaire|lothar\\w*|louis\\s+le\\s+pieux|ludwig\\s+der\\s+fromme|charles\\s+le\\s+chauve|karl\\s+der\\s+kahle)\\b",
+  "hair_veil": "\\b(?:chevelure\\w*|cheveux|tresses?|nattes?|voile|voil[ée]e?s?|coiffe\\w*|coiffure\\w*|diad[èe]me\\w*|haar\\w*|z[öo]pfe?|schleier\\w*|hair|braid\\w*|veil\\w*|diadem\\w*)\\b",
+  "reuse": "\\b(?:intailles?|gemmes?|cam[ée]es?|antiques?|r[ée]emplo\\w*|remplo\\w*|gems?|intaglio\\w*|reus\\w*|re-us\\w*|antik\\w*|wiederverwend\\w*)\\b",
+  "attribution_doubt": "\\b(?:attribu\\w*|douteu\\w*|incertain\\w*|faux|fausses?|contrefa\\w*|zweifelhaft\\w*|f[äa]lsch\\w*|doubtful|uncertain|forg\\w*)\\b"
+ },
+ "focus": [
+  "female_look"
+ ],
+ "records": [
+  {
+   "table": "seal_type",
+   "fields": [
+    "description",
+    "legend",
+    "note",
+    "type"
+   ],
+   "sovereign": "sovereign_id",
+   "ref_type": "seal_type"
+  },
+  {
+   "table": "witness",
+   "fields": [
+    "notes",
+    "commentary"
+   ],
+   "sovereign": "sovereign_id",
+   "ref_type": "witness"
+  }
+ ],
+ "group_threshold": 0.55,
+ "historiography": {
+  "terms_a": "(?:\\b(?:t[êe]te|buste|b[üu]ste|figure|visage)\\s+(?:de\\s+femme|f[ée]minin\\w*|einer\\s+m[äa]nade)|\\beff[ée]min[ée]\\w*|\\bweiblich\\w*\\s+b[üu]st\\w*|\\bfemale\\s+(?:head|bust)\\w*|\\bbacchant\\w*|\\bm[ée]nade|\\bm[äa]nade|\\bmaenad\\w*|\\bintailles?\\s+antiques?|\\bgemmes?\\s+antiques?|\\bantiken?\\s+gemmen|\\bgemmensiegel\\w*|\\bpierres?\\s+grav[ée]es?)",
+  "terms_b": "\\b(?:sceaux?|empreintes?|intailles?|gemmes?|sigill\\w*|siegel\\w*|seals?|anneau\\w*|bulles?)\\b",
+  "prefilter_like": [
+   "%minin%",
+   "%weib%",
+   "%female%",
+   "%nade%",
+   "%intaille%",
+   "%Gemme%",
+   "%gemme%",
+   "%pierre grav%"
+  ],
+  "window": 300,
+  "limit": 80
+ },
+ "tests": [
+  {
+   "id": "T1",
+   "kind": "cooccurrence",
+   "label": "Apparence féminine et réemploi de gemmes antiques",
+   "args": [
+    "female_look",
+    "reuse"
+   ]
+  },
+  {
+   "id": "T2",
+   "kind": "cooccurrence",
+   "label": "Apparence féminine et chevelure, voile ou coiffure",
+   "args": [
+    "female_look",
+    "hair_veil"
+   ]
+  },
+  {
+   "id": "T3",
+   "kind": "cooccurrence",
+   "label": "Apparence féminine et doute d'attribution",
+   "args": [
+    "female_look",
+    "attribution_doubt"
+   ]
+  },
+  {
+   "id": "T4",
+   "kind": "cooccurrence",
+   "label": "Apparence féminine et rois mérovingiens ou carolingiens",
+   "args": [
+    "female_look",
+    "early_king"
+   ]
+  },
+  {
+   "id": "T5",
+   "kind": "cooccurrence",
+   "label": "Apparence féminine et visage imberbe ou juvénile",
+   "args": [
+    "female_look",
+    "beardless_youth"
+   ]
+  },
+  {
+   "id": "T6",
+   "kind": "distribution",
+   "label": "Répartition des unités focales par souverain (fiche ou publication)",
+   "args": [
+    "pub_sovereign"
+   ]
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "origin": "piste indiquée par le cahier (« réemplois éventuels ») ; formulée pour test par l'agent ; antériorité à rechercher en section 5",
+   "statement": "Réemploi : l'apparence féminine vient de gemmes antiques (portraits féminins ou juvéniles) réutilisées comme matrices.",
+   "predictions": {
+    "T1": "association positive|co-occurrence systématique"
+   }
+  },
+  {
+   "id": "H2",
+   "origin": "piste formulée pour test par l'agent à partir du thème du dépôt Nielen (rois chevelus) ; antériorité à rechercher en section 5",
+   "statement": "Lecture de la chevelure : la chevelure longue des rois (ou une coiffure, un voile) est lue comme un trait féminin par les descriptions modernes.",
+   "predictions": {
+    "T2": "association positive|co-occurrence systématique"
+   }
+  },
+  {
+   "id": "H3",
+   "origin": "piste indiquée par le cahier (« vérifier d'abord les attributions »)",
+   "statement": "Attribution : des empreintes de reines ou d'autres personnes ont été attribuées à des souverains masculins, ou l'attribution est douteuse.",
+   "predictions": {
+    "T3": "association positive|co-occurrence systématique"
+   }
+  },
+  {
+   "id": "H4",
+   "origin": "formulée pour test par l'agent",
+   "statement": "Jeunesse : un visage imberbe ou juvénile (convention du portrait royal ou modèle antique) est décrit comme féminin.",
+   "predictions": {
+    "T5": "association positive|co-occurrence systématique"
+   }
+  },
+  {
+   "id": "H5",
+   "origin": "explication ordinaire exigée par le cahier (§17.1 : hasard, biais documentaire)",
+   "statement": "Coïncidence lexicale : l'apparence féminine des descriptions est sans lien avec les rois du haut Moyen Âge, le réemploi, la chevelure ou l'attribution.",
+   "predictions": {
+    "T4": "pas d'association démontrée",
+    "T1": "pas d'association démontrée",
+    "T2": "pas d'association démontrée"
+   }
+  }
+ ],
+ "limits": [
+  "Associations LEXICALES dans des passages de 280 caractères au plus et dans des fiches : elles orientent l'enquête, elles ne prouvent ni l'apparence d'une empreinte ni la cause.",
+  "Une page compte pour une unité ; les pages d'une même publication ne sont pas indépendantes ; les réimpressions et doubles numériques sont regroupés par similarité.",
+  "La facette exclut « reine » et « femme de » ; elle garde « féminin », qui peut qualifier une personne réellement féminine (sceaux de reines, d'abbesses) : les co-occurrences avec les rois mérovingiens et carolingiens (T4) sont la mesure pertinente pour la question.",
+  "L'examen visuel des empreintes (photographies R2, adaptateur E2a/E2b) n'est pas encore relié à ce dossier : la vérification des descriptions sur l'image reste à faire.",
+  "Conditions de révision : acquisition de nouvelles descriptions (catalogues de sceaux, Dalas, Nielen), observations visuelles localisées, correction des attributions.",
+  "Le contrôle de pertinence est lexical (noms de souverains mérovingiens et carolingiens dans la fenêtre de ±140 caractères) : un passage pertinent qui ne nomme pas le souverain dans la fenêtre est écarté (rappel imparfait) ; les exclusions héraldiques peuvent écarter une description royale qui mentionne un écu.",
+  "Indépendance : les 3 unités focales décrivent un même objet, le sceau-gemme de Carloman (AN K 5 n° 11 ; Douët d'Arcq n° 14 ; Böhmer-Mühlbacher « gemme, Büste einer Mänade en profil »). Ce sont trois témoignages sur un seul sceau, et non trois cas. Le moteur ne relie pas encore une fiche de type de sceau aux pages qui la décrivent ; le regroupement est fait à la main ici.",
+  "Antériorité : la lecture « buste de ménade ou de bacchante sur une gemme antique » est déjà formulée par Geib (1891 : « Gemmensiegel mit weiblichen Büsten », « mit Bacchantinnen… Karlomanns und Karls des Dicken »). L'explication par le réemploi de gemmes antiques n'est donc pas une découverte de KAROLIN."
+ ],
+ "relevance": {
+  "require": "\\b(?:m[ée]rovingien\\w*|carolingien\\w*|merowing\\w*|karoling\\w*|merovingian\\w*|carolingian\\w*|childebert\\w*|child[ée]ric\\w*|chilp[ée]ric\\w*|clotaire|chlothar\\w*|dagobert\\w*|clovis|chlodov\\w*|thierry|theuderic\\w*|theoderic\\w*|sigebert\\w*|p[ée]pin|pippin\\w*|carloman\\w*|karlmann\\w*|charlemagne|karl\\w*\\s+der\\s+gro\\w*|louis\\s+le\\s+pieux|ludwig\\w*\\s+der\\s+fromme|lothaire|lothar\\w*|charles\\s+le\\s+chauve|karl\\w*\\s+der\\s+kahle|zwentibold|arnulf\\w*|boson)\\b",
+  "exclude": "\\b(?:[ée]cu|cimier|heaume|timbr[ée]|support[ée]|armoiries|quittance|[ée]cuyer|chevalier|seigneur|bourgeois|drapier|bailli|receveur|sergent)\\b",
+  "rationale": "Contrôle de pertinence (cahier de continuation §14) : la v1 comptait comme « actes focaux » des sceaux privés du XIVe s. (inventaire Clairambault, cimier « tête de femme ») ; la question porte sur des empreintes attribuées à des souverains mérovingiens ou carolingiens. Les sceaux de reines ne sont pas des anomalies (facette female_look exclut déjà « reine »).",
+  "record_sovereign_ids": [
+   "childeric1",
+   "childebert1",
+   "clotaire1",
+   "clotaire2",
+   "dagobert1",
+   "clovis2",
+   "clotaire3",
+   "childeric2",
+   "thierry3",
+   "clovis4",
+   "childebert4",
+   "chilperic2",
+   "thierry4",
+   "childeric3",
+   "merov-x",
+   "pepin",
+   "carloman1",
+   "charlemagne",
+   "louis1",
+   "charles2",
+   "louis2",
+   "louis3",
+   "carloman2",
+   "charles-gros",
+   "charles3",
+   "louis4",
+   "lothaire",
+   "louis5",
+   "lothaire1",
+   "pepin-aq",
+   "lothaire2",
+   "louis-germ",
+   "louis-jeune",
+   "carloman-bav",
+   "zwentibold",
+   "louis2-it",
+   "arnulf",
+   "louis-enfant",
+   "pepin2-aq",
+   "charles-prov",
+   "charles-provence",
+   "boson",
+   "louis-aveugle"
+  ],
+  "exclude_bibliography": true
+ }
+}

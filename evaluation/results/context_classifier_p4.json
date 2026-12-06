@@ -1,0 +1,57 @@
+{
+ "task": "admission d'une occurrence de recognition comme formule (dans un acte ou citée) vs exclusion (commentaire, apparat, formule schématique, autre sens)",
+ "held_out": {
+  "rules_v1_on_A": [
+   35,
+   48
+  ],
+  "rules_v2_on_B": [
+   31,
+   41
+  ],
+  "rules_v3_on_C": [
+   26,
+   29
+  ]
+ },
+ "current_rules_v3_1_all_samples_optimistic": {
+  "A": [
+   46,
+   48
+  ],
+  "B": [
+   40,
+   41
+  ],
+  "C": [
+   27,
+   29
+  ]
+ },
+ "population_counts_at_sampling": {
+  "B (v2)": {
+   "citation_secondaire": 214,
+   "formule_dans_acte": 2018,
+   "incertain": 120,
+   "formule_generique": 15,
+   "commentaire_editorial": 4,
+   "apparat_critique": 2
+  },
+  "C (v3)": {
+   "citation_secondaire": 251,
+   "formule_dans_acte": 1984,
+   "formule_generique": 10,
+   "incertain": 87
+  }
+ },
+ "estimates_rules_v3_weighted_by_class_C": {
+  "precision_admitted": 0.984,
+  "recall_genuine": 0.992,
+  "method": "exactitude par classe sur C (formule_dans_acte 8/8, citation_secondaire 6/7, incertain 2/10 formules réelles exclues, formule_generique 4/4) pondérée par les effectifs de la population ; petits échantillons, intervalles larges"
+ },
+ "notes": [
+  "Les étiquettes sont de l'agent, pas d'un spécialiste : ce sont des mesures provisoires.",
+  "Règle v3.1 (« Judicatum », « Datum quod fecit » comme eschatocole mérovingien) ajoutée après C : non mesurée sur un échantillon neuf.",
+  "Erreur résiduelle connue : « recognovit » au sens de « authentifier, vérifier » (sénat de Dijon) admis comme citation."
+ ]
+}

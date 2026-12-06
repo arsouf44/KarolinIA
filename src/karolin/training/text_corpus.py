@@ -21,7 +21,7 @@ entre plusieurs partitions.
 
 Sorties (non versionnées, data/training/ est exclu du dépôt public) :
   data/training/text_v0/{train,val,test}.jsonl et MANIFEST.json (comptes, empreintes, exclusions).
-Le manifeste est copié dans research/training/text_v0_manifest.json (versionné, sans texte).
+Le manifeste est copié dans research/training/<nom du corpus>_manifest.json (versionné, sans texte).
 
 Usage : python -m karolin.training.text_corpus [--tokenizer Qwen/Qwen3-8B] [--db knowledge/karolin.db]
 """
@@ -254,7 +254,7 @@ def build(db: Path, out: Path, tokenizer: str | None, near_dups: Path | None = N
     (out / "MANIFEST.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     reg = ROOT / "research" / "training"
     reg.mkdir(parents=True, exist_ok=True)
-    (reg / "text_v0_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
+    (reg / f"{out.name}_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     return manifest
 
 

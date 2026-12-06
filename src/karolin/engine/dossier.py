@@ -44,6 +44,7 @@ import subprocess
 import unicodedata
 from pathlib import Path
 
+from karolin.epistemic.context import ADMISSIBLE_DEFAULT, classify as classify_context
 from karolin.epistemic.verifier import Verifier
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -201,6 +202,8 @@ def extract(corpus: Corpus, spec: dict) -> list[dict]:
     vocab = tuple(fold(w) for w in spec.get("clause_vocabulary", []))
     stop_mod = re.compile(spec.get("modern_stopwords", r"\b(?:le|la|les|des|du|un|une|ou|est|avec|mots|formule|der|die|das|und|ist|the|and|of)\b"), re.I)
     occ = []
+    if spec.get("mode") == "window":
+        return extract_window(corpus, spec, anchor, facets)
     for pid, page, label, text in corpus.pages(spec["anchor"]["prefilter_like"]):
         for m in anchor.finditer(text):
             s, e = clause_of(text, m.start(), m.end(), spec)
@@ -213,7 +216,9 @@ def extract(corpus: Corpus, spec: dict) -> list[dict]:
                                            vocab, spec["clause"].get("max_unknown", 2))
             kind = ("mention_savante" if is_scholarly(clause, stop_mod) else
                     ("attestation" if gram else "fragment"))
+            ctx = classify_context(text, m.start(), m.end(), edition=corpus.is_edition(pid), clause=(s, e))
             rec = {"source": "publication", "publication_id": pid, "page": page, "label": label, "kind": kind,
+                   "context": ctx["class"], "context_signals": ctx["signals"],
                    "edition": corpus.is_edition(pid), "quote": clause.strip(),
                    "facets": sorted(k for k, r in facets.items() if r.search(clause) or r.search(ocr_variant(clause))),
                    "fields": {}, "after": text[e:e + 120], "pub_sovereign": corpus.pub_sov.get(pid)}
@@ -246,6 +251,80 @@ def extract(corpus: Corpus, spec: dict) -> list[dict]:
     return occ
 
 
+def window_quote(text: str, a0: int, a1: int, w: int) -> str:
+    lo, hi = max(0, a0 - w), min(len(text), a1 + w)
+    while lo > 0 and lo > a0 - w - 20 and not text[lo - 1].isspace():
+        lo -= 1
+    q = text[lo:hi]
+    return q[:QUOTE_MAX] if len(q) > QUOTE_MAX else q
+
+
+BIBLIO_REF = re.compile(r"(?:\b(?:1[5-9]\d\d|20[0-2]\d)\)|\(\s*(?:1[5-9]\d\d|20[0-2]\d)\s*\)|\b(?:1[5-9]\d\d|20[0-2]\d)\s*,\s*p\.|\bpp?\.\s*\d+\s*[-–]\s*\d+|\b[A-ZÄÖÜÉ]{3,}\s+(?:1[5-9]\d\d|20[0-2]\d)\b)")
+
+
+def is_bibliography(q: str) -> bool:
+    """Liste de références (« (Göttingen 1972) 328-347 », « 1971, p. ») : pas une description."""
+    return len(BIBLIO_REF.findall(q)) >= 3
+
+
+def extract_window(corpus: Corpus, spec: dict, anchor: re.Pattern, facets: dict) -> list[dict]:
+    """Mode « fenêtre » (passages descriptifs, pas de formule) : une unité par page de littérature
+    (la fenêtre la plus riche en facettes focales autour de l'ancre) et une unité par fiche de la
+    mémoire exacte (`records` : table, champs). Les associations calculées sont lexicales."""
+    w = spec.get("window", 140)
+    focus = set(spec["focus"])
+    rel = spec.get("relevance", {})
+    req = re.compile(rel["require"], re.I) if rel.get("require") else None
+    rex = re.compile(rel["exclude"], re.I) if rel.get("exclude") else None
+    occ = []
+    for pid, page, label, text in corpus.pages(spec["anchor"]["prefilter_like"]):
+        best = None
+        for m in anchor.finditer(text):
+            q = window_quote(text, m.start(), m.end(), w)
+            fs = sorted(k for k, r in facets.items() if r.search(q) or r.search(ocr_variant(q)))
+            score = (len(set(fs) & focus), len(fs))
+            if best is None or score > best[0]:
+                best = (score, q, fs)
+        if best:
+            # contrôle de pertinence : le passage doit porter sur l'objet de la question (p. ex. un sceau
+            # royal) et non sur un objet voisin (sceau privé, armoiries) ; sinon il est écarté et compté
+            q = best[1]
+            relevant = ((not req or req.search(q) or req.search(ocr_variant(q))) and not (rex and rex.search(q))
+                        and not (rel.get("exclude_bibliography") and is_bibliography(q)))
+            occ.append({"source": "publication", "publication_id": pid, "page": page, "label": label,
+                        "kind": "attestation" if relevant else "hors_pertinence",
+                        "edition": corpus.is_edition(pid), "quote": best[1].strip(),
+                        "facets": best[2], "fields": {}, "after": "", "pub_sovereign": corpus.pub_sov.get(pid),
+                        "signum_family": None})
+    for rs in spec.get("records", []):
+        cols = rs["fields"]
+        sov = rs.get("sovereign")
+        sql = f"SELECT {rs.get('id', 'id')}, {', '.join(cols)}{', ' + sov if sov else ''} FROM {rs['table']}"
+        allowed_sov = set(rel.get("record_sovereign_ids", [])) or None
+        for row in corpus.con.execute(sql):
+            rid, vals = row[0], row[1:1 + len(cols)]
+            if allowed_sov is not None and sov and row[-1] not in allowed_sov:
+                continue                                   # fiche hors du périmètre de la question
+            texts = [str(v) for v in vals if v]
+            if not texts:
+                continue
+            fs, quote = set(), None
+            for t in texts:
+                for k, r in facets.items():
+                    m = r.search(t)
+                    if m:
+                        fs.add(k)
+                        if k in focus and quote is None:
+                            quote = window_quote(t, m.start(), m.end(), w)
+            if not fs and not anchor.search(" ".join(texts)):
+                continue
+            quote = (quote or texts[0][:QUOTE_MAX]).strip()
+            occ.append({"source": rs.get("ref_type", rs["table"]), "record_id": rid, "kind": "attestation",
+                        "edition": False, "quote": quote, "facets": sorted(fs), "fields": {}, "after": "",
+                        "pub_sovereign": row[-1] if sov else None, "signum_family": None, "is_original": None})
+    return occ
+
+
 def group_acts(occ: list[dict], thr: float = 0.55, focus: set = frozenset()) -> int:
     """Union-find des occurrences d'un même acte (clause + 100 caractères suivants)."""
     parent = list(range(len(occ)))
@@ -258,9 +337,9 @@ def group_acts(occ: list[dict], thr: float = 0.55, focus: set = frozenset()) -> 
     g = [grams(o["quote"] + " " + o["after"][:100]) for o in occ]
     blocks = collections.defaultdict(list)
     for i, o in enumerate(occ):
-        if o["source"] == "witness":
+        if o["source"] != "publication":
             continue
-        key = fold((o["fields"].get("subscriber") or o["quote"].split(" ")[0]))[:4]
+        key = fold((o["fields"].get("subscriber") or (o["quote"].split(" ") or [""])[0]))[:4]
         blocks[key].append(i)
     for idx in blocks.values():
         for a in range(len(idx)):
@@ -295,7 +374,7 @@ def acts_of(occ: list[dict]) -> dict:
         for k, v in o["fields"].items():
             a["fields"].setdefault(k, v)
         a["occurrences"].append(o)
-        a["editions" if o["edition"] else ("witness" if o["source"] == "witness" else "studies")] += 1
+        a["editions" if o["edition"] else ("witness" if o["source"] != "publication" else "studies")] += 1
         a["signum_family"] = a["signum_family"] or o.get("signum_family")
         a["pub_sovereign"] = a["pub_sovereign"] or o.get("pub_sovereign") or o.get("sovereign_id")
         if o.get("is_original") is not None:
@@ -411,6 +490,9 @@ def historiography(corpus: Corpus, spec: dict, limit: int = 60) -> list[dict]:
     if not h:
         return []
     ra, rb = re.compile(h["terms_a"], re.I), re.compile(h["terms_b"], re.I)
+    rel = spec.get("relevance", {})
+    req = re.compile(rel["require"], re.I) if rel.get("require") else None
+    rex = re.compile(rel["exclude"], re.I) if rel.get("exclude") else None
     win = h.get("window", 300)
     out, seen = [], set()
     for pid, page, label, text in corpus.pages(h["prefilter_like"]):
@@ -424,6 +506,9 @@ def historiography(corpus: Corpus, spec: dict, limit: int = 60) -> list[dict]:
             lo, hi = min(m.start(), mb.start()), max(m.end(), mb.end())
             lo = max(0, min(lo, hi - QUOTE_MAX) - 40) if hi - lo < QUOTE_MAX else lo
             q = text[lo:min(hi + 40, lo + QUOTE_MAX)].strip()
+            ctx = text[max(0, lo - win):min(len(text), hi + win)]
+            if (req and not req.search(ctx)) or (rex and rex.search(q)) or (rel.get("exclude_bibliography") and is_bibliography(q)):
+                continue                               # passage hors de l'objet de la question
             key = (pid, page)
             if key in seen:
                 continue
@@ -483,7 +568,11 @@ def sha256_file(p: Path) -> str:
 def build(spec: dict, db: str, out_dir: Path) -> dict:
     corpus = Corpus(db)
     occ_all = extract(corpus, spec)
-    occ = [o for o in occ_all if o["kind"] == "attestation"]
+    admissible = set(spec.get("admissible_contexts", ADMISSIBLE_DEFAULT))
+    # contrôle de contexte : une attestation n'entre dans les statistiques que si le passage est une
+    # formule dans un acte (ou une citation secondaire déclarée) et non un commentaire d'éditeur
+    ctx_excluded = [o for o in occ_all if o["kind"] == "attestation" and o.get("context", "formule_dans_acte") not in admissible]
+    occ = [o for o in occ_all if o["kind"] == "attestation" and o.get("context", "formule_dans_acte") in admissible]
     savantes = [o for o in occ_all if o["kind"] == "mention_savante"]
     fragments = [o for o in occ_all if o["kind"] == "fragment"]
     n_acts = group_acts(occ, spec.get("group_threshold", 0.55), set(spec["focus"]))
@@ -500,15 +589,17 @@ def build(spec: dict, db: str, out_dir: Path) -> dict:
         for o in a["occurrences"]:
             if o["source"] == "publication":
                 ev = {"stance": "soutient", "ref_type": "publication", "ref_id": o["publication_id"],
-                      "page": o["page"], "quote": o["quote"], "independence_group": a["act"]}
+                      "page": o["page"], "quote": o["quote"], "independence_group": a["act"],
+                      "context": o.get("context")}
                 kind = "information_editoriale" if o["edition"] else "interpretation_historiographique"
             else:
-                ev = {"stance": "soutient", "ref_type": "witness", "ref_id": o["witness_id"], "quote": o["quote"],
-                      "independence_group": a["act"]}
+                ev = {"stance": "soutient", "ref_type": o["source"], "ref_id": o.get("witness_id") or o.get("record_id"),
+                      "quote": o["quote"], "independence_group": a["act"]}
                 kind = "information_editoriale"
             p = {"id": f"{tag}:{a['act']}:{len(props) + len(rejected) + 1}", "kind": kind,
-                 "statement": f"Formule de l'acte {a['act']} portant {', '.join(f for f in a['facets'] if f in focus)} "
-                              f"({'édition' if o['edition'] else ('notice' if o['source'] == 'witness' else 'citation dans une étude')})",
+                 "statement": f"{'Passage' if spec.get('mode') == 'window' else 'Formule'} {a['act']} portant "
+                              f"{', '.join(f for f in a['facets'] if f in focus)} "
+                              f"({'édition' if o['edition'] else ('fiche ' + o['source'] if o['source'] != 'publication' else 'étude')})",
                  "evidence": [ev]}
             v = vf.verify(p).to_dict()
             (props if v["passed_all_checks"] else rejected).append({"proposition": p, "verdict": v, "act": a["act"],
@@ -571,6 +662,10 @@ def build(spec: dict, db: str, out_dir: Path) -> dict:
                    "scholarly_mentions": len(savantes), "fragments_excluded": len(fragments),
                    "fragments_excluded_with_focal_facet": sum(1 for o in fragments if set(focus) & set(o["facets"])),
                    "acts": n_acts, "acts_by_facet": dict(by_facet),
+                   "attestations_by_context": dict(collections.Counter(o.get("context", "fiche") for o in occ_all if o["kind"] == "attestation")),
+                   "attestations_excluded_by_context": len(ctx_excluded),
+                   "units_excluded_by_relevance": sum(1 for o in occ_all if o["kind"] == "hors_pertinence"),
+                   "units_excluded_by_relevance_with_focal_facet": sum(1 for o in occ_all if o["kind"] == "hors_pertinence" and set(focus) & set(o["facets"])),
                    "focal_acts": len(focal), "focal_propositions_verified": len(props),
                    "focal_propositions_rejected_by_verifier": len(rejected),
                    "historiography_passages_verified": len(hist)},
@@ -579,6 +674,9 @@ def build(spec: dict, db: str, out_dir: Path) -> dict:
                    "verifier": [c["detail"] for c in r["verdict"]["checks"] if c["code"] == "V2_quote"]} for r in props],
         "rejected": [{"act": r["act"], "evidence": r["proposition"]["evidence"][0],
                       "failed_checks": [c for c in r["verdict"]["checks"] if not c["ok"]]} for r in rejected],
+        "excluded_by_context": [{"publication_id": o["publication_id"], "page": o["page"], "label": o.get("label"),
+                                 "facets": o["facets"], "context": o["context"], "signals": o["context_signals"],
+                                 "quote": o["quote"]} for o in ctx_excluded if set(focus) & set(o["facets"])][:200],
         "historiography": hist, "scholarly_mentions": sav, "tests": tests, "leads": leads(corpus, focal),
         "fragments_with_focal_facet": [{"publication_id": o["publication_id"], "page": o["page"], "facets": o["facets"],
                                         "quote": o["quote"]} for o in fragments if set(focus) & set(o["facets"])][:200], "hypotheses": hyps,
@@ -637,13 +735,25 @@ def to_markdown(d: dict) -> str:
           f"- Actes focaux : {c['focal_acts']} ; propositions vérifiées : {c['focal_propositions_verified']} ; "
           f"rejetées par le vérificateur : {c['focal_propositions_rejected_by_verifier']}",
           f"- Formules citées dans un discours savant (exclues des statistiques d'actes) : {c.get('scholarly_mentions', 0)}",
-          f"- Passages historiographiques vérifiés : {c['historiography_passages_verified']}", "",
+          f"- Contexte des attestations (`karolin.epistemic.context`) : "
+          + ", ".join(f"{k} = {v}" for k, v in sorted(c.get("attestations_by_context", {}).items()))
+          + f" ; exclues des statistiques : {c.get('attestations_excluded_by_context', 0)}",
+          f"- Passages historiographiques vérifiés : {c['historiography_passages_verified']}",
+          f"- Unités écartées par le contrôle de pertinence (objet hors question) : {c.get('units_excluded_by_relevance', 0)}"
+          f" (dont avec facette focale : {c.get('units_excluded_by_relevance_with_focal_facet', 0)})", "",
           "## 2. Faits directement attestés (actes focaux)", ""]
-    for f in d["facts"]:
+    for f in d["facts"][:200]:
         e = f["evidence"]
-        loc = (f"`{e['ref_id']}` p. {e.get('page')} (PDF)" if e["ref_type"] == "publication" else f"témoin `{e['ref_id']}`")
+        loc = (f"`{e['ref_id']}` p. {e.get('page')} (PDF)" if e["ref_type"] == "publication" else f"{e['ref_type']} `{e['ref_id']}`")
         flds = ", ".join(f"{k} = {v}" for k, v in f["fields"].items())
-        L.append(f"- **{f['act']}** [{', '.join(f['facets'])}] {loc} — « {e['quote']} »" + (f" ({flds})" if flds else ""))
+        ctx = f" *({e['context'].replace('_', ' ')})*" if e.get("context") else ""
+        L.append(f"- **{f['act']}** [{', '.join(f['facets'])}] {loc}{ctx} — « {e['quote']} »" + (f" ({flds})" if flds else ""))
+    if d.get("excluded_by_context"):
+        L += ["", "### 2 bis. Passages focaux écartés par le contrôle de contexte (non comptés comme formules)", ""]
+        for x in d["excluded_by_context"]:
+            sig = {k: v for k, v in x["signals"].items() if v}
+            L.append(f"- `{x['publication_id']}` p. {x['page']} (imprimée {x.get('label') or '?'}) — **{x['context'].replace('_', ' ')}** — "
+                     f"« {x['quote']} » — indices : `{json.dumps(sig, ensure_ascii=False)[:300]}`")
     L += ["", "## 3. Tests (critères fixés dans la spécification avant calcul)", ""]
     for tid, t in d["tests"].items():
         r = t["result"]

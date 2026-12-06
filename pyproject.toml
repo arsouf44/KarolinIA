@@ -22,3 +22,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# la mémoire de test pèse ~2,2 Go et certains tests la copient : ne rien conserver après la session
+# (sinon pytest garde 3 sessions, soit des dizaines de Go)
+tmp_path_retention_count = 1
+tmp_path_retention_policy = "none"

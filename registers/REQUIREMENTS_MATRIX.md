@@ -1,0 +1,208 @@
+# Matrice exigences → implémentation → état réel → preuves → lacunes
+
+Audit du 2026-12-06 (soir), fait sur les artefacts et non sur les registres : comptes relus dans
+`knowledge/karolin.db`, fichiers hachés, statuts Kaggle et dépôts Hugging Face interrogés par API.
+Référence : `docs/CAHIER_DES_CHARGES.md` (CDC), qui fait foi.
+
+Légende de l'état réel :
+- ✅ **vérifié** : preuve reproductible (test, mesure, fichier haché) ;
+- 🧪 **partiel** : implémenté et exécuté, mais couverture ou validation insuffisante ;
+- ⏳ **soumis, sans résultat** : configuré ou lancé, rien de mesuré ; ne compte pas comme fait ;
+- ❌ **absent**.
+
+## Constat global (sans complaisance)
+
+KAROLIN UNIVERSALIS est aujourd'hui :
+- une **mémoire exacte** solide (actes du site, sceaux, littérature en texte intégral paginé) ;
+- un **vérificateur** déterministe ;
+- un **moteur de dossiers explicatifs** en phase pilote ;
+- **un seul composant appris dont le gain est mesuré** : l'adaptateur visuel E2a, des poids de
+  17 Mo.
+
+Les deux entraînements Kaggle (L1 texte et E2b vision) sont **en file d'attente depuis plus d'une heure
+sans avoir démarré** : aucun résultat, aucun poids.
+
+Restent absents :
+- les textes intégraux des actes, extraits acte par acte ;
+- l'HTR, la traduction, les monogrammes ;
+- l'appariement local de matrices et la reconstitution ;
+- la stratégie TPU.
+
+Le modèle n'est donc **pas** encore l'intelligence spécialisée exigée par le §1–2 du CDC. Ce
+registre fixe l'écart, poste par poste.
+
+## Contradictions trouvées dans les registres (corrigées dans ce commit)
+
+| Où | Contradiction | Réalité vérifiée | Correction |
+|---|---|---|---|
+| PROJECT_STATE « Limites » | « moteur explicatif (R1) non construit » | `karolin.engine.dossier` existe ; le dossier P4 v1 est vérifié | ligne réécrite |
+| PROJECT_STATE « Environnement » | mémoire « ~1,7 Go, ~40 s » | 2,26 Go ; reconstruction en ~55 s | corrigé |
+| PROJECT_STATE « État réel » | « 4 885 notices (3 677 uniques) » | table `publication` : 5 239 lignes (1 867 avec texte) | corrigé |
+| TASKS E1e | « à faire » | `evaluation/results/e1_baselines.json` existe : T1–T5, kNN et sonde linéaire, IC bootstrap, 3 fondations × 2 regroupements | statut « exécutée » |
+| COMPUTE_LOG | soumission E2b absente | `arsenegomez/karolin-e2b-lora` soumis, QUEUED | ligne ajoutée |
+| ARTIFACTS_MANIFEST | 3 lignes ; aucun modèle, corpus ni dossier | adaptateur, corpus v0, quasi-doublons, dossiers, baselines | manifeste complété avec SHA-256 |
+| deployment/ARTIFACTS.md | « publication HF privée prévue » | API HF : **0 modèle, 0 jeu** sous `arsenegomez` | la lacune est déclarée ; le livrable §25 n'est pas commencé |
+| TASKS L1 / E2b | « en cours » | QUEUED, aucun calcul consommé ; L1 soumis à 19:34, E2b à 19:53, toujours en file à 20:46 UTC | précisé « soumis, en file, aucun résultat » |
+| Littérature « priorité 3 » | présentée comme littérature d'appoint | = **tous les volumes IA**, soit 65,5 % des jetons d'entraînement v0. On y trouve les éditions majeures (Bouquet, MGH DD, Sickel) **et** des volumes périphériques (inventaire Clairambault, mélanges). La priorité dit la provenance, pas la pertinence | voir §10 ci-dessous ; audit de pertinence ouvert |
+
+## Matrice
+
+### §1–3. Nature de la mission, quasi-omniscience, posture
+
+| Exigence | Implémentation | État réel | Preuves | Lacunes |
+|---|---|---|---|---|
+| Un modèle et non un jeu de données ni un RAG | mémoire exacte + vérificateur + moteur de dossiers + adaptateur visuel ; LLM L1 prévu | 🧪 | `ARCHITECTURE.md` ; E2a mesuré | Aucun composant linguistique entraîné. Le système reste majoritairement de la recherche structurée sur mémoire. |
+| Connaître chaque acte « par cœur » (§2.1) | fiches témoins (2 443) + littérature paginée | 🧪 | `witness` 2 443, `literature_page` 224 891 | Texte intégral latin des actes non extrait acte par acte (voir §8). Pas de mémorisation paramétrique mesurée (L1 en file). |
+| Distinguer fait, interprétation et hypothèse | 10 catégories épistémiques du vérificateur | ✅ | `tests/test_verifier*.py` | La catégorie est saisie par le producteur de la proposition ; elle n'est pas inférée ni contrôlée automatiquement. |
+
+### §4–6. Ressources, dimensionnement, recherche en IA
+
+| Exigence | Implémentation | État réel | Preuves | Lacunes |
+|---|---|---|---|---|
+| Quotas réels vérifiés avant tout lancement | `karolin.compute.preflight quota` (API Kaggle) | ✅ | COMPUTE_LOG : GPU 6 h, 0,8 h consommées ; TPU 20 h, 0 h | — |
+| Contrôle avant lancement (modèle et jeu prêts) | `preflight check` + PREFLIGHT.json | ✅ | `kaggle/l1_text/PREFLIGHT.json`, `kaggle/e2b_lora/PREFLIGHT.json` | — |
+| Benchmarks de débit avant de répartir les heures (§20) | E1 a mesuré des débits GPU | 🧪 | `experiments/e1_output/` | **TPU jamais mesuré.** Pas de mesure de débit pour l'entraînement texte (L1 en file). |
+| Comparer des familles d'approches (§6, §21.1) | E1 : 3 fondations visuelles, kNN, sonde, HOG | 🧪 vision / ❌ texte | `e1_baselines.json` | Aucune comparaison de stratégies d'entraînement texte (CPT, SFT, distillation, contrastif). |
+
+### §7. Architecture multimodale (8 espaces)
+
+| Espace | Implémentation | État | Lacunes |
+|---|---|---|---|
+| 7.1 Perceptif | plongements DINOv2-L, DINOv3-H+, SigLIP2 ; adaptateur E2a ; pyramide d0 1024/2048 | 🧪 | Plongements globaux seulement. Ni régions, ni tuiles UHD, ni caractéristiques locales. |
+| 7.2 Linguistique | corpus v0 de 168 M jetons ; noyau L1 | ⏳ | Rien d'entraîné. |
+| 7.3 Documentaire | mémoire exacte SQLite + FTS5 | ✅ | Pas de segmentation des actes en parties du discours diplomatique. |
+| 7.4 Relationnel | tables acte–témoin–image–sceau–publication–souverain | 🧪 | `proposition_dependency` vide (0 ligne). Pas de graphe des personnes (chanceliers, notaires). |
+| 7.5 Temporel | `chronology()`, années des témoins | 🧪 | Pas de modèle des règnes ni de datation fine. |
+| 7.6 Conceptuel | facettes des spécifications de dossiers | 🧪 | Pas d'ontologie diplomatique formalisée. |
+| 7.7 Épistémique | vérificateur V1–V6, 10 statuts | ✅ | Pertinence citation → affirmation : **non contrôlée** (§14). |
+| 7.8 Hypothétique | hypothèses H*, prédictions et tests dans les dossiers | 🧪 | Hypothèses rédigées à la main dans les spécifications ; pas de génération autonome. |
+
+### §8. Mémoire scientifique exhaustive
+
+| Exigence | Implémentation | État réel | Preuves | Lacunes |
+|---|---|---|---|---|
+| Cote, anciennes cotes, institution, date, lieu, bénéficiaire | colonnes `witness` | ✅ (site Karolin) | 2 443 lignes | Les anciennes cotes ne sont pas un champ structuré. |
+| Texte intégral, transcription diplomatique, traduction, variantes | — | ❌ | — | **Lacune n° 1** : aucun texte d'acte extrait par acte. Les éditions (Tardif, Lauer, Halphen-Lot, Recueil Charles III, Bouquet, MGH DD) sont en mémoire comme pages et non comme actes. |
+| Formulaire, signes de validation, monogramme, sceau, attaches | `monogram`, `seal_status`, `seal_type` | 🧪 | colonnes remplies depuis le site | Formulaire non segmenté. Monogrammes non décrits structurellement. |
+| Régions des photographies justifiant les observations | table `region` | 🧪 | **76 régions** (souscriptions, d'après le catalogue) | 76 régions pour 4 153 images. Parent « présumé = recto, à vérifier par recalage ». |
+| Recherches lexicale, structurée, chronologique, contradictoire, bibliographique | API + MCP | ✅ | 34 tests ; outils MCP réels | Recherche sémantique texte absente. Recherche multimodale limitée à `similar_images` (global). |
+| Mémoire exacte distincte de la mémoire neuronale | SQLite séparé des poids | ✅ | — | — |
+
+### §9. Corpus Karolin
+
+| Exigence | Implémentation | État | Preuves | Lacunes |
+|---|---|---|---|---|
+| Analyse intégrale du site | `karolin.sources.karolin_site` | ✅ | instantané + MANIFEST sha256 | — |
+| R2 en lecture seule, manifeste vérifiable | `r2_inventory`, `karolin.manifest` | ✅ | 7 033 objets, 131,67 Go ; 4 153 photos, MD5 = ETag | — |
+| Statuts de tradition (original, copie, faux…) | `tradition_class`, `is_original` | 🧪 | du site | Pas de contrôle croisé avec les éditions. |
+| Multirésolution, tuiles, régions, coordonnées | pyramide d0 1024/2048 (Kaggle) | 🧪 | READY.json : 4 142 photos, 0 erreur | Pas de tuiles à pleine définition, pas d'analyse régionale. |
+| Granularité fine (§9.2 : lignes, mots, signes) | — | ❌ | — | Aucune segmentation de lignes ni de caractères. |
+
+### §10. Littérature
+
+| Exigence | Implémentation | État | Preuves | Lacunes |
+|---|---|---|---|---|
+| Acquisition légale massive (HAL, Persée, IA, OpenAlex, dépôts) | `karolin.sources.*` avec robots.txt strict | 🧪 | 1 867 publications en texte, 224 891 pages ; 55 volumes d'éditions | Persée bloqué (robots.txt). 136 textes HAL écartés ; CORE laissé à la décision du commanditaire. Gallica, MGH dMGH, Regesta Imperii et CARo non exploités en texte. |
+| Remonter bibliographies et citants | `karolin.sources.citations` | 🧪 | 4 189 références, 416 identifiées, 23 textes | Arrêté au budget de requêtes ; reprise possible. Pas de graphe des citants. |
+| Pour chaque publication : thèses, méthode, preuves, contradictions | — | ❌ | — | Seuls existent la notice et le texte paginé. Pas d'extraction d'arguments. |
+| Registre de couverture (localisé, acquis, lu, analysé, admis, utilisé) | `coverage()` + registres | 🧪 | `research/bibliography/` | « Analysé » et « utilisé à l'entraînement » ne sont pas comptés par publication. |
+| Pertinence plutôt que volume | priorités 0–3 (provenance) | ❌ | 65,5 % des jetons v0 en « priorité 3 » | **Audit de pertinence à faire** : score de pertinence par page et pondération du corpus v1. |
+| Quasi-doublons et indépendance | `karolin.training.near_dups` | ✅ | 701 paires, 187 groupes | — |
+
+### §11–12. Sigillographie et reconstitution
+
+| Exigence | Implémentation | État | Preuves | Lacunes |
+|---|---|---|---|---|
+| Identification d'un sceau → souverain | kNN sur plongements + adaptateur E2a | ✅ mesuré | T1 : 0,42 → 0,54 (CV groupée) | Exactitude 0,54 seulement. Ni dossier d'expertise complet (légende, type, matrice), ni référence aux catalogues. |
+| Reconnaissance ouverte | AUROC mesurée en E1 | 🧪 | T1o : AUROC 0,69, FPR@95 = 1,0 | Inutilisable en l'état. E3 (conforme) non fait. |
+| Matrice, empreintes d'une même matrice, appariement local géométrique | — | ❌ | — | E4 non commencé. |
+| Reconstitution par fusion de preuves | — | ❌ | — | Non commencé. |
+| Distinction sceau-type, matrice, empreinte, moulage | `seal_type` (Douët d'Arcq) | 🧪 | 96 types | Pas de table « matrice » ni « empreinte ». |
+
+### §13. Paléographie et monogrammes
+
+| Exigence | État | Lacunes |
+|---|---|---|
+| Monogrammes : détection, segmentation, structure, lettres, traits d'achèvement | ❌ | Seules existent 76 régions de souscription du catalogue. Rien n'est appris. |
+| Comparaison de mains, sans conclure à l'autographie | ❌ | — |
+
+### §14. Latin diplomatique et HTR
+
+| Exigence | État | Lacunes |
+|---|---|---|
+| HTR (CATMuS, CREMMA) évalué | ❌ | E5 non commencé. Il faut un jeu de lignes aligné image ↔ transcription fiable. |
+| Transcription, expansion, traduction, annotation juridique | ❌ | Rien. |
+
+### §15. Diplomatique
+
+| Exigence | État | Lacunes |
+|---|---|---|
+| Reconnaître les parties du discours diplomatique | ❌ | Pas de segmenteur de formulaire. Prérequis : les textes d'actes (§8). |
+| Personnel de chancellerie, production | 🧪 | P4 extrait les souscripteurs de recognition (2 150 clauses) ; pas de prosopographie. |
+
+### §16–18. Pourquoi, moteur explicatif, énigmes
+
+| Exigence | Implémentation | État | Preuves | Lacunes |
+|---|---|---|---|---|
+| Dossier explicatif versionné (§17.1) | `karolin.engine.dossier` + MCP | 🧪 | P4 v1 : 46 citations vérifiées, H1 indécidable ; tests `test_engine.py` | Étapes 2 (prémisse), 11 (biais de conservation et de numérisation) et 13 (pouvoir explicatif comparé) du cahier de continuation : partielles. |
+| Distinguer formule authentique et commentaire éditorial | `karolin.epistemic.context` (D-019), intégré au moteur | 🧪 mesuré | contexte vérifié : notice préliminaire de l'éditeur (Bouquet t. 9, p. 674 imprimée) ; écartée de P4 v2 ; accord 26/29 sur l'échantillon C tenu à l'écart (`evaluation/results/context_classifier_p4.json`) | Étiquettes posées par l'agent ; seul P4 est couvert. Il faut une extension aux autres types de formules et une validation par un spécialiste. |
+| Pertinence citation → affirmation | contrôle de pertinence en mode fenêtre et dans l'historiographie (D-019) | 🧪 | P1 v1 refait : 139 unités hors sujet écartées ; il reste un objet (sceau-gemme de Carloman) ; antériorité Geib 1891 | Contrôle lexical ; rappel imparfait. Pas encore appliqué au vérificateur V1–V6 lui-même. |
+| Cas pilotes §18.1 | P4 v2, P1 v1 (après contrôle de pertinence) | 🧪 | `research/dossiers/` | Thierry III / Childebert III, monogrammes et matrices–monnaies : non commencés. |
+| Antériorité avant toute « découverte » | `historiography()` | 🧪 | Wailly et Bautier retrouvés pour P4 | — |
+
+### §19. Anti-hallucination
+
+| Exigence | État | Preuves | Lacunes |
+|---|---|---|---|
+| Existence de la référence, citation exacte à la page, chronologie, indépendance (V1–V6) | ✅ | tests adversariaux verts | — |
+| Pertinence, contexte et sens de la citation | ❌ | — | À construire : contexte, voix, pertinence. |
+| Abstention calibrée et évaluée | ❌ | — | — |
+
+### §20–21. Entraînement
+
+| Exigence | Implémentation | État | Preuves | Lacunes |
+|---|---|---|---|---|
+| L1 : LLM Qwen3-8B QLoRA, CPT + SFT, avant/après | `kaggle/l1_text` | ⏳ | PREFLIGHT PRÊT ; tests CPU ; QUEUED | Aucun résultat. Un seul T4 : CPT sur quelques M de jetons sur 168 M. |
+| E2b : LoRA vision | `kaggle/e2b_lora` | ⏳ | PREFLIGHT PRÊT ; QUEUED | Aucun résultat. |
+| E2a : adaptateur multitâche | `karolin.vision.adapter` | ✅ | `models/karolin_adapter_v0.pt` (sha256 a7e2e27b…), CV groupée | Non publié sur HF. |
+| Stratégie TPU v5e-8 | — | ❌ | — | Ni noyau JAX/XLA ni mesure de débit. |
+| Partitions sans fuite (même acte, même matrice, réimpressions) | groupes union-find (vision), publications + quasi-doublons (texte) | ✅ texte et photos / ❌ matrices | `evaluation/PROTOCOL.md` | Pas de groupes par matrice (données de matrice absentes). |
+
+### §22. Validation
+
+| Exigence | État | Lacunes |
+|---|---|---|
+| Protocole avant entraînement | ✅ | `evaluation/PROTOCOL.md` |
+| Baselines vision | ✅ | `e1_baselines.json` |
+| 18 compétences (cahier de continuation §15) avec seuils | ❌ | Seules T1–T5 (vision) et les sondes texte (prêtes, non mesurées) existent. |
+| Comparaison avec des LLM généralistes | ❌ | À déclarer infaisable sans coût, sauf via les sondes L1 « avant » (Qwen3-8B de base). |
+| Dossiers pour validation experte | 🧪 | P4 v1 prêt à relire ; non transmis. |
+
+### §23. Couplage Claude (MCP)
+
+| Opération exigée | État |
+|---|---|
+| Rechercher dans la littérature ; rechercher des actes ; dossier d'un acte ; chronologie ; contre-exemples ; statistiques ; vérifier une affirmation ; dossier de preuves | ✅ 16 outils MCP (`integration/mcp_server.py`), testés par un client réel |
+| Identifier un sceau ; comparer des sceaux | 🧪 `similar_images` (global, image du corpus seulement ; pas d'image nouvelle) |
+| Empreintes d'une matrice ; reconstitution ; monogrammes ; écriture ; transcription ; traduction ; formulaires ; planches | ❌ |
+
+### §25. Livraison
+
+| Exigence | État | Lacunes |
+|---|---|---|
+| Code, configurations, reproduction | ✅ | dépôt public. Dépendances non verrouillées (pas de lockfile). |
+| Poids publiés + SHA-256 + rechargement depuis un environnement propre | ❌ | Rien n'est publié sur HF. Le test de rechargement depuis un environnement propre n'est pas fait. |
+| Journaux d'entraînement réels, courbes | 🧪 | E2a seulement. |
+| Carte du modèle, registre des lacunes | 🧪 | Ce registre tient lieu de registre des lacunes. Carte du modèle absente. |
+
+## Ordre d'exécution qui découle de l'audit
+
+1. **§12 / §14** : détecteur « formule authentique ou commentaire éditorial » + contrôle de
+   pertinence, intégrés au moteur ; P4 v2 ; P1 v2 restreint aux sceaux royaux.
+2. **§5 / §8 (priorité absolue)** : extraction acte par acte depuis les éditions en mémoire. Texte
+   séparé de l'apparat ; numéro d'acte, date, cote ; alignement sur les témoins par les cotes.
+3. **§10** : score de pertinence par page ; corpus v1 pondéré.
+4. **L1 / E2b** : récupérer les résultats réels dès qu'ils sortent de la file.
+5. **§20** : noyau de mesure TPU (CPU-testé avant soumission).
+6. **§22** : banc d'évaluation des compétences, avec les tâches réellement mesurables.
+7. **§25** : publication HF + test de rechargement depuis un clone propre.

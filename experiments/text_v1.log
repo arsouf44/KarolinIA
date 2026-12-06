@@ -1,0 +1,113 @@
+{
+ "dataset": "karolin-text-v1",
+ "built_at": "2026-12-06T20:48:18Z",
+ "near_duplicate_groups": 187,
+ "db": "/home/user/KarolinIA/knowledge/karolin.db",
+ "db_sha256": "04de01d8aa48f6f52511b62ef83d14a16efad0f8629cb6d5dc455b51b6a96162",
+ "tokenizer": "Qwen/Qwen3-8B",
+ "segment_max_words": 1400,
+ "files": {
+  "train": {
+   "sha256": "ab042989a4cb27013830c5d8833678adbc822cbeb3b0763d6ee065fad1a12eea",
+   "bytes": 670773873
+  },
+  "val": {
+   "sha256": "08f5183648369336641bf3b6a9d191213ba3292456a3d93676ea426b9776824f",
+   "bytes": 9066940
+  },
+  "test": {
+   "sha256": "9bb9fd7814edf178ad497c9434c33c3106c8dd46811dd493661aa6963772d739",
+   "bytes": 30503051
+  }
+ },
+ "by_split_kind": {
+  "test/littérature (priorité 1)": {
+   "segments": 25,
+   "words": 24466,
+   "chars": 163709,
+   "tokens": 65528
+  },
+  "test/littérature (priorité 2)": {
+   "segments": 188,
+   "words": 225185,
+   "chars": 1552816,
+   "tokens": 548028
+  },
+  "test/littérature (priorité 3)": {
+   "segments": 3706,
+   "words": 3978256,
+   "chars": 26589663,
+   "tokens": 10874036
+  },
+  "train/fiche souverain (priorité 0)": {
+   "segments": 139,
+   "words": 7664,
+   "chars": 46302,
+   "tokens": 18249
+  },
+  "train/fiche type de sceau (priorité 0)": {
+   "segments": 96,
+   "words": 7191,
+   "chars": 42597,
+   "tokens": 16123
+  },
+  "train/fiche témoin (priorité 0)": {
+   "segments": 2443,
+   "words": 347921,
+   "chars": 2140117,
+   "tokens": 788201
+  },
+  "train/littérature (priorité 1)": {
+   "segments": 15184,
+   "words": 17072573,
+   "chars": 103331323,
+   "tokens": 37966787
+  },
+  "train/littérature (priorité 2)": {
+   "segments": 8883,
+   "words": 10348582,
+   "chars": 65179958,
+   "tokens": 21634974
+  },
+  "train/littérature (priorité 3)": {
+   "segments": 58858,
+   "words": 68231237,
+   "chars": 446774455,
+   "tokens": 175400360
+  },
+  "val/littérature (priorité 1)": {
+   "segments": 15,
+   "words": 9976,
+   "chars": 61674,
+   "tokens": 23498
+  },
+  "val/littérature (priorité 2)": {
+   "segments": 188,
+   "words": 214965,
+   "chars": 1305503,
+   "tokens": 416915
+  },
+  "val/littérature (priorité 3)": {
+   "segments": 1012,
+   "words": 1116192,
+   "chars": 6925858,
+   "tokens": 2828121
+  }
+ },
+ "publications_with_text_by_split": {
+  "train": 1400,
+  "test": 27,
+  "val": 23
+ },
+ "publication_leakage_between_splits": {
+  "train∩val": 0,
+  "train∩test": 0,
+  "val∩test": 0
+ },
+ "exclusions": {
+  "pages vides ou quasi vides": 5996,
+  "pages en double (texte identique)": 5603,
+  "pages illisibles (lisibilité < 0,6)": 184
+ },
+ "rule": "aucun texte sans droit E = oui ; fiches : champs vides jamais complétés"
+}

@@ -1,0 +1,963 @@
+{
+ "id": "P1_iconographie_feminine",
+ "version": 1,
+ "created": "2026-12-06",
+ "question": "Pourquoi certaines empreintes attribuées à des souverains mérovingiens ou carolingiens présentent-elles une iconographie apparemment féminine ? Vérifier d'abord les attributions, les descriptions, les réemplois éventuels et les sources iconographiques, sans supposer la réponse.",
+ "scope": "Passages de la littérature acquise et fiches de la mémoire exacte (types de sceaux Douët d'Arcq, notices des témoins) où une description de sceau, d'empreinte ou de gemme emploie un vocabulaire d'APPARENCE féminine (tête ou buste de femme, féminin, weiblich, female) ; associations lexicales avec les rois mérovingiens et carolingiens, le réemploi de gemmes, la chevelure ou le voile, l'imberbe ou juvénile, et le doute d'attribution. Les mots « reine » et « femme de » (statut, mariage) sont exclus de la facette.",
+ "cdc_ref": "Cahier des charges §18.1, 1re question pilote ; §17.1",
+ "engine": {
+  "module": "karolin.engine.dossier",
+  "git_commit": "7b7d22b23b3bfe8f1063f8c86da7d88702009ef48b11afc5f4021b647d624926 (+ modifications non validées du moteur)"
+ },
+ "memory": {
+  "db": "/home/user/KarolinIA/knowledge/karolin.db",
+  "db_sha256": "04de01d8aa48f6f52511b62ef83d14a16efad0f8629cb6d5dc455b51b6a96162",
+  "literature_pages": 224891
+ },
+ "spec": {
+  "id": "P1_iconographie_feminine",
+  "mode": "window",
+  "window": 140,
+  "question": "Pourquoi certaines empreintes attribuées à des souverains mérovingiens ou carolingiens présentent-elles une iconographie apparemment féminine ? Vérifier d'abord les attributions, les descriptions, les réemplois éventuels et les sources iconographiques, sans supposer la réponse.",
+  "scope": "Passages de la littérature acquise et fiches de la mémoire exacte (types de sceaux Douët d'Arcq, notices des témoins) où une description de sceau, d'empreinte ou de gemme emploie un vocabulaire d'APPARENCE féminine (tête ou buste de femme, féminin, weiblich, female) ; associations lexicales avec les rois mérovingiens et carolingiens, le réemploi de gemmes, la chevelure ou le voile, l'imberbe ou juvénile, et le doute d'attribution. Les mots « reine » et « femme de » (statut, mariage) sont exclus de la facette.",
+  "cdc_ref": "Cahier des charges §18.1, 1re question pilote ; §17.1",
+  "anchor": {
+   "regex": "\\b(?:sceaux?|empreintes?|bulles?|intailles?|gemmes?|cam[ée]es?|matrices?|sigill\\w*|siegel\\w*|seals?|anul[io]s?|annul[io]s?)\\b",
+   "prefilter_like": [
+    "%sceau%",
+    "%empreinte%",
+    "%intaille%",
+    "%gemme%",
+    "%sigill%",
+    "%Siegel%",
+    "% seal%",
+    "%anul%"
+   ]
+  },
+  "facets": {
+   "female_look": "(?:\\b(?:t[êe]tes?|bustes?|figures?|visages?|profils?|personnages?|traits?)\\s+(?:de\\s+femmes?|f[ée]minin\\w*)|\\bf[ée]minin\\w*|\\beff[ée]min[ée]\\w*|\\bweiblich\\w*|\\bfemale\\b|\\bfeminine\\b|\\beffeminate\\b|\\bandrogyn\\w*|\\bm[ée]nades?\\b|\\bm[äa]naden?\\b|\\bmaenad\\w*|\\bbacchantes?\\b|\\bd[ée]esses?\\b|\\bg[öo]ttin\\w*|\\bgoddess\\w*|\\bv[ée]nus\\b|\\bminerv\\w*|\\bjunon\\b|\\bjuno\\b)",
+   "beardless_youth": "\\b(?:imberbes?|juv[ée]nile?s?|jeune\\s+homme|jugendlich\\w*|bartlos\\w*|beardless|youthful)\\b",
+   "early_king": "\\b(?:m[ée]rovingien\\w*|carolingien\\w*|merowing\\w*|karoling\\w*|merovingian|carolingian|childebert\\w*|childeric\\w*|child[ée]ric|clotaire|chlothar\\w*|dagobert\\w*|thierry|theuderic\\w*|clovis|chlodov\\w*|chilp[ée]ric\\w*|p[ée]pin\\w*|pippin\\w*|charlemagne|carloman\\w*|karlmann|lothaire|lothar\\w*|louis\\s+le\\s+pieux|ludwig\\s+der\\s+fromme|charles\\s+le\\s+chauve|karl\\s+der\\s+kahle)\\b",
+   "hair_veil": "\\b(?:chevelure\\w*|cheveux|tresses?|nattes?|voile|voil[ée]e?s?|coiffe\\w*|coiffure\\w*|diad[èe]me\\w*|haar\\w*|z[öo]pfe?|schleier\\w*|hair|braid\\w*|veil\\w*|diadem\\w*)\\b",
+   "reuse": "\\b(?:intailles?|gemmes?|cam[ée]es?|antiques?|r[ée]emplo\\w*|remplo\\w*|gems?|intaglio\\w*|reus\\w*|re-us\\w*|antik\\w*|wiederverwend\\w*)\\b",
+   "attribution_doubt": "\\b(?:attribu\\w*|douteu\\w*|incertain\\w*|faux|fausses?|contrefa\\w*|zweifelhaft\\w*|f[äa]lsch\\w*|doubtful|uncertain|forg\\w*)\\b"
+  },
+  "focus": [
+   "female_look"
+  ],
+  "records": [
+   {
+    "table": "seal_type",
+    "fields": [
+     "description",
+     "legend",
+     "note",
+     "type"
+    ],
+    "sovereign": "sovereign_id",
+    "ref_type": "seal_type"
+   },
+   {
+    "table": "witness",
+    "fields": [
+     "notes",
+     "commentary"
+    ],
+    "sovereign": "sovereign_id",
+    "ref_type": "witness"
+   }
+  ],
+  "group_threshold": 0.55,
+  "historiography": {
+   "terms_a": "(?:\\b(?:t[êe]te|buste|b[üu]ste|figure|visage)\\s+(?:de\\s+femme|f[ée]minin\\w*|einer\\s+m[äa]nade)|\\beff[ée]min[ée]\\w*|\\bweiblich\\w*\\s+b[üu]st\\w*|\\bfemale\\s+(?:head|bust)\\w*|\\bbacchant\\w*|\\bm[ée]nade|\\bm[äa]nade|\\bmaenad\\w*|\\bintailles?\\s+antiques?|\\bgemmes?\\s+antiques?|\\bantiken?\\s+gemmen|\\bgemmensiegel\\w*|\\bpierres?\\s+grav[ée]es?)",
+   "terms_b": "\\b(?:sceaux?|empreintes?|intailles?|gemmes?|sigill\\w*|siegel\\w*|seals?|anneau\\w*|bulles?)\\b",
+   "prefilter_like": [
+    "%minin%",
+    "%weib%",
+    "%female%",
+    "%nade%",
+    "%intaille%",
+    "%Gemme%",
+    "%gemme%",
+    "%pierre grav%"
+   ],
+   "window": 300,
+   "limit": 80
+  },
+  "tests": [
+   {
+    "id": "T1",
+    "kind": "cooccurrence",
+    "label": "Apparence féminine et réemploi de gemmes antiques",
+    "args": [
+     "female_look",
+     "reuse"
+    ]
+   },
+   {
+    "id": "T2",
+    "kind": "cooccurrence",
+    "label": "Apparence féminine et chevelure, voile ou coiffure",
+    "args": [
+     "female_look",
+     "hair_veil"
+    ]
+   },
+   {
+    "id": "T3",
+    "kind": "cooccurrence",
+    "label": "Apparence féminine et doute d'attribution",
+    "args": [
+     "female_look",
+     "attribution_doubt"
+    ]
+   },
+   {
+    "id": "T4",
+    "kind": "cooccurrence",
+    "label": "Apparence féminine et rois mérovingiens ou carolingiens",
+    "args": [
+     "female_look",
+     "early_king"
+    ]
+   },
+   {
+    "id": "T5",
+    "kind": "cooccurrence",
+    "label": "Apparence féminine et visage imberbe ou juvénile",
+    "args": [
+     "female_look",
+     "beardless_youth"
+    ]
+   },
+   {
+    "id": "T6",
+    "kind": "distribution",
+    "label": "Répartition des unités focales par souverain (fiche ou publication)",
+    "args": [
+     "pub_sovereign"
+    ]
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "origin": "piste indiquée par le cahier (« réemplois éventuels ») ; formulée pour test par l'agent ; antériorité à rechercher en section 5",
+    "statement": "Réemploi : l'apparence féminine vient de gemmes antiques (portraits féminins ou juvéniles) réutilisées comme matrices.",
+    "predictions": {
+     "T1": "association positive|co-occurrence systématique"
+    }
+   },
+   {
+    "id": "H2",
+    "origin": "piste formulée pour test par l'agent à partir du thème du dépôt Nielen (rois chevelus) ; antériorité à rechercher en section 5",
+    "statement": "Lecture de la chevelure : la chevelure longue des rois (ou une coiffure, un voile) est lue comme un trait féminin par les descriptions modernes.",
+    "predictions": {
+     "T2": "association positive|co-occurrence systématique"
+    }
+   },
+   {
+    "id": "H3",
+    "origin": "piste indiquée par le cahier (« vérifier d'abord les attributions »)",
+    "statement": "Attribution : des empreintes de reines ou d'autres personnes ont été attribuées à des souverains masculins, ou l'attribution est douteuse.",
+    "predictions": {
+     "T3": "association positive|co-occurrence systématique"
+    }
+   },
+   {
+    "id": "H4",
+    "origin": "formulée pour test par l'agent",
+    "statement": "Jeunesse : un visage imberbe ou juvénile (convention du portrait royal ou modèle antique) est décrit comme féminin.",
+    "predictions": {
+     "T5": "association positive|co-occurrence systématique"
+    }
+   },
+   {
+    "id": "H5",
+    "origin": "explication ordinaire exigée par le cahier (§17.1 : hasard, biais documentaire)",
+    "statement": "Coïncidence lexicale : l'apparence féminine des descriptions est sans lien avec les rois du haut Moyen Âge, le réemploi, la chevelure ou l'attribution.",
+    "predictions": {
+     "T4": "pas d'association démontrée",
+     "T1": "pas d'association démontrée",
+     "T2": "pas d'association démontrée"
+    }
+   }
+  ],
+  "limits": [
+   "Associations LEXICALES dans des passages de 280 caractères au plus et dans des fiches : elles orientent l'enquête, elles ne prouvent ni l'apparence d'une empreinte ni la cause.",
+   "Une page compte pour une unité ; les pages d'une même publication ne sont pas indépendantes ; les réimpressions et doubles numériques sont regroupés par similarité.",
+   "La facette exclut « reine » et « femme de » ; elle garde « féminin », qui peut qualifier une personne réellement féminine (sceaux de reines, d'abbesses) : les co-occurrences avec les rois mérovingiens et carolingiens (T4) sont la mesure pertinente pour la question.",
+   "L'examen visuel des empreintes (photographies R2, adaptateur E2a/E2b) n'est pas encore relié à ce dossier : la vérification des descriptions sur l'image reste à faire.",
+   "Conditions de révision : acquisition de nouvelles descriptions (catalogues de sceaux, Dalas, Nielen), observations visuelles localisées, correction des attributions.",
+   "Le contrôle de pertinence est lexical (noms de souverains mérovingiens et carolingiens dans la fenêtre de ±140 caractères) : un passage pertinent qui ne nomme pas le souverain dans la fenêtre est écarté (rappel imparfait) ; les exclusions héraldiques peuvent écarter une description royale qui mentionne un écu.",
+   "Indépendance : les 3 unités focales décrivent un même objet, le sceau-gemme de Carloman (AN K 5 n° 11 ; Douët d'Arcq n° 14 ; Böhmer-Mühlbacher « gemme, Büste einer Mänade en profil »). Ce sont trois témoignages sur un seul sceau, et non trois cas. Le moteur ne relie pas encore une fiche de type de sceau aux pages qui la décrivent ; le regroupement est fait à la main ici.",
+   "Antériorité : la lecture « buste de ménade ou de bacchante sur une gemme antique » est déjà formulée par Geib (1891 : « Gemmensiegel mit weiblichen Büsten », « mit Bacchantinnen… Karlomanns und Karls des Dicken »). L'explication par le réemploi de gemmes antiques n'est donc pas une découverte de KAROLIN."
+  ],
+  "relevance": {
+   "require": "\\b(?:m[ée]rovingien\\w*|carolingien\\w*|merowing\\w*|karoling\\w*|merovingian\\w*|carolingian\\w*|childebert\\w*|child[ée]ric\\w*|chilp[ée]ric\\w*|clotaire|chlothar\\w*|dagobert\\w*|clovis|chlodov\\w*|thierry|theuderic\\w*|theoderic\\w*|sigebert\\w*|p[ée]pin|pippin\\w*|carloman\\w*|karlmann\\w*|charlemagne|karl\\w*\\s+der\\s+gro\\w*|louis\\s+le\\s+pieux|ludwig\\w*\\s+der\\s+fromme|lothaire|lothar\\w*|charles\\s+le\\s+chauve|karl\\w*\\s+der\\s+kahle|zwentibold|arnulf\\w*|boson)\\b",
+   "exclude": "\\b(?:[ée]cu|cimier|heaume|timbr[ée]|support[ée]|armoiries|quittance|[ée]cuyer|chevalier|seigneur|bourgeois|drapier|bailli|receveur|sergent)\\b",
+   "rationale": "Contrôle de pertinence (cahier de continuation §14) : la v1 comptait comme « actes focaux » des sceaux privés du XIVe s. (inventaire Clairambault, cimier « tête de femme ») ; la question porte sur des empreintes attribuées à des souverains mérovingiens ou carolingiens. Les sceaux de reines ne sont pas des anomalies (facette female_look exclut déjà « reine »).",
+   "record_sovereign_ids": [
+    "childeric1",
+    "childebert1",
+    "clotaire1",
+    "clotaire2",
+    "dagobert1",
+    "clovis2",
+    "clotaire3",
+    "childeric2",
+    "thierry3",
+    "clovis4",
+    "childebert4",
+    "chilperic2",
+    "thierry4",
+    "childeric3",
+    "merov-x",
+    "pepin",
+    "carloman1",
+    "charlemagne",
+    "louis1",
+    "charles2",
+    "louis2",
+    "louis3",
+    "carloman2",
+    "charles-gros",
+    "charles3",
+    "louis4",
+    "lothaire",
+    "louis5",
+    "lothaire1",
+    "pepin-aq",
+    "lothaire2",
+    "louis-germ",
+    "louis-jeune",
+    "carloman-bav",
+    "zwentibold",
+    "louis2-it",
+    "arnulf",
+    "louis-enfant",
+    "pepin2-aq",
+    "charles-prov",
+    "charles-provence",
+    "boson",
+    "louis-aveugle"
+   ],
+   "exclude_bibliography": true
+  }
+ },
+ "counts": {
+  "occurrences": 20908,
+  "attestation_occurrences": 1144,
+  "scholarly_mentions": 0,
+  "fragments_excluded": 0,
+  "fragments_excluded_with_focal_facet": 0,
+  "acts": 1061,
+  "acts_by_facet": {
+   "early_king": 937,
+   "hair_veil": 62,
+   "attribution_doubt": 75,
+   "reuse": 63,
+   "female_look": 3,
+   "beardless_youth": 2
+  },
+  "attestations_by_context": {
+   "fiche": 1144
+  },
+  "attestations_excluded_by_context": 0,
+  "units_excluded_by_relevance": 19764,
+  "units_excluded_by_relevance_with_focal_facet": 194,
+  "focal_acts": 3,
+  "focal_propositions_verified": 3,
+  "focal_propositions_rejected_by_verifier": 0,
+  "historiography_passages_verified": 38
+ },
+ "facts": [
+  {
+   "act": "A00133",
+   "facets": [
+    "early_king",
+    "female_look",
+    "reuse"
+   ],
+   "fields": {},
+   "evidence": {
+    "stance": "soutient",
+    "ref_type": "publication",
+    "ref_id": "pub:iavol:dieregestendeska01bhme",
+    "page": 99,
+    "quote": "gemmensiegel,  n  1462  mit  dem /.weilen  portratsiegel,  die  8  folgenden  urk.  wieder  mil  dem  gemmensiegel  besiegelt Karlmann:  1.  gemme,  huste  einer  mänade  en  profil;  Umschrift  (in  der  mitte  des  rechten  randee  be- ginnend): CARLOMANNVS  GRAT1A  DI  REX  abguss",
+    "independence_group": "A00133",
+    "context": null
+   },
+   "kind": "information_editoriale",
+   "verifier": [
+    "citation retrouvée p. 99 (PDF) de pub:iavol:dieregestendeska01bhme"
+   ]
+  },
+  {
+   "act": "A00232",
+   "facets": [
+    "early_king",
+    "female_look"
+   ],
+   "fields": {},
+   "evidence": {
+    "stance": "soutient",
+    "ref_type": "publication",
+    "ref_id": "pub:iavol:collectiondescea01doue",
+    "page": 426,
+    "quote": "juillet  753),  par  lequel  il  confirme  les  franchises  de la  foire  de  Saint-Denis  (le  Lendit).\n14  CARLOMAN  (769).\nFragment  de  sceau  ovale  (pierre  gravée).  —  Arch.  de  l'Emp.  K  5,  n°  1 1 .\nTête  de  femme ,  de  profil ,  levée  et  tournée  à  gauche  ; les  ch",
+    "independence_group": "A00232",
+    "context": null
+   },
+   "kind": "information_editoriale",
+   "verifier": [
+    "citation retrouvée p. 426 (PDF) de pub:iavol:collectiondescea01doue"
+   ]
+  },
+  {
+   "act": "A00842",
+   "facets": [
+    "female_look",
+    "hair_veil"
+   ],
+   "fields": {},
+   "evidence": {
+    "stance": "soutient",
+    "ref_type": "seal_type",
+    "ref_id": "douet:14",
+    "quote": "Tête de femme, de profil, levée et tournée à gauche ; les cheveux noués derrière la tête.",
+    "independence_group": "A00842"
+   },
+   "kind": "information_editoriale",
+   "verifier": [
+    "citation retrouvée dans seal_type:douet:14"
+   ]
+  }
+ ],
+ "rejected": [],
+ "excluded_by_context": [],
+ "historiography": [
+  {
+   "publication_id": "pub:iavol:journaldessavant1919acaduoft",
+   "page": 484,
+   "label": "142",
+   "title": "Journal des savants — vol. 1919",
+   "authors": "Académie des inscriptions & belles-lettres (France); Institut de France",
+   "year": "1816",
+   "quote": "affirme  faussement  que  cette  église  a été  fondée  par  Charlemagne  en  8o5, pourrait  être  contemporaine  de  Char- les VIII,  quand  il  traversa  Florence en  1494  pour  aller  conquérir  le royaume  de  Naples.\n—  M.  Adrien  Blanchet  commente les  types  de  deux  pierres  gravées ant",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:iavol:bibliothquedel64sociuoft",
+   "page": 342,
+   "label": "336",
+   "title": "Bibliothèque de l'École des chartes — vol. 64",
+   "authors": "Société de l'Ecole des chartes (France)",
+   "year": "1840",
+   "quote": "des  imitations  d'un  type  ancien  exécutées  à  l'époque  féodale (p.  90,  gemmes  de  Foulques  Painel,  de  l'évêque  de  \"Winchester  et  de l'abbé  de  Saint-Étienne  de  Fontenay;  p.  91,  sceau  de  l'abbé  du  Mont- Saint-Martin);  et  il  arrive  à  ces  conclusions  :  «  Sans  doute,",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:0bfd0752faf2",
+   "page": 430,
+   "label": "268",
+   "title": "Collection de sceaux, t. 01",
+   "authors": "Douët d'Arcq, Louis Claude, 1808-1882, France. Ministère d'État. Archives de l'Empire",
+   "year": "1863",
+   "quote": "nc-l'Evêque , près Beauvais).\n\nPlaqué à un jugement de Pépin, maire du palais, daté d'Attigny,\ndu 20 juin de la g' année du règne de Childéric III (20 juin 75o) ,\ndans lequel il est constaté que le vicus Ciirborius (au pays de Caux?)\nappartient à l'abbaye de Saint-Denis.\n\n12\n8\n\nDEUXIÈME SCEAU (vers",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:0bfd0752faf2",
+   "page": 431,
+   "label": "269",
+   "title": "Collection de sceaux, t. 01",
+   "authors": "Douët d'Arcq, Louis Claude, 1808-1882, France. Ministère d'État. Archives de l'Empire",
+   "year": "1863",
+   "quote": "15\n\nPREMIÈRE\n\nDIVISION. — SCEAUX\n\nCHARLEMAGNE.\n\n20\n\nPREMIER SCEAU (774).\n\nDE LA FRANCE.\nLOTHAIRE\n\nP\"\n\n269\n\n(843).\n\nSceau ovale, de 36 mill. — Arch. de l'Emp. K 10, n° 6.\n\nSceau ovale, de 35 mili. — Arch. de l'Emp. K 6, Q° 3.\n\nBuste de profil , tourné à droite (pierre gravée),\nt XPE PROTEGE CAROLVM\nR",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2027541562",
+   "page": 5,
+   "label": null,
+   "title": "VI. Siegel deutscher Könige und Kaiser",
+   "authors": "Eduard Geib",
+   "year": "1891",
+   "quote": "en anfangs ächt antike Gemmen aus den besseren\nZeiten römischer Kunst, welche damals noch in grösserer Zahl vorhanden und hoch geschätzt waren — daher sie sich auch vielfach\nunter Kirchen-Kleinodien fanden —, später indessen auch gleichzeitig geschnittene (moderne) Steine in die Ringe gefasst.\nMit e",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2027541562",
+   "page": 6,
+   "label": null,
+   "title": "VI. Siegel deutscher Könige und Kaiser",
+   "authors": "Eduard Geib",
+   "year": "1891",
+   "quote": "Siegel dentscher Könige und Kaiser·\n\n83\n\nDie Breite der Metall - Einfassung ist je nach ihrem Zweck\nverschieden: sie ist geringer, wo sie bloss die Gemme zu halten\nhat; dagegen grösser (47«—7°™), wenn auf ihr zugleich die Inschrift angebracht wird. Die frühesten Gemmensiegel, nämlich\njene Pippins de",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2027541562",
+   "page": 7,
+   "label": null,
+   "title": "VI. Siegel deutscher Könige und Kaiser",
+   "authors": "Eduard Geib",
+   "year": "1891",
+   "quote": "84\n\nВ. Geib:\n\ndeutlich wahrzunehmen ; allein die Inschrift befindet sich nicht auf\nihr, sondern ist in das Siegelfeld selbst eingegraben. Dass übrigens\nauch bei antiken Gemmen die Inschrift zuweilen nachträglich in",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2027541562",
+   "page": 8,
+   "label": null,
+   "title": "VI. Siegel deutscher Könige und Kaiser",
+   "authors": "Eduard Geib",
+   "year": "1891",
+   "quote": "ankreich dauerte mit der Herrschaft jenes Königsgescblechts auch ihr Gebrauch noch länger fort.\n§ 11. G l e i c h z e i t i g e r G e b r a u c h der M e t a l l s i e g e l s t e m p e l ·\n\nNeben den Gemmensiegeln sind jedoch in der deutschen Reichskanzlei schon seit Ludwig dem Deutschen einfache M",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2027541562",
+   "page": 40,
+   "label": null,
+   "title": "VI. Siegel deutscher Könige und Kaiser",
+   "authors": "Eduard Geib",
+   "year": "1891",
+   "quote": "l deutscher K ö n i g e und Kaiser§ 04.\n\nK a r o l i n g i s c h e G e m m e n und d e r e n\n\nIn schneidendem Gegensatz\naltiräiikischer\n\n117\n\nKunst\n\nstehen\n\nBilder-\n\nzu diesen plumpen Erzeugnissen\n\ndie\n\nSiegeliinge\n\nPippins\n\nund\n\nseiner\n\nNachkommen, der Könige und Kaiser des Karolingischen Geschlech",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2027541562",
+   "page": 41,
+   "label": null,
+   "title": "VI. Siegel deutscher Könige und Kaiser",
+   "authors": "Eduard Geib",
+   "year": "1891",
+   "quote": "hr Gebrauch kein ausschliesslicher.\nWie in so vielem Andern, machte sich auch hinsichtlich der Siegelformen in dieser Zeit des Uebergangs ein fortwährendes Wechseln,\nein unsicheres Schwanken, ein Suchen nach neuen Formen geltend.\nDen Anfang machte das Siegel A Ludwigs des Deutschen, welches\nsich noc",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2027541562",
+   "page": 45,
+   "label": null,
+   "title": "VI. Siegel deutscher Könige und Kaiser",
+   "authors": "Eduard Geib",
+   "year": "1891",
+   "quote": "die Staufer inaugurirten ihre glanzvolle Regierung mit reicherer\nAusstattung ihrer Siegel.\n§ 74.\n\nRundschild-Siegel.\n\nDie älteste Form sind die S c h i l d s i e g e l , von Stumpf Waffen·\nSiegel genannt, bei welchen man wieder zwischen R u n d s c h i l d und Langschildsiegel unterscheiden kann.\nZ",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2027541562",
+   "page": 53,
+   "label": null,
+   "title": "VI. Siegel deutscher Könige und Kaiser",
+   "authors": "Eduard Geib",
+   "year": "1891",
+   "quote": "r geregelt und die Anwendung der grossen Majestätssiegel auf die\nfeierlichsten Akte beschränkt.\n§ 88. A u s l ä n d i s c h e K ö n i g s s i e g e l .\n\nUm auch noch einen raschen vergleichenden Blick auf die\nSiegel der französischen und englischen Könige zu werfen, so ist\nschon oben erwähnt, dass m",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2027541562",
+   "page": 54,
+   "label": null,
+   "title": "VI. Siegel deutscher Könige und Kaiser",
+   "authors": "Eduard Geib",
+   "year": "1891",
+   "quote": "n Karl\ndem Grossen bis Friedrich 1. sind mit In- oder U m s c h r i f t e n\n(Legenden) versehen, welche in lateinischer Sprache mindestens den\nNamen und die Würde des Siegelbesitzers angeben. — Meistens\nbeginnt die Inschrift nach altchristlichem Gebrauche mit einem\nKreuz; dasselbe fehlt jedoch in de",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2027541562",
+   "page": 57,
+   "label": null,
+   "title": "VI. Siegel deutscher Könige und Kaiser",
+   "authors": "Eduard Geib",
+   "year": "1891",
+   "quote": "Siegeln auf dem äussern Rand\nangebracht, den sie bald vollständig, bald nur zum Theil аизШи.\nDie Buchstaben stehen immer so, dass sie sich nach dem Siegelbilde neigen und ihre verlängerten Schenkel im Mittelpunkte des\nSiegels zusammentreffen würden. In den karolingischen Ringsiegeln\nmit antiken Gemm",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2027541562",
+   "page": 58,
+   "label": null,
+   "title": "VI. Siegel deutscher Könige und Kaiser",
+   "authors": "Eduard Geib",
+   "year": "1891",
+   "quote": "die Buchstaben öfters oben oder unten darüber\nhinausragen oder sie nicht ganz erreichen (vergi, ζ. В. das schlechtgeschnittene Siegel А Konrads I.); in späteren Siegeln finden sich\nderartige Unregelmässigkeiten seltener (z. B. in den Siegeln D\nund F Heinrichs IV.)\n§ 97.\n\nForm der Buchstaben.\n\nMit A",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2027541562",
+   "page": 60,
+   "label": null,
+   "title": "VI. Siegel deutscher Könige und Kaiser",
+   "authors": "Eduard Geib",
+   "year": "1891",
+   "quote": "m schliesslich noch ihrer zu gedenken,\nwird vor Lothar III nur sehr selten durch einen grösseren Zwischenraum zwischen dem End- und Anfangsbuchstaben angedeutet. In\nden meisten Siegeln sind die Buchstaben der Legenden ohne Rücksicht auf die Wortbildung dicht neben einander gestellt Am\nfrühesten zeig",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2027541562",
+   "page": 81,
+   "label": null,
+   "title": "VI. Siegel deutscher Könige und Kaiser",
+   "authors": "Eduard Geib",
+   "year": "1891",
+   "quote": "158\n\nE. Oeìb:\n§ 141.\n\nZ e i t d e s G e b r a u c h e der v e r s c h i e d e n e n\n\nSiegel.\n\nDie Zeit, in welcher jede dieser vier Siegelformen im Gebranch war, lässt sich aus den Urkunden des Reichsarchives ziemlich genau bestimmen. Mit dem schönen Gemmensiegel Ä ist die\nwenige Tage nach Arnulfs E",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2027541562",
+   "page": 82,
+   "label": null,
+   "title": "VI. Siegel deutscher Könige und Kaiser",
+   "authors": "Eduard Geib",
+   "year": "1891",
+   "quote": "g e l\n\nVon den 11 Diplomen dieses letzten in Deutschland regierenden Karolingers, welche das Reichsarchiv im Original besitzt, sind\nnoch 6 mit Siegeln versehen, welche drei verschiedene Formen darbieten, und zwar:\n§ 144. S i e g e l А L u d w i g s des K i n d e s .\n\nA. Die Urkunden Nr. 92 und 94 ha",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:5aeaa65d12e3",
+   "page": 659,
+   "label": null,
+   "title": "Manuel De Diplomatique (Nouvelle Édition) Giry Arthur",
+   "authors": "GIRY Arthur",
+   "year": "1925",
+   "quote": "matrices fussent\nfixées à des bagues. On disait indifféremment : signer ou sceller de\n\nl'anneau'.\n\nPépin le Bref parait avoir introduit dans le sceau une modification profonde. Après comme avant son avènement, au lieu d'avoir, comme les\nrois mérovingiens, une matrice à son effigie entourée d'une lé",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:5aeaa65d12e3",
+   "page": 660,
+   "label": null,
+   "title": "Manuel De Diplomatique (Nouvelle Édition) Giry Arthur",
+   "authors": "GIRY Arthur",
+   "year": "1925",
+   "quote": "g 2]\n\nSCEAUX ET BULLES.\n\n63?\n\nqucs de la dynastie y ajoutèrent seulement la spécification du nom du\npeuple sur lequel ils régnaient. La légende de l'un des sceaux du roi de\nFrance, Lolhaire, était : f LOTHARIVS DEI GRACIA REX FRANCORVM 1.\nAux intailles antiques, employées par les premiers souverains",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:5aeaa65d12e3",
+   "page": 742,
+   "label": null,
+   "title": "Manuel De Diplomatique (Nouvelle Édition) Giry Arthur",
+   "authors": "GIRY Arthur",
+   "year": "1925",
+   "quote": "onformément à la tradition, en une croix, insérée dans une formule tracée par un scribe de la chancellerie : Signum\ninluttri viro Pippino majorent domus 1. Le sceau diffère aussi du sceau\nroyal; ce n'est plus une effigie personnelle. Les deux sceaux de Pépin,\nmaire du palais, qui se sont conservés,",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:5aeaa65d12e3",
+   "page": 747,
+   "label": null,
+   "title": "Manuel De Diplomatique (Nouvelle Édition) Giry Arthur",
+   "authors": "GIRY Arthur",
+   "year": "1925",
+   "quote": "er .que, pendant toute cette période, l'intervention personnelle de Charlemagne dans les diplômes expédiés on son\nnom est d'une extrême rareté ; la plupart n'ont pour signes de validation\nque la souscription de chancellerie et le sceau.\nLe sceau de Charlemagne était, depuis son avènement au trône en",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:eb098232d038",
+   "page": 652,
+   "label": "632",
+   "title": "Manuel de diplomatique : diplmes et chartes, chronologie technique, lments critiques, et parties constitutives de la teneur des chartes, les chancelleries, les ",
+   "authors": "Giry, Arthur, 1848-1899",
+   "year": "1960",
+   "quote": "ces fussent\nsigner ou sceller de\nfixées à des bagues. On disait indifféremment\n:\n\nl'anneau 2\n\n.\n\nPépin le Bref paraît avoir introduit dans le sceau une modification profonde. Après comme avant son avènement, au lieu d'avoir,\n\ncomme\n\nles\n\nrois mérovingiens, une matrice à son effigie entourée d'une lé",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:eb098232d038",
+   "page": 653,
+   "label": "633",
+   "title": "Manuel de diplomatique : diplmes et chartes, chronologie technique, lments critiques, et parties constitutives de la teneur des chartes, les chancelleries, les ",
+   "authors": "Giry, Arthur, 1848-1899",
+   "year": "1960",
+   "quote": "SCEAUX ET BULLES.\n\nI 2]\n\n633\n\nques de la dynastie y ajoutèrent seulement la spécification du nom du\npeuple sur lequel ils régnaient. La légende de l'un des sceaux du roi de\nFrance, Lolhaire, était\n\nAux intailles\n\nantiques,\n\nf lotharivs dei gracia rex francorvm",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:eb098232d038",
+   "page": 735,
+   "label": "715",
+   "title": "Manuel de diplomatique : diplmes et chartes, chronologie technique, lments critiques, et parties constitutives de la teneur des chartes, les chancelleries, les ",
+   "authors": "Giry, Arthur, 1848-1899",
+   "year": "1960",
+   "quote": "consiste, conformément à la tradition, en\n\nune croix, insé-\n\nrée dans une formule tracée par un scribe de la chancellerie\ninlustri\n\nviro\n\n:\n\nSignum j\n\nPippino majorent domus*. Le sceau diffère aussi du sceau\n\nune effigie personnelle. Les deux sceaux de Pépin,\nmaire du palais, qui se sont conservés,",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:eb098232d038",
+   "page": 740,
+   "label": "720",
+   "title": "Manuel de diplomatique : diplmes et chartes, chronologie technique, lments critiques, et parties constitutives de la teneur des chartes, les chancelleries, les ",
+   "authors": "Giry, Arthur, 1848-1899",
+   "year": "1960",
+   "quote": "que, pendant toute cette période, l'inter:\n\nvention personnelle de Charlemagne dans les diplômes expédiés en son\nnom est d'une extrême rareté; la plupart n'ont pour signes de validation\n\nque la souscription de chancellerie et le sceau.\nLe sceau de Charlemagne était, depuis son avènement au trône en",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:seed:le-corpus-des-documents-merovingiens-et-carolingiens-des-arc",
+   "page": 13,
+   "label": null,
+   "title": "Le corpus des documents mérovingiens et carolingiens des Archives nationales ; de l'étude à la valorisation",
+   "authors": "Marie-Adélaïde Nielen",
+   "year": "2014",
+   "quote": "t-ce que parce qu’ils permettent parfois de corriger\ndes pratiques nuisibles, comme le montrent les deux exemples suivants.\nEn effet, un examen attentif a permis de voir que le sceau de Pépin le Bref, maire\ndu palais, plaqué sur le document K 4, n° 7, et représentant, selon Martine Dalas23,\nun Chris",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2732380355",
+   "page": 1,
+   "label": null,
+   "title": "Henri Arnold Seyrig (1895-1973), une passion pour la glyptique I. La collection de sceaux et sceaux-cylindres",
+   "authors": "Marielle Pic",
+   "year": "2016",
+   "quote": "tion de monnaies et de cachets sassanides d’Henri Seyrig. François Thierry confirme le rôle fondamental de R. Curiel par sa politique d’acquisition de collections pré-islamiques 8 : « C’est pourquoi il fit entrer, avec l’aide d’Henri Seyrig, de Daniel Schlumberger et de Roman Ghirshman, un très gran",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:depot:2367f773247c7c1f",
+   "page": 6,
+   "label": "92",
+   "title": "Crystal clear. Rhétorique du pouvoir dans le monde carolingien : l'exemple des sceaux en cristal de roche",
+   "authors": "Marie-Adélaïde Nielen",
+   "year": "2026",
+   "quote": "sceau du souverain au\nbas du document. À l’époque carolingienne, l’apposition de l’empreinte est accompagnée d’une formule contenant des mots tels que impressio, auctoritas, authentica.\nPour traduire en image la force de cette auctoritas, les souverains carolingiens font le\nchoix de réutiliser des i",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:depot:2367f773247c7c1f",
+   "page": 7,
+   "label": "93",
+   "title": "Crystal clear. Rhétorique du pouvoir dans le monde carolingien : l'exemple des sceaux en cristal de roche",
+   "authors": "Marie-Adélaïde Nielen",
+   "year": "2026",
+   "quote": "intailles\naujourd’hui disparues, mais que leurs repères chronologiques précis permettent de\ncomparer aux spécimens conservés16.\nPépin le Bref, père de Charlemagne, use de trois matrices différentes, deux pendant\nson majordomat et une après son sacre17. Toutes les trois étaient composées d’une\ngemme",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:depot:2367f773247c7c1f",
+   "page": 8,
+   "label": "94",
+   "title": "Crystal clear. Rhétorique du pouvoir dans le monde carolingien : l'exemple des sceaux en cristal de roche",
+   "authors": "Marie-Adélaïde Nielen",
+   "year": "2026",
+   "quote": "Les successeurs de Pépin adoptent également ce système et le perfectionnent,\ny fondant l’argument d’un discours sur la renovatio imperii. Il s’agit d’un changement\nprofond, dans le système de représentation d’une part, mais aussi dans les aspects techniques de fabrication des outils sigillaires.\nCha",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:depot:2367f773247c7c1f",
+   "page": 10,
+   "label": "96",
+   "title": "Crystal clear. Rhétorique du pouvoir dans le monde carolingien : l'exemple des sceaux en cristal de roche",
+   "authors": "Marie-Adélaïde Nielen",
+   "year": "2026",
+   "quote": "arles\nle Chauve (fig. 3 et 4), lors de son accession au trône de Francie occidentale en 84331.\nCette pierre aurait pu être conservée dans le trésor royal, désenchâssée lorsque Louis\nle Pieux retrouve son premier sceau, et réenchâssée au gré des successions dynastiques.\nCes remarques posent la questi",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:depot:2367f773247c7c1f",
+   "page": 12,
+   "label": "98",
+   "title": "Crystal clear. Rhétorique du pouvoir dans le monde carolingien : l'exemple des sceaux en cristal de roche",
+   "authors": "Marie-Adélaïde Nielen",
+   "year": "2026",
+   "quote": "Otton III à l’occasion de son couronnement en 983, témoigne\nde la perpétuation, dans un contexte carolingien tardif ou ottonien, du goût pour la\nglyptique antique. L’intaille qui l’orne doit être rapprochée de la pierre utilisée pour\nles sceaux de Lothaire Ier (fig. 5 et 6) et de son fils Lothaire I",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:depot:2367f773247c7c1f",
+   "page": 13,
+   "label": "99",
+   "title": "Crystal clear. Rhétorique du pouvoir dans le monde carolingien : l'exemple des sceaux en cristal de roche",
+   "authors": "Marie-Adélaïde Nielen",
+   "year": "2026",
+   "quote": "ves départementales du\nHaut-Rhin, 9 G 3/5b.\n\nFig. 6 – Sceau de Lothaire, du ixe s., en cristal de roche, enchâssé dans la croix dite de Lothaire, Allemagne occidentale,\nfin du xe siècle. Trésor de la cathédrale d’Aix-la-Chapelle, DI 31.\n© Domschatzkammer Aachen / photo Achim Bednorz.\n\nle remploi, ex",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2948203381",
+   "page": 5,
+   "label": null,
+   "title": "Le nu antique sur les sceaux du Moyen Âge : le remploi d’intailles (fin XIIe-milieu du XIVe siècle)",
+   "authors": "Caroline Simonet",
+   "year": "",
+   "quote": "et 1250, il\nest loin de faiblir ultérieurement : on\ncompte un nombre similaire d’intailles au\nnu avant et après 1250 pour le xiiie siècle.\nLe phénomène se prolonge encore dans la\npremière moitié du xive siècle. Les années\n1300-1358 sont même les plus riches, avec\nun tiers de notre corpus. Le phénom",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W3102405940",
+   "page": 5,
+   "label": null,
+   "title": "Intailles et invocations magiques. L’exemple du contre-sceau de Marguerite de Beaumont-Leicester",
+   "authors": "Caroline Simonet",
+   "year": "",
+   "quote": "CAROLINE SIMONET\n\nMarguerite de Beaumont-Leicester possédait un autre sceau plus petit, connu par une empreinte\nunique3. Ronde et mesurant 33 mm, sa matrice offrait un champ orné de rinceaux et serti d’une intaille\nantique ovale de 20 mm sur 15 mm, soit une dime",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W4302553457",
+   "page": 14,
+   "label": null,
+   "title": "Le corpus des documents mérovingiens et carolingiens des Archives nationales ; de l'étude à la valorisation.",
+   "authors": "Marie-Adélaïde Nielen",
+   "year": "",
+   "quote": "t-ce que parce qu’ils permettent parfois de corriger\ndes pratiques nuisibles, comme le montrent les deux exemples suivants.\nEn effet, un examen attentif a permis de voir que le sceau de Pépin le Bref, maire\ndu palais, plaqué sur le document K 4, n° 7, et représentant, selon Martine Dalas23,\nun Chris",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W4406782092",
+   "page": 7,
+   "label": null,
+   "title": "Les sceaux des officiers de la maison du roi de France (XIIe-XIIIe s.). La définition emblématique d’une aristocratie de fonction",
+   "authors": "Guilhem Dorandeu-Bureu",
+   "year": "",
+   "quote": "t que des circulations humaines\net commerciales permettent l’élargissement du phénomène à l’ensemble de l’Occident33.\nEn dehors des sigillants issus des espaces normands, le roi de France et les plus hauts\nmembres de son entourage font justement partie des premiers laïcs du nord de l’Europe à\nse réa",
+   "verified": true
+  }
+ ],
+ "scholarly_mentions": [],
+ "tests": {
+  "T1": {
+   "label": "Apparence féminine et réemploi de gemmes antiques",
+   "kind": "cooccurrence",
+   "result": {
+    "table": {
+     "A_et_B": 1,
+     "A_sans_B": 2,
+     "B_sans_A": 62,
+     "ni_A_ni_B": 996
+    },
+    "odds_ratio": 8.032,
+    "p_fisher": 0.167915,
+    "n_A": 3,
+    "verdict": "indécidable (effectif insuffisant)",
+    "criterion": "Fisher exact bilatéral α=0.05 ; indécidable si moins de 5 actes portent female_look"
+   }
+  },
+  "T2": {
+   "label": "Apparence féminine et chevelure, voile ou coiffure",
+   "kind": "cooccurrence",
+   "result": {
+    "table": {
+     "A_et_B": 1,
+     "A_sans_B": 2,
+     "B_sans_A": 61,
+     "ni_A_ni_B": 997
+    },
+    "odds_ratio": 8.172,
+    "p_fisher": 0.165408,
+    "n_A": 3,
+    "verdict": "indécidable (effectif insuffisant)",
+    "criterion": "Fisher exact bilatéral α=0.05 ; indécidable si moins de 5 actes portent female_look"
+   }
+  },
+  "T3": {
+   "label": "Apparence féminine et doute d'attribution",
+   "kind": "cooccurrence",
+   "result": {
+    "table": {
+     "A_et_B": 0,
+     "A_sans_B": 3,
+     "B_sans_A": 75,
+     "ni_A_ni_B": 983
+    },
+    "odds_ratio": 0.0,
+    "p_fisher": 1.0,
+    "n_A": 3,
+    "verdict": "indécidable (effectif insuffisant)",
+    "criterion": "Fisher exact bilatéral α=0.05 ; indécidable si moins de 5 actes portent female_look"
+   }
+  },
+  "T4": {
+   "label": "Apparence féminine et rois mérovingiens ou carolingiens",
+   "kind": "cooccurrence",
+   "result": {
+    "table": {
+     "A_et_B": 2,
+     "A_sans_B": 1,
+     "B_sans_A": 935,
+     "ni_A_ni_B": 123
+    },
+    "odds_ratio": 0.263,
+    "p_fisher": 0.311491,
+    "n_A": 3,
+    "verdict": "indécidable (effectif insuffisant)",
+    "criterion": "Fisher exact bilatéral α=0.05 ; indécidable si moins de 5 actes portent female_look"
+   }
+  },
+  "T5": {
+   "label": "Apparence féminine et visage imberbe ou juvénile",
+   "kind": "cooccurrence",
+   "result": {
+    "table": {
+     "A_et_B": 0,
+     "A_sans_B": 3,
+     "B_sans_A": 2,
+     "ni_A_ni_B": 1056
+    },
+    "odds_ratio": 0.0,
+    "p_fisher": 1.0,
+    "n_A": 3,
+    "verdict": "indécidable (effectif insuffisant)",
+    "criterion": "Fisher exact bilatéral α=0.05 ; indécidable si moins de 5 actes portent female_look"
+   }
+  },
+  "T6": {
+   "label": "Répartition des unités focales par souverain (fiche ou publication)",
+   "kind": "distribution",
+   "result": {
+    "n_focus": 3,
+    "n_all": 1061,
+    "base_rate": 0.0028,
+    "rows": [
+     {
+      "pub_sovereign": "inconnu",
+      "focus": 2,
+      "all": 816,
+      "rate": 0.0025,
+      "p_fisher": 0.54548
+     },
+     {
+      "pub_sovereign": "carloman1",
+      "focus": 1,
+      "all": 3,
+      "rate": 0.3333,
+      "p_fisher": 0.00847
+     }
+    ],
+    "verdict": "indécidable (effectif insuffisant)",
+    "criterion": "Fisher exact par modalité de pub_sovereign contre le reste ; indécidable si moins de 5 actes focaux"
+   }
+  }
+ },
+ "leads": [],
+ "fragments_with_focal_facet": [],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Réemploi : l'apparence féminine vient de gemmes antiques (portraits féminins ou juvéniles) réutilisées comme matrices.",
+   "origin": "piste indiquée par le cahier (« réemplois éventuels ») ; formulée pour test par l'agent ; antériorité à rechercher en section 5",
+   "kind": "hypothese",
+   "predictions": [
+    {
+     "test": "T1",
+     "prediction": "association positive|co-occurrence systématique",
+     "observed": "indécidable (effectif insuffisant)",
+     "status": "indécidable"
+    }
+   ],
+   "assessment": "indécidable"
+  },
+  {
+   "id": "H2",
+   "statement": "Lecture de la chevelure : la chevelure longue des rois (ou une coiffure, un voile) est lue comme un trait féminin par les descriptions modernes.",
+   "origin": "piste formulée pour test par l'agent à partir du thème du dépôt Nielen (rois chevelus) ; antériorité à rechercher en section 5",
+   "kind": "hypothese",
+   "predictions": [
+    {
+     "test": "T2",
+     "prediction": "association positive|co-occurrence systématique",
+     "observed": "indécidable (effectif insuffisant)",
+     "status": "indécidable"
+    }
+   ],
+   "assessment": "indécidable"
+  },
+  {
+   "id": "H3",
+   "statement": "Attribution : des empreintes de reines ou d'autres personnes ont été attribuées à des souverains masculins, ou l'attribution est douteuse.",
+   "origin": "piste indiquée par le cahier (« vérifier d'abord les attributions »)",
+   "kind": "hypothese",
+   "predictions": [
+    {
+     "test": "T3",
+     "prediction": "association positive|co-occurrence systématique",
+     "observed": "indécidable (effectif insuffisant)",
+     "status": "indécidable"
+    }
+   ],
+   "assessment": "indécidable"
+  },
+  {
+   "id": "H4",
+   "statement": "Jeunesse : un visage imberbe ou juvénile (convention du portrait royal ou modèle antique) est décrit comme féminin.",
+   "origin": "formulée pour test par l'agent",
+   "kind": "hypothese",
+   "predictions": [
+    {
+     "test": "T5",
+     "prediction": "association positive|co-occurrence systématique",
+     "observed": "indécidable (effectif insuffisant)",
+     "status": "indécidable"
+    }
+   ],
+   "assessment": "indécidable"
+  },
+  {
+   "id": "H5",
+   "statement": "Coïncidence lexicale : l'apparence féminine des descriptions est sans lien avec les rois du haut Moyen Âge, le réemploi, la chevelure ou l'attribution.",
+   "origin": "explication ordinaire exigée par le cahier (§17.1 : hasard, biais documentaire)",
+   "kind": "hypothese",
+   "predictions": [
+    {
+     "test": "T4",
+     "prediction": "pas d'association démontrée",
+     "observed": "indécidable (effectif insuffisant)",
+     "status": "indécidable"
+    },
+    {
+     "test": "T1",
+     "prediction": "pas d'association démontrée",
+     "observed": "indécidable (effectif insuffisant)",
+     "status": "indécidable"
+    },
+    {
+     "test": "T2",
+     "prediction": "pas d'association démontrée",
+     "observed": "indécidable (effectif insuffisant)",
+     "status": "indécidable"
+    }
+   ],
+   "assessment": "indécidable"
+  }
+ ],
+ "limits": [
+  "Associations LEXICALES dans des passages de 280 caractères au plus et dans des fiches : elles orientent l'enquête, elles ne prouvent ni l'apparence d'une empreinte ni la cause.",
+  "Une page compte pour une unité ; les pages d'une même publication ne sont pas indépendantes ; les réimpressions et doubles numériques sont regroupés par similarité.",
+  "La facette exclut « reine » et « femme de » ; elle garde « féminin », qui peut qualifier une personne réellement féminine (sceaux de reines, d'abbesses) : les co-occurrences avec les rois mérovingiens et carolingiens (T4) sont la mesure pertinente pour la question.",
+  "L'examen visuel des empreintes (photographies R2, adaptateur E2a/E2b) n'est pas encore relié à ce dossier : la vérification des descriptions sur l'image reste à faire.",
+  "Conditions de révision : acquisition de nouvelles descriptions (catalogues de sceaux, Dalas, Nielen), observations visuelles localisées, correction des attributions.",
+  "Le contrôle de pertinence est lexical (noms de souverains mérovingiens et carolingiens dans la fenêtre de ±140 caractères) : un passage pertinent qui ne nomme pas le souverain dans la fenêtre est écarté (rappel imparfait) ; les exclusions héraldiques peuvent écarter une description royale qui mentionne un écu.",
+  "Indépendance : les 3 unités focales décrivent un même objet, le sceau-gemme de Carloman (AN K 5 n° 11 ; Douët d'Arcq n° 14 ; Böhmer-Mühlbacher « gemme, Büste einer Mänade en profil »). Ce sont trois témoignages sur un seul sceau, et non trois cas. Le moteur ne relie pas encore une fiche de type de sceau aux pages qui la décrivent ; le regroupement est fait à la main ici.",
+  "Antériorité : la lecture « buste de ménade ou de bacchante sur une gemme antique » est déjà formulée par Geib (1891 : « Gemmensiegel mit weiblichen Büsten », « mit Bacchantinnen… Karlomanns und Karls des Dicken »). L'explication par le réemploi de gemmes antiques n'est donc pas une découverte de KAROLIN."
+ ],
+ "conclusion": {
+  "focal_acts": 3,
+  "solidity": "faible",
+  "hypotheses": {
+   "H1": "indécidable",
+   "H2": "indécidable",
+   "H3": "indécidable",
+   "H4": "indécidable",
+   "H5": "indécidable"
+  },
+  "statement": "Sur 1061 clauses de recognition distinctes relevées, 3 portent une mention focale (female_look). Avec cet effectif, la solidité des conclusions est faible ; aucune hypothèse n'est présentée comme établie au-delà de ce que montrent les tests ci-dessus.",
+  "revision_conditions": [
+   "Toute nouvelle attestation focale (un seul acte suffit à changer les tests à faible effectif).",
+   "L'acquisition d'éditions d'actes manquantes (voir limites) ou des originaux correspondants.",
+   "Une correction des champs extraits (souscripteur, supérieur, défunt) sur les citations jointes."
+  ],
+  "new_questions": [
+   "T1 (Apparence féminine et réemploi de gemmes antiques) reste indécidable avec 3 acte(s) : réunir des attestations supplémentaires (éditions non encore acquises, originaux).",
+   "T2 (Apparence féminine et chevelure, voile ou coiffure) reste indécidable avec 3 acte(s) : réunir des attestations supplémentaires (éditions non encore acquises, originaux).",
+   "T3 (Apparence féminine et doute d'attribution) reste indécidable avec 3 acte(s) : réunir des attestations supplémentaires (éditions non encore acquises, originaux).",
+   "T4 (Apparence féminine et rois mérovingiens ou carolingiens) reste indécidable avec 3 acte(s) : réunir des attestations supplémentaires (éditions non encore acquises, originaux).",
+   "T5 (Apparence féminine et visage imberbe ou juvénile) reste indécidable avec 3 acte(s) : réunir des attestations supplémentaires (éditions non encore acquises, originaux).",
+   "T6 (Répartition des unités focales par souverain (fiche ou publication)) reste indécidable avec 3 acte(s) : réunir des attestations supplémentaires (éditions non encore acquises, originaux)."
+  ]
+ }
+}

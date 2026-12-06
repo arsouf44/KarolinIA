@@ -123,3 +123,35 @@ les fragments non conformes à la grammaire de la clause sont exclus des statist
 Les hypothèses formulées par l'agent sont étiquetées comme telles et confrontées à l'historiographie
 retrouvée. Le LLM (L1) ou Claude interprète ensuite le dossier sous contrôle du vérificateur ; il peut
 écrire une spécification nouvelle (outil MCP `build_dossier`), le calcul restant déterministe.
+
+## D-019 — Contexte et pertinence des citations avant tout comptage (2026-12-06)
+Une citation exacte peut être fausse dans son usage. Cas réel (P4 v1) : « Arnulfus Cancellarius seu
+Notarius jussu Imperatoris quedam Diplomata recognovit » (Bouquet, *RHF* t. 9, p. 674) a été compté comme
+une formule. C'est en fait la notice de l'éditeur sur le personnel de Louis de Provence, placée avant le
+diplôme n° I.
+
+Désormais, toute occurrence est classée par `karolin.epistemic.context` à l'aide d'indices
+déterministes publiés avec le verdict. Les classes sont :
+- formule dans un acte ;
+- citation secondaire ;
+- commentaire éditorial ;
+- apparat critique ;
+- formule schématique de manuel ;
+- paraphrase ;
+- incertain.
+
+Seules les deux premières entrent dans les statistiques. Les autres sont listées à part, avec leurs
+indices.
+
+Les règles ont été mesurées sur des échantillons tenus à l'écart. L'accord d'admission est passé de
+35/48 (v1) à 31/41 (v2) puis à 26/29 (v3) ; voir `evaluation/results/context_classifier_p4.json`. Ces
+étiquettes ont été posées par l'agent, pas par un spécialiste.
+
+Pour les questions descriptives (mode fenêtre), un contrôle de pertinence exige que le passage porte
+sur l'objet de la question : nom de souverain de la période, exclusion héraldique et privée, exclusion
+des listes bibliographiques. Les fiches sont filtrées par souverain. Le même contrôle s'applique à
+l'historiographie.
+
+Cas réel (P1 v1 initial) : 139 actes « focaux » étaient des sceaux privés Clairambault. Après contrôle,
+il reste un seul objet, le sceau-gemme de Carloman, décrit par trois sources. L'antériorité (Geib 1891)
+a été retrouvée.

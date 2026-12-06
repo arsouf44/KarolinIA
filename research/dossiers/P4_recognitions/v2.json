@@ -1,0 +1,1789 @@
+{
+ "id": "P4_recognitions",
+ "version": 2,
+ "created": "2026-12-06",
+ "question": "Pourquoi certaines formules de recognition mentionnent-elles le décès d'un supérieur, son remplacement ou une jussio royale ? Comparer les attestations et reconstruire les mécanismes administratifs possibles.",
+ "scope": "Clauses de recognition (recognovi/recognovit, relegi ; iussus optulit mérovingien) des actes royaux imprimés ou cités dans la littérature acquise et des notices Karolin ; toutes périodes jusqu'à 1364, la question portant surtout sur les VIIe–Xe siècles.",
+ "cdc_ref": "Cahier des charges §18.1, 4e question pilote ; §17.1 (structure du dossier)",
+ "engine": {
+  "module": "karolin.engine.dossier",
+  "git_commit": "7b7d22b23b3bfe8f1063f8c86da7d88702009ef48b11afc5f4021b647d624926 (+ modifications non validées du moteur)"
+ },
+ "memory": {
+  "db": "/home/user/KarolinIA/knowledge/karolin.db",
+  "db_sha256": "04de01d8aa48f6f52511b62ef83d14a16efad0f8629cb6d5dc455b51b6a96162",
+  "literature_pages": 224891
+ },
+ "spec": {
+  "id": "P4_recognitions",
+  "question": "Pourquoi certaines formules de recognition mentionnent-elles le décès d'un supérieur, son remplacement ou une jussio royale ? Comparer les attestations et reconstruire les mécanismes administratifs possibles.",
+  "scope": "Clauses de recognition (recognovi/recognovit, relegi ; iussus optulit mérovingien) des actes royaux imprimés ou cités dans la littérature acquise et des notices Karolin ; toutes périodes jusqu'à 1364, la question portant surtout sur les VIIe–Xe siècles.",
+  "cdc_ref": "Cahier des charges §18.1, 4e question pilote ; §17.1 (structure du dossier)",
+  "anchor": {
+   "regex": "\\b(?:r[eéc]c[o0][gq][nu][o0][vu][i1l]t?|rel[eé]g[i1l]t?|(?:[ij]ussus|[ij]ussa)\\s+(?:\\w+\\s+){0,2}?o[bp]t[uo]l[iu]t)\\b",
+   "prefilter_like": [
+    "%cognov%",
+    "%ecoguov%",
+    "%rccognov%",
+    "%relegi%",
+    "%optulit%",
+    "%obtulit%"
+   ],
+   "exclude": "\\b(?:pr(?:a|ae|e)sentia|coram|quod|confess\\w*|significat|perpetu\\w*|custodiend\\w*|habend\\w*|tenend\\w*|possidend\\w*)\\b",
+   "exclude_after": "\\s*,?\\s*(?:quod|se\\b|sibi|nobis|coram|in\\s+pr)"
+  },
+  "clause": {
+   "before": 260,
+   "boundary": "[.:;!?]\\s",
+   "tail": "(?:\\s*,?\\s*et\\s+s[uv]bs\\w*)?",
+   "max_words": 18,
+   "max_unknown": 2
+  },
+  "facets": {
+   "death": "\\b(?:defunct\\w*|obit(?:um|us|u)\\b|obeunte|quondam|(?:bon|beat|pi|felic|recolend|div)\\w*\\s+memori\\w*|decess\\w*|deceden\\w*|mortu\\w*|migravit|migrante|ex\\s+hac\\s+luce|transeunte|transitum)",
+   "royal_order": "\\b(?:[ij]uss(?:ione|io|ionem|u)\\b|[ij]ubente|ordinante|ordinatione|ex\\s+pr(?:a|ae|e)cepto|pr(?:a|ae|e)cepto\\s+regi\\w*|mandato)",
+   "iussus": "\\b[ij]uss(?:us|a)\\b",
+   "replacement": "\\b(?:in\\s+loco|successor\\w*|succedens|subrogat\\w*|substitut\\w*)\\b",
+   "vice": "\\bad\\s+v[il1][ce]e?[mn]\\b|\\bvice\\b",
+   "relegi": "\\brel[eé]g[i1l]t?\\b",
+   "subscripsi": "s[uv]bs[cg]rips"
+  },
+  "focus": [
+   "death",
+   "royal_order",
+   "replacement"
+  ],
+  "fields": {
+   "superior": "ad\\s+v[il1][ce]e?[mn]\\s+(?:domni\\s+|domini\\s+)?([A-Z][a-zà-ÿ]{2,})",
+   "deceased": "(?:post\\s+obitum|defuncti|quondam|obitum)\\s+(?:[a-z]\\w*\\s+){0,3}?([A-Z][a-zà-ÿ]{2,})"
+  },
+  "signum": "Sig(?:num|\\.)\\W+(?:[a-z]\\w*\\W+){0,3}?([A-Z][a-zà-ÿ]{2,})",
+  "witness_regex": "[Rr]ecognition[^.]{0,200}",
+  "group_threshold": 0.55,
+  "historiography": {
+   "terms_a": "\\b(?:recognitio\\w*|rekogniti\\w*|recognov\\w*|r[ée]cognition\\w*\\s+(?:du|des|de|formula|clause|notar\\w*)|(?:formule|formules|clause|notarial|chancery)\\s+(?:de\\s+)?r[ée]cognition\\w*)",
+   "terms_b": "\\b(?:décès|deces|mort|post obitum|obitum|défunt\\w*|tod|todes|verstorb\\w*|death|died|deceased|vacance|vakanz|vacancy|jussio\\w*|iussio\\w*|jussu|iussu|ordre du roi|befehl\\w*|remplac\\w*|successeur|nachfolger)\\b",
+   "prefilter_like": [
+    "%ecogniti%",
+    "%ekogniti%",
+    "%ecognov%"
+   ],
+   "window": 300,
+   "limit": 80
+  },
+  "tests": [
+   {
+    "id": "T1",
+    "kind": "cooccurrence",
+    "label": "Mention de décès et mention explicite d'ordre royal dans la même clause",
+    "args": [
+     "death",
+     "royal_order"
+    ]
+   },
+   {
+    "id": "T2",
+    "kind": "cooccurrence",
+    "label": "Mention de décès et formule « ad vicem »",
+    "args": [
+     "death",
+     "vice"
+    ]
+   },
+   {
+    "id": "T3",
+    "kind": "cooccurrence",
+    "label": "Mention explicite d'ordre royal et formule « ad vicem »",
+    "args": [
+     "royal_order",
+     "vice"
+    ]
+   },
+   {
+    "id": "T4",
+    "kind": "concentration",
+    "label": "Concentration des clauses focales sur un même souscripteur",
+    "args": [
+     "subscriber"
+    ]
+   },
+   {
+    "id": "T5",
+    "kind": "distribution",
+    "label": "Répartition des clauses focales par souverain du Signum voisin",
+    "args": [
+     "signum_family"
+    ]
+   },
+   {
+    "id": "T6",
+    "kind": "distribution",
+    "label": "Répartition des clauses focales par souverain de la publication",
+    "args": [
+     "pub_sovereign"
+    ]
+   },
+   {
+    "id": "T7",
+    "kind": "transmission",
+    "label": "Mode de transmission des clauses focales",
+    "args": []
+   },
+   {
+    "id": "T8",
+    "kind": "cross_reference",
+    "label": "Le défunt nommé est-il ailleurs le supérieur « ad vicem » ?",
+    "focus": [
+     "death"
+    ],
+    "args": [
+     "deceased",
+     "superior"
+    ]
+   },
+   {
+    "id": "T9",
+    "kind": "concentration",
+    "label": "Concentration des mentions de décès sur un même souscripteur",
+    "focus": [
+     "death"
+    ],
+    "args": [
+     "subscriber"
+    ]
+   },
+   {
+    "id": "T10",
+    "kind": "distribution",
+    "label": "Répartition du participe « iussus » (formule ordinaire mérovingienne) par souverain du Signum",
+    "focus": [
+     "iussus"
+    ],
+    "args": [
+     "signum_family"
+    ]
+   },
+   {
+    "id": "T11",
+    "kind": "cooccurrence",
+    "label": "Participe « iussus » et formule « ad vicem »",
+    "args": [
+     "iussus",
+     "vice"
+    ]
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "origin": "hypothèse formulée par l'agent de construction pour être testée ; son antériorité historiographique est recherchée en section 5",
+    "statement": "Vacance de la direction : la mention du décès d'un supérieur signale que le responsable au nom duquel on recognoscit d'ordinaire fait défaut ; la validation est alors rattachée directement à l'ordre royal (jussio).",
+    "predictions": {
+     "T1": "association positive|co-occurrence systématique",
+     "T8": "^[1-9]\\d*/"
+    }
+   },
+   {
+    "id": "H2",
+    "origin": "explication ordinaire exigée par le cahier (§17.1 : variation individuelle)",
+    "statement": "Habitude individuelle : les mentions relèvent de la pratique d'un ou de quelques souscripteurs.",
+    "predictions": {
+     "T4": "concentration significative",
+     "T9": "concentration significative"
+    }
+   },
+   {
+    "id": "H3",
+    "origin": "explication ordinaire exigée par le cahier (§17.1 : atelier, convention)",
+    "statement": "Tradition d'une chancellerie ou d'un règne : les mentions caractérisent un royaume ou un souverain particulier.",
+    "predictions": {
+     "T5": "sur-représentation significative",
+     "T6": "sur-représentation significative"
+    }
+   },
+   {
+    "id": "H4",
+    "origin": "explication ordinaire exigée par le cahier (§17.1 : biais documentaire ou de conservation)",
+    "statement": "Biais de transmission : les formules ne sont connues que par la tradition indirecte (citations d'érudits, copies), sans contrôle sur l'original.",
+    "predictions": {
+     "T7": "transmission exclusivement indirecte"
+    }
+   },
+   {
+    "id": "H5",
+    "origin": "explication ordinaire exigée par le cahier (§17.1 : hasard)",
+    "statement": "Variation ordinaire sans portée institutionnelle : les mentions apparaissent sans lien avec l'ordre royal, sans souscripteur ni règne privilégié.",
+    "predictions": {
+     "T1": "pas d'association démontrée",
+     "T4": "pas de concentration démontrée",
+     "T5": "pas de sur-représentation démontrée"
+    }
+   }
+  ],
+  "limits": [
+   "Texte OCR des éditions anciennes : graphies altérées (« vieem », « rccognovit ») ; l'ancre et les facettes tolèrent les confusions courantes, pas toutes.",
+   "Couverture : seules les éditions et études dont le texte est acquis dans la mémoire exacte sont lues ; un acte absent de ces textes n'est pas compté (la version suivante intègre les éditions en cours d'acquisition : MGH DD, Sickel, Böhmer-Mühlbacher, Bouquet, Teulet, Delisle…).",
+   "Regroupement des réimpressions d'un même acte par similarité de la clause et de la date qui suit (seuil 0,55) : deux actes à formules identiques et dates voisines peuvent être fusionnés ; un même acte très mal océrisé peut être compté deux fois.",
+   "Champs (souscripteur, supérieur, défunt, souverain du Signum) extraits par motifs : à contrôler sur les citations jointes ; le Signum donne un nom de famille dynastique (Karolus, Ludovicus…), pas l'identité du souverain.",
+   "Les dates des actes ne sont pas extraites dans cette version : la chronologie fine (dernière attestation du supérieur vivant, délai après son décès) reste à établir.",
+   "Les tests portent sur des actes, pas sur des réimpressions ; avec de très petits effectifs, le verdict « indécidable » est la réponse correcte.",
+   "Conditions de révision : toute nouvelle édition acquise, une correction des champs, ou la découverte d'attestations hors du motif relancent le dossier (nouvelle version, différences consignées)."
+  ],
+  "subscriber_stop": [
+   "Abbas",
+   "Ac",
+   "Actum",
+   "Ad",
+   "Amen",
+   "Atque",
+   "Augustus",
+   "Celsitudini",
+   "Chrismon",
+   "Christi",
+   "Comes",
+   "Comitis",
+   "Cum",
+   "Cumque",
+   "Data",
+   "Datum",
+   "Dei",
+   "Deinde",
+   "Domini",
+   "Dominus",
+   "Domni",
+   "Domnus",
+   "Ego",
+   "Eius",
+   "Ejus",
+   "Enim",
+   "Eo",
+   "Episcopus",
+   "Ergo",
+   "Et",
+   "Haec",
+   "Hanc",
+   "Hic",
+   "Hoc",
+   "Hunc",
+   "Ideo",
+   "Igitur",
+   "Illa",
+   "Ille",
+   "Imperator",
+   "Imperatoris",
+   "In",
+   "Inde",
+   "Ipsa",
+   "Ipse",
+   "Ita",
+   "Itaque",
+   "Item",
+   "Monogramma",
+   "Nam",
+   "Nos",
+   "Postea",
+   "Propterea",
+   "Quae",
+   "Quam",
+   "Quem",
+   "Qui",
+   "Quia",
+   "Quod",
+   "Regis",
+   "Rex",
+   "Sanctae",
+   "Sancti",
+   "Sed",
+   "Seu",
+   "Si",
+   "Sicut",
+   "Signum",
+   "Tunc",
+   "Ubi",
+   "Unde",
+   "Ut",
+   "Vel"
+  ],
+  "clause_vocabulary": [
+   "notar",
+   "cancell",
+   "archicancell",
+   "summ",
+   "diacon",
+   "subdiacon",
+   "presbit",
+   "presbyt",
+   "capell",
+   "archicapell",
+   "cleric",
+   "lector",
+   "sacr",
+   "palat",
+   "ad",
+   "uicem",
+   "uice",
+   "et",
+   "seu",
+   "ac",
+   "atque",
+   "necnon",
+   "nec",
+   "archiepisc",
+   "episc",
+   "abbat",
+   "praesul",
+   "presul",
+   "magistr",
+   "sui",
+   "su",
+   "domn",
+   "domin",
+   "reg",
+   "imperat",
+   "august",
+   "iuss",
+   "iub",
+   "ordin",
+   "praecept",
+   "precept",
+   "mandat",
+   "ex",
+   "post",
+   "obit",
+   "defunct",
+   "quondam",
+   "bon",
+   "beat",
+   "pi",
+   "felic",
+   "memor",
+   "in",
+   "loco",
+   "success",
+   "subrog",
+   "eo",
+   "ipso",
+   "ipse",
+   "ipsius",
+   "hanc",
+   "hoc",
+   "epistol",
+   "donation",
+   "cart",
+   "chart",
+   "scrips",
+   "subscrips",
+   "relegi",
+   "recognou",
+   "optul",
+   "obtul",
+   "ego",
+   "eius",
+   "ius",
+   "sancti",
+   "sanct",
+   "ecclesi",
+   "cancellar",
+   "archinot",
+   "protonot",
+   "referend",
+   "vicecancell",
+   "atq",
+   "ui",
+   "comes",
+   "comit",
+   "palatii",
+   "aule",
+   "aulae",
+   "imperial",
+   "regal",
+   "regi",
+   "sum",
+   "que",
+   "qui",
+   "ut",
+   "de",
+   "a",
+   "ab",
+   "per"
+  ]
+ },
+ "counts": {
+  "occurrences": 3500,
+  "attestation_occurrences": 2463,
+  "scholarly_mentions": 95,
+  "fragments_excluded": 818,
+  "fragments_excluded_with_focal_facet": 8,
+  "acts": 2036,
+  "acts_by_facet": {
+   "royal_order": 6,
+   "relegi": 133,
+   "subscripsi": 294,
+   "vice": 1158,
+   "iussus": 46,
+   "death": 1
+  },
+  "attestations_by_context": {
+   "citation_secondaire": 278,
+   "formule_dans_acte": 2024,
+   "formule_generique": 20,
+   "incertain": 97,
+   "commentaire_editorial": 3,
+   "apparat_critique": 4,
+   "fiche": 161
+  },
+  "attestations_excluded_by_context": 124,
+  "focal_acts": 6,
+  "focal_propositions_verified": 6,
+  "focal_propositions_rejected_by_verifier": 0,
+  "historiography_passages_verified": 39
+ },
+ "facts": [
+  {
+   "act": "A00003",
+   "facets": [
+    "royal_order"
+   ],
+   "fields": {
+    "subscriber": "W."
+   },
+   "evidence": {
+    "stance": "soutient",
+    "ref_type": "publication",
+    "ref_id": "pub:iavol:bub_gb_2wgMAAAAYAAJ",
+    "page": 116,
+    "quote": "ordinante domno rege Karolo\nW. recognovi",
+    "independence_group": "A00003",
+    "context": "citation_secondaire"
+   },
+   "kind": "information_editoriale",
+   "verifier": [
+    "citation retrouvée p. 116 (PDF) de pub:iavol:bub_gb_2wgMAAAAYAAJ"
+   ]
+  },
+  {
+   "act": "A00714",
+   "facets": [
+    "royal_order"
+   ],
+   "fields": {
+    "subscriber": "Arnolfus",
+    "signum": "Hludovici"
+   },
+   "evidence": {
+    "stance": "soutient",
+    "ref_type": "publication",
+    "ref_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1874_9",
+    "page": 827,
+    "quote": "Arnolfus Cancellarius jussu imperiali recognovi",
+    "independence_group": "A00714",
+    "context": "formule_dans_acte"
+   },
+   "kind": "information_editoriale",
+   "verifier": [
+    "citation retrouvée p. 827 (PDF) de pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1874_9"
+   ]
+  },
+  {
+   "act": "A00715",
+   "facets": [
+    "royal_order",
+    "subscripsi"
+   ],
+   "fields": {
+    "subscriber": "Arnulfus",
+    "signum": "Hludovici"
+   },
+   "evidence": {
+    "stance": "soutient",
+    "ref_type": "publication",
+    "ref_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1874_9",
+    "page": 827,
+    "quote": "Arnulfus Cancellarius jubente domno Imperatore recognovi et subscripsi",
+    "independence_group": "A00715",
+    "context": "formule_dans_acte"
+   },
+   "kind": "information_editoriale",
+   "verifier": [
+    "citation retrouvée p. 827 (PDF) de pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1874_9"
+   ]
+  },
+  {
+   "act": "A00746",
+   "facets": [
+    "royal_order",
+    "vice"
+   ],
+   "fields": {
+    "subscriber": "Halinardus",
+    "superior": "Padulfi",
+    "signum": "Domni"
+   },
+   "evidence": {
+    "stance": "soutient",
+    "ref_type": "publication",
+    "ref_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1876_11",
+    "page": 909,
+    "quote": "Ego Halinardus ad vicem Padulfi Cancellarii , eo ipso jubente , recognovi",
+    "independence_group": "A00746",
+    "context": "formule_dans_acte"
+   },
+   "kind": "information_editoriale",
+   "verifier": [
+    "citation retrouvée p. 909 (PDF) de pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1876_11"
+   ]
+  },
+  {
+   "act": "A01526",
+   "facets": [
+    "royal_order"
+   ],
+   "fields": {
+    "subscriber": "Franco"
+   },
+   "evidence": {
+    "stance": "soutient",
+    "ref_type": "publication",
+    "ref_id": "pub:c0053e87b08f",
+    "page": 203,
+    "quote": "Franco,\n\ncancellarius, ex precepto regio recognovit",
+    "independence_group": "A01526",
+    "context": "formule_dans_acte"
+   },
+   "kind": "information_editoriale",
+   "verifier": [
+    "citation retrouvée p. 203 (PDF) de pub:c0053e87b08f"
+   ]
+  },
+  {
+   "act": "A01681",
+   "facets": [
+    "death",
+    "royal_order"
+   ],
+   "fields": {
+    "subscriber": "Nortbertus",
+    "deceased": "Wfardi"
+   },
+   "evidence": {
+    "stance": "soutient",
+    "ref_type": "publication",
+    "ref_id": "pub:a777e964d0ed",
+    "page": 244,
+    "quote": "Nortbertus notarius post obitum magistri sui\n\nWfardi jussione regis recognovit",
+    "independence_group": "A01681",
+    "context": "citation_secondaire"
+   },
+   "kind": "interpretation_historiographique",
+   "verifier": [
+    "citation retrouvée p. 244 (PDF) de pub:a777e964d0ed"
+   ]
+  }
+ ],
+ "rejected": [],
+ "excluded_by_context": [
+  {
+   "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1874_9",
+   "page": 819,
+   "label": "674",
+   "facets": [
+    "royal_order"
+   ],
+   "context": "commentaire_editorial",
+   "signals": {
+    "eschatocol_near": [],
+    "corroboration_near": [],
+    "protocol_near": [],
+    "editorial_in_clause": [
+     "quedam",
+     "Diplomata"
+    ],
+    "act_body_before": [],
+    "editorial_near": [
+     "Ex Schedis",
+     "Archicancellarios habuit",
+     "quedam",
+     "Diplomata",
+     "usus est",
+     "DIPLOMATA"
+    ],
+    "first_person": [],
+    "modern_words": 1,
+    "modern_in_clause": 0,
+    "modern_paraphrase": [],
+    "generic": [],
+    "apparatus": false,
+    "act_starts_after": true
+   },
+   "quote": "Arnulfus Cancellarius seu Notarius jussu Imperatoris quedam Diplomata recognovit"
+  }
+ ],
+ "historiography": [
+  {
+   "publication_id": "pub:iavol:gri_33125008690477",
+   "page": 156,
+   "label": "119",
+   "title": "De re diplomatica libri VI. : in quibus quidquid ad veterum instrumentorum antiquitatem, materiam, scripturam, & stilum, quidquid ad sigilla, monogrammata, subs",
+   "authors": "Mabillon, Jean, 1632-1707; Robustel, Charles; Giffart, Pierre, 1638-1723; Monier, Pierre, 1641-1703",
+   "year": "1709",
+   "quote": "a ab ipfo recogni- tà ante id tempus, quale eft unum anno Ludovici octavo conce(fum , cujus fpecimen hic damus. Alia ejufdem anni alibi videre licet, ut in Spicilegii tomo 1v. Aut ergo £ Spic. tem, fimul cum Helizacare Cancellarius fuit Fridugifus, aut Helizacar ante obitum defit par. 47». effe Canc",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:iavol:nouveautraitdedi05tous",
+   "page": 795,
+   "label": null,
+   "title": "Nouveau traité de diplomatique : où l'on examine les fondemens de cet art : on établit des règles sur le discernement des titres, et l'on expose historiquement ",
+   "authors": "Toustain, Charles François, 1700-1754; Tassin, René Prosper, 1697-1777; Baussonnet, Jean Baptiste, 1700-1780",
+   "year": "1750",
+   "quote": "lin  n'étant  pas  encore  revêtu -de  la  dignité  de  grand  chancelier,  en  fit quelquefois  les  fonétions  ,  comme  il  patoît par  un  diplôme  authentique  de  855.  figné Jonas  (c)  advicem  Gojlini  recognovit ,  & .par  un  autre  de  865.  figné  Adalgarius  no- -tarius  fcripfit  ad",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:iavol:nouveautraitdedi05tous",
+   "page": 828,
+   "label": null,
+   "title": "Nouveau traité de diplomatique : où l'on examine les fondemens de cet art : on établit des règles sur le discernement des titres, et l'on expose historiquement ",
+   "authors": "Toustain, Charles François, 1700-1754; Tassin, René Prosper, 1697-1777; Baussonnet, Jean Baptiste, 1700-1780",
+   "year": "1750",
+   "quote": "recognovit  ;  ce  qui  prouve  de  nouveau  que\nle  comte  du  Palais  faifoit  auiïl  les  fonctions\nde  grand  chancelier.\n(1)  On  compte  trois  ou  quatre  archi chanceliers  du  Roi  Lothaire ,  favoir  ,  Ar- taud ,  Odalric  &  Adalberon ,  tous  trois archevêques  de  Reims.  Après  la  mo",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:iavol:nouveautraitdedi05tous",
+   "page": 875,
+   "label": "775",
+   "title": "Nouveau traité de diplomatique : où l'on examine les fondemens de cet art : on établit des règles sur le discernement des titres, et l'on expose historiquement ",
+   "authors": "Toustain, Charles François, 1700-1754; Tassin, René Prosper, 1697-1777; Baussonnet, Jean Baptiste, 1700-1780",
+   "year": "1750",
+   "quote": "1005.  préfente  cette  fouf- cription  :  Eberhardus  Cancellarius  vice  Willigiji  Archicapel- lani  recognovit.  Conrad  11.  place  fon  monogramme  au  milieu\n(1)  Le  P.  Chifflet  dans  fon  Hiftoire  de l'abbaye  de  Tournus ,  (c)  a  donné  un  di- plôme de  Philippe  i.  fur  lequel  il",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:iavol:nouveautraitdedi06tous",
+   "page": 683,
+   "label": "589",
+   "title": "Nouveau traité de diplomatique : où l'on examine les fondemens de cet art : on établit des règles sur le discernement des titres, et l'on expose historiquement ",
+   "authors": "Toustain, Charles François, 1700-1754; Tassin, René Prosper, 1697-1777; Baussonnet, Jean Baptiste, 1700-1780",
+   "year": "1750",
+   "quote": "03.  & /idy.\nFormule ,  De  mandata ,  avant  la  fouf- cription  des  fecrétaires ,  commune  au  xv°. fiècle.  V.  6o-j.  60S.\nFormules  initiales  &  finales  des  refcrits des  Empereurs  romains  au  ii^  fiècle.  V.\nFormule ,  Recognovit ,  chez  les  Ro- mains au  ii\\  fiècle.  V.  <j  1 9.\nF",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a5e6f344fba8",
+   "page": 242,
+   "label": "224",
+   "title": "Éléments de paléographie, t. t.1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": ". Dipl. Wgard ). — Notaires : Albertus et Norbertus.\n[N. Tr. Dipl. Goslin , abbé de Saint-Germain des Prés'. — Notaire : Norbertus )\n(N. Tr. Dipl. Norbert remplit quelque temps les fonctions de chancelier après la mort\nde Wlfard , comme l'atteste cette formule : Norlbertus notarius post obitam magis",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a5e6f344fba8",
+   "page": 245,
+   "label": "227",
+   "title": "Éléments de paléographie, t. t.1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": "re : Pardulphe.\nVincent fait aussi les fonctions de chancelier : « Ego Vincentius recognovi. »\nSODS\n\nLOTHAIRE,\n\nFILS\n\nDE\n\nLOUIS\n\nD'OUTREMER.\n\nArtaldus (N. Tr. Dipl. archicancellarius régis ou summus\nsous Louis d'Odtremer. — Notaires : Wido\n(N.\n\ncancellarius),\n\nle même\n\nque\n\net Gezo (N. Tr. Dipl. hum",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a5e6f344fba8",
+   "page": 297,
+   "label": "279",
+   "title": "Éléments de paléographie, t. t.1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": "d facit praesens mensis Junius\n« anno vu regni nostri , Opatinaco, in Dei nomine feli« citer. » Celle septième année doit être comptée , selon\ndom Bouquet, à partir de la mort de Clodomir,\ndans les états duquel était situé ce monastère. Le\nmême auteur avertit qu'il faut lire Captunaco au lieu\nà'Opat",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a5e6f344fba8",
+   "page": 302,
+   "label": "284",
+   "title": "Éléments de paléographie, t. t.1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": "rgiente clementiâ ou divinœ largitatis munere, ou Dei\ngratiâ rex. Voici les formules ordinaires de ses souscriptionsSignum\n:\ndomni Chuonradi serenissimi, clarissimi ou piissimi régis. Une simple croix remplace\nquelquefois le monogramme. Son chancelier contresigne ainsi : » Salomon cancellarius ad vi",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a5e6f344fba8",
+   "page": 347,
+   "label": "329",
+   "title": "Éléments de paléographie, t. t.1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": "atoris. Ego\nErcamboldus notarius, ad vicem Agilmari, recognovi et\nsubscripsi; ou bien à la troisième personne: Daniel notarius, ad vicem Hilduini, recognovit, ou recognovit et\nsubscripsit. — Son diplôme en faveur du monastère de\nS. Mihiel porte une double date qui concourt ordinairement dans ceux de",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a5e6f344fba8",
+   "page": 350,
+   "label": "332",
+   "title": "Éléments de paléographie, t. t.1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": "mus et anuli nostri impres« sione signari jussimus. Signum Hludovici gloriosis« simi régis. Vulfardus nolarius relegit, »ou « ad vicem\n« Gozleni recognovit. Dala tertio Kal. Aprilis , indict. xi,\n« anno primo régnante Hludovico gloriosissimo rege.\n« Aclum , etc. » Dom Bouquet a publié un diplôme de",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a5e6f344fba8",
+   "page": 366,
+   "label": "348",
+   "title": "Éléments de paléographie, t. t.1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": "|Pippini glorississinu régis ; sur la même ligne se trouve,\nà plus de six pouces de distance, l'invocation in Christi\nnomine, sous forme de monogramme , suivie de la souscription Hitherius\n:\nrecognovi et subscripsi. ( Dans un\n\nvelle sont datés du 2 3 septembre et de la dix-septième\nann4e de son règn",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a5e6f344fba8",
+   "page": 367,
+   "label": "349",
+   "title": "Éléments de paléographie, t. t.1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": "ue :\n« Signum Pippini prascellenlissimi régis. Josep sub« diaconus, ad vicem Hilduini, recognovi. » La confusion résultant des changements continuels qu'avaient\namenés les querelles de tous les compétiteurs au trône\n\nVII.\n\n349\n\nd'Aquitaine, explique assez pourquoi plusieurs actes\nsont datés des anné",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a5e6f344fba8",
+   "page": 376,
+   "label": "358",
+   "title": "Éléments de paléographie, t. t.1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": "ouscriptions :\n\npour cela changer le chiffre de l'indiction : Actum Arciaco villa supra Jluvium Ararim, 111 Kal. Junii, indictione\n\nSignum Rodulfi ou domni Rodulfi piissimi régis ou régis\n\nxiii (il faudrait xmi), anno IV régnante domno Rodulfo rege gloriosissimo. — H y eut après sa mort un\n\npiissimi",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a777e964d0ed",
+   "page": 244,
+   "label": "224",
+   "title": "Éléments de paléographie, t. 1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": ". Dipl. WGanp ). — Notaires : AzBenrus et NonsErrus.\n(N. Tr. Dipl. Gosun, abbé de Saint-Germain des Prés'. — Notaire : Norpenrus. }\n\n(N. Tr. Dipl. Nonsert remplit quelque temps les fonctions de chancelier après la mort\nde WrrarD, comme l'atteste cette formule : Nortbertus notarius post obitum magist",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a777e964d0ed",
+   "page": 247,
+   "label": "227",
+   "title": "Éléments de paléographie, t. 1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": "— Notaire : PARDULPHE\n\nVincenr fait aussi les fonctions de chancelier : « Ego Vincentius recognovi. »\nSOUS\n\nLOTHAIRE,\n\nFILS\n\nDE LOUIS\n\nD'OUTREMER.\n\nN. Tr. Dipl. archicancellarius regis ou summus cancellarius), le même que\nARTALDUS\nsous Louis »'OurreMER. — Notaires : Wino et Gezo (N. Tr. Dipl. humili",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a777e964d0ed",
+   "page": 304,
+   "label": "284",
+   "title": "Éléments de paléographie, t. 1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": "utem domni Chuonradi serenissimi regis anno 11.\n\nVoyez aussi pour le mot Francorum, CHARLES LE Gros.\n\ncriptions : Signum domni Chuonradi serenissimi, clarissimi ou püssimi regis. Une simple croix remplace\n\nquelquefois le monogramme. Son chancelier contresigne ainsi : «Salomon\n\ncancellarius\n\nad vicem",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a777e964d0ed",
+   "page": 305,
+   "label": "285",
+   "title": "Éléments de paléographie, t. 1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": "mule : « Signum Conradi imperatoris\n\n«vice Heinrici Moguntivi archiepiscopi et archican«cellarii recognovi.» 11 emploie ordinairement pour\nl'annonce des témoins la formule : Astipulatione regni\n\n«augusti invictissimi, où Domini Conradi Romanorum\n\n«imperatoris augusti, où Conradi gloriosissimi impe«r",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a777e964d0ed",
+   "page": 349,
+   "label": "329",
+   "title": "Éléments de paléographie, t. 1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": "loris. Ego\nErcamboldus notarius, ad vicem Agilmari ,recognovi et\n\nsubscripsi; ou bien à la troisième personne: Daniel notarius, ad vicem Hilduini, recognovit, ou recognovit et\nsubscripsit.— Son diplôme en faveur du monastère de\nS. Mihiel porte une double date qui concourt ordinairement dans ceux de",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a777e964d0ed",
+   "page": 352,
+   "label": "332",
+   "title": "Éléments de paléographie, t. 1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": "diplôme de 858 : « Signum Hludovici serenis«simi augusti. Teudo notarius, ad vicem Ragamfredi\n«archicancellarii, recognovit. » Voici une de ses dates :\n« Datum Viennæ urbi, vn Kal. Noyemb. anno imperii v\n« domini nostri Hludovici serenissimi augusti, in Dei\n«nomine feliciter. Amen. » (26 octobre 859",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:a777e964d0ed",
+   "page": 364,
+   "label": "344",
+   "title": "Éléments de paléographie, t. 1",
+   "authors": "Wailly, Natalis de, 1805-1886",
+   "year": "1838",
+   "quote": "; et on faisait remonter ce règne à 972, époque\ndu mariage de Théophanie avec Otton IT. C'est ce\nqu'établissent les Bénédictins, contrairement à l'opinion de Mabillon, qui avait supposé qu'elle comptait\nles années de son empire à partir de la mort de son\nmari.\n\nscopus et cancellarius, vice Wäilligis",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:iavol:bibliothquedel65sociuoft",
+   "page": 199,
+   "label": "193",
+   "title": "Bibliothèque de l'École des chartes — vol. 65",
+   "authors": "Société de l'Ecole des chartes (France)",
+   "year": "1840",
+   "quote": "roise,  et  qui  était  peut-être  de  la  maison  des  comtes  d'Ébersperg. La  formule  de  récognition  du  premier  diplôme  de  Henri  II  (10  juin 1002)  est  la  suivante  :  «  Egilbertus  cancellarius  vice  Uuilligisi  archie- piscopi  recognovit.  »  A  partir  du  10  juillet  suivant,",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:3e64d364eacd",
+   "page": 385,
+   "label": "239",
+   "title": "Monuments historiques",
+   "authors": "Tardif, Jules, 1827-1882",
+   "year": "1866",
+   "quote": "ARTONS DES\n\n)\n\nROIS.\n\nFossatensis, scilicet Moysiniaco alque Curceolis, nul-\n\nlam consuetudinom habebant, et ex hoc quod ibi cèpelant, recognoverunl quod injuste fecerant, reclumque\n\nMarie\n\nfecerutit I)eo et Sanct*.*\n\natque Beato\n\nVirf^ini,\n\nj\n\nj\n\nl\n\n'\n\n— LOUIS VII.\n\ntum fecit\n\n239\n\npro lege forisfa",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:iavol:revuebelgedephil3192unse",
+   "page": 847,
+   "label": "837",
+   "title": "Revue belge de philologie et d'histoire, recueil trimestriel publié par la Société pour le progrès des études philologiques et historiques — vol. v.3(1924)",
+   "authors": "",
+   "year": "1922",
+   "quote": "oniensis salutem. Noverit universitas vestra quod Johannes de Calvomonte, dictus de Valle, in presentia nostra constitutus, recognovit se legasse, et iterum legavit pro remedio anime sue, domini de Ville super tota terra sua in territorio de Calvomonte, quadraginta lib. lovanienses ad herede cui ter",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:eb098232d038",
+   "page": 637,
+   "label": "617",
+   "title": "Manuel de diplomatique : diplmes et chartes, chronologie technique, lments critiques, et parties constitutives de la teneur des chartes, les chancelleries, les ",
+   "authors": "Giry, Arthur, 1848-1899",
+   "year": "1960",
+   "quote": "dos ou\n\nSouvent il indiquait la nature de l'acte, mentionnait les noms\n\ndes parties, spécifiait qu'il avait été lui-même témoin, et, parfois aussi,\najoutait une date ou se bornait à se référer à la date du document. Les\nmots scripsi et subscripsi, qui sont le plus employés, sont fréquemment\nremplacé",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:eb098232d038",
+   "page": 729,
+   "label": "709",
+   "title": "Manuel de diplomatique : diplmes et chartes, chronologie technique, lments critiques, et parties constitutives de la teneur des chartes, les chancelleries, les ",
+   "authors": "Giry, Arthur, 1848-1899",
+   "year": "1960",
+   "quote": "es suivantes\noptolit,\n\n:\n\nlorsque le roi avait souscrit, recognovit et subscripsit, quand le\n\ndiplôme ne portait pas la souscription royale. La fin du mot subscripsit se\nperd d'ordinaire dans les paraphes compliqués d'une ruche, à laquelle\n1\ns'ajoutaient souvent quelques notes tironiennes\nLa souscri",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2014604075",
+   "page": 22,
+   "label": null,
+   "title": "Instrumentation et travail de l’acte : quelques réflexions sur l’écrit diplomatique en milieu monastique au xie siècle",
+   "authors": "Laurent Morelle",
+   "year": "2009",
+   "quote": "ice de l’abbé Foulque relative à l’accord passé par les moines de Corbie avec leur\nchasé, Enguerrand, sire de Boves (1079), éd. M. PROU, Recueil des actes de Philippe Ier, roi de France\n(1059-1108), Paris, 1908, n° 93 : « … recepta a comite Arnulfo ( = Arnoul, comte de Flandre, mort en\n1071) Corbeia",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W7221819349",
+   "page": 26,
+   "label": null,
+   "title": "Qualificirte Schenkungen. Efficacy in Rem in Merovingian Mining and Contemporary Perspectives on the Covariance between Event and Function",
+   "authors": "Salvatore Tolone Azzariti",
+   "year": "2026",
+   "quote": "question of its concrete assessment arises. Indeed, «Es\nhandelt sich mithin bei der unterschiedlichen Terminologie um die Frage,\nwie das Ereignis, das für das Geschäft wichtig sein soll – der Tod des Verfügenden – rechtlich bewertet werden soll» 40 .\nThis occurs, for example, in the context of dispo",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:kd:c51e23f9500c7b27",
+   "page": 16,
+   "label": null,
+   "title": "La chancellerie et les actes royaux dans les royaumes carolingiens",
+   "authors": "Robert-Henri Bautier",
+   "year": "",
+   "quote": "LA CHANCELLERIE;\n\nCAROLINGIENNE\n\n19\n\navait exercée sous son père Carloman et qu'il tint encore, ainsi que\nson successeur Piligrinus, jusqu'à la fin du règne du dernier Carolingien Louis IV l'Enfant (911) et encore sous celui de Conrad 1er•\nMais le rôle de celui que les formules de recognition des di",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:kd:c51e23f9500c7b27",
+   "page": 19,
+   "label": null,
+   "title": "La chancellerie et les actes royaux dans les royaumes carolingiens",
+   "authors": "Robert-Henri Bautier",
+   "year": "",
+   "quote": "rs 888, il reconnatt le premier diplOme du nouveau roi (D. Bér. I 1 )\nsur l'ordre du roi, donc avant même la désignation de l'archichancelier. Dès avant la fin\nde ce mois de mars, il prend le titre de chancelier en reconnaissant un acte ad \"icem .•• arehicancellarii (no 2) et il conserve seul ce tit",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W2564242077",
+   "page": 7,
+   "label": null,
+   "title": "Matilda, countess of the Perche (1171-1210): the expression of authority in name, style and seal",
+   "authors": "Kathleen Thompson",
+   "year": "",
+   "quote": "was a formidable personality. When her husband’s designated successor, her\nson-in-law, Henry the Proud, was set aside in favour of Conrad III, Richenza had led\nthe resistance to the new emperor, and after her son-in-law’s death, she had promoted\nthe claims of her grandson, Henry the Lion. The choice",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W3213300925",
+   "page": 6,
+   "label": null,
+   "title": "Automatic medieval charters structure detection : A Bi-LSTM linear segmentation approach",
+   "authors": "Sergio Torres Aguilar, Pierre Chastang, Xavier Tannier",
+   "year": "",
+   "quote": "to avoid an overlap with\nthe Dispositio since they are normally considered as final sentences of this section.\nPart of\ndipl. discourse\nDTCRON\nDispositio\nDTTOP\nCompletio\nFormulae\nClausulae\nSMT\nSMR\nSubscriptio\nInvocatio\nExordium\nRogatio\nSMC\nNarratio\nSME\nIntitulatio\nSanctio\nIussio\nInscriptio\nSMF\nEstim",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W4393402021",
+   "page": 116,
+   "label": null,
+   "title": "A model of automatic named entities recognition and textual structures for Latin medieval diplomatic corpora.",
+   "authors": "Sergio Torres Aguilar",
+   "year": "",
+   "quote": "O #Partie se rapportant directement à l'acte juridique.\n(EXORDIUM | NARRATIO | PROMULGATIO | DISPOSITIO | ESTIMATIO |\nRES | FORMULAE | CLAUSULAE | CORROBORATIO | SANCTIO | CED)*>\n<!ELEMENT ESCATOCOLLO #cadre formel final\n( DATATIO | DTCRON | DTTOP | SMR | SMC | SMF | SMT | SME |\nSUBSCRIPTIO | RECOGN",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W4393402021",
+   "page": 118,
+   "label": null,
+   "title": "A model of automatic named entities recognition and textual structures for Latin medieval diplomatic corpora.",
+   "authors": "Sergio Torres Aguilar",
+   "year": "",
+   "quote": "116\n\nChapitre 3. La modélisation informatique\nRecognitio 239 , Corroboratio 240 , Inscriptio 241 , SMF 242 , Iussio 243 , SME 244 ,\nEstimatio 245\nPlus nomb",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W4393402021",
+   "page": 119,
+   "label": null,
+   "title": "A model of automatic named entities recognition and textual structures for Latin medieval diplomatic corpora.",
+   "authors": "Sergio Torres Aguilar",
+   "year": "",
+   "quote": "3.5. Le modèle des parties du discours diplomatique\nParties du\ndipl. discours\nDTCRON\nFormulae\nDispositio\nDTTOP\nClausulae\nSMT\nSMR\nSubscriptio\nInvocatio\nExordium\nRogatio\nSMC\nNarratio\nIntitulatio\nSME\nEstimatio\nSanctio\nIussio\nInscriptio\nSMF\nPromulgatio\nCorroboratio\nRecognitio\n\nFreq\n3766\n3429\n4493\n3789\n3",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W4393402021",
+   "page": 171,
+   "label": null,
+   "title": "A model of automatic named entities recognition and textual structures for Latin medieval diplomatic corpora.",
+   "authors": "Sergio Torres Aguilar",
+   "year": "",
+   "quote": "a tâche plus complexe :\n1) Les parties les plus répandues dans la tradition des actes européens (invocation,\nsuscription, adresse, notification, dispositif, data de lieu et date de temps) montrent\nune plus haute performance que d’autres parties mobilisées dans les chartes les plus\nformelles (préambu",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W4408768938",
+   "page": 7,
+   "label": null,
+   "title": "Charting Authority after Empire: Documentary Culture and Political Legitimacy in Post-Carolingian Europe",
+   "authors": "Levi Roach",
+   "year": "",
+   "quote": "he only sign of change within\nthe eschatocol. In this diploma, as in Charles’s other West Frankish privileges, the symbolic invocation has been abandoned before the notarial recognition, suggesting that\nthis was no longer considered a distinct element from the preceding royal/imperial\nsubscription.",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W4408768938",
+   "page": 11,
+   "label": null,
+   "title": "Charting Authority after Empire: Documentary Culture and Political Legitimacy in Post-Carolingian Europe",
+   "authors": "Levi Roach",
+   "year": "",
+   "quote": "other, in diplomatic minuscule).37 Hugh’s first four privileges\nretain notarial subscriptions/recognitions, but these have disappeared in his final two.\nThis latter shift is accompanied, but probably not occasioned, by the introduction of\nthe subscription of Hugh’s son Robert. Though Robert was kin",
+   "verified": true
+  },
+  {
+   "publication_id": "pub:oa:W4408852264",
+   "page": 5,
+   "label": null,
+   "title": "Zur Ausstellung und Datierung von D O I. 50 – Magdeburg, 5. Oktober 950?",
+   "authors": "Levi Roach",
+   "year": "",
+   "quote": "nd die Nennung von Ruotbert von Trier als Erzkaplan eher ins Jahr 950 passten10. Unberücksichtigt blieb dabei die ältere Stellungnahme von\nHans Sudendorf, der aus der Art der Erwähnung Edithas im Seelenheilpassus den Schluss zog,\ndie Königin sei zur Zeit der Urkundenausstellung schon verstorben. Da",
+   "verified": true
+  }
+ ],
+ "scholarly_mentions": [
+  {
+   "publication_id": "pub:iavol:handbuchderurkun01bres",
+   "page": 506,
+   "facets": [
+    "royal_order"
+   ],
+   "title": "Handbuch der urkundenlehre für Deutschland und Italien",
+   "authors": "Bresslau, Harry, 1848-1926; Klewitz, Hans Walter, 1907-; Strassburger wissenschaftliche Gesellschaft an der Universität ",
+   "year": "1912",
+   "quote": "die  Vakanz  des  Kanzler-\nfcriplor  domini  ii/iperaioris  iussu  domini  concellarii  recognovi"
+  }
+ ],
+ "tests": {
+  "T1": {
+   "label": "Mention de décès et mention explicite d'ordre royal dans la même clause",
+   "kind": "cooccurrence",
+   "result": {
+    "table": {
+     "A_et_B": 1,
+     "A_sans_B": 0,
+     "B_sans_A": 5,
+     "ni_A_ni_B": 2030
+    },
+    "odds_ratio": null,
+    "p_fisher": 0.002947,
+    "n_A": 1,
+    "verdict": "indécidable (effectif insuffisant)",
+    "criterion": "Fisher exact bilatéral α=0.05 ; indécidable si moins de 5 actes portent death"
+   }
+  },
+  "T2": {
+   "label": "Mention de décès et formule « ad vicem »",
+   "kind": "cooccurrence",
+   "result": {
+    "table": {
+     "A_et_B": 0,
+     "A_sans_B": 1,
+     "B_sans_A": 1158,
+     "ni_A_ni_B": 877
+    },
+    "odds_ratio": 0.0,
+    "p_fisher": 0.431238,
+    "n_A": 1,
+    "verdict": "indécidable (effectif insuffisant)",
+    "criterion": "Fisher exact bilatéral α=0.05 ; indécidable si moins de 5 actes portent death"
+   }
+  },
+  "T3": {
+   "label": "Mention explicite d'ordre royal et formule « ad vicem »",
+   "kind": "cooccurrence",
+   "result": {
+    "table": {
+     "A_et_B": 1,
+     "A_sans_B": 5,
+     "B_sans_A": 1157,
+     "ni_A_ni_B": 873
+    },
+    "odds_ratio": 0.151,
+    "p_fisher": 0.090721,
+    "n_A": 6,
+    "verdict": "pas d'association démontrée",
+    "criterion": "Fisher exact bilatéral α=0.05 ; indécidable si moins de 5 actes portent royal_order"
+   }
+  },
+  "T4": {
+   "label": "Concentration des clauses focales sur un même souscripteur",
+   "kind": "concentration",
+   "result": {
+    "n_focus_with_field": 6,
+    "distinct": 6,
+    "top_share": 0.167,
+    "p_perm": 1.0,
+    "most_common": [
+     [
+      "W.",
+      1
+     ],
+     [
+      "Arnolfus",
+      1
+     ],
+     [
+      "Arnulfus",
+      1
+     ],
+     [
+      "Halinardus",
+      1
+     ],
+     [
+      "Franco",
+      1
+     ],
+     [
+      "Nortbertus",
+      1
+     ]
+    ],
+    "verdict": "pas de concentration démontrée",
+    "criterion": "permutation (20000 tirages sans remise parmi tous les actes portant subscriber) ; α=0,05"
+   }
+  },
+  "T5": {
+   "label": "Répartition des clauses focales par souverain du Signum voisin",
+   "kind": "distribution",
+   "result": {
+    "n_focus": 6,
+    "n_all": 2036,
+    "base_rate": 0.0029,
+    "rows": [
+     {
+      "signum_family": "inconnu",
+      "focus": 4,
+      "all": 1043,
+      "rate": 0.0038,
+      "p_fisher": 0.68761
+     },
+     {
+      "signum_family": "Ludovicus",
+      "focus": 2,
+      "all": 152,
+      "rate": 0.0132,
+      "p_fisher": 0.06805
+     }
+    ],
+    "verdict": "pas de sur-représentation démontrée",
+    "criterion": "Fisher exact par modalité de signum_family contre le reste ; indécidable si moins de 5 actes focaux"
+   }
+  },
+  "T6": {
+   "label": "Répartition des clauses focales par souverain de la publication",
+   "kind": "distribution",
+   "result": {
+    "n_focus": 6,
+    "n_all": 2036,
+    "base_rate": 0.0029,
+    "rows": [
+     {
+      "pub_sovereign": "inconnu",
+      "focus": 6,
+      "all": 1779,
+      "rate": 0.0034,
+      "p_fisher": 1.0
+     }
+    ],
+    "verdict": "pas de sur-représentation démontrée",
+    "criterion": "Fisher exact par modalité de pub_sovereign contre le reste ; indécidable si moins de 5 actes focaux"
+   }
+  },
+  "T7": {
+   "label": "Mode de transmission des clauses focales",
+   "kind": "transmission",
+   "result": {
+    "n_focus": 6,
+    "attested_only_in_studies": 1,
+    "acts_only_in_studies": [
+     "A01681"
+    ],
+    "base_rate_only_in_studies": 0.1532,
+    "is_original_counts": {
+     "None": 6
+    },
+    "verdict": "au moins une attestation dans une édition ou une notice",
+    "criterion": "part des actes focaux connus seulement par des études (citation indirecte) ; comparaison au taux de base"
+   }
+  },
+  "T8": {
+   "label": "Le défunt nommé est-il ailleurs le supérieur « ad vicem » ?",
+   "kind": "cross_reference",
+   "result": {
+    "n": 1,
+    "n_matched": 0,
+    "rows": [
+     {
+      "act": "A01681",
+      "deceased": "Wfardi",
+      "actes_où_il_est_superior": 0,
+      "exemples": []
+     }
+    ],
+    "verdict": "indécidable (effectif insuffisant : 0/1 deceased nommé(s) sont ailleurs superior)",
+    "criterion": "comparaison des formes normalisées (6 premières lettres) de deceased et superior ; indécidable si moins de 3 actes focaux nomment deceased"
+   }
+  },
+  "T9": {
+   "label": "Concentration des mentions de décès sur un même souscripteur",
+   "kind": "concentration",
+   "result": {
+    "n_focus_with_field": 1,
+    "verdict": "indécidable (effectif insuffisant)",
+    "criterion": "permutation : part du subscriber le plus fréquent ; indécidable si moins de 5 actes"
+   }
+  },
+  "T10": {
+   "label": "Répartition du participe « iussus » (formule ordinaire mérovingienne) par souverain du Signum",
+   "kind": "distribution",
+   "result": {
+    "n_focus": 46,
+    "n_all": 2036,
+    "base_rate": 0.0226,
+    "rows": [
+     {
+      "signum_family": "inconnu",
+      "focus": 41,
+      "all": 1043,
+      "rate": 0.0393,
+      "p_fisher": 0.0
+     },
+     {
+      "signum_family": "Pippinus",
+      "focus": 5,
+      "all": 36,
+      "rate": 0.1389,
+      "p_fisher": 0.00105
+     }
+    ],
+    "verdict": "sur-représentation significative : Pippinus",
+    "criterion": "Fisher exact par modalité de signum_family contre le reste ; indécidable si moins de 5 actes focaux"
+   }
+  },
+  "T11": {
+   "label": "Participe « iussus » et formule « ad vicem »",
+   "kind": "cooccurrence",
+   "result": {
+    "table": {
+     "A_et_B": 2,
+     "A_sans_B": 44,
+     "B_sans_A": 1156,
+     "ni_A_ni_B": 834
+    },
+    "odds_ratio": 0.033,
+    "p_fisher": 0.0,
+    "n_A": 46,
+    "verdict": "association négative significative",
+    "criterion": "Fisher exact bilatéral α=0.05 ; indécidable si moins de 5 actes portent iussus"
+   }
+  }
+ },
+ "leads": [
+  {
+   "act": "A00714",
+   "field": "subscriber",
+   "name": "Arnolfus",
+   "prefix": "arnol",
+   "pages": 1365,
+   "publications": [
+    {
+     "publication_id": "pub:iavol:dieregestendeska01bhme",
+     "title": "Die Regesten des Kaiserreichs unter den Karolingern, 751-918",
+     "pages": 177
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1869_13",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1869: Vol 13",
+     "pages": 93
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1871_8",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1871: Vol 8",
+     "pages": 53
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1876_11",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1876: Vol 11",
+     "pages": 50
+    },
+    {
+     "publication_id": "pub:iavol:monumentagerma01geseuoft",
+     "title": "Monumenta Germaniae historica. Diplomatum regum et imperatorum Germaniae",
+     "pages": 43
+    },
+    {
+     "publication_id": "pub:oa:W7224499342",
+     "title": "Die Urkunden der ritterlichen Familie von Campen zu Bordenau und Poggenhagen (1070) 1269-1600 (1768)",
+     "pages": 43
+    }
+   ]
+  },
+  {
+   "act": "A00715",
+   "field": "subscriber",
+   "name": "Arnulfus",
+   "prefix": "arnulfus",
+   "pages": 872,
+   "publications": [
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1871_8",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1871: Vol 8",
+     "pages": 114
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1874_9",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1874: Vol 9",
+     "pages": 103
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1874_10",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1874: Vol 10",
+     "pages": 94
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1876_11",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1876: Vol 11",
+     "pages": 59
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1877_12",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1877: Vol 12",
+     "pages": 40
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1877_14",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1877: Vol 14",
+     "pages": 34
+    }
+   ]
+  },
+  {
+   "act": "A00746",
+   "field": "subscriber",
+   "name": "Halinardus",
+   "prefix": "halin",
+   "pages": 72,
+   "publications": [
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1876_11",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1876: Vol 11",
+     "pages": 32
+    },
+    {
+     "publication_id": "pub:iavol:revuedhistoirem02pariuoft",
+     "title": "Revue d'histoire moderne et contemporaine — vol. 2",
+     "pages": 8
+    },
+    {
+     "publication_id": "pub:iavol:sim_revue-dhistoire-moderne-et-contemporaine_1901-1902_3",
+     "title": "Revue d'Histoire Moderne et Contemporaine  1901 - 1902: Vol 3 — vol. 3",
+     "pages": 7
+    },
+    {
+     "publication_id": "pub:iavol:recueildesacte00fran",
+     "title": "Recueil des actes de Philippe I ...",
+     "pages": 3
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1877_14",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1877: Vol 14",
+     "pages": 2
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1865_22",
+     "title": "Recueil des historiens des Gaules et de la France  [1865]: Vol 22",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "act": "A00746",
+   "field": "superior",
+   "name": "Padulfi",
+   "prefix": "padul",
+   "pages": 22,
+   "publications": [
+    {
+     "publication_id": "pub:oa:W3168171436",
+     "title": "La signoria rurale nell’Italia del tardo medioevo. 2 Archivi e poteri feudali nel Mezzogiorno (secol",
+     "pages": 7
+    },
+    {
+     "publication_id": "pub:oa:W3216757032",
+     "title": "La signoria rurale nell’Italia del tardo medioevo. 3 L’azione politica locale",
+     "pages": 3
+    },
+    {
+     "publication_id": "pub:iavol:monumentagediplo04geseuoft",
+     "title": "Monumenta Germaniae historica. Diplomatum regum et imperatorum Germaniae",
+     "pages": 3
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1876_11",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1876: Vol 11",
+     "pages": 2
+    },
+    {
+     "publication_id": "pub:oa:W4401089348",
+     "title": "Storiografie italiane del XII secolo: Contesti di scrittura, elaborazione e uso in una prospettiva c",
+     "pages": 1
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1878_15",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1878: Vol 15",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "act": "A01526",
+   "field": "subscriber",
+   "name": "Franco",
+   "prefix": "franco",
+   "pages": 2243,
+   "publications": [
+    {
+     "publication_id": "pub:iavol:nouveautraitdedi03tous",
+     "title": "Nouveau traité de diplomatique : où l'on examine les fondemens de cet art : on établit des règles su",
+     "pages": 87
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1869_2",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1869: Vol 2",
+     "pages": 64
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1869_3",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1869: Vol 3",
+     "pages": 45
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1874_10",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1874: Vol 10",
+     "pages": 43
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1869_5",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1869: Vol 5",
+     "pages": 39
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1876_11",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1876: Vol 11",
+     "pages": 37
+    }
+   ]
+  },
+  {
+   "act": "A01681",
+   "field": "subscriber",
+   "name": "Nortbertus",
+   "prefix": "nortb",
+   "pages": 38,
+   "publications": [
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1869_2",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1869: Vol 2",
+     "pages": 5
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1870_6",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1870: Vol 6",
+     "pages": 5
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1869_5",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1869: Vol 5",
+     "pages": 3
+    },
+    {
+     "publication_id": "pub:iavol:gri_33125008690477",
+     "title": "De re diplomatica libri VI. : in quibus quidquid ad veterum instrumentorum antiquitatem, materiam, s",
+     "pages": 3
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1871_8",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1871: Vol 8",
+     "pages": 2
+    },
+    {
+     "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1874_9",
+     "title": "Recueil Des Historiens Des Gaules et de la France  1874: Vol 9",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "act": "A01681",
+   "field": "deceased",
+   "name": "Wfardi",
+   "prefix": "wfard",
+   "pages": 2,
+   "publications": [
+    {
+     "publication_id": "pub:iavol:bub_gb_eYc8AAAAcAAJ",
+     "title": "Acta regum et imperatorum Karolinorum digesta et enarrata Regesten der Urkunden der ersten Karolinge",
+     "pages": 1
+    },
+    {
+     "publication_id": "pub:a777e964d0ed",
+     "title": "Éléments de paléographie, t. 1",
+     "pages": 1
+    }
+   ]
+  }
+ ],
+ "fragments_with_focal_facet": [
+  {
+   "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1869_3",
+   "page": 721,
+   "facets": [
+    "royal_order",
+    "subscripsi"
+   ],
+   "quote": "Ragnomirus Lector hujus sancti Concilii gesta et hance Privilegii auctoritatem , ipso sancto Pontifice jubente , recognovit et subscripsit"
+  },
+  {
+   "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1869_5",
+   "page": 555,
+   "facets": [
+    "relegi",
+    "replacement"
+   ],
+   "quote": "Cumque ipsam promissionem , quee in Francia in loco , qui vocatur Cari- siacus , facta est, sibi relegi"
+  },
+  {
+   "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1869_5",
+   "page": 863,
+   "facets": [
+    "relegi",
+    "royal_order"
+   ],
+   "quote": "Celsitudini nostra ut per nos- tram jussionem denuo fuisset renovatum , eo tenore , sicut ipse ad hoc relegi"
+  },
+  {
+   "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1879_18",
+   "page": 469,
+   "facets": [
+    "replacement"
+   ],
+   "quote": "labore et grava- mine liberaverant, ne unquam ipsa ecclesia ejusdem Comitis vel ejus successorum diebus aliquam pateretur molestiam, recognovit"
+  },
+  {
+   "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1904_24_part-1",
+   "page": 499,
+   "facets": [
+    "royal_order"
+   ],
+   "quote": "debet eidem de denariatis suis, eidem vel ejus mandato traditis, quas eidem per potenciam suam reddere contradicit. — Recognovit"
+  },
+  {
+   "publication_id": "pub:iavol:manueldediploma00girygoog",
+   "page": 41,
+   "facets": [
+    "relegi",
+    "royal_order"
+   ],
+   "quote": "renovarc,  petierunt  celsitudini  nostre  ut  per  nostram «  jussionem  denuo  fuisset  renovalus,  eo  tenore  sicut  ipse  ad  hoc  relegi"
+  },
+  {
+   "publication_id": "pub:iavol:nouveautraitdedi05tous",
+   "page": 795,
+   "facets": [
+    "death",
+    "royal_order"
+   ],
+   "quote": "Nortber-  PaS'  427« tus  (e)   notarius  pofi  obitum  magijîri  fui JVlfardi.juJJione  Régis  recognovi"
+  },
+  {
+   "publication_id": "pub:eb098232d038",
+   "page": 38,
+   "facets": [
+    "relegi",
+    "royal_order"
+   ],
+   "quote": "per nostram\n« runt ausi ipsum testamentum renovare,\njussionem denuo fuisset renovalus, eo tenore sicut ipse ad hoc relegi"
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Vacance de la direction : la mention du décès d'un supérieur signale que le responsable au nom duquel on recognoscit d'ordinaire fait défaut ; la validation est alors rattachée directement à l'ordre royal (jussio).",
+   "origin": "hypothèse formulée par l'agent de construction pour être testée ; son antériorité historiographique est recherchée en section 5",
+   "kind": "hypothese",
+   "predictions": [
+    {
+     "test": "T1",
+     "prediction": "association positive|co-occurrence systématique",
+     "observed": "indécidable (effectif insuffisant)",
+     "status": "indécidable"
+    },
+    {
+     "test": "T8",
+     "prediction": "^[1-9]\\d*/",
+     "observed": "indécidable (effectif insuffisant : 0/1 deceased nommé(s) sont ailleurs superior)",
+     "status": "indécidable"
+    }
+   ],
+   "assessment": "indécidable"
+  },
+  {
+   "id": "H2",
+   "statement": "Habitude individuelle : les mentions relèvent de la pratique d'un ou de quelques souscripteurs.",
+   "origin": "explication ordinaire exigée par le cahier (§17.1 : variation individuelle)",
+   "kind": "hypothese",
+   "predictions": [
+    {
+     "test": "T4",
+     "prediction": "concentration significative",
+     "observed": "pas de concentration démontrée",
+     "status": "non compatible"
+    },
+    {
+     "test": "T9",
+     "prediction": "concentration significative",
+     "observed": "indécidable (effectif insuffisant)",
+     "status": "indécidable"
+    }
+   ],
+   "assessment": "non soutenue"
+  },
+  {
+   "id": "H3",
+   "statement": "Tradition d'une chancellerie ou d'un règne : les mentions caractérisent un royaume ou un souverain particulier.",
+   "origin": "explication ordinaire exigée par le cahier (§17.1 : atelier, convention)",
+   "kind": "hypothese",
+   "predictions": [
+    {
+     "test": "T5",
+     "prediction": "sur-représentation significative",
+     "observed": "pas de sur-représentation démontrée",
+     "status": "non compatible"
+    },
+    {
+     "test": "T6",
+     "prediction": "sur-représentation significative",
+     "observed": "pas de sur-représentation démontrée",
+     "status": "non compatible"
+    }
+   ],
+   "assessment": "non soutenue"
+  },
+  {
+   "id": "H4",
+   "statement": "Biais de transmission : les formules ne sont connues que par la tradition indirecte (citations d'érudits, copies), sans contrôle sur l'original.",
+   "origin": "explication ordinaire exigée par le cahier (§17.1 : biais documentaire ou de conservation)",
+   "kind": "hypothese",
+   "predictions": [
+    {
+     "test": "T7",
+     "prediction": "transmission exclusivement indirecte",
+     "observed": "au moins une attestation dans une édition ou une notice",
+     "status": "non compatible"
+    }
+   ],
+   "assessment": "non soutenue"
+  },
+  {
+   "id": "H5",
+   "statement": "Variation ordinaire sans portée institutionnelle : les mentions apparaissent sans lien avec l'ordre royal, sans souscripteur ni règne privilégié.",
+   "origin": "explication ordinaire exigée par le cahier (§17.1 : hasard)",
+   "kind": "hypothese",
+   "predictions": [
+    {
+     "test": "T1",
+     "prediction": "pas d'association démontrée",
+     "observed": "indécidable (effectif insuffisant)",
+     "status": "indécidable"
+    },
+    {
+     "test": "T4",
+     "prediction": "pas de concentration démontrée",
+     "observed": "pas de concentration démontrée",
+     "status": "compatible"
+    },
+    {
+     "test": "T5",
+     "prediction": "pas de sur-représentation démontrée",
+     "observed": "pas de sur-représentation démontrée",
+     "status": "compatible"
+    }
+   ],
+   "assessment": "partiellement soutenue"
+  }
+ ],
+ "limits": [
+  "Texte OCR des éditions anciennes : graphies altérées (« vieem », « rccognovit ») ; l'ancre et les facettes tolèrent les confusions courantes, pas toutes.",
+  "Couverture : seules les éditions et études dont le texte est acquis dans la mémoire exacte sont lues ; un acte absent de ces textes n'est pas compté (la version suivante intègre les éditions en cours d'acquisition : MGH DD, Sickel, Böhmer-Mühlbacher, Bouquet, Teulet, Delisle…).",
+  "Regroupement des réimpressions d'un même acte par similarité de la clause et de la date qui suit (seuil 0,55) : deux actes à formules identiques et dates voisines peuvent être fusionnés ; un même acte très mal océrisé peut être compté deux fois.",
+  "Champs (souscripteur, supérieur, défunt, souverain du Signum) extraits par motifs : à contrôler sur les citations jointes ; le Signum donne un nom de famille dynastique (Karolus, Ludovicus…), pas l'identité du souverain.",
+  "Les dates des actes ne sont pas extraites dans cette version : la chronologie fine (dernière attestation du supérieur vivant, délai après son décès) reste à établir.",
+  "Les tests portent sur des actes, pas sur des réimpressions ; avec de très petits effectifs, le verdict « indécidable » est la réponse correcte.",
+  "Conditions de révision : toute nouvelle édition acquise, une correction des champs, ou la découverte d'attestations hors du motif relancent le dossier (nouvelle version, différences consignées)."
+ ],
+ "conclusion": {
+  "focal_acts": 6,
+  "solidity": "faible",
+  "hypotheses": {
+   "H1": "indécidable",
+   "H2": "non soutenue",
+   "H3": "non soutenue",
+   "H4": "non soutenue",
+   "H5": "partiellement soutenue"
+  },
+  "statement": "Sur 2036 clauses de recognition distinctes relevées, 6 portent une mention focale (death, royal_order, replacement). Avec cet effectif, la solidité des conclusions est faible ; aucune hypothèse n'est présentée comme établie au-delà de ce que montrent les tests ci-dessus.",
+  "revision_conditions": [
+   "Toute nouvelle attestation focale (un seul acte suffit à changer les tests à faible effectif).",
+   "L'acquisition d'éditions d'actes manquantes (voir limites) ou des originaux correspondants.",
+   "Une correction des champs extraits (souscripteur, supérieur, défunt) sur les citations jointes."
+  ],
+  "new_questions": [
+   "T1 (Mention de décès et mention explicite d'ordre royal dans la même clause) reste indécidable avec 1 acte(s) : réunir des attestations supplémentaires (éditions non encore acquises, originaux).",
+   "T2 (Mention de décès et formule « ad vicem ») reste indécidable avec 1 acte(s) : réunir des attestations supplémentaires (éditions non encore acquises, originaux).",
+   "T8 (Le défunt nommé est-il ailleurs le supérieur « ad vicem » ?) reste indécidable avec 1 acte(s) : réunir des attestations supplémentaires (éditions non encore acquises, originaux).",
+   "T9 (Concentration des mentions de décès sur un même souscripteur) reste indécidable avec 1 acte(s) : réunir des attestations supplémentaires (éditions non encore acquises, originaux).",
+   "Examiner les 72 pages qui mentionnent Halinardus (subscriber de A00746) : carrière, dates d'attestation, successeur.",
+   "Examiner les 22 pages qui mentionnent Padulfi (superior de A00746) : carrière, dates d'attestation, successeur.",
+   "Examiner les 38 pages qui mentionnent Nortbertus (subscriber de A01681) : carrière, dates d'attestation, successeur.",
+   "Examiner les 2 pages qui mentionnent Wfardi (deceased de A01681) : carrière, dates d'attestation, successeur."
+  ]
+ },
+ "diff_with_previous": {
+  "previous_version": 1,
+  "counts_before": {
+   "occurrences": 3500,
+   "attestation_occurrences": 2587,
+   "scholarly_mentions": 95,
+   "fragments_excluded": 818,
+   "fragments_excluded_with_focal_facet": 8,
+   "acts": 2150,
+   "acts_by_facet": {
+    "royal_order": 7,
+    "relegi": 145,
+    "subscripsi": 304,
+    "vice": 1167,
+    "iussus": 53,
+    "death": 1
+   },
+   "focal_acts": 7,
+   "focal_propositions_verified": 7,
+   "focal_propositions_rejected_by_verifier": 0,
+   "historiography_passages_verified": 39
+  },
+  "counts_after": {
+   "occurrences": 3500,
+   "attestation_occurrences": 2463,
+   "scholarly_mentions": 95,
+   "fragments_excluded": 818,
+   "fragments_excluded_with_focal_facet": 8,
+   "acts": 2036,
+   "acts_by_facet": {
+    "royal_order": 6,
+    "relegi": 133,
+    "subscripsi": 294,
+    "vice": 1158,
+    "iussus": 46,
+    "death": 1
+   },
+   "attestations_by_context": {
+    "citation_secondaire": 278,
+    "formule_dans_acte": 2024,
+    "formule_generique": 20,
+    "incertain": 97,
+    "commentaire_editorial": 3,
+    "apparat_critique": 4,
+    "fiche": 161
+   },
+   "attestations_excluded_by_context": 124,
+   "focal_acts": 6,
+   "focal_propositions_verified": 6,
+   "focal_propositions_rejected_by_verifier": 0,
+   "historiography_passages_verified": 39
+  },
+  "assessments_before": {
+   "H1": "indécidable",
+   "H2": "non soutenue",
+   "H3": "non soutenue",
+   "H4": "non soutenue",
+   "H5": "partiellement soutenue"
+  },
+  "assessments_after": {
+   "H1": "indécidable",
+   "H2": "non soutenue",
+   "H3": "non soutenue",
+   "H4": "non soutenue",
+   "H5": "partiellement soutenue"
+  }
+ }
+}
