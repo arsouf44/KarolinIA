@@ -1,0 +1,12 @@
+{
+  "estimated_hours": 2.7,
+  "smoke": {
+    "command": "KAROLIN_SMOKE=1 KAROLIN_DATA=data/training/text_v0 KAROLIN_BASE=<Qwen3-0.6B> KAROLIN_BUDGET_H=0.08 python3 kaggle/l1_text/l1_text.py (CPU : avant/après, CPT, SFT, adaptateur enregistré)",
+    "passed_commit": "b80ba482a488ca3942fbc01f9080d5fd29683380a773f4a5268e3fa514bf5044",
+    "date": "2026-12-06"
+  },
+  "inputs_ready": [],
+  "internet_justification": "pip install de peft et bitsandbytes seulement s'ils manquent à l'image Kaggle (version consignée dans l1_log.jsonl) ; aucune donnée ni aucun modèle téléchargé : jeu privé karolin-text-v0 et Qwen3-8B montés en entrée",
+  "budget_note": "KAROLIN_BUDGET_H = 2,5 h tout compris (chargement, évaluation avant/après, CPT ≈ 78 % et SFT ≈ 22 % du temps restant) ; 2,7 h estimées avec la mise en route ; délai maximal Kaggle = 1,5 × estimation",
+  "data": {"dataset": "arsenegomez/karolin-text-v0", "db_sha256": "34ff5706d07e298d0f289a41049825220d454dfe5e668179866eeeb9098e74ff"}
+}
