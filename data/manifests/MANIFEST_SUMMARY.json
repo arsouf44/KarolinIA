@@ -22,9 +22,10 @@
  },
  "acts_in_catalog": 2443,
  "acts_with_images": 1700,
- "images_in_catalog": 4223,
+ "image_appearances_in_catalog": 4223,
+ "unique_photographs": 4153,
  "images_available_r2": 4212,
- "master_bytes": 64735253661,
+ "master_bytes_jpeg_or_png_only": 17174037739,
  "megapixels_total": 80503.1,
  "views": [
   [

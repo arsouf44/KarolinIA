@@ -1,0 +1,5 @@
+{
+ "name": "T2_doc_date",
+ "kind": "regression",
+ "description": "Dater un acte à partir de la photographie du recto (années)."
+}

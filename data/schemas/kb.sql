@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS witness (
 
 CREATE TABLE IF NOT EXISTS image (
   id TEXT PRIMARY KEY,            -- ex. K-1-7-1/recto
-  witness_id TEXT REFERENCES witness(id),
+  witness_id TEXT REFERENCES witness(id),   -- premier témoin rencontré (voir image_witness)
   ord INTEGER, view TEXT, width INTEGER, height INTEGER,
   master_format TEXT, master_key TEXT, master_bytes INTEGER, master_md5 TEXT,
   jpg_key TEXT, png_key TEXT,
@@ -60,6 +60,14 @@ CREATE TABLE IF NOT EXISTS image (
   transcription TEXT, translation_note TEXT,
   rights_class TEXT, acquisition_status TEXT,
   raw_json TEXT NOT NULL
+);
+
+-- Une photographie peut porter plusieurs témoins (ex. feuillet de recueil BnF) : relation n-n.
+CREATE TABLE IF NOT EXISTS image_witness (
+  image_id TEXT NOT NULL REFERENCES image(id),
+  witness_id TEXT NOT NULL REFERENCES witness(id),
+  ord INTEGER, view TEXT,
+  PRIMARY KEY (image_id, witness_id)
 );
 
 -- Régions d'image : toute observation visuelle est localisée dans le repère du master.
@@ -146,6 +154,7 @@ CREATE VIRTUAL TABLE IF NOT EXISTS fts_image USING fts5(
 CREATE INDEX IF NOT EXISTS ix_witness_sov ON witness(sovereign_id);
 CREATE INDEX IF NOT EXISTS ix_witness_year ON witness(year);
 CREATE INDEX IF NOT EXISTS ix_image_witness ON image(witness_id);
+CREATE INDEX IF NOT EXISTS ix_iw_w ON image_witness(witness_id);
 CREATE INDEX IF NOT EXISTS ix_region_image ON region(image_id);
 CREATE INDEX IF NOT EXISTS ix_prop_subject ON proposition(subject_type, subject_id);
 CREATE INDEX IF NOT EXISTS ix_evidence_ref ON evidence(ref_type, ref_id);

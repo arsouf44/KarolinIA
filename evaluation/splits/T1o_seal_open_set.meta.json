@@ -1,0 +1,20 @@
+{
+ "name": "T1o_seal_open_set",
+ "kind": "open_set",
+ "description": "Reconnaître qu'un sceau n'appartient à aucun souverain de la mémoire (souverain entièrement exclu).",
+ "unknown_classes": [
+  "carloman-bav",
+  "chilperic2",
+  "conrad-bg",
+  "henri1",
+  "l2",
+  "l6",
+  "lothaire2",
+  "louis2",
+  "raoul",
+  "rodolphe1-bg",
+  "rodolphe3-bg",
+  "thierry3",
+  "zwentibold"
+ ]
+}

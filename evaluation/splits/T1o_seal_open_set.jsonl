@@ -1,0 +1,17 @@
+{"image_id": "K-2-13/sceau", "witness_id": "K-2-13", "group": "K-2-13", "label": "thierry3", "trainable": true, "fold": 0, "tradition": "original", "year": 682}
+{"image_id": "K-3-18/sceau", "witness_id": "K-3-18", "group": "K-3-18", "label": "chilperic2", "trainable": true, "fold": 3, "tradition": "original", "year": 716}
+{"image_id": "K-13-2/sceau", "witness_id": "K-13-2", "group": "K-13-2", "label": "lothaire2", "trainable": true, "fold": 2, "tradition": "original", "year": 860}
+{"image_id": "BAYHSTA-HUPASSAU-4/sceau", "witness_id": "BAYHSTA-HUPASSAU-4", "group": "BAYHSTA-HUPASSAU-4", "label": "carloman-bav", "trainable": true, "fold": 3, "tradition": "original", "year": 876}
+{"image_id": "K-15-1-1/sceau", "witness_id": "K-15-1-1", "group": "K-15-1-1", "label": "louis2", "trainable": true, "fold": 1, "tradition": "original", "year": 879}
+{"image_id": "K-15-1-1/sceau-kornbluth-1", "witness_id": "K-15-1-1", "group": "K-15-1-1", "label": "louis2", "trainable": false, "fold": 1, "tradition": "original", "year": 879}
+{"image_id": "BNF-LAT11826-1/sceau-kornbluth-1", "witness_id": "BNF-LAT11826-1", "group": "BNF-LAT11826-1", "label": "rodolphe1-bg", "trainable": false, "fold": 0, "tradition": "original", "year": 888}
+{"image_id": "K-15-3-1/sceau", "witness_id": "K-15-3-1", "group": "K-15-3-1", "label": "zwentibold", "trainable": true, "fold": 0, "tradition": "original", "year": 896}
+{"image_id": "K-15-3-1/sceau-kornbluth-1", "witness_id": "K-15-3-1", "group": "K-15-3-1", "label": "zwentibold", "trainable": false, "fold": 0, "tradition": "original", "year": 896}
+{"image_id": "BNF-BOURG76-13/sceau-kornbluth-1", "witness_id": "BNF-BOURG76-13", "group": "BNF-BOURG76-13", "label": "raoul", "trainable": false, "fold": 3, "tradition": "original", "year": 931}
+{"image_id": "BNF-BOURG76-20/sceau-kornbluth-1", "witness_id": "BNF-BOURG76-20", "group": "BNF-BOURG76-20", "label": "conrad-bg", "trainable": false, "fold": 3, "tradition": "original", "year": 946}
+{"image_id": "AASM-CHA-1-1-6/sceau", "witness_id": "AASM-CHA-1-1-6", "group": "AASM-CHA-1-1-6", "label": "rodolphe3-bg", "trainable": true, "fold": 1, "tradition": "original", "year": 1018}
+{"image_id": "K-19-1-2/musee-2", "witness_id": "K-19-1-2", "group": "K-19-1-2", "label": "henri1", "trainable": true, "fold": 2, "tradition": "original", "year": 1035}
+{"image_id": "J-164-B-32/sceau", "witness_id": "J-164-B-32", "group": "J-164-B-32", "label": "l6", "trainable": true, "fold": 2, "tradition": "original", "year": 1315}
+{"image_id": "J-164-B-32/sceau-2", "witness_id": "J-164-B-32", "group": "J-164-B-32", "label": "l6", "trainable": true, "fold": 2, "tradition": "original", "year": 1315}
+{"image_id": "BNF-ACTES-L2-1225-BRUGES/sceau", "witness_id": "BNF-ACTES-L2-1225-BRUGES", "group": "BNF-ACTES-L2-1225-BRUGES", "label": "l2", "trainable": true, "fold": 0, "tradition": "original", "year": 1225}
+{"image_id": "BNF-ACTES-L2-1225-BRUGES/contre-sceau", "witness_id": "BNF-ACTES-L2-1225-BRUGES", "group": "BNF-ACTES-L2-1225-BRUGES", "label": "l2", "trainable": true, "fold": 0, "tradition": "original", "year": 1225}

@@ -5,3 +5,4 @@ Toute consommation de quota est consignée ici (date, noyau, accélérateur, dur
 | Date | Environnement | Accélérateur | Durée | Objet | Résultat / lien |
 |---|---|---|---|---|---|
 | 2026-12-06 | Claude Code (conteneur) | CPU | ~2 min | Inventaire R2 (API Cloudflare, GET) | `data/manifests/r2_objects.jsonl` : 7 033 objets, 131,67 Go |
+| 2026-12-06 | Kaggle `arsenegomez/karolin-e1-embeddings` | GPU T4×2 | en cours (soumis ~14:13 UTC) | E1 : plongements DINOv2-L, DINOv3-L/H+/7B, SigLIP2, HOG | à consigner à la fin |

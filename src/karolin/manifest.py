@@ -68,7 +68,7 @@ def build(snapshot_dir: Path, r2_jsonl: Path, outdir: Path) -> dict:
                 anomalies["png_size_mismatch_catalog_vs_r2"] += 1
             if m.get("b") and "jpg" in files and files["jpg"]["bytes"] != m["b"]:
                 anomalies["jpg_size_mismatch_catalog_vs_r2"] += 1
-            master = "png" if "png" in files else ("jpg" if "jpg" in files else None)
+            master = "jpg" if "jpg" in files else ("png" if "png" in files else None)  # D-003 : PNG = décodage du JPEG
             row = {
                 "image_id": image_id,
                 "act_id": a["id"],
@@ -99,15 +99,16 @@ def build(snapshot_dir: Path, r2_jsonl: Path, outdir: Path) -> dict:
     with (outdir / "orphans.jsonl").open("w") as f:
         for o in orphans:
             f.write(json.dumps(o, ensure_ascii=False) + "\n")
-    tot_master = sum(r["files"][r["master_format"]]["bytes"] for r in rows if r["master_format"])
+    tot_master = sum(r["files"][r["master_format"]]["bytes"] for r in {x["image_id"]: x for x in rows}.values() if r["master_format"])
     summary = {
         "catalog_snapshot": str(snapshot_dir),
         "catalog_version": meta,
         "acts_in_catalog": len(acts),
         "acts_with_images": sum(1 for a in acts if a.get("im")),
-        "images_in_catalog": len(rows),
+        "image_appearances_in_catalog": len(rows),
+        "unique_photographs": len({r["image_id"] for r in rows}),
         "images_available_r2": sum(1 for r in rows if r["files"]),
-        "master_bytes": tot_master,
+        "master_bytes_jpeg_or_png_only": tot_master,
         "megapixels_total": round(sum((r["width"] or 0) * (r["height"] or 0) for r in rows) / 1e6, 1),
         "views": collections.Counter(r["view"] for r in rows).most_common(),
         "rights_classes": collections.Counter(r["rights_class"] for r in rows).most_common(),

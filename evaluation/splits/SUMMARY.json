@@ -1,0 +1,29 @@
+{
+ "T1_seal_sovereign": {
+  "n_items": 519,
+  "n_witnesses": 348,
+  "n_classes": 34
+ },
+ "T1o_seal_open_set": {
+  "n_items": 17,
+  "n_witnesses": 13
+ },
+ "T2_doc_date": {
+  "n_items": 1355,
+  "n_witnesses": 1349
+ },
+ "T3_doc_type": {
+  "n_items": 1277,
+  "n_witnesses": 1271,
+  "n_classes": 10
+ },
+ "T4_doc_sovereign": {
+  "n_items": 1256,
+  "n_witnesses": 1250,
+  "n_classes": 39
+ },
+ "T5_detail_to_recto": {
+  "n_items": 1391,
+  "n_witnesses": 931
+ }
+}

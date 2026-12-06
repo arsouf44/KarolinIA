@@ -1,0 +1,19 @@
+{
+ "name": "T3_doc_type",
+ "kind": "classification",
+ "description": "Type diplomatique de l'acte (recto).",
+ "classes": [
+  "charte",
+  "charte_m",
+  "diplome",
+  "diplome_mono",
+  "ls",
+  "mandement",
+  "ordonnance",
+  "patente",
+  "placitum",
+  "vidimus"
+ ],
+ "n_classes": 10,
+ "min_witness_per_class": 10
+}

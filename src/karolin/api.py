@@ -1,0 +1,248 @@
+"""API scientifique de KAROLIN UNIVERSALIS (fonctions pures, résultats structurés et auditables).
+
+Utilisée par la CLI (`karolin …`) et par le serveur MCP (integration/mcp_server.py).
+Chaque résultat indique ses sources (provenance) et son statut épistémique ; les capacités non
+encore disponibles répondent explicitement « indisponible » au lieu d'improviser.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sqlite3
+from functools import lru_cache
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DB = Path(os.environ.get("KAROLIN_DB", ROOT / "knowledge" / "karolin.db"))
+INDEX_DIR = Path(os.environ.get("KAROLIN_INDEX", ROOT / "knowledge" / "index"))
+R2_PUBLIC = "https://pub-1bea0ff585394d3992343619046b13c4.r2.dev/"
+
+
+@lru_cache(maxsize=1)
+def _con():
+    if not DB.exists():
+        raise FileNotFoundError(f"Mémoire absente : {DB}. Reconstruire avec `python -m karolin.kb.build`.")
+    con = sqlite3.connect(DB, check_same_thread=False)
+    con.row_factory = sqlite3.Row
+    return con
+
+
+def _rows(sql, args=()):
+    return [dict(r) for r in _con().execute(sql, args)]
+
+
+def _fts_query(q: str) -> str:
+    """Requête FTS5 sûre : termes entre guillemets, opérateurs OR/AND/NOT et préfixes* conservés."""
+    toks = re.findall(r'"[^"]+"|\S+', q or "")
+    out = []
+    for t in toks:
+        if t.upper() in ("OR", "AND", "NOT"):
+            out.append(t.upper())
+        elif t.startswith('"'):
+            out.append(t)
+        else:
+            star = t.endswith("*")
+            core = re.sub(r'["()^:]', "", t.rstrip("*"))
+            if core:
+                out.append(f'"{core}"' + ("*" if star else ""))
+    return " ".join(out)
+
+
+# --------------------------------------------------------------------------- recherche d'actes
+def search_witnesses(query: str | None = None, sovereign: str | None = None, year_from: int | None = None,
+                     year_to: int | None = None, tradition_class: str | None = None,
+                     seal_status: str | None = None, act_type: str | None = None,
+                     has_images: bool | None = None, limit: int = 50, exhaustive: bool = False) -> dict:
+    """Recherche structurée et lexicale ; `exhaustive=True` renvoie TOUS les résultats (pas de top-k)."""
+    where, args = [], []
+    if query:
+        where.append("w.id IN (SELECT id FROM fts_witness WHERE fts_witness MATCH ?)")
+        args.append(_fts_query(query))
+    for col, val in (("w.sovereign_id", sovereign), ("w.tradition_class", tradition_class),
+                     ("w.seal_status", seal_status), ("w.act_type", act_type)):
+        if val:
+            where.append(f"{col} = ?"); args.append(val)
+    if year_from is not None:
+        where.append("w.year >= ?"); args.append(year_from)
+    if year_to is not None:
+        where.append("w.year <= ?"); args.append(year_to)
+    if has_images is not None:
+        where.append(("" if has_images else "NOT ") + "EXISTS (SELECT 1 FROM image_witness iw WHERE iw.witness_id = w.id)")
+    sql_w = (" WHERE " + " AND ".join(where)) if where else ""
+    total = _con().execute(f"SELECT count(*) FROM witness w{sql_w}", args).fetchone()[0]
+    lim = "" if exhaustive else f" LIMIT {int(limit)}"
+    rows = _rows(f"""SELECT w.id, w.shelfmark, w.sovereign_id, w.year, w.date_text, w.place, w.title,
+                            w.tradition_class, w.seal_status, w.act_type, w.beneficiary,
+                            (SELECT count(*) FROM image_witness iw WHERE iw.witness_id=w.id) n_images
+                     FROM witness w{sql_w} ORDER BY w.year, w.id{lim}""", args)
+    return {"total": total, "returned": len(rows), "exhaustive": exhaustive or total <= len(rows),
+            "provenance": "mémoire exacte (notices Karolin, instantané versionné)", "results": rows}
+
+
+def get_witness(witness_id: str) -> dict:
+    """Dossier intégral d'un témoin : notice, acte juridique, images (repères), régions, propositions."""
+    w = _rows("SELECT * FROM witness WHERE id = ?", (witness_id,))
+    if not w:
+        return {"error": f"témoin inconnu : {witness_id}", "status": "absent_de_la_memoire"}
+    w = w[0]
+    raw = json.loads(w.pop("raw_json"))
+    imgs = _rows("""SELECT i.*, iw.view AS view_for_witness FROM image_witness iw JOIN image i ON i.id = iw.image_id
+                     WHERE iw.witness_id = ? ORDER BY iw.ord""", (witness_id,))
+    for i in imgs:
+        i.pop("raw_json", None)
+        i["url_master"] = (R2_PUBLIC + i["master_key"]) if i.get("master_key") else None
+        i["regions"] = _rows("SELECT * FROM region WHERE image_id = ?", (i["id"],))
+    props = _rows("""SELECT id, statement, kind, predicate, value, status, provenance
+                     FROM proposition WHERE subject_type='witness' AND subject_id=?""", (witness_id,))
+    sov = _rows("SELECT id, name, dynasty, reign FROM sovereign WHERE id = ?", (w.get("sovereign_id"),))
+    seal_types = _rows("SELECT id, num, type, years, legend FROM seal_type WHERE sovereign_id = ?",
+                       (w.get("sovereign_id"),)) if w.get("sovereign_id") else []
+    links = _rows("SELECT url, label FROM external_link WHERE witness_id = ?", (witness_id,))
+    return {"witness": w, "legal_act": _rows("SELECT * FROM legal_act WHERE id = ?", (w["legal_act_id"],)),
+            "sovereign": sov[0] if sov else None, "images": imgs, "editorial_propositions": props,
+            "seal_types_of_sovereign_douet": seal_types, "external_links": links,
+            "unexamined": {"regions_without_observation": "toutes les régions hors recadrages catalogués",
+                           "note": "aucune observation visuelle directe n'a encore été enregistrée pour ce témoin"
+                           if not any(i["regions"] for i in imgs) else None},
+            "raw_notice_fields": sorted(raw.keys())}
+
+
+# --------------------------------------------------------------------------- littérature et sceaux
+def search_literature(query: str | None = None, sovereign: str | None = None, category: str | None = None,
+                      limit: int = 50, exhaustive: bool = False) -> dict:
+    where, args = [], []
+    if query:
+        where.append("p.id IN (SELECT id FROM fts_publication WHERE fts_publication MATCH ?)")
+        args.append(_fts_query(query))
+    if sovereign:
+        where.append("p.id IN (SELECT publication_id FROM publication_sovereign WHERE sovereign_id = ?)")
+        args.append(sovereign)
+    if category:
+        where.append("p.category = ?"); args.append(category)
+    sql_w = (" WHERE " + " AND ".join(where)) if where else ""
+    total = _con().execute(f"SELECT count(*) FROM publication p{sql_w}", args).fetchone()[0]
+    lim = "" if exhaustive else f" LIMIT {int(limit)}"
+    rows = _rows(f"""SELECT id, title, authors, year, venue, url, category, access_status, rights
+                     FROM publication p{sql_w} ORDER BY year{lim}""", args)
+    return {"total": total, "returned": len(rows), "results": rows,
+            "warning": "statut d'accès « localisé » = notice seulement ; aucun texte intégral lu pour ces entrées"
+            if any(r["access_status"] == "localisé" for r in rows) else None}
+
+
+def seal_types(sovereign: str | None = None, query: str | None = None) -> dict:
+    where, args = [], []
+    if sovereign:
+        where.append("sovereign_id = ?"); args.append(sovereign)
+    if query:
+        where.append("id IN (SELECT id FROM fts_seal_type WHERE fts_seal_type MATCH ?)"); args.append(_fts_query(query))
+    sql_w = (" WHERE " + " AND ".join(where)) if where else ""
+    rows = _rows(f"SELECT id,num,sovereign_id,person,type,years,form_dim,description,legend,page,conservation,note "
+                 f"FROM seal_type{sql_w} ORDER BY num", args)
+    return {"source": "L. Douët d'Arcq, Collection de sceaux, t. I (1863)", "total": len(rows), "results": rows}
+
+
+# --------------------------------------------------------------------------- chronologie, statistiques
+def chronology(sovereign: str | None = None, query: str | None = None, originals_only: bool = False) -> dict:
+    r = search_witnesses(query=query, sovereign=sovereign, exhaustive=True,
+                         tradition_class="original" if originals_only else None)
+    dated = [x for x in r["results"] if x["year"]]
+    return {"total": r["total"], "dated": len(dated), "undated": r["total"] - len(dated),
+            "span": [dated[0]["year"], dated[-1]["year"]] if dated else None,
+            "events": [{"year": x["year"], "date": x["date_text"], "witness": x["id"], "shelfmark": x["shelfmark"],
+                        "title": x["title"], "tradition": x["tradition_class"], "seal": x["seal_status"]} for x in dated]}
+
+
+def statistics(group_by: str = "sovereign_id", field: str = "seal_status", originals_only: bool = True) -> dict:
+    allowed = {"sovereign_id", "act_type", "tradition_class", "seal_status", "support", "depository"}
+    if group_by not in allowed or field not in allowed:
+        return {"error": f"champs autorisés : {sorted(allowed)}"}
+    cond = "WHERE tradition_class='original'" if originals_only else ""
+    rows = _rows(f"SELECT {group_by} g, {field} f, count(*) n FROM witness {cond} GROUP BY 1,2 ORDER BY 1,3 DESC")
+    table = {}
+    for r in rows:
+        table.setdefault(r["g"] or "(non renseigné)", {})[r["f"] or "(non renseigné)"] = r["n"]
+    return {"group_by": group_by, "field": field, "originals_only": originals_only, "table": table,
+            "caveat": "comptes sur le corpus Karolin, non sur la totalité des actes conservés (biais de sélection)"}
+
+
+def find_counterexamples(claim_field: str, claim_value: str, sovereign: str | None = None,
+                         year_from: int | None = None, year_to: int | None = None) -> dict:
+    """Ex. « tous les originaux de Louis VII ont un sceau conservé » → témoins qui ne vérifient pas."""
+    allowed = {"seal_status", "support", "act_type", "tradition_class"}
+    if claim_field not in allowed:
+        return {"error": f"champs autorisés : {sorted(allowed)}"}
+    r = search_witnesses(sovereign=sovereign, year_from=year_from, year_to=year_to, exhaustive=True)
+    ids = [x["id"] for x in r["results"]]
+    if not ids:
+        return {"population": 0, "counterexamples": []}
+    q = ",".join("?" * len(ids))
+    rows = _rows(f"SELECT id, shelfmark, year, {claim_field} v FROM witness WHERE id IN ({q}) "
+                 f"AND ({claim_field} IS NULL OR {claim_field} != ?)", ids + [claim_value])
+    return {"population": len(ids), "n_counterexamples": len(rows), "counterexamples": rows,
+            "note": "les valeurs nulles (non renseignées) sont comptées comme non vérifiantes : à examiner"}
+
+
+# --------------------------------------------------------------------------- vérification
+def verify_proposition(proposition: dict) -> dict:
+    from karolin.epistemic.verifier import Verifier
+    return Verifier(str(DB)).verify(proposition).to_dict()
+
+
+def coverage() -> dict:
+    c = _con()
+    q = lambda s: c.execute(s).fetchone()[0]
+    return {
+        "witnesses": q("SELECT count(*) FROM witness"),
+        "witnesses_le_1364": q("SELECT count(*) FROM witness WHERE year <= 1364"),
+        "witnesses_with_images": q("SELECT count(DISTINCT witness_id) FROM image_witness"),
+        "unique_photographs": q("SELECT count(*) FROM image"),
+        "image_witness_links": q("SELECT count(*) FROM image_witness"),
+        "images_available": q("SELECT count(*) FROM image WHERE acquisition_status='available_r2'"),
+        "regions": q("SELECT count(*) FROM region"),
+        "direct_observations": q("SELECT count(*) FROM proposition WHERE kind='observation_directe'"),
+        "editorial_propositions": q("SELECT count(*) FROM proposition WHERE kind='information_editoriale'"),
+        "publications_localised": q("SELECT count(*) FROM publication"),
+        "publications_full_text_read": q("SELECT count(*) FROM publication WHERE access_status IN ('lu intégralement','analysé','vérifié')"),
+        "seal_types_douet": q("SELECT count(*) FROM seal_type"),
+        "gaps": ["texte intégral des actes (transcriptions) : très partiel",
+                 "littérature : notices localisées, textes intégraux non encore acquis",
+                 "observations visuelles localisées : non encore produites hors recadrages catalogués"],
+    }
+
+
+# --------------------------------------------------------------------------- vision (index pré-calculés)
+@lru_cache(maxsize=4)
+def _load_index(model_key: str):
+    import numpy as np
+    d = INDEX_DIR / model_key
+    if not (d / "emb.npy").exists():
+        return None
+    X = np.load(d / "emb.npy").astype("float32")
+    X /= (np.linalg.norm(X, axis=1, keepdims=True) + 1e-8)
+    ids = json.loads((d / "ids.json").read_text())
+    meta = json.loads((d / "meta.json").read_text()) if (d / "meta.json").exists() else {}
+    return ids, X, meta
+
+
+def similar_images(image_id: str, model_key: str = "default", k: int = 20, exclude_same_witness: bool = True) -> dict:
+    idx = _load_index(model_key)
+    if idx is None:
+        return {"status": "indisponible", "reason": f"index visuel {model_key!r} absent ({INDEX_DIR})"}
+    import numpy as np
+    ids, X, meta = idx
+    if image_id not in ids:
+        return {"status": "absent", "reason": f"{image_id} n'est pas dans l'index"}
+    q = X[ids.index(image_id)]
+    s = X @ q
+    wit = image_id.split("/")[0]
+    order = np.argsort(-s)
+    out = []
+    for j in order:
+        if ids[j] == image_id or (exclude_same_witness and ids[j].split("/")[0] == wit):
+            continue
+        out.append({"image_id": ids[j], "similarity": round(float(s[j]), 4)})
+        if len(out) >= k:
+            break
+    return {"query": image_id, "model": meta.get("model", model_key), "results": out,
+            "epistemic_status": "résultat_experimental (similarité de représentation, pas une identification)"}

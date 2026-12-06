@@ -1,0 +1,101 @@
+"""Serveur MCP de KAROLIN UNIVERSALIS (transport stdio) — interface d'interrogation pour Claude.
+
+Lancement :  PYTHONPATH=src python integration/mcp_server.py
+Configuration Claude Code (.mcp.json) : voir integration/README.md.
+
+Chaque outil renvoie un objet JSON structuré et auditable (sources, statut épistémique,
+caractère exhaustif ou non). Les capacités non encore validées le disent explicitement.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from mcp.server.mcpserver import MCPServer  # noqa: E402
+
+from karolin import api  # noqa: E402
+
+server = MCPServer(
+    name="karolin-universalis",
+    title="KAROLIN UNIVERSALIS",
+    version="0.1.0",
+    instructions=(
+        "Mémoire scientifique et outils d'analyse des actes royaux, sceaux et chancelleries "
+        "(époque mérovingienne – 1364). Les résultats distinguent information éditoriale, "
+        "observation, résultat expérimental et hypothèse. Utiliser verify_proposition avant de "
+        "présenter une affirmation comme validée. Le mode exhaustive=True renvoie TOUS les résultats."
+    ),
+)
+
+
+@server.tool(description="Recherche d'actes (témoins) par texte (FTS5 : OR, NOT, préfixe*), souverain, années, "
+                         "classe de tradition (original, pseudo_original, faux_medieval, vidimus…), état du sceau, type.")
+def search_acts(query: str = "", sovereign: str = "", year_from: int | None = None, year_to: int | None = None,
+                tradition_class: str = "", seal_status: str = "", act_type: str = "",
+                limit: int = 50, exhaustive: bool = False) -> dict:
+    return api.search_witnesses(query or None, sovereign or None, year_from, year_to, tradition_class or None,
+                                seal_status or None, act_type or None, None, limit, exhaustive)
+
+
+@server.tool(description="Dossier intégral d'un témoin (ex. K-1-7-1) : notice, acte juridique, images et repères, "
+                         "régions, propositions éditoriales, types de sceaux du souverain, liens externes.")
+def get_act_dossier(witness_id: str) -> dict:
+    return api.get_witness(witness_id)
+
+
+@server.tool(description="Recherche dans la bibliographie (titres, auteurs, revues), filtrable par souverain.")
+def search_literature(query: str = "", sovereign: str = "", category: str = "", limit: int = 50,
+                      exhaustive: bool = False) -> dict:
+    return api.search_literature(query or None, sovereign or None, category or None, limit, exhaustive)
+
+
+@server.tool(description="Types de sceaux royaux décrits par Douët d'Arcq (1863), par souverain ou par mots de "
+                         "la description et de la légende.")
+def get_seal_types(sovereign: str = "", query: str = "") -> dict:
+    return api.seal_types(sovereign or None, query or None)
+
+
+@server.tool(description="Chronologie des témoins d'un souverain ou d'une recherche (exhaustive).")
+def build_chronology(sovereign: str = "", query: str = "", originals_only: bool = False) -> dict:
+    return api.chronology(sovereign or None, query or None, originals_only)
+
+
+@server.tool(description="Tableau croisé (statistiques) sur le corpus : group_by et field parmi sovereign_id, "
+                         "act_type, tradition_class, seal_status, support, depository.")
+def corpus_statistics(group_by: str = "sovereign_id", field: str = "seal_status", originals_only: bool = True) -> dict:
+    return api.statistics(group_by, field, originals_only)
+
+
+@server.tool(description="Contre-exemples à une régularité : témoins d'une population ne présentant pas "
+                         "claim_field = claim_value.")
+def find_counterexamples(claim_field: str, claim_value: str, sovereign: str = "",
+                         year_from: int | None = None, year_to: int | None = None) -> dict:
+    return api.find_counterexamples(claim_field, claim_value, sovereign or None, year_from, year_to)
+
+
+@server.tool(description="Vérification déterministe d'une proposition (existence des références, citations exactes, "
+                         "chronologie, coordonnées, statut). Entrée : JSON {statement, kind, evidence:[{stance, "
+                         "ref_type, ref_id, quote?}], subject_type?, subject_id?, predicate?, value?}.")
+def verify_proposition(proposition_json: str) -> dict:
+    return api.verify_proposition(json.loads(proposition_json))
+
+
+@server.tool(description="Images visuellement proches (index de représentations pré-calculé), en excluant le même témoin.")
+def similar_images(image_id: str, model_key: str = "default", k: int = 20) -> dict:
+    return api.similar_images(image_id, model_key, k)
+
+
+@server.tool(description="Inventaire de couverture et lacunes déclarées de la mémoire.")
+def coverage_report() -> dict:
+    return api.coverage()
+
+
+def main():
+    server.run("stdio")
+
+
+if __name__ == "__main__":
+    main()

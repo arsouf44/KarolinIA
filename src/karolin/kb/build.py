@@ -140,16 +140,20 @@ def build(snapshot: Path, images_jsonl: Path, db_path: Path) -> dict:
         r = json.loads(line)
         f = r["files"]
         mf = r["master_format"]
-        con.execute("INSERT OR REPLACE INTO image VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+        new_photo = con.execute("SELECT 1 FROM image WHERE id=?", (r["image_id"],)).fetchone() is None
+        con.execute("INSERT OR IGNORE INTO image VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
             r["image_id"], r["act_id"], r["order"], r["view"], r["width"], r["height"], mf,
             f[mf]["r2_key"] if mf else None, f[mf]["bytes"] if mf else None,
             f[mf]["md5"] if mf else None, (f.get("jpg") or {}).get("r2_key"),
             (f.get("png") or {}).get("r2_key"), r["source_cliche"], r["credit"], r["caption"],
             r["mark_kind"], r["transcription"], r["translation_note"], r["rights_class"],
             r["acquisition_status"], json.dumps(r, ensure_ascii=False)))
-        con.execute("INSERT INTO fts_image VALUES (?,?,?,?,?)", (
-            r["image_id"], r["caption"], r["transcription"], r["translation_note"], r["credit"]))
-        ni += 1
+        con.execute("INSERT OR IGNORE INTO image_witness VALUES (?,?,?,?)",
+                    (r["image_id"], r["act_id"], r["order"], r["view"]))
+        if new_photo:
+            con.execute("INSERT INTO fts_image VALUES (?,?,?,?,?)", (
+                r["image_id"], r["caption"], r["transcription"], r["translation_note"], r["credit"]))
+            ni += 1
         if r.get("crop_box_in_parent") and r.get("crop_parent_presumed"):
             x0, y0, x1, y1 = r["crop_box_in_parent"]
             rid = f"reg:{r['image_id']}"
@@ -158,7 +162,8 @@ def build(snapshot: Path, images_jsonl: Path, db_path: Path) -> dict:
                 r["caption"], r["image_id"], "catalogue", None,
                 f"{snap_id}:actes.im.box (parent présumé = recto, à vérifier par recalage)"))
             nr += 1
-    stats["images"] = ni
+    stats["images_unique_photographs"] = ni
+    stats["image_witness_links"] = con.execute("SELECT count(*) FROM image_witness").fetchone()[0]
     stats["regions"] = nr
 
     # Douët d'Arcq

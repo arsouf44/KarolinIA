@@ -1,0 +1,15 @@
+{
+  "id": "arsenegomez/karolin-e1-embeddings",
+  "title": "KAROLIN E1 embeddings",
+  "code_file": "e1_embed.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
