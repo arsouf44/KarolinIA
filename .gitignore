@@ -6,6 +6,7 @@ kaggle.json
 # Heavy / regenerable data
 data/cache/
 data/raw_images/
+data/literature/
 *.npy
 *.npz
 *.safetensors

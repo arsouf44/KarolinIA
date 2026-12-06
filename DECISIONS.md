@@ -42,3 +42,16 @@ commanditaire obtient l'accès aux dépôts officiels.
 Motif : petit corpus (≈ 350 témoins scellés) ; le kNN mesure directement la qualité de la mémoire
 visuelle sans réglage et sans fuite ; les sondes linéaires mesurent l'information linéairement
 accessible. Les deux sont rapportés avec IC bootstrap sur les groupes.
+
+**D-010 — 2026-12-06 — GPU/TPU uniquement quand modèle ET données sont prêts.** Consigne du
+commanditaire après le lancement d'E1, qui acquérait les images pendant la session GPU. Constat
+API : quota GPU réel = 6 h/semaine (et non 30 h), TPU = 20 h/semaine. E1 n'est pas interrompu
+(décision du commanditaire : l'acquisition est déjà passée, l'arrêt perdrait davantage). À partir
+de maintenant : préparation des données sur CPU (noyau `karolin-d0-images`, sortie montée par les
+noyaux GPU), internet coupé dans les noyaux GPU/TPU, contrôle `karolin.compute.preflight`
+obligatoire avant toute soumission.
+
+**D-011 — 2026-12-06 — Respect des robots.txt pour la littérature.** www.persee.fr (exploration
+refusée aux robots génériques) et www.dmgh.de (refus explicite de ClaudeBot/anthropic-ai) ne sont
+pas collectés automatiquement, même lorsque la licence des documents le permettrait (Persée :
+CC BY-NC-SA 3.0 FR). Accès via autorisation de l'éditeur ou dépôt manuel par le commanditaire.

@@ -35,7 +35,15 @@ Lire ensuite, dans l'ordre : `PROJECT_STATE.md` (état réel), `registers/TASKS.
    échelle, transformation, modèle, version.
 7. **Partitions** : jamais de fuite entre entraînement et test ; découpage par acte (et par
    matrice pour les sceaux) ; les recadrages d'un même acte ne sont pas des documents indépendants.
-8. Les 120 Go d'images, les grands checkpoints et les index lourds ne vont pas dans Git :
+8. **GPU/TPU seulement quand tout est prêt** (consigne du commanditaire, 2026-12-06) : aucun
+   noyau à accélérateur n'est lancé tant que le code n'a pas réussi son test CPU ET que les
+   données (images prétraitées, poids, roues pip) ne sont pas préparées et montées
+   (`kernel_sources`). Acquisition et prétraitement : noyaux Kaggle **CPU** (sans quota) ou
+   conteneur. Soumission d'un noyau à accélérateur UNIQUEMENT via
+   `python -m karolin.compute.preflight push kaggle/<noyau>` (refuse si non prêt, internet
+   ouvert sans justification, ou quota insuffisant). Quota réel du compte (API, 2026-12-06) :
+   **GPU 6 h/semaine, TPU 20 h/semaine** (`python -m karolin.compute.preflight quota`).
+9. Les 120 Go d'images, les grands checkpoints et les index lourds ne vont pas dans Git :
    manifestes + empreintes + stockage Hugging Face (`deployment/ARTIFACTS.md`).
 
 ## Navigation

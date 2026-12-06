@@ -187,19 +187,49 @@ def build(snapshot: Path, images_jsonl: Path, db_path: Path) -> dict:
         for b in items:
             key = b.get("u") or (b.get("t", "") + "|" + str(b.get("y")))
             pid = short_id("pub", key)
-            con.execute("INSERT OR IGNORE INTO publication VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
+            cur = con.execute("INSERT OR IGNORE INTO publication VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
                 pid, b.get("t"), b.get("a"), b.get("y"), b.get("s"), b.get("u"), b.get("c"),
                 txt(b.get("p")), "localisé", "?", json.dumps(b, ensure_ascii=False), f"{snap_id}:biblio"))
-            con.execute("INSERT INTO fts_publication VALUES (?,?,?,?)",
-                        (pid, b.get("t"), b.get("a"), b.get("s")))
+            if cur.rowcount:
+                con.execute("INSERT INTO fts_publication VALUES (?,?,?,?)",
+                            (pid, b.get("t"), b.get("a"), b.get("s")))
             for k in b.get("k") or []:
                 con.execute("INSERT OR IGNORE INTO publication_sovereign VALUES (?,?)", (pid, k))
             nb += 1
     stats["publications"] = nb
+    stats["publications_unique"] = con.execute("SELECT count(*) FROM publication").fetchone()[0]
+    stats.update(load_literature(con, Path(__file__).resolve().parents[3]))
     con.commit()
     stats["db_bytes"] = db_path.stat().st_size
     con.close()
     return stats
+
+
+def load_literature(con, root: Path) -> dict:
+    """Statuts de couverture et texte intégral acquis (research/bibliography/coverage_*.jsonl)."""
+    st = {"literature_pubs_with_text": 0, "literature_pages": 0}
+    for cov in sorted((root / "research" / "bibliography").glob("coverage_*.jsonl")):
+        src = cov.stem.split("_", 1)[1]                      # hal, persee, ia…
+        for line in cov.open(encoding="utf-8"):
+            r = json.loads(line)
+            con.execute("UPDATE publication SET access_status=?, rights=? WHERE id=?",
+                        (r["status"], json.dumps(r["rights"], ensure_ascii=False), r["pub_id"]))
+            if r["status"] != "texte extrait":
+                continue
+            key = r.get("hal_id") or r.get("doc_id") or r["pub_id"]
+            pages = root / "data" / "literature" / src / f"{key}.pages.jsonl"
+            if not pages.exists():
+                continue
+            if con.execute("SELECT 1 FROM literature_page WHERE publication_id=? LIMIT 1", (r["pub_id"],)).fetchone():
+                continue
+            for pl in pages.open(encoding="utf-8"):
+                p = json.loads(pl)
+                con.execute("INSERT INTO literature_page VALUES (?,?,?,?,?,?)",
+                            (r["pub_id"], p["page"], p["text"], f"{src}:{key}", r.get("sha256"), p.get("label")))
+                con.execute("INSERT INTO fts_literature VALUES (?,?,?)", (r["pub_id"], p["page"], p["text"]))
+                st["literature_pages"] += 1
+            st["literature_pubs_with_text"] += 1
+    return st
 
 
 def main(argv=None):

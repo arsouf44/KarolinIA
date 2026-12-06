@@ -4,7 +4,9 @@ Ne repose sur AUCUN modèle génératif. Contrôles :
   V1 existence : chaque référence (témoin, image, région, publication, type de sceau,
      expérience) existe dans la mémoire exacte ;
   V2 citation exacte : toute citation (`quote`) se retrouve mot pour mot (après normalisation
-     des espaces) dans le texte source référencé ;
+     Unicode NFKC, des apostrophes, des césures de fin de ligne et des espaces) dans le texte
+     source référencé ; pour une publication, dans son texte intégral acquis (page indiquée par
+     `page` si fournie) — sinon le contrôle échoue en disant que le texte n'a pas été acquis ;
   V3 cohérence chronologique : une date proposée pour un acte tombe dans le règne du souverain
      auteur quand celui-ci est connu ; l'année est plausible (400–1500) ;
   V4 coordonnées : une région est contenue dans les dimensions du master de son image ;
@@ -19,6 +21,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+import unicodedata
 from dataclasses import dataclass, field
 
 REF_TABLES = {
@@ -36,8 +39,18 @@ TEXT_FIELDS = {
 NON_VALIDATABLE_KINDS = {"hypothese", "reconstruction", "inconnu"}
 
 
-def norm(s: str) -> str:
-    return re.sub(r"\s+", " ", (s or "")).strip().lower()
+_QUOTES = str.maketrans({"\u2019": "'", "\u2018": "'", "\u02bc": "'", "\u201c": '"', "\u201d": '"',
+                         "\u00ab": '"', "\u00bb": '"', "\u00ad": None, "\u2010": "-", "\u2011": "-"})
+
+
+def norm(s: str, dehyphenate: bool = False) -> str:
+    """Normalisation pour la comparaison de citations. Une césure de fin de ligne (PDF) est soit
+    une coupure de mot (`dehyphenate=True` : « diplo-⏎matique » → « diplomatique »), soit un vrai
+    trait d'union (« lui-⏎même » → « lui-même ») : les deux lectures sont essayées."""
+    s = unicodedata.normalize("NFKC", s or "").translate(_QUOTES)
+    s = re.sub(r"(\w)-[ \t]*\n\s*(\w)", r"\1\2" if dehyphenate else r"\1-\2", s)
+    s = re.sub(r'"\s*', '"', re.sub(r'\s*"', '"', s))          # espaces typographiques autour des guillemets
+    return re.sub(r"\s+", " ", s).strip().lower()
 
 
 @dataclass
@@ -94,6 +107,35 @@ class Verifier:
         row = self.con.execute(f"SELECT {','.join(cols)} FROM {t} WHERE {k}=?", (ref_id,)).fetchone()
         return " ".join(str(row[c]) for c in cols if row and row[c]) if row else ""
 
+    def check_quote(self, rt: str, rid: str, quote: str, page=None) -> "Check":
+        q = norm(quote)
+        if not q:
+            return Check("V2_quote", False, "citation vide")
+        if rt == "publication":
+            rows = self.con.execute("SELECT page, text FROM literature_page WHERE publication_id=? ORDER BY page",
+                                    (rid,)).fetchall()
+            if not rows:
+                meta = norm(self.source_text(rt, rid))
+                if q in meta:
+                    return Check("V2_quote", True, f"citation retrouvée dans la notice bibliographique {rid}")
+                return Check("V2_quote", False, f"texte intégral de {rid} NON ACQUIS : citation invérifiable")
+            # recherche page par page, puis à cheval sur deux pages consécutives
+            def found(t):
+                return q in norm(t) or q in norm(t, dehyphenate=True)
+            hits = [r["page"] for r in rows if found(r["text"])]
+            if not hits:
+                for a, b in zip(rows, rows[1:]):
+                    if found(a["text"] + "\n" + b["text"]):
+                        hits.append(a["page"])
+            if page is not None:
+                ok = int(page) in hits
+                where = f"p. {page} (PDF)"
+                return Check("V2_quote", ok, f"citation {'retrouvée' if ok else 'ABSENTE'} {where} de {rid}"
+                             + ("" if ok or not hits else f" ; présente p. {', '.join(map(str, hits))}"))
+            return Check("V2_quote", bool(hits), f"citation {'retrouvée p. ' + ', '.join(map(str, hits)) + ' (PDF)' if hits else 'ABSENTE du texte intégral'} de {rid}")
+        src = norm(self.source_text(rt, rid))
+        return Check("V2_quote", q in src, f"citation {'retrouvée' if q in src else 'ABSENTE'} dans {rt}:{rid}")
+
     def reign_bounds(self, sovereign_id: str):
         row = self.con.execute("SELECT reign FROM sovereign WHERE id=?", (sovereign_id,)).fetchone()
         if not row or not row["reign"]:
@@ -122,10 +164,7 @@ class Verifier:
             ok = self.exists(rt, rid)
             v.checks.append(Check("V1_exists", ok, f"{rt}:{rid} {'existe' if ok else 'INTROUVABLE'}"))
             if ok and e.get("quote"):
-                src = norm(self.source_text(rt, rid))
-                q = norm(e["quote"])
-                v.checks.append(Check("V2_quote", q in src,
-                                      f"citation {'retrouvée' if q in src else 'ABSENTE'} dans {rt}:{rid}"))
+                v.checks.append(self.check_quote(rt, rid, e["quote"], e.get("page")))
             if ok and rt == "region":
                 r = self.con.execute("""SELECT r.x0,r.y0,r.x1,r.y1,i.width,i.height FROM region r
                                         JOIN image i ON i.id=r.image_id WHERE r.id=?""", (rid,)).fetchone()

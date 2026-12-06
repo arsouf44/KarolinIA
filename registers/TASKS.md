@@ -13,9 +13,12 @@ Chaque tâche a des critères d'acceptation ; « vérifiée » exige une preuve 
 | D3 | Manifeste images (MD5, droits, statuts) | D1, D2 | 4 223 apparitions / 4 153 photos ; anomalies listées | vérifiée |
 | D4 | Mémoire exacte SQLite+FTS5 | D3 | tests `tests/test_api.py` verts | vérifiée |
 | D5 | Politique master JPEG (PNG = décodage) | D3 | comparaison pixel sur échantillon | vérifiée (5 paires) |
-| D6 | Acquisition littérature HAL (licences via API) | D4 | registre de couverture + textes acquis | à faire |
-| D7 | Acquisition littérature Persée (conditions d'usage) | D4 | idem ; statut E par document | à faire |
+| D6 | Acquisition littérature HAL (licences via API) | D4 | registre de couverture + textes acquis | exécutée (132 textes extraits / 149 dépôts ; 969 notices seules) |
+| D7 | Acquisition littérature Persée (conditions d'usage) | D4 | idem ; statut E par document | bloquée (robots.txt) ; licences établies (2 457 × CC BY-NC-SA) |
+| D7b | Internet Archive (domaine public) | D4 | textes + pagination imprimée | en cours |
 | D8 | Alignement transcriptions/éditions (MGH, CARo, Tardif) | D4 | jeu aligné ligne ↔ image | à faire |
+| D9 | Jeu d'images prétraité (noyau Kaggle CPU `karolin-d0-images`, pyramide 1024/2048, tar + READY.json) | D3 | READY.json ready=true, 0 erreur MD5 | en cours |
+| C1 | Contrôle avant lancement GPU/TPU (`karolin.compute.preflight`) | — | refuse E1 a posteriori (pas de PREFLIGHT), accepte CPU | vérifiée |
 | E0 | Protocole d'évaluation + partitions sans fuite | D4 | `evaluation/PROTOCOL.md`, tests partitions | vérifiée |
 | E1 | Kaggle : matériel + plongements multi-fondations + HOG | E0 | sorties récupérées, débits mesurés | en cours |
 | E1e | Évaluation des baselines (T1–T5) | E1 | `evaluation/results/e1_baselines.json` | à faire |

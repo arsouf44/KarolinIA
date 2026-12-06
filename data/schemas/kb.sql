@@ -96,6 +96,12 @@ CREATE TABLE IF NOT EXISTS publication (
   pages TEXT, access_status TEXT DEFAULT 'localisé',  -- localisé|acquis|lu intégralement|analysé|vérifié|inaccessible
   rights TEXT DEFAULT '?', raw_json TEXT NOT NULL, provenance TEXT NOT NULL
 );
+-- Texte intégral acquis légalement (une ligne par page PDF ; page = rang dans le PDF, pas la pagination imprimée).
+CREATE TABLE IF NOT EXISTS literature_page (
+  publication_id TEXT REFERENCES publication(id), page INTEGER NOT NULL, text TEXT NOT NULL,
+  source TEXT NOT NULL, sha256 TEXT, label TEXT,   -- label = pagination imprimée si établie
+  PRIMARY KEY (publication_id, page)
+);
 CREATE TABLE IF NOT EXISTS publication_sovereign (
   publication_id TEXT REFERENCES publication(id), sovereign_id TEXT,
   PRIMARY KEY (publication_id, sovereign_id)
@@ -146,6 +152,8 @@ CREATE VIRTUAL TABLE IF NOT EXISTS fts_witness USING fts5(
   tokenize = 'unicode61 remove_diacritics 2');
 CREATE VIRTUAL TABLE IF NOT EXISTS fts_publication USING fts5(
   id UNINDEXED, title, authors, venue, tokenize = 'unicode61 remove_diacritics 2');
+CREATE VIRTUAL TABLE IF NOT EXISTS fts_literature USING fts5(
+  publication_id UNINDEXED, page UNINDEXED, text, tokenize = 'unicode61 remove_diacritics 2');
 CREATE VIRTUAL TABLE IF NOT EXISTS fts_seal_type USING fts5(
   id UNINDEXED, person, type, description, legend, note, tokenize = 'unicode61 remove_diacritics 2');
 CREATE VIRTUAL TABLE IF NOT EXISTS fts_image USING fts5(

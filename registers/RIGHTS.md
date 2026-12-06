@@ -16,6 +16,14 @@ Autorisations distinguées : **consultation** (C), **stockage** (S), **entraîne
 
 ## Littérature
 Le registre détaillé par publication est `research/bibliography/coverage.jsonl` (champ `rights`).
+Registres détaillés : `research/bibliography/coverage_{hal,persee,ia}.jsonl` (statut + C/S/E/R par document).
+Constats du 2026-12-06 :
+- HAL : 1 118 publications ; 149 avec fichier déposé ; licences déclarées par document (100
+  « autorisation HAL » par défaut, 41 Creative Commons/Etalab, 7 « copyright »). E = oui seulement
+  pour les licences ouvertes ; autres : « exception TDM recherche à confirmer », hors entraînement.
+- Persée : 2 457 documents, tous déclarés CC BY-NC-SA 3.0 FR sur data.persee.fr ; texte intégral
+  non acquis (robots.txt de www.persee.fr) — voir BLOCKED_ACCESS.
+- Internet Archive : acquis seulement si NOT_IN_COPYRIGHT, antérieur à 1900 ou sous licence ouverte.
 Règles : Persée (conditions d'utilisation Persée : usage non commercial, citation) ; HAL (licence
 déclarée par document, souvent CC BY) ; Internet Archive (domaine public pour les ouvrages anciens) ;
 MGH (dMGH : consultation libre ; conditions de réutilisation à vérifier avant entraînement).

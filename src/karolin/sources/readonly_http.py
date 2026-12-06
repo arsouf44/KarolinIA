@@ -54,7 +54,7 @@ def request(url: str, method: str = "GET", headers: dict | None = None,
 def get_json(url: str, headers: dict | None = None, **kw) -> dict:
     status, _, body = request(url, "GET", headers=headers, **kw)
     if status != 200:
-        raise RuntimeError(f"GET {url} -> HTTP {status}: {body[:300]!r}")
+        raise RuntimeError(f"GET {url[:200]} -> HTTP {status}: {body[:300]!r}")
     return json.loads(body)
 
 

@@ -32,6 +32,8 @@ mesure contre baseline, sur données sans fuite.
    achèvement des monogrammes, matrices/titulature/monnaies).
 4. Évaluations adversariales (références inventées, prémisses fausses, citations détournées).
 
-## Budget de calcul (Kaggle, hebdomadaire : 30 h GPU T4×2, 20 h TPU v5e-8 annoncés)
-Pas de répartition a priori : E1 mesure les débits réels ; les décisions suivantes s'appuient
-sur la qualité obtenue par heure de calcul (consignée dans `registers/COMPUTE_LOG.md`).
+## Budget de calcul (Kaggle, quota réel mesuré par l'API le 2026-12-06 : GPU 6 h/semaine, TPU 20 h/semaine)
+Le GPU est la ressource la plus rare : il ne sert qu'au calcul lourd sur données déjà prêtes
+(règle 8 d'AGENTS.md, D-010). Le TPU (20 h) est la réserve principale pour l'entraînement une fois
+le code validé sur CPU (JAX/PyTorch-XLA). Décisions fondées sur la qualité obtenue par heure de
+calcul (`registers/COMPUTE_LOG.md`).

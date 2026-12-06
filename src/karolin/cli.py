@@ -34,6 +34,7 @@ def main(argv=None):
     s.add_argument("--all", action="store_true")
     d = sp.add_parser("dossier"); d.add_argument("witness_id")
     l = sp.add_parser("literature"); l.add_argument("query", nargs="?"); l.add_argument("--sovereign"); l.add_argument("--all", action="store_true")
+    ft = sp.add_parser("fulltext"); ft.add_argument("query"); ft.add_argument("--publication"); ft.add_argument("--sovereign"); ft.add_argument("--all", action="store_true")
     se = sp.add_parser("seals"); se.add_argument("--sovereign"); se.add_argument("--query")
     c = sp.add_parser("chronology"); c.add_argument("--sovereign"); c.add_argument("--query"); c.add_argument("--originals", action="store_true")
     st = sp.add_parser("stats"); st.add_argument("--group-by", default="sovereign_id"); st.add_argument("--field", default="seal_status")
@@ -50,6 +51,8 @@ def main(argv=None):
         _print(api.get_witness(a.witness_id))
     elif a.cmd == "literature":
         _print(api.search_literature(a.query, a.sovereign, None, 50, a.all))
+    elif a.cmd == "fulltext":
+        _print(api.search_fulltext(a.query, a.publication, a.sovereign, exhaustive=a.all))
     elif a.cmd == "seals":
         _print(api.seal_types(a.sovereign, a.query))
     elif a.cmd == "chronology":

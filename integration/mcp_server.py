@@ -52,6 +52,13 @@ def search_literature(query: str = "", sovereign: str = "", category: str = "", 
     return api.search_literature(query or None, sovereign or None, category or None, limit, exhaustive)
 
 
+@server.tool(description="Recherche dans le texte intégral de la littérature acquise légalement (page par page, "
+                         "avec extrait) ; indique la portée (publications dont le texte est acquis).")
+def search_literature_fulltext(query: str, publication: str = "", sovereign: str = "", limit: int = 50,
+                               exhaustive: bool = False) -> dict:
+    return api.search_fulltext(query, publication or None, sovereign or None, limit, exhaustive)
+
+
 @server.tool(description="Types de sceaux royaux décrits par Douët d'Arcq (1863), par souverain ou par mots de "
                          "la description et de la légende.")
 def get_seal_types(sovereign: str = "", query: str = "") -> dict:

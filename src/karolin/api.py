@@ -130,6 +130,35 @@ def search_literature(query: str | None = None, sovereign: str | None = None, ca
             if any(r["access_status"] == "localisé" for r in rows) else None}
 
 
+def search_fulltext(query: str, publication: str | None = None, sovereign: str | None = None,
+                    limit: int = 50, exhaustive: bool = False) -> dict:
+    """Recherche dans le TEXTE INTÉGRAL acquis légalement (page par page) ; renvoie page et extrait.
+
+    Le total couvre toutes les pages correspondantes ; la portée (nombre de publications dont le
+    texte a été acquis sur le total localisé) est toujours indiquée : une absence de résultat ne
+    vaut que pour le texte acquis.
+    """
+    where, args = ["fts_literature MATCH ?"], [_fts_query(query)]
+    if publication:
+        where.append("f.publication_id = ?"); args.append(publication)
+    if sovereign:
+        where.append("f.publication_id IN (SELECT publication_id FROM publication_sovereign WHERE sovereign_id = ?)")
+        args.append(sovereign)
+    sql_w = " WHERE " + " AND ".join(where)
+    con = _con()
+    total = con.execute(f"SELECT count(*) FROM fts_literature f{sql_w}", args).fetchone()[0]
+    lim = "" if exhaustive else f" LIMIT {int(limit)}"
+    rows = _rows(f"""SELECT f.publication_id, f.page, (SELECT label FROM literature_page lp WHERE lp.publication_id=f.publication_id AND lp.page=f.page) AS page_imprimee, snippet(fts_literature, 2, '[', ']', ' … ', 24) AS extrait,
+                            p.title, p.authors, p.year, p.url, p.rights
+                     FROM fts_literature f JOIN publication p ON p.id = f.publication_id{sql_w}
+                     ORDER BY p.year, f.publication_id, f.page{lim}""", args)
+    with_text = con.execute("SELECT count(DISTINCT publication_id) FROM literature_page").fetchone()[0]
+    located = con.execute("SELECT count(*) FROM publication").fetchone()[0]
+    return {"total_pages": total, "returned": len(rows), "results": rows,
+            "scope": {"publications_texte_acquis": with_text, "publications_localisees": located},
+            "note": "page = rang dans le PDF (pas la pagination imprimée) ; texte issu de la couche texte du PDF"}
+
+
 def seal_types(sovereign: str | None = None, query: str | None = None) -> dict:
     where, args = [], []
     if sovereign:
@@ -222,24 +251,35 @@ def _load_index(model_key: str):
     X /= (np.linalg.norm(X, axis=1, keepdims=True) + 1e-8)
     ids = json.loads((d / "ids.json").read_text())
     meta = json.loads((d / "meta.json").read_text()) if (d / "meta.json").exists() else {}
-    return ids, X, meta
+    ref = json.loads((d / "reference.json").read_text()) if (d / "reference.json").exists() else [True] * len(ids)
+    return ids, X, meta, ref
+
+
+def _witnesses_of(image_id: str) -> set:
+    rows = _con().execute("SELECT witness_id FROM image_witness WHERE image_id=?", (image_id,)).fetchall()
+    return {r[0] for r in rows} or {image_id.split("/")[0]}
 
 
 def similar_images(image_id: str, model_key: str = "default", k: int = 20, exclude_same_witness: bool = True) -> dict:
+    """Images les plus proches dans un index pré-calculé. Exclut l'image elle-même, et par défaut
+    toute image partageant un témoin avec elle (photographies de feuillets portant plusieurs
+    actes comprises) ; seules les images autorisées comme références sont renvoyées."""
     idx = _load_index(model_key)
     if idx is None:
         return {"status": "indisponible", "reason": f"index visuel {model_key!r} absent ({INDEX_DIR})"}
     import numpy as np
-    ids, X, meta = idx
+    ids, X, meta, ref = idx
     if image_id not in ids:
         return {"status": "absent", "reason": f"{image_id} n'est pas dans l'index"}
     q = X[ids.index(image_id)]
     s = X @ q
-    wit = image_id.split("/")[0]
+    excl = _witnesses_of(image_id) if exclude_same_witness else set()
     order = np.argsort(-s)
     out = []
     for j in order:
-        if ids[j] == image_id or (exclude_same_witness and ids[j].split("/")[0] == wit):
+        if ids[j] == image_id or not ref[j]:
+            continue
+        if excl and _witnesses_of(ids[j]) & excl:
             continue
         out.append({"image_id": ids[j], "similarity": round(float(s[j]), 4)})
         if len(out) >= k:
