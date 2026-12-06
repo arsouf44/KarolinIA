@@ -46,6 +46,19 @@ def get_act_dossier(witness_id: str) -> dict:
     return api.get_witness(witness_id)
 
 
+@server.tool(description="Recherche dans le TEXTE INTÉGRAL des actes extraits un par un des éditions de sources "
+                         "(FTS5 sur texte, intitulation, date, recognition) ; renvoie édition, page, numéro, qualité.")
+def search_edition_acts(query: str = "", publication: str = "", linked_only: bool = False, limit: int = 50,
+                        exhaustive: bool = False) -> dict:
+    return api.search_edition_acts(query or None, publication or None, linked_only, limit, exhaustive)
+
+
+@server.tool(description="Texte intégral d'un acte d'édition (ex. act:1a2b3c4d5e6f) : en-tête de l'éditeur, apparat, "
+                         "intitulation, date, recognition, liens aux témoins Karolin (forts ou probables).")
+def get_edition_act(act_id: str) -> dict:
+    return api.get_edition_act(act_id)
+
+
 @server.tool(description="Recherche dans la bibliographie (titres, auteurs, revues), filtrable par souverain.")
 def search_literature(query: str = "", sovereign: str = "", category: str = "", limit: int = 50,
                       exhaustive: bool = False) -> dict:

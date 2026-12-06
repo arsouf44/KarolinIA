@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-06",
+ "extraction": {
+  "editions_scanned": 69,
+  "editions_with_acts": 50,
+  "acts": 2603,
+  "stats": {
+   "début rejeté (protocole ou eschatocole insuffisant)": 606,
+   "début sans eschatocole retrouvé": 873,
+   "début abandonné (date trop lointaine)": 103,
+   "actes": 2603,
+   "acte contenant un autre début (insertion probable)": 465,
+   "acte long (aucun autre début avant la date)": 78,
+   "numéro hors séquence": 417,
+   "numéro corrigé par un autre candidat de l'en-tête": 163
+  }
+ },
+ "segmentation_evaluation": {
+  "method": "échantillons aléatoires d'actes extraits, lus par l'agent (non par un spécialiste) : début correct (invocation ou intitulation de l'acte) et fin correcte (clause de date de l'acte, souscriptions et date de chancellerie comprises, sans note de l'éditeur)",
+  "sample_B_version_1": {
+   "n": 40,
+   "start_ok": 38,
+   "end_ok": 31,
+   "both_ok": 30,
+   "note": "tenu à l'écart puis utilisé pour corriger : « Amen » dans « testamen », « data » minuscule, signa capétiens"
+  },
+  "sample_C_version_2": {
+   "n": 40,
+   "start_ok": 38,
+   "end_ok": 35,
+   "both_ok": 34,
+   "note": "tenu à l'écart de la version 2 ; utilisé ensuite pour corriger les souscriptions placées après la date et la date de chancellerie coupée par l'OCR"
+  },
+  "estimate": "34/40 actes aux deux bornes correctes sur l'échantillon tenu à l'écart (version 2)",
+  "known_failure_modes": [
+   "colonnes mêlées par l'OCR (Layettes)",
+   "récits de chroniques à intitulation royale (Bouquet)",
+   "notes de l'éditeur intercalées",
+   "souscriptions isolées prises pour un début (Pardessus)"
+  ]
+ },
+ "numbering": {
+  "method": "premier numéro lu dans l'en-tête, refus des sigles et des années, contrôle par plus longue sous-suite croissante par segment",
+  "counts": {
+   "aucun": 846,
+   "séquence": 1177,
+   "hors séquence": 417,
+   "corrigé (autre candidat de l'en-tête)": 163
+  }
+ },
+ "witness_alignment": {
+  "strong_by_printed_cote": 7,
+  "probable_by_metadata": 42,
+  "review": "les 54 liens proposés pendant le développement ont tous été lus par l'agent ; 5 jugés faux ou douteux (CARO-PA-1388, -1103, -444, -1620, -291) ont conduit aux règles actuelles qui les écartent ; les 42 liens restants appartiennent à l'ensemble lu et ont été jugés plausibles. Pas d'échantillon tenu à l'écart : précision non mesurée indépendamment.",
+  "limit": "rappel faible : seuls 42 des 2 441 actes Karolin datés sont reliés ; beaucoup de témoins Karolin ne sont pas édités dans les éditions acquises, et l'alignement exige un recoupement de noms ou de date"
+ }
+}

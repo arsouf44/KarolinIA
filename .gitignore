@@ -8,6 +8,7 @@ data/cache/
 data/raw_images/
 data/literature/
 data/training/
+data/acts/
 *.npy
 *.npz
 *.safetensors

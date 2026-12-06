@@ -99,13 +99,94 @@ def get_witness(witness_id: str) -> dict:
     seal_types = _rows("SELECT id, num, type, years, legend FROM seal_type WHERE sovereign_id = ?",
                        (w.get("sovereign_id"),)) if w.get("sovereign_id") else []
     links = _rows("SELECT url, label FROM external_link WHERE witness_id = ?", (witness_id,))
+    ed_acts = _edition_acts_for(witness_id, w.get("legal_act_id"))
     return {"witness": w, "legal_act": _rows("SELECT * FROM legal_act WHERE id = ?", (w["legal_act_id"],)),
+            "edition_texts": ed_acts,
             "sovereign": sov[0] if sov else None, "images": imgs, "editorial_propositions": props,
             "seal_types_of_sovereign_douet": seal_types, "external_links": links,
             "unexamined": {"regions_without_observation": "toutes les régions hors recadrages catalogués",
                            "note": "aucune observation visuelle directe n'a encore été enregistrée pour ce témoin"
                            if not any(i["regions"] for i in imgs) else None},
             "raw_notice_fields": sorted(raw.keys())}
+
+
+# --------------------------------------------------------------------------- actes des éditions (texte intégral)
+def _has_table(name: str) -> bool:
+    return bool(_con().execute("SELECT 1 FROM sqlite_master WHERE name=?", (name,)).fetchone())
+
+
+def _edition_acts_for(witness_id: str, legal_act_id: str | None) -> list[dict]:
+    if not _has_table("edition_act_link"):
+        return []
+    rows = _rows("""SELECT DISTINCT l.act_id, l.strength, l.score, l.evidence_json, e.publication_id, p.title AS publication_title,
+                           e.number, e.label_start, e.chars
+                    FROM edition_act_link l JOIN edition_act e ON e.id = l.act_id
+                    LEFT JOIN publication p ON p.id = e.publication_id
+                    WHERE l.witness_id = ? OR (l.legal_act_id IS NOT NULL AND l.legal_act_id = ?)""",
+                 (witness_id, legal_act_id))
+    for r in rows:
+        r["evidence"] = json.loads(r.pop("evidence_json") or "null")
+        r["note"] = ("lien probable sur métadonnées (année, souverain, recoupements) : à vérifier par lecture"
+                     if r["strength"].startswith("probable") else "cote imprimée dans l'en-tête de l'éditeur")
+    return rows
+
+
+def search_edition_acts(query: str | None = None, publication: str | None = None, linked_only: bool = False,
+                        limit: int = 50, exhaustive: bool = False) -> dict:
+    """Recherche dans le TEXTE des actes extraits un par un des éditions (FTS5 sur texte, intitulation,
+    date, recognition). Chaque résultat donne l'édition, la page, le numéro (avec son contrôle de
+    séquence) et les indicateurs de qualité de l'extraction."""
+    if not _has_table("edition_act"):
+        return {"status": "indisponible", "reason": "actes non extraits : python -m karolin.acts.extract puis reconstruire la mémoire"}
+    where, args = [], []
+    if query:
+        where.append("e.id IN (SELECT id FROM fts_edition_act WHERE fts_edition_act MATCH ?)")
+        args.append(_fts_query(query))
+    if publication:
+        where.append("e.publication_id = ?"); args.append(publication)
+    if linked_only:
+        where.append("EXISTS (SELECT 1 FROM edition_act_link l WHERE l.act_id = e.id)")
+    sql_w = (" WHERE " + " AND ".join(where)) if where else ""
+    total = _con().execute(f"SELECT count(*) FROM edition_act e{sql_w}", args).fetchone()[0]
+    lim = "" if exhaustive else f" LIMIT {int(limit)}"
+    rows = _rows(f"""SELECT e.id, e.publication_id, p.title AS publication_title, e.seq, e.number, e.number_value,
+                            e.number_check, e.label_start, e.label_end, e.intitulatio, e.place, e.dating, e.chars,
+                            e.quality_json, substr(e.text, 1, 240) AS incipit,
+                            (SELECT count(*) FROM edition_act_link l WHERE l.act_id = e.id) AS n_links
+                     FROM edition_act e LEFT JOIN publication p ON p.id = e.publication_id{sql_w}
+                     ORDER BY e.publication_id, e.seq{lim}""", args)
+    for r in rows:
+        r["quality"] = json.loads(r.pop("quality_json") or "null")
+    n_ed = _con().execute("SELECT count(DISTINCT publication_id) FROM edition_act").fetchone()[0]
+    return {"total": total, "returned": len(rows), "exhaustive": exhaustive or total <= len(rows),
+            "scope": f"actes extraits automatiquement de {n_ed} éditions en mémoire (segmentation évaluée sur "
+                     "échantillon : evaluation/acts/) ; un acte absent ici peut exister dans une édition non acquise "
+                     "ou mal segmentée",
+            "provenance": "karolin.acts.extract (texte OCR des éditions, non corrigé)", "results": rows}
+
+
+def get_edition_act(act_id: str) -> dict:
+    """Texte intégral d'un acte extrait, avec en-tête de l'éditeur, apparat, champs repérés, liens aux témoins."""
+    if not _has_table("edition_act"):
+        return {"status": "indisponible", "reason": "actes non extraits"}
+    r = _rows("""SELECT e.*, p.title AS publication_title, p.year AS publication_year FROM edition_act e
+                 LEFT JOIN publication p ON p.id = e.publication_id WHERE e.id = ?""", (act_id,))
+    if not r:
+        return {"error": f"acte inconnu : {act_id}", "status": "absent_de_la_memoire"}
+    a = r[0]
+    a["quality"] = json.loads(a.pop("quality_json") or "null")
+    links = _rows("SELECT legal_act_id, witness_id, strength, score, evidence_json, provenance FROM edition_act_link WHERE act_id = ?",
+                  (act_id,))
+    for l in links:
+        l["evidence"] = json.loads(l.pop("evidence_json") or "null")
+    a["witness_links"] = links
+    from karolin.acts.formulae import segment
+    a["diplomatic_parts"] = [dict(p, excerpt=a["text"][p["start"]:p["start"] + 160]) for p in segment(a["text"])]
+    a["diplomatic_parts_method"] = ("signaux formulaires déterministes ; préambule et exposé délimités par position, "
+                                    "partie absente = signal non trouvé (pas une absence établie)")
+    a["epistemic_status"] = ("texte d'édition (transcription de l'éditeur, OCR non corrigé) ; les champs repérés "
+                             "(intitulation, date, recognition, lieu) sont des extraits du texte, non des interprétations")
+    return a
 
 
 # --------------------------------------------------------------------------- littérature et sceaux

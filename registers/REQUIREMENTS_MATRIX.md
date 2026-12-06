@@ -23,7 +23,7 @@ Les deux entraînements Kaggle (L1 texte et E2b vision) sont **en file d'attente
 sans avoir démarré** : aucun résultat, aucun poids.
 
 Restent absents :
-- les textes intégraux des actes, extraits acte par acte ;
+- les textes intégraux des actes : **extraits acte par acte depuis 50 éditions (2 603 actes, D-020)**, mais l'OCR n'est pas corrigé, l'alignement sur les témoins est faible (42 liens probables + 7 forts) et il n'y a ni variantes ni traduction ;
 - l'HTR, la traduction, les monogrammes ;
 - l'appariement local de matrices et la reconstitution ;
 - la stratégie TPU.
@@ -52,7 +52,7 @@ registre fixe l'écart, poste par poste.
 | Exigence | Implémentation | État réel | Preuves | Lacunes |
 |---|---|---|---|---|
 | Un modèle et non un jeu de données ni un RAG | mémoire exacte + vérificateur + moteur de dossiers + adaptateur visuel ; LLM L1 prévu | 🧪 | `ARCHITECTURE.md` ; E2a mesuré | Aucun composant linguistique entraîné. Le système reste majoritairement de la recherche structurée sur mémoire. |
-| Connaître chaque acte « par cœur » (§2.1) | fiches témoins (2 443) + littérature paginée | 🧪 | `witness` 2 443, `literature_page` 224 891 | Texte intégral latin des actes non extrait acte par acte (voir §8). Pas de mémorisation paramétrique mesurée (L1 en file). |
+| Connaître chaque acte « par cœur » (§2.1) | fiches témoins (2 443) + littérature paginée + **actes d'édition** | 🧪 | `witness` 2 443, `literature_page` 224 891, `edition_act` 2 603 | Textes latins extraits acte par acte (D-020), OCR non corrigé ; rattachés aux témoins Karolin pour 49 seulement. Pas de mémorisation paramétrique mesurée (L1 en file). |
 | Distinguer fait, interprétation et hypothèse | 10 catégories épistémiques du vérificateur | ✅ | `tests/test_verifier*.py` | La catégorie est saisie par le producteur de la proposition ; elle n'est pas inférée ni contrôlée automatiquement. |
 
 ### §4–6. Ressources, dimensionnement, recherche en IA
@@ -82,8 +82,8 @@ registre fixe l'écart, poste par poste.
 | Exigence | Implémentation | État réel | Preuves | Lacunes |
 |---|---|---|---|---|
 | Cote, anciennes cotes, institution, date, lieu, bénéficiaire | colonnes `witness` | ✅ (site Karolin) | 2 443 lignes | Les anciennes cotes ne sont pas un champ structuré. |
-| Texte intégral, transcription diplomatique, traduction, variantes | — | ❌ | — | **Lacune n° 1** : aucun texte d'acte extrait par acte. Les éditions (Tardif, Lauer, Halphen-Lot, Recueil Charles III, Bouquet, MGH DD) sont en mémoire comme pages et non comme actes. |
-| Formulaire, signes de validation, monogramme, sceau, attaches | `monogram`, `seal_status`, `seal_type` | 🧪 | colonnes remplies depuis le site | Formulaire non segmenté. Monogrammes non décrits structurellement. |
+| Texte intégral, transcription diplomatique, traduction, variantes | `karolin.acts.extract` → `edition_act` + FTS ; `karolin.acts.align` → `edition_act_link` ; API/MCP `search_edition_acts`, `get_edition_act`, `get_witness.edition_texts` | 🧪 | **2 603 actes** de 50 éditions (MGH DD 1–4, Bouquet t. 4–24, Charles III, Louis IV, Lothaire-Louis V, Philippe Ier, Philippe Auguste, Layettes, Pardessus…) ; segmentation 34/40 correcte aux deux bornes sur échantillon tenu à l'écart (`evaluation/results/acts_extraction.json`) ; 7 liens forts (cote) + 42 probables (métadonnées, lus) | OCR non corrigé ; texte et apparat séparés seulement pour l'apparat de bas de page ; **pas de variantes entre témoins, pas de traduction** ; Halphen-Lot et Lauer mal couverts (OCR) ; rappel de l'alignement faible. |
+| Formulaire, signes de validation, monogramme, sceau, attaches | `monogram`, `seal_status`, `seal_type` ; `karolin.acts.formulae` | 🧪 | colonnes du site ; parties du discours sur 2 603 actes (`research/acts/formulae_stats.json`) | Segmentation par signaux, non évaluée sur échantillon annoté ; monogrammes non décrits structurellement. |
 | Régions des photographies justifiant les observations | table `region` | 🧪 | **76 régions** (souscriptions, d'après le catalogue) | 76 régions pour 4 153 images. Parent « présumé = recto, à vérifier par recalage ». |
 | Recherches lexicale, structurée, chronologique, contradictoire, bibliographique | API + MCP | ✅ | 34 tests ; outils MCP réels | Recherche sémantique texte absente. Recherche multimodale limitée à `similar_images` (global). |
 | Mémoire exacte distincte de la mémoire neuronale | SQLite séparé des poids | ✅ | — | — |
@@ -137,7 +137,7 @@ registre fixe l'écart, poste par poste.
 
 | Exigence | État | Lacunes |
 |---|---|---|
-| Reconnaître les parties du discours diplomatique | ❌ | Pas de segmenteur de formulaire. Prérequis : les textes d'actes (§8). |
+| Reconnaître les parties du discours diplomatique | 🧪 | `karolin.acts.formulae` : invocation, intitulation, préambule, notification, exposé, dispositif, clauses finales, souscriptions, recognition, dates, apprécation ; signaux publiés ; non évalué sur échantillon annoté. |
 | Personnel de chancellerie, production | 🧪 | P4 extrait les souscripteurs de recognition (2 150 clauses) ; pas de prosopographie. |
 
 ### §16–18. Pourquoi, moteur explicatif, énigmes
@@ -201,6 +201,8 @@ registre fixe l'écart, poste par poste.
    pertinence, intégrés au moteur ; P4 v2 ; P1 v2 restreint aux sceaux royaux.
 2. **§5 / §8 (priorité absolue)** : extraction acte par acte depuis les éditions en mémoire. Texte
    séparé de l'apparat ; numéro d'acte, date, cote ; alignement sur les témoins par les cotes.
+   → **fait en version 2 (D-020)** : 2 603 actes, segmentation et numéros contrôlés, alignement
+   fort + probable, formulaire segmenté. Reste : correction d'OCR, variantes, alignement plus large.
 3. **§10** : score de pertinence par page ; corpus v1 pondéré.
 4. **L1 / E2b** : récupérer les résultats réels dès qu'ils sortent de la file.
 5. **§20** : noyau de mesure TPU (CPU-testé avant soumission).

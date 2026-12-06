@@ -155,3 +155,27 @@ l'historiographie.
 Cas réel (P1 v1 initial) : 139 actes « focaux » étaient des sceaux privés Clairambault. Après contrôle,
 il reste un seul objet, le sceau-gemme de Carloman, décrit par trois sources. L'antériorité (Geib 1891)
 a été retrouvée.
+
+## D-020 — Actes extraits un par un des éditions ; liens aux témoins à deux niveaux (2026-12-06)
+Les éditions de sources étaient en mémoire comme pages. Le cahier exige des actes. `karolin.acts.extract`
+découpe chaque édition en actes sans liste propre à une édition :
+- un **début** est une invocation (OCR toléré) ou une intitulation royale ;
+- une **fin** est une clause de date à majuscule (« data » minuscule est un participe) close par
+  « Amen » ou « feliciter » en mot entier (pas « testamen »), ou la proposition de date suivie des
+  souscriptions (signa capétiens, date de chancellerie) ;
+- un acte sans protocole fort ni eschatocole est écarté et compté.
+
+L'en-tête de l'éditeur est conservé (date, tradition, cotes). Les numéros sont contrôlés par
+séquence, sans rien inventer. Les textes sont hors dépôt (`data/acts/`). L'index sans texte est
+versionné.
+
+Les liens aux témoins ont deux niveaux :
+- **fort** : cote AN imprimée dans l'en-tête ;
+- **probable** : même année, souverain compatible, et recoupement de noms propres ou de la date
+  jour-mois. Les prénoms, « Paris » et les noms de souverains ne comptent pas. Le meilleur candidat
+  doit être unique.
+
+Tous les liens probables proposés ont été lus. Les 5 faux ou douteux ont fixé les règles actuelles,
+qui les écartent. Il n'y a pas d'échantillon tenu à l'écart pour les liens : leur précision n'est pas
+mesurée indépendamment. La segmentation est mesurée : 34/40 aux deux bornes sur l'échantillon C, tenu
+à l'écart de la version évaluée.

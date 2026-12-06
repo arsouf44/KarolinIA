@@ -199,10 +199,58 @@ def build(snapshot: Path, images_jsonl: Path, db_path: Path) -> dict:
     stats["publications"] = nb
     stats["publications_unique"] = con.execute("SELECT count(*) FROM publication").fetchone()[0]
     stats.update(load_literature(con, Path(__file__).resolve().parents[3]))
+    stats.update(load_edition_acts(con, Path(__file__).resolve().parents[3]))
     con.commit()
     stats["db_bytes"] = db_path.stat().st_size
     con.close()
     return stats
+
+
+def load_edition_acts(con, root: Path) -> dict:
+    """Actes extraits des éditions (data/acts/acts.jsonl, produit par karolin.acts.extract sur une base
+    précédente) et liens aux témoins (cote imprimée dans l'en-tête : « forte » ; alignement sur
+    métadonnées, research/acts/act_witness_links.jsonl : « probable »). Un acte dont la publication
+    n'a plus de pages en base est ignoré (extraction périmée)."""
+    st = {"edition_acts": 0, "edition_act_links": 0, "edition_acts_skipped_stale": 0}
+    path = root / "data" / "acts" / "acts.jsonl"
+    if not path.exists():
+        return st
+    have = {r[0] for r in con.execute("SELECT DISTINCT publication_id FROM literature_page")}
+    loaded = set()
+    for line in path.open(encoding="utf-8"):
+        a = json.loads(line)
+        if a["publication_id"] not in have:
+            st["edition_acts_skipped_stale"] += 1
+            continue
+        con.execute("INSERT INTO edition_act VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+            a["id"], a["publication_id"], a["seq"], a.get("number"), a.get("number_value"), a.get("number_check"),
+            a["page_start"], a["label_start"], a["page_end"], a["label_end"], a.get("intitulatio"), a.get("place"),
+            a.get("dating"), a.get("recognition"), a.get("header"), a.get("apparatus"), a["text"], a["chars"],
+            a["sha256"], a.get("end_by"), int(bool(a.get("has_invocation"))),
+            json.dumps(a.get("quality"), ensure_ascii=False), "karolin.acts.extract"))
+        con.execute("INSERT INTO fts_edition_act VALUES (?,?,?,?,?)",
+                    (a["id"], a.get("intitulatio"), a.get("dating"), a.get("recognition"), a["text"]))
+        loaded.add(a["id"])
+        st["edition_acts"] += 1
+        for w in a.get("witness_links") or []:
+            lid = (con.execute("SELECT legal_act_id FROM witness WHERE id=?", (w["witness_id"],)).fetchone() or [None])[0]
+            con.execute("INSERT INTO edition_act_link VALUES (?,?,?,?,?,?,?)", (
+                a["id"], lid, w["witness_id"], "forte (cote imprimée)" if w["strength"] == "forte" else "faible (cote dans le texte)",
+                None, json.dumps({"cote": w.get("shelfmark"), "zone": w.get("zone"), "ambiguous": w.get("ambiguous")},
+                                 ensure_ascii=False), "karolin.acts.extract"))
+            st["edition_act_links"] += 1
+    lp = root / "research" / "acts" / "act_witness_links.jsonl"
+    if lp.exists():
+        for line in lp.open(encoding="utf-8"):
+            l = json.loads(line)
+            if l["act_id"] not in loaded:
+                continue
+            for wid in l["witness_ids"] or [None]:
+                con.execute("INSERT INTO edition_act_link VALUES (?,?,?,?,?,?,?)", (
+                    l["act_id"], l["legal_act_id"], wid, l["strength"], l["score"],
+                    json.dumps(l["evidence"], ensure_ascii=False), "karolin.acts.align"))
+                st["edition_act_links"] += 1
+    return st
 
 
 RANK = {"texte extrait": 4, "acquis": 3}

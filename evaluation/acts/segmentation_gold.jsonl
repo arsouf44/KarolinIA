@@ -1,0 +1,80 @@
+{"sample": "B", "k": 0, "act_id": "act:bd3963950d7f", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 1, "act_id": "act:dd2ed3d6d7cc", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 2, "act_id": "act:a35c501f2c4a", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 3, "act_id": "act:c1d00bbec837", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 4, "act_id": "act:3012ee7817c3", "start_ok": true, "end_ok": false, "note": "date fautive (« data » minuscule dans le dispositif) : acte tronqué"}
+{"sample": "B", "k": 5, "act_id": "act:ef24d86946a1", "start_ok": true, "end_ok": false, "note": "signa et « Data vacante cancellaria » omis"}
+{"sample": "B", "k": 6, "act_id": "act:14b3916b13ca", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 7, "act_id": "act:5e8e94c864ce", "start_ok": true, "end_ok": false, "note": "note de l'éditeur incluse"}
+{"sample": "B", "k": 8, "act_id": "act:37d73005be18", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 9, "act_id": "act:00cb4ac0e191", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 10, "act_id": "act:0fd11a011213", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 11, "act_id": "act:207f933ed1f5", "start_ok": true, "end_ok": false, "note": "« Amen » lu dans « testamen » : acte tronqué"}
+{"sample": "B", "k": 12, "act_id": "act:b3150a8006d0", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 13, "act_id": "act:76ccac47d1c3", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 14, "act_id": "act:07c399c19da4", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 15, "act_id": "act:1864da893734", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 16, "act_id": "act:8785d9efc2a8", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 17, "act_id": "act:35e54b5b5317", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 18, "act_id": "act:b23804271371", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 19, "act_id": "act:bc3ac8114810", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 20, "act_id": "act:f5a2e3b2b4fe", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 21, "act_id": "act:11c3a14ee41a", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 22, "act_id": "act:d15b52431e38", "start_ok": true, "end_ok": false, "note": "note d'apparat incluse"}
+{"sample": "B", "k": 23, "act_id": "act:5e1864b2aa8f", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 24, "act_id": "act:7cc6309636a0", "start_ok": true, "end_ok": false, "note": "commentaire de l'éditeur inclus (« foramen »)"}
+{"sample": "B", "k": 25, "act_id": "act:a1f474fd882f", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 26, "act_id": "act:f6f881745100", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 27, "act_id": "act:d6f7f9c8b91c", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 28, "act_id": "act:fe2e599b96d1", "start_ok": false, "end_ok": true, "note": "débute dans une liste de souscriptions"}
+{"sample": "B", "k": 29, "act_id": "act:4c7d95851a95", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 30, "act_id": "act:3b31b2fbae1f", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 31, "act_id": "act:abf3872ceee0", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 32, "act_id": "act:75245297f643", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 33, "act_id": "act:d763618e5b2a", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 34, "act_id": "act:944729257ce4", "start_ok": false, "end_ok": false, "note": "récit de concile, pas un acte"}
+{"sample": "B", "k": 35, "act_id": "act:6acb4aef10ef", "start_ok": true, "end_ok": false, "note": "signa omis"}
+{"sample": "B", "k": 36, "act_id": "act:82fd938097ac", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 37, "act_id": "act:45e7d4b5082e", "start_ok": true, "end_ok": false, "note": "signa omis"}
+{"sample": "B", "k": 38, "act_id": "act:1af7f43b5ee5", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "B", "k": 39, "act_id": "act:f92b0b6ba52c", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 0, "act_id": "act:d9a47df54965", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 1, "act_id": "act:b479f2c16520", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 2, "act_id": "act:7df4c060b603", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 3, "act_id": "act:d6b02a19b53e", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 4, "act_id": "act:3f5cec4da174", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 5, "act_id": "act:0ee9de9aa75f", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 6, "act_id": "act:de74d3311e95", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 7, "act_id": "act:5907618c0dfd", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 8, "act_id": "act:7d20dd48b9b7", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 9, "act_id": "act:dbdaa902a9a9", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 10, "act_id": "act:61ab0c684431", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 11, "act_id": "act:ff9310d48f46", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 12, "act_id": "act:9471ef2a2ae5", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 13, "act_id": "act:982ce9ba4c7b", "start_ok": true, "end_ok": false, "note": "signa omis (« Data. VACANTE CANCELLARIA » coupé par l'OCR)"}
+{"sample": "C", "k": 14, "act_id": "act:7d82a5766513", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 15, "act_id": "act:9a54afdd4d5e", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 16, "act_id": "act:820d7542d260", "start_ok": false, "end_ok": false, "note": "récit (chronique) suivi d'une note de l'éditeur"}
+{"sample": "C", "k": 17, "act_id": "act:1cbe1568b5aa", "start_ok": true, "end_ok": false, "note": "signa omis"}
+{"sample": "C", "k": 18, "act_id": "act:bd59170fe12a", "start_ok": true, "end_ok": false, "note": "signum et recognition placés après la date omis"}
+{"sample": "C", "k": 19, "act_id": "act:517939faa3d6", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 20, "act_id": "act:23e57f78ae21", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 21, "act_id": "act:cf13942a0a7f", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 22, "act_id": "act:d7d4fa7173c9", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 23, "act_id": "act:67eb6ac57a09", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 24, "act_id": "act:a3d0163687d8", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 25, "act_id": "act:1261b0cef227", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 26, "act_id": "act:2cd153bd582c", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 27, "act_id": "act:bf36ab791439", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 28, "act_id": "act:a58946924803", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 29, "act_id": "act:77ca0bbdefd5", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 30, "act_id": "act:e9b901e4e959", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 31, "act_id": "act:afe0f1875df1", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 32, "act_id": "act:7a3bf56d12d1", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 33, "act_id": "act:91adb787db18", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 34, "act_id": "act:1d8b8ea40047", "start_ok": true, "end_ok": false, "note": "colonnes mêlées par l'OCR (Layettes)"}
+{"sample": "C", "k": 35, "act_id": "act:48e7d16e56f4", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 36, "act_id": "act:0b1886277580", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 37, "act_id": "act:69ab644ef1bb", "start_ok": false, "end_ok": true, "note": "débute sur une souscription et un titre de l'éditeur (Pardessus)"}
+{"sample": "C", "k": 38, "act_id": "act:4aa20f3f03f5", "start_ok": true, "end_ok": true, "note": ""}
+{"sample": "C", "k": 39, "act_id": "act:75a9c5254e3b", "start_ok": true, "end_ok": true, "note": ""}

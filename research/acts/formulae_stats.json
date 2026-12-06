@@ -1,0 +1,748 @@
+{
+ "acts": 2603,
+ "part_rates_all": {
+  "invocation": 0.869,
+  "clauses_finales_et_corroboration": 0.85,
+  "date_de_temps": 0.804,
+  "date_de_lieu": 0.787,
+  "intitulation": 0.734,
+  "souscription": 0.712,
+  "apprecation": 0.662,
+  "dispositif": 0.546,
+  "recognition": 0.499,
+  "preambule": 0.491,
+  "notification_et_dispositif": 0.331,
+  "notification": 0.325,
+  "expose": 0.325,
+  "preambule_ou_expose": 0.217,
+  "corps_non_segmente": 0.123,
+  "adresse_et_salut": 0.003
+ },
+ "by_edition": {
+  "Monumenta Germaniae historica. Diplomatum regum et imperatorum Germani": {
+   "acts": 1118,
+   "part_rates": {
+    "adresse_et_salut": 0.001,
+    "apprecation": 0.805,
+    "clauses_finales_et_corroboration": 0.888,
+    "corps_non_segmente": 0.134,
+    "date_de_lieu": 0.904,
+    "date_de_temps": 0.903,
+    "dispositif": 0.505,
+    "expose": 0.27,
+    "intitulation": 0.701,
+    "invocation": 0.936,
+    "notification": 0.27,
+    "notification_et_dispositif": 0.36,
+    "preambule": 0.469,
+    "preambule_ou_expose": 0.233,
+    "recognition": 0.542,
+    "souscription": 0.807
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1874: Vol 9": {
+   "acts": 269,
+   "part_rates": {
+    "apprecation": 0.81,
+    "clauses_finales_et_corroboration": 0.862,
+    "corps_non_segmente": 0.041,
+    "date_de_lieu": 0.903,
+    "date_de_temps": 0.773,
+    "dispositif": 0.691,
+    "expose": 0.528,
+    "intitulation": 0.822,
+    "invocation": 0.937,
+    "notification": 0.528,
+    "notification_et_dispositif": 0.268,
+    "preambule": 0.71,
+    "preambule_ou_expose": 0.156,
+    "recognition": 0.699,
+    "souscription": 0.833
+   }
+  },
+  "Recueil des actes de Philippe Auguste, roi de France, t. 1": {
+   "acts": 250,
+   "part_rates": {
+    "adresse_et_salut": 0.02,
+    "apprecation": 0.028,
+    "clauses_finales_et_corroboration": 0.868,
+    "corps_non_segmente": 0.072,
+    "date_de_lieu": 0.308,
+    "date_de_temps": 0.692,
+    "dispositif": 0.372,
+    "expose": 0.244,
+    "intitulation": 0.792,
+    "invocation": 0.796,
+    "notification": 0.244,
+    "notification_et_dispositif": 0.556,
+    "preambule": 0.2,
+    "preambule_ou_expose": 0.128,
+    "souscription": 0.672
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1871: Vol 8": {
+   "acts": 218,
+   "part_rates": {
+    "apprecation": 0.986,
+    "clauses_finales_et_corroboration": 0.899,
+    "corps_non_segmente": 0.032,
+    "date_de_lieu": 0.945,
+    "date_de_temps": 0.968,
+    "dispositif": 0.661,
+    "expose": 0.537,
+    "intitulation": 0.963,
+    "invocation": 0.945,
+    "notification": 0.537,
+    "notification_et_dispositif": 0.307,
+    "preambule": 0.807,
+    "preambule_ou_expose": 0.124,
+    "recognition": 0.752,
+    "souscription": 0.798
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1870: Vol 6": {
+   "acts": 134,
+   "part_rates": {
+    "apprecation": 0.97,
+    "clauses_finales_et_corroboration": 0.791,
+    "corps_non_segmente": 0.164,
+    "date_de_lieu": 0.948,
+    "date_de_temps": 0.978,
+    "dispositif": 0.657,
+    "expose": 0.56,
+    "intitulation": 0.53,
+    "invocation": 0.955,
+    "notification": 0.56,
+    "notification_et_dispositif": 0.179,
+    "preambule": 0.701,
+    "preambule_ou_expose": 0.097,
+    "recognition": 0.739,
+    "souscription": 0.664
+   }
+  },
+  "Recueil Des Actes De Charles III Le Simple": {
+   "acts": 104,
+   "part_rates": {
+    "apprecation": 0.923,
+    "clauses_finales_et_corroboration": 0.99,
+    "corps_non_segmente": 0.019,
+    "date_de_lieu": 0.904,
+    "date_de_temps": 0.962,
+    "dispositif": 0.654,
+    "expose": 0.462,
+    "intitulation": 0.971,
+    "invocation": 0.933,
+    "notification": 0.462,
+    "notification_et_dispositif": 0.327,
+    "preambule": 0.75,
+    "preambule_ou_expose": 0.192,
+    "recognition": 0.779,
+    "souscription": 0.875
+   }
+  },
+  "Layettes du trésor des Chartes": {
+   "acts": 70,
+   "part_rates": {
+    "apprecation": 0.157,
+    "clauses_finales_et_corroboration": 0.814,
+    "corps_non_segmente": 0.271,
+    "date_de_lieu": 0.686,
+    "date_de_temps": 0.343,
+    "dispositif": 0.371,
+    "expose": 0.186,
+    "intitulation": 0.714,
+    "invocation": 0.571,
+    "notification": 0.186,
+    "notification_et_dispositif": 0.357,
+    "preambule": 0.286,
+    "preambule_ou_expose": 0.186,
+    "recognition": 0.043,
+    "souscription": 0.229
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1869: Vol 4": {
+   "acts": 60,
+   "part_rates": {
+    "apprecation": 0.85,
+    "clauses_finales_et_corroboration": 0.367,
+    "corps_non_segmente": 0.117,
+    "date_de_lieu": 0.05,
+    "date_de_temps": 0.967,
+    "dispositif": 0.65,
+    "expose": 0.1,
+    "intitulation": 0.833,
+    "invocation": 0.183,
+    "notification": 0.1,
+    "notification_et_dispositif": 0.233,
+    "preambule": 0.317,
+    "preambule_ou_expose": 0.55,
+    "recognition": 0.533,
+    "souscription": 0.25
+   }
+  },
+  "Diplomata, chartae, epistolae et alia documenta ad res francicas spect": {
+   "acts": 58,
+   "part_rates": {
+    "apprecation": 0.448,
+    "clauses_finales_et_corroboration": 0.621,
+    "corps_non_segmente": 0.276,
+    "date_de_lieu": 0.276,
+    "date_de_temps": 0.724,
+    "dispositif": 0.586,
+    "expose": 0.155,
+    "intitulation": 0.31,
+    "invocation": 0.776,
+    "notification": 0.155,
+    "notification_et_dispositif": 0.138,
+    "preambule": 0.293,
+    "preambule_ou_expose": 0.414,
+    "recognition": 0.483,
+    "souscription": 0.328
+   }
+  },
+  "Recueil des actes de Philippe I ...": {
+   "acts": 40,
+   "part_rates": {
+    "apprecation": 0.05,
+    "clauses_finales_et_corroboration": 0.8,
+    "corps_non_segmente": 0.325,
+    "date_de_lieu": 0.725,
+    "date_de_temps": 0.3,
+    "dispositif": 0.4,
+    "expose": 0.1,
+    "intitulation": 0.625,
+    "invocation": 0.675,
+    "notification": 0.1,
+    "notification_et_dispositif": 0.275,
+    "preambule": 0.25,
+    "preambule_ou_expose": 0.3,
+    "recognition": 0.325,
+    "souscription": 0.425
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1876: Vol 11": {
+   "acts": 40,
+   "part_rates": {
+    "apprecation": 0.3,
+    "clauses_finales_et_corroboration": 0.75,
+    "corps_non_segmente": 0.075,
+    "date_de_lieu": 0.825,
+    "date_de_temps": 0.3,
+    "dispositif": 0.625,
+    "expose": 0.275,
+    "intitulation": 0.675,
+    "invocation": 0.875,
+    "notification": 0.275,
+    "notification_et_dispositif": 0.3,
+    "preambule": 0.45,
+    "preambule_ou_expose": 0.35,
+    "recognition": 0.425,
+    "souscription": 0.55
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1874: Vol 10": {
+   "acts": 37,
+   "part_rates": {
+    "apprecation": 0.216,
+    "clauses_finales_et_corroboration": 0.784,
+    "corps_non_segmente": 0.135,
+    "date_de_lieu": 0.811,
+    "date_de_temps": 0.351,
+    "dispositif": 0.595,
+    "expose": 0.297,
+    "intitulation": 0.703,
+    "invocation": 0.946,
+    "notification": 0.297,
+    "notification_et_dispositif": 0.27,
+    "preambule": 0.486,
+    "preambule_ou_expose": 0.297,
+    "recognition": 0.243,
+    "souscription": 0.541
+   }
+  },
+  "Recueil des actes de Louis IV, roi de France (936-954) publié sous la ": {
+   "acts": 27,
+   "part_rates": {
+    "apprecation": 0.259,
+    "clauses_finales_et_corroboration": 1.0,
+    "date_de_lieu": 0.815,
+    "date_de_temps": 0.259,
+    "dispositif": 0.741,
+    "expose": 0.519,
+    "intitulation": 0.778,
+    "invocation": 1.0,
+    "notification": 0.519,
+    "notification_et_dispositif": 0.259,
+    "preambule": 0.778,
+    "preambule_ou_expose": 0.222,
+    "recognition": 0.815,
+    "souscription": 0.852
+   }
+  },
+  "Recueil des actes de Lothaire et de Louis V : Rois de France (954-987)": {
+   "acts": 19,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 0.737,
+    "corps_non_segmente": 0.211,
+    "date_de_lieu": 0.632,
+    "date_de_temps": 0.368,
+    "dispositif": 0.632,
+    "expose": 0.158,
+    "intitulation": 0.632,
+    "invocation": 0.737,
+    "notification": 0.158,
+    "notification_et_dispositif": 0.158,
+    "preambule": 0.263,
+    "preambule_ou_expose": 0.474,
+    "recognition": 0.526,
+    "souscription": 0.526
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1869: Vol 5": {
+   "acts": 15,
+   "part_rates": {
+    "apprecation": 1.0,
+    "clauses_finales_et_corroboration": 0.533,
+    "corps_non_segmente": 0.267,
+    "date_de_lieu": 0.933,
+    "date_de_temps": 1.0,
+    "dispositif": 0.4,
+    "expose": 0.333,
+    "intitulation": 0.733,
+    "invocation": 0.8,
+    "notification": 0.333,
+    "notification_et_dispositif": 0.333,
+    "preambule": 0.533,
+    "preambule_ou_expose": 0.067,
+    "recognition": 0.667,
+    "souscription": 0.733
+   }
+  },
+  "Ordonnances des roys de France de la troisième race Ordonnances rendue": {
+   "acts": 12,
+   "part_rates": {
+    "apprecation": 0.583,
+    "clauses_finales_et_corroboration": 0.917,
+    "date_de_lieu": 0.583,
+    "date_de_temps": 0.833,
+    "dispositif": 0.667,
+    "expose": 0.333,
+    "intitulation": 0.25,
+    "invocation": 1.0,
+    "notification": 0.333,
+    "notification_et_dispositif": 0.333,
+    "preambule": 0.5,
+    "preambule_ou_expose": 0.25,
+    "recognition": 0.5,
+    "souscription": 0.75
+   }
+  },
+  "Louis VI le Gros; annales de sa vie de son règne (1081-1137)": {
+   "acts": 11,
+   "part_rates": {
+    "apprecation": 0.091,
+    "clauses_finales_et_corroboration": 0.909,
+    "corps_non_segmente": 0.091,
+    "date_de_lieu": 0.545,
+    "date_de_temps": 0.455,
+    "dispositif": 0.636,
+    "expose": 0.273,
+    "intitulation": 0.727,
+    "invocation": 0.727,
+    "notification": 0.273,
+    "notification_et_dispositif": 0.273,
+    "preambule": 0.182,
+    "preambule_ou_expose": 0.364,
+    "souscription": 0.364
+   }
+  },
+  "Capitularia regum Francorum": {
+   "acts": 11,
+   "part_rates": {
+    "apprecation": 0.818,
+    "clauses_finales_et_corroboration": 0.909,
+    "date_de_lieu": 0.636,
+    "date_de_temps": 1.0,
+    "dispositif": 0.818,
+    "expose": 0.364,
+    "intitulation": 0.818,
+    "invocation": 1.0,
+    "notification": 0.364,
+    "notification_et_dispositif": 0.182,
+    "preambule": 0.455,
+    "preambule_ou_expose": 0.455,
+    "recognition": 0.545,
+    "souscription": 0.636
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1877: Vol 14": {
+   "acts": 11,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 0.545,
+    "corps_non_segmente": 0.273,
+    "date_de_lieu": 0.636,
+    "date_de_temps": 0.273,
+    "dispositif": 0.545,
+    "expose": 0.091,
+    "intitulation": 0.455,
+    "invocation": 0.727,
+    "notification": 0.091,
+    "notification_et_dispositif": 0.182,
+    "preambule": 0.273,
+    "preambule_ou_expose": 0.364,
+    "recognition": 0.273,
+    "souscription": 0.455
+   }
+  },
+  "Ordonnances des roys de France de la troisième race recueillies par o": {
+   "acts": 8,
+   "part_rates": {
+    "adresse_et_salut": 0.125,
+    "apprecation": 0.125,
+    "clauses_finales_et_corroboration": 1.0,
+    "corps_non_segmente": 0.25,
+    "date_de_lieu": 0.375,
+    "date_de_temps": 0.625,
+    "dispositif": 0.625,
+    "expose": 0.25,
+    "intitulation": 0.125,
+    "invocation": 1.0,
+    "notification": 0.25,
+    "notification_et_dispositif": 0.125,
+    "preambule_ou_expose": 0.375,
+    "souscription": 0.5
+   }
+  },
+  "Recueil des historiens des Gaules et de la France  1880: Vol 19": {
+   "acts": 8,
+   "part_rates": {
+    "apprecation": 0.125,
+    "clauses_finales_et_corroboration": 0.625,
+    "corps_non_segmente": 0.25,
+    "date_de_lieu": 0.375,
+    "date_de_temps": 0.625,
+    "dispositif": 0.375,
+    "intitulation": 0.625,
+    "invocation": 0.5,
+    "notification_et_dispositif": 0.375,
+    "preambule": 0.125,
+    "preambule_ou_expose": 0.375,
+    "souscription": 0.25
+   }
+  },
+  "Recueil des historiens des Gaules et de la France  1879: Vol 18": {
+   "acts": 7,
+   "part_rates": {
+    "apprecation": 0.143,
+    "clauses_finales_et_corroboration": 0.714,
+    "corps_non_segmente": 0.286,
+    "date_de_lieu": 0.857,
+    "date_de_temps": 0.143,
+    "dispositif": 0.429,
+    "expose": 0.286,
+    "intitulation": 0.571,
+    "invocation": 0.429,
+    "notification": 0.286,
+    "notification_et_dispositif": 0.286,
+    "preambule": 0.286,
+    "preambule_ou_expose": 0.143
+   }
+  },
+  "Recueil des historiens des Gaules et de la France  1904: Vol 24 Part 1": {
+   "acts": 7,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 1.0,
+    "corps_non_segmente": 0.714,
+    "date_de_lieu": 0.714,
+    "date_de_temps": 0.286,
+    "intitulation": 0.857,
+    "invocation": 0.143,
+    "notification_et_dispositif": 0.286,
+    "preambule": 0.286
+   }
+  },
+  "Catalogue des actes de Philippe-Auguste": {
+   "acts": 6,
+   "part_rates": {
+    "apprecation": 0.167,
+    "clauses_finales_et_corroboration": 1.0,
+    "corps_non_segmente": 0.167,
+    "date_de_lieu": 0.5,
+    "date_de_temps": 0.5,
+    "dispositif": 0.333,
+    "expose": 0.333,
+    "intitulation": 0.833,
+    "invocation": 0.833,
+    "notification": 0.333,
+    "notification_et_dispositif": 0.5,
+    "preambule": 0.333,
+    "souscription": 0.5
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1877: Vol 12": {
+   "acts": 6,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 0.167,
+    "corps_non_segmente": 0.5,
+    "date_de_lieu": 0.833,
+    "date_de_temps": 0.167,
+    "dispositif": 0.5,
+    "intitulation": 0.5,
+    "invocation": 0.5,
+    "preambule_ou_expose": 0.5,
+    "recognition": 0.167,
+    "souscription": 0.5
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1878: Vol 16": {
+   "acts": 6,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 0.833,
+    "date_de_lieu": 1.0,
+    "dispositif": 0.5,
+    "expose": 0.333,
+    "intitulation": 1.0,
+    "invocation": 0.167,
+    "notification": 0.333,
+    "notification_et_dispositif": 0.5,
+    "preambule": 0.833,
+    "preambule_ou_expose": 0.167,
+    "souscription": 0.5
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1878: Vol 17": {
+   "acts": 6,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 0.833,
+    "corps_non_segmente": 0.167,
+    "date_de_lieu": 0.333,
+    "date_de_temps": 0.667,
+    "dispositif": 0.833,
+    "expose": 0.167,
+    "intitulation": 0.333,
+    "invocation": 0.667,
+    "notification": 0.167,
+    "preambule_ou_expose": 0.667,
+    "souscription": 0.167
+   }
+  },
+  "Catalogue des actes de Philippe-auguste": {
+   "acts": 5,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 1.0,
+    "corps_non_segmente": 0.4,
+    "date_de_lieu": 0.6,
+    "date_de_temps": 0.4,
+    "dispositif": 0.4,
+    "expose": 0.2,
+    "intitulation": 0.6,
+    "invocation": 0.4,
+    "notification": 0.2,
+    "notification_et_dispositif": 0.2,
+    "preambule": 0.2,
+    "preambule_ou_expose": 0.2,
+    "souscription": 0.4
+   }
+  },
+  "Recueil des historiens des Gaules et de la France  1904: Vol 24 Part 2": {
+   "acts": 5,
+   "part_rates": {
+    "apprecation": 0.2,
+    "clauses_finales_et_corroboration": 0.8,
+    "corps_non_segmente": 0.6,
+    "date_de_lieu": 0.4,
+    "date_de_temps": 0.6,
+    "dispositif": 0.4,
+    "intitulation": 0.6,
+    "invocation": 0.4,
+    "preambule_ou_expose": 0.2
+   }
+  },
+  "Ordonnances des roys de France de la troisième race": {
+   "acts": 4,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 1.0,
+    "corps_non_segmente": 0.25,
+    "date_de_lieu": 0.5,
+    "date_de_temps": 0.5,
+    "dispositif": 0.75,
+    "expose": 0.5,
+    "intitulation": 0.5,
+    "invocation": 1.0,
+    "notification": 0.5,
+    "preambule_ou_expose": 0.25,
+    "souscription": 0.25
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1869: Vol 13": {
+   "acts": 4,
+   "part_rates": {
+    "corps_non_segmente": 0.25,
+    "date_de_lieu": 0.75,
+    "date_de_temps": 0.25,
+    "dispositif": 0.75,
+    "intitulation": 1.0,
+    "preambule_ou_expose": 0.75,
+    "souscription": 0.75
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1869: Vol 3": {
+   "acts": 4,
+   "part_rates": {
+    "apprecation": 0.25,
+    "clauses_finales_et_corroboration": 0.25,
+    "corps_non_segmente": 0.25,
+    "date_de_lieu": 0.75,
+    "date_de_temps": 0.5,
+    "dispositif": 0.75,
+    "intitulation": 0.75,
+    "invocation": 0.25,
+    "preambule_ou_expose": 0.75,
+    "recognition": 0.25,
+    "souscription": 0.25
+   }
+  },
+  "Catalogue des Actes de Philippe-Auguste : avec une introduktion sur le": {
+   "acts": 3,
+   "part_rates": {
+    "apprecation": 0.333,
+    "clauses_finales_et_corroboration": 1.0,
+    "corps_non_segmente": 0.333,
+    "date_de_lieu": 0.333,
+    "date_de_temps": 0.333,
+    "dispositif": 0.333,
+    "intitulation": 0.667,
+    "invocation": 0.333,
+    "notification_et_dispositif": 0.333,
+    "preambule": 0.333,
+    "preambule_ou_expose": 0.333
+   }
+  },
+  "Collection de sceaux": {
+   "acts": 3,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 1.0,
+    "corps_non_segmente": 1.0,
+    "date_de_lieu": 1.0,
+    "intitulation": 0.667,
+    "invocation": 0.333
+   }
+  },
+  "Recueil des historiens des Gaules et de la France  1876: Vol 23": {
+   "acts": 3,
+   "part_rates": {
+    "adresse_et_salut": 0.333,
+    "clauses_finales_et_corroboration": 1.0,
+    "corps_non_segmente": 0.333,
+    "date_de_lieu": 0.333,
+    "date_de_temps": 0.667,
+    "dispositif": 0.667,
+    "expose": 0.333,
+    "intitulation": 1.0,
+    "notification": 0.333,
+    "preambule_ou_expose": 0.333
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1878: Vol 15": {
+   "acts": 3,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 0.333,
+    "corps_non_segmente": 0.333,
+    "date_de_temps": 1.0,
+    "dispositif": 0.667,
+    "intitulation": 0.333,
+    "invocation": 0.667,
+    "preambule_ou_expose": 0.667,
+    "souscription": 0.667
+   }
+  },
+  "Acta regum et imperatorum Karolinorum digesta et enarrata Die urkunden": {
+   "acts": 2,
+   "part_rates": {
+    "apprecation": 0.5,
+    "clauses_finales_et_corroboration": 0.5,
+    "corps_non_segmente": 1.0,
+    "date_de_lieu": 0.5,
+    "date_de_temps": 0.5,
+    "intitulation": 1.0,
+    "recognition": 0.5,
+    "souscription": 1.0
+   }
+  },
+  "Recueil Des Historiens Des Gaules et de la France  1870: Vol 7": {
+   "acts": 2,
+   "part_rates": {
+    "date_de_lieu": 1.0,
+    "dispositif": 1.0,
+    "intitulation": 0.5,
+    "invocation": 0.5,
+    "preambule_ou_expose": 1.0,
+    "souscription": 0.5
+   }
+  },
+  "Choix de pièces inédites relatives au règne de Charles VI [microform]": {
+   "acts": 1,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 1.0,
+    "corps_non_segmente": 1.0,
+    "invocation": 1.0
+   }
+  },
+  "Lettres de Louis XI, roi de France v 3": {
+   "acts": 1,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 1.0,
+    "date_de_temps": 1.0,
+    "dispositif": 1.0,
+    "invocation": 1.0,
+    "preambule_ou_expose": 1.0
+   }
+  },
+  "Lettres de Louis XI, roi de France v 1": {
+   "acts": 1,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 1.0,
+    "corps_non_segmente": 1.0,
+    "date_de_temps": 1.0,
+    "intitulation": 1.0
+   }
+  },
+  "Ordonnances des roys de France de la troisième race : recueillies par": {
+   "acts": 1,
+   "part_rates": {
+    "date_de_temps": 1.0,
+    "dispositif": 1.0,
+    "intitulation": 1.0,
+    "preambule_ou_expose": 1.0
+   }
+  },
+  "Choix de pièces inédites relatives au règne de Charles VI, t. 01": {
+   "acts": 1,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 1.0,
+    "corps_non_segmente": 1.0,
+    "date_de_temps": 1.0,
+    "invocation": 1.0
+   }
+  },
+  "Recueil des historiens des Gaules et de la France  1840: Vol 20": {
+   "acts": 1,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 1.0,
+    "date_de_lieu": 1.0,
+    "invocation": 1.0,
+    "notification_et_dispositif": 1.0
+   }
+  },
+  "Recueil des historiens des Gaules et de la France  1855: Vol 21": {
+   "acts": 1,
+   "part_rates": {
+    "clauses_finales_et_corroboration": 1.0,
+    "corps_non_segmente": 1.0,
+    "date_de_lieu": 1.0,
+    "invocation": 1.0
+   }
+  }
+ },
+ "method": "signaux formulaires déterministes (karolin.acts.formulae) ; préambule et exposé délimités par position"
+}

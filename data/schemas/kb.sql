@@ -166,3 +166,27 @@ CREATE INDEX IF NOT EXISTS ix_iw_w ON image_witness(witness_id);
 CREATE INDEX IF NOT EXISTS ix_region_image ON region(image_id);
 CREATE INDEX IF NOT EXISTS ix_prop_subject ON proposition(subject_type, subject_id);
 CREATE INDEX IF NOT EXISTS ix_evidence_ref ON evidence(ref_type, ref_id);
+
+-- Actes extraits des éditions de sources, un par un (karolin.acts.extract), et leurs liens
+-- aux actes et témoins Karolin (cote imprimée : « forte » ; métadonnées : « probable »).
+CREATE TABLE IF NOT EXISTS edition_act (
+  id TEXT PRIMARY KEY,
+  publication_id TEXT REFERENCES publication(id),
+  seq INTEGER,
+  number TEXT, number_value INTEGER, number_check TEXT,
+  page_start INTEGER, label_start TEXT, page_end INTEGER, label_end TEXT,
+  intitulatio TEXT, place TEXT, dating TEXT, recognition TEXT,
+  header TEXT, apparatus TEXT, text TEXT, chars INTEGER, sha256 TEXT,
+  end_by TEXT, has_invocation INTEGER, quality_json TEXT, provenance TEXT
+);
+CREATE TABLE IF NOT EXISTS edition_act_link (
+  act_id TEXT REFERENCES edition_act(id),
+  legal_act_id TEXT REFERENCES legal_act(id),
+  witness_id TEXT REFERENCES witness(id),
+  strength TEXT, score REAL, evidence_json TEXT, provenance TEXT
+);
+CREATE VIRTUAL TABLE IF NOT EXISTS fts_edition_act USING fts5(
+  id UNINDEXED, intitulatio, dating, recognition, text, tokenize = 'unicode61 remove_diacritics 2');
+CREATE INDEX IF NOT EXISTS ix_edact_pub ON edition_act(publication_id, seq);
+CREATE INDEX IF NOT EXISTS ix_edlink_w ON edition_act_link(witness_id);
+CREATE INDEX IF NOT EXISTS ix_edlink_a ON edition_act_link(act_id);
