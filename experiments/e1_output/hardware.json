@@ -1,0 +1,18 @@
+{
+ "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+ "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+ "cpu_count": 4,
+ "mem": "total        used        free      shared  buff/cache   available\nMem:              31           1          24           0           5          29",
+ "disk": "Filesystem      Size  Used Avail Use% Mounted on\noverlay         8.0T  5.6T  2.5T  70% /\n/dev/loop2       20G  136K   20G   1% /kaggle/working",
+ "nvidia_smi": "name, memory.total [MiB], driver_version\nTesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+ "torch": "2.11.0+cu130",
+ "cuda": "13.0",
+ "timm": "1.0.31",
+ "cuda_available": true,
+ "n_gpu": 2,
+ "gpus": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "transformers": "5.20.2"
+}

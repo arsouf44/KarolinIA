@@ -1,8 +1,10 @@
 """Internet Archive : ouvrages anciens cités par la bibliographie Karolin (éditions, inventaires).
 
 archive.org autorise l'accès automatisé (robots.txt : seules /control/ et /report/ sont exclues)
-et expose une API de métadonnées. Seuls les documents « NOT_IN_COPYRIGHT », publiés avant 1900
-ou sous licence ouverte déclarée sont acquis ; les autres restent « localisés ».
+et expose une API de métadonnées. Tout PDF librement téléchargeable est acquis (les droits
+d'entraînement reposent, hors domaine public et licences ouvertes, sur les autorisations des
+auteurs déclarées par le commanditaire le 2026-12-06). Les documents en prêt contrôlé
+(« borrow », accès restreint) ne sont jamais contournés.
 
 Texte : couche OCR du PDF d'accès (pdftotext, une page PDF = un feuillet numérisé) ; la
 pagination imprimée vient de `<id>_page_numbers.json` quand le nombre de pages concorde
@@ -52,8 +54,9 @@ def rights_for(m: dict | None) -> dict:
     if status == "NOT_IN_COPYRIGHT" or (y is not None and y < 1900):
         return {"C": "oui", "S": "oui", "E": "oui (domaine public)", "R": "oui (domaine public)",
                 "basis": f"possible-copyright-status={status or '—'} ; date={m.get('date')}"}
-    return {"C": "oui (consultation sur archive.org)", "S": "?", "E": "?", "R": "non",
-            "basis": f"statut de droit non établi (possible-copyright-status={status or '—'}, date={m.get('date')})"}
+    return {"C": "oui", "S": "oui (copie privée, non redistribuée)",
+            "E": "oui (autorisations signées des auteurs déclarées par le commanditaire le 2026-12-06)", "R": "non",
+            "basis": f"statut de droit d'auteur non établi (possible-copyright-status={status or '—'}, date={m.get('date')})"}
 
 
 def pick_pdf(files: dict, ident: str) -> str | None:

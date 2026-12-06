@@ -1,0 +1,240 @@
+{
+ "source": "liste fournie par le commanditaire le 2026-12-06 (prioritaire)",
+ "reservoirs": [
+  "https://www.cidipl.org/",
+  "https://capitularia.uni-koeln.de/resources/biblio/",
+  "https://www.igw.uni-bonn.de/de/institut/abteilung-historische-grundwissenschaften-und-archivkunde/personen/personenseite-koelzer",
+  "https://www.st-andrews.ac.uk/history/people/sm89/",
+  "https://cv.hal.science/brunel-ghislain",
+  "https://archivesnationales.academia.edu/MarieAd%C3%A9la%C3%AFdeNielen",
+  "https://charlemagneseurope.ac.uk/"
+ ],
+ "scope_note": "Inclure aussi les sources annexes : monnaies, témoignages d'époque, contexte.",
+ "items": [
+  {
+   "id": "pub:seed:la-decouverte-de-poils-ou-cheveux-humains-dans-les-sceaux-va",
+   "title": "La découverte de poils ou cheveux humains dans les sceaux. Valeurs symboliques des éléments",
+   "authors": "Marie-Adélaïde Nielen",
+   "year": 2013,
+   "url": "https://hal.science/hal-01945219",
+   "theme": "sigillographie",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:sceller-au-temps-des-rois-chevelus",
+   "title": "Sceller au temps des \"rois chevelus\"",
+   "authors": "Marie-Adélaïde Nielen",
+   "year": 2015,
+   "url": "https://hal.science/hal-01945236",
+   "theme": "sigillographie",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:le-corpus-des-documents-merovingiens-et-carolingiens-des-arc",
+   "title": "Le corpus des documents mérovingiens et carolingiens des Archives nationales ; de l'étude à la valorisation",
+   "authors": "Marie-Adélaïde Nielen",
+   "year": 2014,
+   "url": "https://hal.archives-ouvertes.fr/hal-01945200",
+   "theme": "diplomatique",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:les-sceaux-des-rois-chevelus",
+   "title": "Les sceaux des « rois chevelus »",
+   "authors": "Philippe Charlier; Marie-Adélaïde Nielen; Agnès Prévost",
+   "year": 2015,
+   "url": "https://www.academia.edu/12857672/Les_sceaux_des_rois_chevelus_",
+   "theme": "sigillographie",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:charting-authority-after-empire-documentary-culture-and-poli",
+   "title": "Charting Authority after Empire: Documentary Culture and Political Legitimacy in Post-Carolingian Europe",
+   "authors": "Levi Roach",
+   "year": 2025,
+   "url": "https://www.cambridge.org/core/journals/transactions-of-the-royal-historical-society/article/charting-authority-after-empire-documentary-culture-and-political-legitimacy-in-postcarolingian-europe/34B5004FAC9A6EECED4DB9F56144B027",
+   "theme": "diplomatique",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:documentary-practices-and-forms-of-royal-political-action-a-",
+   "title": "Documentary Practices and Forms of Royal Political Action. A New Analysis of the Charters of the Kings of Italy Hugh and Lothar II (926–950)",
+   "authors": "",
+   "year": 2023,
+   "url": "https://doi.org/10.1408/114579",
+   "theme": "diplomatique",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:threat-and-menace-for-stability-on-the-use-of-sanction-claus",
+   "title": "Threat and Menace for Stability: On the Use of Sanction Clauses under the Early Carolingians",
+   "authors": "",
+   "year": 2019,
+   "url": "https://www.academia.edu/42891390",
+   "theme": "diplomatique",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:tironian-notes-and-legal-practice-the-use-of-shorthand-writi",
+   "title": "Tironian Notes and Legal Practice: The Use of Shorthand Writing in Early Medieval Legal Culture",
+   "authors": "Christoph Walther",
+   "year": 2024,
+   "url": "https://www.researchgate.net/publication/384315899",
+   "theme": "diplomatique",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:cyningas-and-cartae-an-introduction-in-the-diplomatic-of-roy",
+   "title": "Cyningas and cartae: An Introduction in the Diplomatic of Royal Charters in Early Medieval England",
+   "authors": "",
+   "year": 2022,
+   "url": "https://writing.igh.ru/index.php?id=2022-2-1-25-174&lang=en",
+   "theme": "diplomatique",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:quelques-notes-sur-la-representativite-des-actes-transmis-de",
+   "title": "Quelques notes sur la représentativité des actes transmis des Mérovingiens",
+   "authors": "Kano",
+   "year": 2009,
+   "url": "https://www.gcoe.lit.nagoya-u.ac.jp/result/pdf/2-1-05KANO.pdf",
+   "theme": "diplomatique",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:teudefred-and-the-king",
+   "title": "Teudefred and the King",
+   "authors": "",
+   "year": 2022,
+   "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/emed.12535",
+   "theme": "diplomatique",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:archivescombined-palynological-genomic-and-lipid-analysis-of",
+   "title": "ArcHives—combined palynological, genomic and lipid analysis of medieval wax seals",
+   "authors": "Tuuli Kasso; Renée Enevold; Samuel P. Johns",
+   "year": 2023,
+   "url": "https://www.nature.com/articles/s40494-022-00848-6",
+   "theme": "sigillographie",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:by-the-impression-of-my-seal-medieval-identity-and-bureaucra",
+   "title": "By the Impression of My Seal: Medieval Identity and Bureaucracy: A Case Study",
+   "authors": "",
+   "year": 2019,
+   "url": "https://www.cambridge.org/core/journals/antiquaries-journal/article/by-the-impression-of-my-seal-medieval-identity-and-bureaucracy-a-case-study/B21CF0A9EB7CA6C202A4307BA612784D",
+   "theme": "sigillographie",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:la-fabricacion-de-los-sellos-de-cera-gomada-en-la-edad-media",
+   "title": "La fabricación de los sellos de cera gomada en la Edad Media",
+   "authors": "",
+   "year": 2022,
+   "url": "https://revistas.ucm.es/index.php/ELEM/en/article/view/81447",
+   "theme": "sigillographie",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:lost-and-found-the-saint-denis-seal-impression-of-edward-the",
+   "title": "Lost and Found: The Saint-Denis Seal Impression of Edward the Confessor (1053 × 1057) and the Development of the Early English Writ-Charter",
+   "authors": "",
+   "year": 2026,
+   "url": "https://www.cambridge.org/core/journals/early-medieval-england-and-its-n/article/lost-and-found-the-saintdenis-seal-impression-of-edward-the-confessor-1053-1057-and-the-development-of-the-early-english-writcharter/78290BEEA324CA573842FCD7D06704B1",
+   "theme": "sigillographie",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:guidelines-for-cataloguing-and-recording-seals",
+   "title": "Guidelines for Cataloguing and Recording Seals",
+   "authors": "Charlotte Berry; Philippa Hoskin; Elizabeth New",
+   "year": 2024,
+   "url": "https://www.academia.edu/126094876",
+   "theme": "sigillographie",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:the-symbolic-language-of-authority-in-the-carolingian-world-",
+   "title": "The Symbolic Language of Authority in the Carolingian World (c. 751–877)",
+   "authors": "Ildar Garipzanov",
+   "year": 2008,
+   "url": "https://www.examenapium.it/cs/biblio/Garipzanov2008.pdf",
+   "theme": "monogrammes et signes d'autorité",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:l-exercice-du-pouvoir-par-berenger-ier-roi-d-italie-et-emper",
+   "title": "L'exercice du pouvoir par Bérenger Ier, roi d'Italie et empereur",
+   "authors": "Laurent Feller",
+   "year": 2010,
+   "url": "https://journals.openedition.org/medievales/6009",
+   "theme": "monogrammes et signes d'autorité",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:les-robertiens-furent-ils-une-famille-royale-quelques-reflex",
+   "title": "Les Robertiens furent-ils une famille royale ? Quelques réflexions sur l'avènement de Robert Ier en 922",
+   "authors": "Tomasz Dalewski",
+   "year": 2022,
+   "url": "https://journals.openedition.org/ccm/pdf/10141",
+   "theme": "monogrammes et signes d'autorité",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:the-carolingian-past-in-post-carolingian-europe",
+   "title": "The Carolingian Past in Post-Carolingian Europe",
+   "authors": "Simon MacLean",
+   "year": 2016,
+   "url": "https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/12837/MacLean_Carolingian_Past_JH_AAM.pdf",
+   "theme": "monogrammes et signes d'autorité",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:la-reconfiguration-du-latin-merovingien-sous-les-carolingien",
+   "title": "La reconfiguration du latin mérovingien sous les Carolingiens : étude sociolinguistique des diplômes royaux et des réécritures hagiographiques",
+   "authors": "Rémy Verdo",
+   "year": 2010,
+   "url": "https://bibnum.chartes.psl.eu/files/original/7ee888b4f7973410a9df9650ee572745998e7d8e.pdf",
+   "theme": "autres",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:du-locus-au-palatium-naissance-et-affirmation-du-palais-de-q",
+   "title": "Du locus au palatium : naissance et affirmation du palais de Quierzy à l'aube des temps carolingiens",
+   "authors": "",
+   "year": 2018,
+   "url": "https://www.persee.fr/doc/bsnaf_0081-1181_2018_num_2015_1_12455",
+   "theme": "autres",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:actes-royaux-et-princiers-a-l-ere-du-numerique-moyen-age-tem",
+   "title": "Actes royaux et princiers à l'ère du numérique (Moyen Âge – Temps modernes)",
+   "authors": "",
+   "year": 2020,
+   "url": "https://recherche.univ-pau.fr/_resource/Livres/Collection%20CAS/Actes%20royaux%20et%20princiers%202020%20CA10.pdf?download=true",
+   "theme": "autres",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:actes-princiers-et-naissance-des-principautes-territoriales-",
+   "title": "Actes princiers et naissance des principautés territoriales : chartes et pouvoirs laïques dans les espaces mosan et mosellan",
+   "authors": "",
+   "year": 2010,
+   "url": "https://www.persee.fr/doc/bcrh_0001-415x_2010_num_176_2_1094",
+   "theme": "autres",
+   "venue": ""
+  },
+  {
+   "id": "pub:seed:assembling-the-austrasian-letters-at-trier-and-lorsch",
+   "title": "Assembling the Austrasian Letters at Trier and Lorsch",
+   "authors": "",
+   "year": 2016,
+   "url": "https://www.academia.edu/20428729",
+   "theme": "autres",
+   "venue": ""
+  }
+ ]
+}

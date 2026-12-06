@@ -1,0 +1,55 @@
+{
+ "dinov2L": {
+  "name": "vit_large_patch14_dinov2.lvd142m",
+  "params": 304367616,
+  "load_sec": 14.6,
+  "global": {
+   "n": 4212,
+   "sec": 258.2,
+   "img_per_sec": 16.31,
+   "n_shapes": 9
+  },
+  "subset": "all",
+  "peak_mem_gb": [
+   0.97,
+   0.9
+  ]
+ },
+ "dinov3L": {
+  "name": "vit_large_patch16_dinov3.lvd1689m",
+  "error": "FloatingPointError('valeurs non finies en sortie (fp16)')",
+  "trace": "Traceback (most recent call last):\n  File \"/kaggle/src/script.py\", line 365, in <module>\n    g = run_global(model, key, opts.get(\"area\"), subset, fixed=opts.get(\"fixed\"), bs=bs)\n  File \"/kaggle/src/script.py\", line 283, in run_global\n    c, a, _ = model.features(x)\n              ~~~~~~~~~~~~~~^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n  File \"/kaggle/src/script.py\", line 229, in features\n    raise FloatingPointError(\"valeurs non finies en sortie (fp16)\")\nFloatingPointError: valeurs non finies en sortie (fp16)\n"
+ },
+ "siglip2": {
+  "name": "google/siglip2-so400m-patch14-384",
+  "params": 428225600,
+  "load_sec": 29.5,
+  "global": {
+   "n": 4212,
+   "sec": 310.0,
+   "img_per_sec": 13.59,
+   "n_shapes": 1
+  },
+  "subset": "all",
+  "peak_mem_gb": [
+   2.92,
+   0.9
+  ]
+ },
+ "dinov3Hp": {
+  "name": "vit_huge_plus_patch16_dinov3.lvd1689m",
+  "params": 840509440,
+  "load_sec": 32.2,
+  "global": {
+   "n": 4212,
+   "sec": 511.6,
+   "img_per_sec": 8.23,
+   "n_shapes": 9
+  },
+  "subset": "all",
+  "peak_mem_gb": [
+   1.95,
+   1.91
+  ]
+ }
+}

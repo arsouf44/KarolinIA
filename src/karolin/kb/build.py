@@ -205,30 +205,62 @@ def build(snapshot: Path, images_jsonl: Path, db_path: Path) -> dict:
     return stats
 
 
+RANK = {"texte extrait": 4, "acquis": 3}
+
+
+def _rank(status: str) -> int:
+    for k, v in RANK.items():
+        if status.startswith(k):
+            return v
+    if status.startswith("localisé"):
+        return 2
+    if status.startswith("mis à l'écart"):
+        return 1
+    return 0
+
+
 def load_literature(con, root: Path) -> dict:
-    """Statuts de couverture et texte intégral acquis (research/bibliography/coverage_*.jsonl)."""
-    st = {"literature_pubs_with_text": 0, "literature_pages": 0}
+    """Statuts de couverture et texte intégral acquis (research/bibliography/coverage_*.jsonl).
+
+    Une publication peut figurer dans plusieurs registres (ex. article Persée retrouvé dans un
+    volume d'Internet Archive) : le meilleur statut l'emporte, et le texte vient du premier
+    registre (ordre alphabétique) qui l'a extrait. Les publications découvertes hors de la
+    bibliographie Karolin (champ `publication`) sont ajoutées à la table `publication`.
+    """
+    st = {"literature_pubs_with_text": 0, "literature_pages": 0, "literature_pubs_added": 0}
+    best: dict[str, tuple[int, dict, str]] = {}
     for cov in sorted((root / "research" / "bibliography").glob("coverage_*.jsonl")):
-        src = cov.stem.split("_", 1)[1]                      # hal, persee, ia…
+        src = cov.stem.split("_", 1)[1]                      # hal, persee, ia, iavol, core, openalex…
         for line in cov.open(encoding="utf-8"):
             r = json.loads(line)
-            con.execute("UPDATE publication SET access_status=?, rights=? WHERE id=?",
-                        (r["status"], json.dumps(r["rights"], ensure_ascii=False), r["pub_id"]))
-            if r["status"] != "texte extrait":
-                continue
-            key = r.get("hal_id") or r.get("doc_id") or r["pub_id"]
-            pages = root / "data" / "literature" / src / f"{key}.pages.jsonl"
-            if not pages.exists():
-                continue
-            if con.execute("SELECT 1 FROM literature_page WHERE publication_id=? LIMIT 1", (r["pub_id"],)).fetchone():
-                continue
-            for pl in pages.open(encoding="utf-8"):
-                p = json.loads(pl)
-                con.execute("INSERT INTO literature_page VALUES (?,?,?,?,?,?)",
-                            (r["pub_id"], p["page"], p["text"], f"{src}:{key}", r.get("sha256"), p.get("label")))
-                con.execute("INSERT INTO fts_literature VALUES (?,?,?)", (r["pub_id"], p["page"], p["text"]))
-                st["literature_pages"] += 1
-            st["literature_pubs_with_text"] += 1
+            pub = r.get("publication")
+            if pub and not con.execute("SELECT 1 FROM publication WHERE id=?", (r["pub_id"],)).fetchone():
+                con.execute("INSERT INTO publication VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
+                    r["pub_id"], pub.get("title"), pub.get("authors"), pub.get("year"), pub.get("venue"),
+                    pub.get("url"), pub.get("category"), pub.get("pages"), r["status"],
+                    json.dumps(r["rights"], ensure_ascii=False), json.dumps(pub, ensure_ascii=False), f"literature:{src}"))
+                con.execute("INSERT INTO fts_publication VALUES (?,?,?,?)",
+                            (r["pub_id"], pub.get("title"), pub.get("authors"), pub.get("venue")))
+                st["literature_pubs_added"] += 1
+            k = _rank(r["status"])
+            if r["pub_id"] not in best or k > best[r["pub_id"]][0]:
+                best[r["pub_id"]] = (k, r, src)
+    for pid, (k, r, src) in best.items():
+        con.execute("UPDATE publication SET access_status=?, rights=? WHERE id=?",
+                    (r["status"], json.dumps(r["rights"], ensure_ascii=False), pid))
+        if r["status"] != "texte extrait":
+            continue
+        key = r.get("hal_id") or r.get("doc_id") or pid
+        pages = root / "data" / "literature" / src / f"{key}.pages.jsonl"
+        if not pages.exists() or con.execute("SELECT 1 FROM literature_page WHERE publication_id=? LIMIT 1", (pid,)).fetchone():
+            continue
+        for pl in pages.open(encoding="utf-8"):
+            p = json.loads(pl)
+            con.execute("INSERT INTO literature_page VALUES (?,?,?,?,?,?)",
+                        (pid, p["page"], p["text"], f"{src}:{key}", r.get("sha256"), p.get("label")))
+            con.execute("INSERT INTO fts_literature VALUES (?,?,?)", (pid, p["page"], p["text"]))
+            st["literature_pages"] += 1
+        st["literature_pubs_with_text"] += 1
     return st
 
 

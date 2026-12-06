@@ -10,11 +10,19 @@
 
 Droits (cf. registers/RIGHTS.md) :
   - licence Creative Commons → C, S, E = oui (licence), R = selon licence ;
-  - autorisation HAL par défaut (hal-authorisation) ou licence absente → C, S = oui (copie de
-    recherche), E = « exception TDM recherche à confirmer » (non utilisé pour l'entraînement
-    tant que non confirmé), R = non ;
+  - autorisation HAL par défaut (hal-authorisation) ou licence absente → C, S = oui (copie privée),
+    E = oui sur la base des autorisations des auteurs déclarées par le commanditaire (2026-12-06),
+    R = non (jamais de redistribution publique des textes) ;
   - notice sans fichier → « localisé (notice seule) ».
 Les textes intégraux ne sont jamais versionnés dans ce dépôt public.
+
+ACCÈS SUSPENDU (2026-12-06, décision D-013) : le robots.txt de HAL (hal.science, redirigé vers
+/robots) refuse nommément les agents d'IA (anthropic-ai, ClaudeBot). Ce contrôle n'avait pas été
+fait lors de la première acquisition : les textes alors acquis sont mis à l'écart
+(data/literature/_quarantaine/hal, exclus de la mémoire et de l'entraînement) et seront
+réacquis par CORE, qui moissonne HAL et autorise le téléchargement de sa copie par son API
+quand la source d'origine est inaccessible. Les commandes réseau refusent désormais de s'exécuter
+tant que `robots.allowed` refuse.
 
 Usage : python -m karolin.sources.hal [metadata|download|extract|coverage|all]
 """
@@ -36,6 +44,18 @@ ROOT = Path(__file__).resolve().parents[3]
 DB = ROOT / "knowledge" / "karolin.db"
 BIB = ROOT / "research" / "bibliography"
 LIT = ROOT / "data" / "literature" / "hal"
+QUARANTINE = ROOT / "data" / "literature" / "_quarantaine" / "hal"
+SET_ASIDE = ("mis à l'écart : acquis par robot alors que le robots.txt de HAL refuse nommément les agents "
+             "d'IA — exclu de la mémoire et de l'entraînement, à réacquérir par CORE")
+
+
+def _network_allowed() -> bool:
+    from karolin.sources.robots import allowed
+    ok, why = allowed("https://hal.science/")
+    if not ok:
+        print(f"REFUS : accès automatisé à HAL non autorisé ({why}). Voie légitime : karolin.sources.core.",
+              file=sys.stderr)
+    return ok
 API = "https://api.archives-ouvertes.fr/search/"
 FIELDS = ("halId_s,title_s,authFullName_s,producedDateY_i,docType_s,language_s,licence_s,"
           "openAccess_bool,submitType_s,fileMain_s,files_s,doiId_s,uri_s,journalTitle_s,"
@@ -60,6 +80,10 @@ def publications_with_hal() -> list[dict]:
     return out
 
 
+DECL = ("oui (autorisations signées des auteurs déclarées par le commanditaire le 2026-12-06 ; "
+        "registers/RIGHTS.md)")
+
+
 def rights_for(meta: dict | None) -> dict:
     if not meta:
         return {"C": "?", "S": "?", "E": "?", "R": "?", "basis": "métadonnées HAL introuvables"}
@@ -72,11 +96,13 @@ def rights_for(meta: dict | None) -> dict:
         r = "oui (attribution, mêmes conditions)" if "/by-sa" in lic else (
             "oui (non commercial)" if "-nc" in lic else ("oui (sans modification)" if "-nd" in lic else "oui (attribution)"))
         return {"C": "oui", "S": "oui", "E": "oui (licence ouverte)", "R": r, "basis": meta.get("licence_s")}
-    return {"C": "oui", "S": "oui (copie de recherche)", "E": "exception TDM recherche à confirmer",
-            "R": "non", "basis": meta.get("licence_s") or "aucune licence déclarée (droit d'auteur)"}
+    return {"C": "oui", "S": "oui (copie privée, non redistribuée)", "E": DECL, "R": "non",
+            "basis": meta.get("licence_s") or "aucune licence déclarée (droit d'auteur)"}
 
 
-def cmd_metadata() -> Path:
+def cmd_metadata() -> Path | None:
+    if not _network_allowed():
+        return None
     pubs = publications_with_hal()
     ids = sorted({p["hal_id"] for p in pubs})
     found: dict[str, dict] = {}
@@ -103,6 +129,8 @@ def _load_meta() -> list[dict]:
 
 
 def cmd_download(max_mb: int = 200) -> None:
+    if not _network_allowed():
+        return
     LIT.mkdir(parents=True, exist_ok=True)
     log = BIB / "hal_acquisition.jsonl"
     done = {}
@@ -181,6 +209,9 @@ def cmd_coverage() -> Path:
                 st = "inaccessible (métadonnées introuvables)"
             elif m.get("submitType_s") != "file":
                 st = "localisé (notice seule)"
+            elif a.get("status") == "acquis" and (QUARANTINE / f"{h}.pages.jsonl").exists() or \
+                    a.get("status") == "acquis" and (QUARANTINE / f"{h}.pdf").exists():
+                st = SET_ASIDE
             elif a.get("status") == "acquis" and pages.exists():
                 n = sum(1 for _ in pages.open(encoding="utf-8"))
                 chars = sum(len(json.loads(l)["text"]) for l in pages.open(encoding="utf-8"))

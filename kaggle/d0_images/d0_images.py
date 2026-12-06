@@ -8,6 +8,8 @@
 # seule, contrôle MD5 = ETag) → pyramide JPEG q95 (côté long 1024 et 2048) → archives tar non
 # compressées (les JPEG le sont déjà) → index + READY.json (sha256 de chaque archive).
 # Une photographie partagée par plusieurs actes n'est traitée qu'une fois (clé = objet R2 master).
+# v2 (2026-12-06) : orientation EXIF appliquée (163 photos pivotées) ; MD5 absent du manifeste →
+# contrôle par la taille (240 objets) ; READY exige aussi tailles et dimensions concordantes.
 import io, os, sys, json, time, hashlib, tarfile, platform, subprocess
 import concurrent.futures as cf
 import urllib.request
@@ -53,7 +55,7 @@ def fetch(url, tries=6):
             time.sleep(2 ** i)
 
 
-from PIL import Image  # noqa: E402
+from PIL import Image, ImageOps  # noqa: E402
 Image.MAX_IMAGE_PIXELS = None
 
 hw = {"python": sys.version, "platform": platform.platform(), "cpu_count": os.cpu_count(),
@@ -79,7 +81,10 @@ for r in rows:
                                            "W": r["width"], "H": r["height"], "image_ids": []})
     p["image_ids"].append(r["image_id"])
 items = sorted(photos.values(), key=lambda p: p["key"])
-if SMOKE:
+ONLY = [k for k in os.environ.get("KAROLIN_ONLY_KEYS", "").split(",") if k]
+if ONLY:
+    items = [it for it in items if it["key"] in ONLY]
+elif SMOKE:
     items = [it for it in items if it["bytes"] < 2_500_000][:24]
 log("items", photographs=len(items), appearances=sum(len(i["image_ids"]) for i in items),
     bytes=sum(i["bytes"] for i in items))
@@ -97,10 +102,18 @@ def acquire(it):
     md5 = hashlib.md5(data).hexdigest()
     im = Image.open(io.BytesIO(data)); im.load()
     mode = im.mode
+    raw_size = im.size
+    orientation = im.getexif().get(0x0112, 1)
+    im = ImageOps.exif_transpose(im)          # orientation d'affichage = celle du manifeste et des annotations
     im = im.convert("RGB")
     W, H = im.size
+    # MD5 du manifeste absent (objets sans empreinte) : contrôle par la taille exacte, MD5 calculé consigné.
+    md5_ref = it["md5"] if it["md5"] not in (None, "", "None") else None
+    md5_ok = (md5 == md5_ref) if md5_ref else None
     out = {"key": it["key"], "stem": s, "image_ids": it["image_ids"], "status": "ok", "md5": md5,
-           "md5_ok": md5 == it["md5"], "W": W, "H": H, "dims_match_manifest": (W, H) == (it["W"], it["H"]),
+           "md5_ok": md5_ok, "md5_reference": "manifeste" if md5_ref else "absente du manifeste : contrôle par la taille",
+           "size_ok": len(data) == it["bytes"], "W": W, "H": H, "raw_size": list(raw_size),
+           "exif_orientation": orientation, "dims_match_manifest": (W, H) == (it["W"], it["H"]),
            "mode": mode, "bytes": len(data), "levels": {}}
     for lv, side in LEVELS.items():
         sc = min(1.0, side / max(W, H))
@@ -126,7 +139,9 @@ with cf.ThreadPoolExecutor(max_workers=min(16, 4 * (os.cpu_count() or 2))) as ex
         if k % 250 == 0:
             log("progress", done=k, of=len(items), sec=round(time.time() - t_acq))
 ok = [r for r in results if r["status"] == "ok"]
-log("acquired", ok=len(ok), errors=len(results) - len(ok), md5_bad=sum(1 for r in ok if not r["md5_ok"]),
+log("acquired", ok=len(ok), errors=len(results) - len(ok), md5_bad=sum(1 for r in ok if r["md5_ok"] is False),
+    md5_absent=sum(1 for r in ok if r["md5_ok"] is None), size_bad=sum(1 for r in ok if not r["size_ok"]),
+    exif_rotated=sum(1 for r in ok if r["exif_orientation"] not in (1, None)),
     dims_mismatch=sum(1 for r in ok if not r["dims_match_manifest"]), sec=round(time.time() - t_acq),
     mb=round(sum(r["bytes"] for r in ok) / 2**20))
 
@@ -165,12 +180,17 @@ ready = {
     "dataset": "karolin-pyramid", "version": 1, "smoke": SMOKE,
     "manifest_sha256": msha, "photographs": len(ok), "appearances": sum(len(r["image_ids"]) for r in ok),
     "errors": [r for r in results if r["status"] != "ok"],
-    "md5_mismatch": [r["key"] for r in ok if not r["md5_ok"]],
+    "md5_mismatch": [r["key"] for r in ok if r["md5_ok"] is False],
+    "size_mismatch": [r["key"] for r in ok if not r["size_ok"]],
+    "md5_absent_verified_by_size": sum(1 for r in ok if r["md5_ok"] is None and r["size_ok"]),
+    "dims_mismatch_after_exif": [r["key"] for r in ok if not r["dims_match_manifest"]],
+    "exif_transposed": sum(1 for r in ok if r["exif_orientation"] not in (1, None)),
     "levels": LEVELS, "archives": archives, "index": "pyramid_index.jsonl",
     "index_sha256": sha_file(os.path.join(OUT, "pyramid_index.jsonl")),
     "seconds_total": round(time.time() - T0),
 }
 # Le jeu n'est déclaré prêt que s'il est complet et intègre.
-ready["ready"] = (not ready["errors"]) and (not ready["md5_mismatch"]) and len(ok) == len(items)
+ready["ready"] = ((not ready["errors"]) and (not ready["md5_mismatch"]) and (not ready["size_mismatch"])
+                  and (not ready["dims_mismatch_after_exif"]) and len(ok) == len(items) and not ONLY)
 json.dump(ready, open(os.path.join(OUT, "READY.json"), "w"), indent=1)
 log("done", ready=ready["ready"], photographs=len(ok), total_gb=round(sum(a["bytes"] for a in archives.values()) / 2**30, 2))
