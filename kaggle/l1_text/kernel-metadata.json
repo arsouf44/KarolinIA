@@ -1,5 +1,5 @@
 {
-  "id": "arsenegomez/karolin-l1-text",
+  "id": "arsenegomez/karolin-l1-text-qlora",
   "title": "KAROLIN L1 text QLoRA",
   "code_file": "l1_text.py",
   "language": "python",
