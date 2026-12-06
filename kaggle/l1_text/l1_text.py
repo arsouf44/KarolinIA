@@ -70,6 +70,20 @@ def jl(p: Path) -> list[dict]:
     return [json.loads(l) for l in p.open(encoding="utf-8")] if p.exists() else []
 
 
+def find_data() -> Path:
+    """Dossier du jeu monté : KAROLIN_DATA, sinon le dossier de /kaggle/input dont MANIFEST.json déclare
+    `karolin-text-v0` (le chemin de montage Kaggle a varié selon les versions de l'image)."""
+    if (DATA / "MANIFEST.json").exists():
+        return DATA
+    for m in glob.glob("/kaggle/input/**/MANIFEST.json", recursive=True):
+        try:
+            if json.loads(Path(m).read_text()).get("dataset") == "karolin-text-v0":
+                return Path(m).parent
+        except (OSError, json.JSONDecodeError):
+            continue
+    raise SystemExit("jeu karolin-text-v0 introuvable dans /kaggle/input")
+
+
 def find_base() -> str:
     if BASE:
         return BASE
@@ -273,7 +287,11 @@ def sft_examples(tok, probes):
 # ---------------------------------------------------------------- entraînement
 def train_phase(model, tok, batches, budget_s, lr, name, accum=8):
     model.train()
-    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr, weight_decay=0.0)
+    params = [p for p in model.parameters() if p.requires_grad]
+    opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
+    # fp16 sur T4 : mise à l'échelle de la perte (pas d'arrondi à zéro des gradients ; pas sauté si inf/NaN)
+    scaler = torch.amp.GradScaler("cuda", enabled=torch.cuda.is_available() and not SMOKE)
+    skipped = 0
     t0, step, micro, tokens, consumed = time.time(), 0, 0, 0, set()
     last_seg = None
     run = 0.0
@@ -287,15 +305,19 @@ def train_phase(model, tok, batches, budget_s, lr, name, accum=8):
         ids, labels = ids.to(dev(model)), labels.to(dev(model))
         att = att.to(dev(model)) if att is not None else None
         loss = model(input_ids=ids, labels=labels, attention_mask=att).loss / accum
-        loss.backward()
+        scaler.scale(loss).backward()
         run += float(loss.detach()) * accum
         tokens += int(att.sum()) if att is not None else ids.numel()
         micro += 1
         if name == "cpt" and used:
             last_seg = used[-1]
         if micro % accum == 0:
-            torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
-            opt.step()
+            scaler.unscale_(opt)
+            gn = torch.nn.utils.clip_grad_norm_(params, 1.0)
+            if not torch.isfinite(gn):
+                skipped += 1
+            scaler.step(opt)
+            scaler.update()
             opt.zero_grad(set_to_none=True)
             step += 1
             el = time.time() - t0
@@ -306,7 +328,7 @@ def train_phase(model, tok, batches, budget_s, lr, name, accum=8):
             if el > budget_s:
                 break
     return {"steps": step, "micro_batches": micro, "tokens": tokens, "seconds": round(time.time() - t0, 1),
-            "segments_consumed": len(consumed), "last_segment": last_seg}
+            "segments_consumed": len(consumed), "last_segment": last_seg, "steps_non_finite_grad": skipped}
 
 
 def ensure_deps() -> dict:
@@ -337,9 +359,10 @@ def main():
     if len(hw["gpus"]) < EXPECT_GPUS:
         log(event="abort", reason=f"{len(hw['gpus'])} GPU visibles, {EXPECT_GPUS} attendus")
         sys.exit(2)
-    man = json.loads((DATA / "MANIFEST.json").read_text()) if (DATA / "MANIFEST.json").exists() else {}
-    train, val = jl(DATA / "train.jsonl"), jl(DATA / "val.jsonl")
-    probes_tr, probes_ev = jl(DATA / "probes_train.jsonl"), jl(DATA / "probes_eval.jsonl")
+    data = find_data()
+    man = json.loads((data / "MANIFEST.json").read_text())
+    train, val = jl(data / "train.jsonl"), jl(data / "val.jsonl")
+    probes_tr, probes_ev = jl(data / "probes_train.jsonl"), jl(data / "probes_eval.jsonl")
     rnd = random.Random(SEED)
     val_s = rnd.sample(val, min(N_VAL, len(val)))
     held = [p for p in probes_ev if not p.get("seen")]
@@ -349,7 +372,7 @@ def main():
     if SMOKE:
         train, probes_tr = ordered_train(train)[:60], probes_tr[:40]
     base = find_base()
-    log(event="data", base=base, dataset=man.get("dataset"), db_sha256=man.get("db_sha256"), train=len(train),
+    log(event="data", base=base, data_dir=str(data), dataset=man.get("dataset"), db_sha256=man.get("db_sha256"), train=len(train),
         val_eval=len(val_s), probes_train=len(probes_tr), probes_eval=len(ev_s), probes_seen=len(seen_s),
         card_epochs=CARD_EPOCHS, card_share=CARD_SHARE)
     tok, model = load(base)

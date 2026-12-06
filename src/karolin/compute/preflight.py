@@ -114,6 +114,11 @@ def check(kdir: Path, timeout_s: int | None = None) -> tuple[bool, list[str]]:
         st = (r.stdout + r.stderr).strip().lower()
         good = r.returncode == 0 and "ready" in st
         ok &= good; msgs.append(("ok " if good else "ÉCHEC ") + f"jeu {ref} : {st[-80:] or 'statut inconnu'}")
+    for ref in meta.get("model_sources") or []:              # modèles : l'instance doit exister (lecture seule)
+        inst = "/".join(ref.split("/")[:4])
+        r = subprocess.run(["kaggle", "models", "instances", "get", inst], capture_output=True, text=True, timeout=120)
+        good = r.returncode == 0 and '"versionId"' in r.stdout
+        ok &= good; msgs.append(("ok " if good else "ÉCHEC ") + f"modèle {ref}")
     if not mounted and not meta.get("dataset_sources") and not meta.get("model_sources"):
         ok = False; msgs.append("ÉCHEC : aucune donnée montée — un noyau GPU/TPU ne télécharge pas ses données")
     # (3) internet
