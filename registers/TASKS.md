@@ -30,9 +30,11 @@ Chaque tâche a des critères d'acceptation ; « vérifiée » exige une preuve 
 | K1 | Vérificateur déterministe V1–V6 | D4 | tests adversariaux verts | vérifiée |
 | I1 | API + CLI | D4 | tests verts | vérifiée |
 | I2 | Serveur MCP | I1 | appel réel par client MCP | vérifiée |
-| R1 | Moteur explicatif : schéma de dossier + 1er dossier pilote (P4 recognitions) | D4, D8 | dossier vérifié par K1 | à faire |
+| R1 | Moteur explicatif : schéma de dossier + 1er dossier pilote (P4 recognitions) | D4, D8 | dossier vérifié par K1 | en cours : moteur `karolin.engine.dossier` + outils MCP `build_dossier`/`get_dossier` ; dossier `research/dossiers/P4_recognitions/v1` (2 150 clauses distinctes, 7 actes focaux, toutes citations vérifiées V1–V6 ; H1 indécidable, antériorité Wailly/Bautier retrouvée) ; validation par spécialistes (K1) non faite |
 | P1 | Publication des artefacts (HF) + récupération reproductible | E2a | `deployment/ARTIFACTS.md`, test de rechargement | à faire |
 | D10 | Corpus texte v0 (fiches + littérature à droit E), manifeste, sondes | D4, D6, D7b | partitions par publication sans fuite ; sha256 ; jeu Kaggle privé « ready » | vérifiée (≈ 168 M jetons Qwen3 en train ; 22 k sondes train / 2,4 k éval tenues à l'écart ; `arsenegomez/karolin-text-v0`) |
 | D11 | Dépôt KAROLINDataset du commanditaire (264 PDF, manifestes) | D4 | provenance + licences déclarées ; texte ou OCR | vérifiée (264 PDF ingérés) |
-| D12 | Suivi des citations : sources citées dans chaque PDF ingéré | D10 | références extraites, résolues sans invention (titre ≥ 0,8 + auteur/année), acquises si robots.txt l'autorise | en cours (≈ 12 % identifiées sur les premiers 2 200 renvois ; le reste consigné « non identifié ») |
+| D12 | Suivi des citations : sources citées dans chaque PDF ingéré | D10 | références extraites, résolues sans invention (titre ≥ 0,8 + auteur/année), acquises si robots.txt l'autorise | arrêtée au budget de requêtes, reprise possible (4 189 références repérées, 416 identifiées, 23 textes ouverts acquis ; le reste consigné « non identifié ») |
+| D13 | Éditions de sources et ouvrages de référence (IA, domaine public ou autorisés) | D4 | robots.txt ; repli DjVu XML ; pas de doublon en mémoire | vérifiée (55 volumes, 43 666 pages ; Pertz 1872 absent d'IA ; étiquette Sickel 1873 corrigée) |
+| D14 | Quasi-doublons entre publications ; partitions par groupe | D10 | inclusion de bardeaux ≥ 0,5 | vérifiée (701 paires, 187 groupes ; fuite v0 négligeable : 1 paire) |
 | L1 | LLM Qwen3-8B QLoRA : CPT + SFT, mesure avant/après (perplexité, sondes, invention) | D10, C1 | test CPU réussi ; préflight PRÊT ; gain déclaré même nul | en cours (préflight PRÊT ; noyau `arsenegomez/karolin-l1-text-qlora` soumis le 2026-12-06, en file d'attente) |

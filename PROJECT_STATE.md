@@ -6,7 +6,7 @@ Dernière mise à jour : 2026-12-06 soir (session Claude Code, branche `claude/d
 ```
 source ~/.config/karolin/secrets.env && export PYTHONPATH=src
 python3 -m karolin.kb.build                       # reconstruit knowledge/karolin.db (~1,7 Go, ~40 s)
-python3 -m pytest -q tests                        # 28 tests
+python3 -m pytest -q tests                        # 34 tests
 python3 -m karolin.training.text_corpus --tokenizer Qwen/Qwen3-8B   # corpus v0 (~5 min)
 python3 -m karolin.training.probes                # sondes en livre fermé
 python3 -m karolin.compute.preflight check|push|quota kaggle/<noyau>
@@ -15,8 +15,10 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
 
 ## État réel (vérifié)
 - Mémoire exacte : 2 443 témoins, 96 types de sceaux, 139 souverains, 13 206 propositions éditoriales,
-  4 885 notices bibliographiques (3 677 uniques) ; **littérature en texte : 1 791 publications,
-  176 853 pages** (IA volumes entiers 229, articles des premiers volumes Persée 1 075, OpenAlex ~163,
+  4 885 notices bibliographiques (3 677 uniques) ; **littérature en texte : 1 867 publications,
+  224 891 pages** (dont éditions de sources et ouvrages de référence : 55 volumes, 43 666 pages —
+  Sickel *Acta*, Böhmer-Mühlbacher, *Capitularia*, Bouquet *RHF* t. 1–24, MGH DD Germ. t. 1–4,
+  Teulet, Delisle, Soehnée, Prou, Douët d'Arcq, Wailly, Giry, Bresslau, Mabillon, *Nouveau traité*…) (IA volumes entiers 229, articles des premiers volumes Persée 1 075, OpenAlex ~163,
   KAROLINDataset 264, dépôts du commanditaire 9 dont Nielen : *rois chevelus*, *Le corpus…*,
   *Crystal clear* 2026). Aucune page HAL mise en quarantaine (D-013) n'est dans la base (vérifié).
 - **Composants du modèle**
@@ -24,13 +26,16 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
     voir `evaluation/results/e2a_adapter_dinov3Hp.json` ; modèle `models/karolin_adapter_v0.pt` (non versionné).
   - L1 LLM (Qwen3-8B QLoRA) : noyau `kaggle/l1_text`, tests CPU réussis, préflight **PRÊT**,
     soumis sur Kaggle (`arsenegomez/karolin-l1-text-qlora` v1, T4 unique, budget 2,5 h).
-  - E2b (LoRA vision sur DINOv3-H+) : jeu d'images d0 **prêt** (4 142 photos, 0 erreur) ; noyau à écrire.
+  - E2b (LoRA vision sur DINOv3-H+) : noyau `kaggle/e2b_lora`, préflight PRÊT, soumis (`arsenegomez/karolin-e2b-lora`, en file).
   - Vérificateur V1–V6, API, CLI, serveur MCP : vérifiés.
+  - **Moteur explicatif R1** (`karolin.engine.dossier`, outils MCP `build_dossier`/`get_dossier`) :
+    dossier pilote `research/dossiers/P4_recognitions/v1` (citations toutes vérifiées ; H1 indécidable).
 - Corpus texte v0 : `data/training/text_v0/` (non versionné) = jeu Kaggle privé `arsenegomez/karolin-text-v0`
   (≈ 168 M jetons en train ; partitions par publication sans fuite ; manifeste copié dans
   `research/training/text_v0_manifest.json`).
-- Suivi des citations (`karolin.sources.citations`) : en cours en tâche de fond ; reprise possible
-  (fichiers `research/bibliography/citations.jsonl`, `coverage_citations.jsonl`, cache `data/cache/`).
+- Suivi des citations : arrêté au budget de requêtes (4 189 références, 416 identifiées, 23 textes) ;
+  reprise : `python -m karolin.sources.citations --max-queries 40000 --sources …` (cache conservé).
+- Quasi-doublons : `research/training/near_duplicates.jsonl` (187 groupes) ; corpus v1 avec `--near-dups`.
 
 ## Prochaines commandes
 1. Quand L1 est COMPLETE :
@@ -38,9 +43,12 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
    (gain avant/après : perplexité val, sondes tenues à l'écart / vues, taux d'invention) et consigner
    dans `registers/COMPUTE_LOG.md`, `registers/TASKS.md` (L1), `ARCHITECTURE.md`.
    Si ERROR : `kaggle kernels logs …` ; l'adaptateur CPT est sauvé à part (`l1_adapter_cpt`).
-2. Écrire `kaggle/e2b_lora` (pli 0 tenu à l'écart ; gelé / adaptateur / LoRA comparés sur les mêmes requêtes),
-   test CPU, PREFLIGHT (`inputs_ready: ["arsenegomez/karolin-d0-images"]`), préflight, soumission.
-3. Après la fin du suivi des citations : reconstruire KB + corpus (v1) avec les textes acquis.
+2. E2b (`arsenegomez/karolin-e2b-lora`, soumis, en file) : `kaggle kernels output … -p /tmp/e2b_out`,
+   lire `e2b_results.json` (gelé / adaptateur / LoRA sur le pli 0, gains appariés).
+3. Corpus v1 : `python -m karolin.training.text_corpus --out data/training/text_v1 --near-dups
+   research/training/near_duplicates.jsonl --tokenizer Qwen/Qwen3-8B` (v0 reste figé pour L1).
+4. Nouveaux dossiers : écrire une spécification dans `research/dossiers/specs/` puis
+   `python -m karolin.engine.dossier research/dossiers/specs/<id>.json`.
 
 ## Limites connues (déclarées)
 - L1 v0 sur un seul T4 ne consomme qu'une petite part du corpus (quelques millions de jetons sur 168 M) :

@@ -111,3 +111,15 @@ l'auteur ou l'année (±1) concorde. Ordre : mémoire exacte (sans réseau) → 
 (`title.search`) → OpenAlex plein texte → Internet Archive (avant 1931). Le reste est consigné
 « non identifié », jamais complété. Sous-numéros de cote : « n° 12/1 » ne désigne que 12/1 ;
 sans sous-numéro, rattachement marqué ambigu.
+
+## D-018 — Moteur explicatif R1 : déterministe, spécifié avant calcul (2026-12-06)
+Le dossier d'enquête (cahier §17.1) est produit par un moteur sans modèle génératif : une
+spécification JSON fixe l'ancre, les facettes, les champs, les tests et leurs critères (Fisher exact,
+permutation, renvois croisés ; seuils d'effectif sous lesquels le verdict est « indécidable ») et les
+hypothèses concurrentes, dont les explications ordinaires exigées (individu, atelier, biais de
+transmission, hasard). Chaque fait est une citation exacte vérifiée à la page (V1–V6) ; les actes, pas
+les réimpressions, sont comptés (union-find) ; les formules citées dans un discours savant moderne et
+les fragments non conformes à la grammaire de la clause sont exclus des statistiques et listés à part.
+Les hypothèses formulées par l'agent sont étiquetées comme telles et confrontées à l'historiographie
+retrouvée. Le LLM (L1) ou Claude interprète ensuite le dossier sous contrôle du vérificateur ; il peut
+écrire une spécification nouvelle (outil MCP `build_dossier`), le calcul restant déterministe.

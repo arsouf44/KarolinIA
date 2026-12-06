@@ -122,6 +122,12 @@ class Verifier:
             # recherche page par page, puis à cheval sur deux pages consécutives
             def found(t):
                 return q in norm(t) or q in norm(t, dehyphenate=True)
+            if page is not None:
+                # page indiquée d'abord (seule ou à cheval sur la suivante) : même verdict, sans tout relire
+                by = {r["page"]: r["text"] for r in rows}
+                p0 = int(page)
+                if p0 in by and (found(by[p0]) or (p0 + 1 in by and found(by[p0] + "\n" + by[p0 + 1]))):
+                    return Check("V2_quote", True, f"citation retrouvée p. {page} (PDF) de {rid}")
             hits = [r["page"] for r in rows if found(r["text"])]
             if not hits:
                 for a, b in zip(rows, rows[1:]):

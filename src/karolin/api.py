@@ -234,10 +234,49 @@ def coverage() -> dict:
         "publications_localised": q("SELECT count(*) FROM publication"),
         "publications_full_text_read": q("SELECT count(*) FROM publication WHERE access_status IN ('lu intégralement','analysé','vérifié')"),
         "seal_types_douet": q("SELECT count(*) FROM seal_type"),
-        "gaps": ["texte intégral des actes (transcriptions) : très partiel",
-                 "littérature : notices localisées, textes intégraux non encore acquis",
+        "literature_publications_with_text": q("SELECT count(DISTINCT publication_id) FROM literature_page"),
+        "literature_pages": q("SELECT count(*) FROM literature_page"),
+        "dossiers": [d["id"] for d in list_dossiers()["dossiers"]],
+        "gaps": ["texte des actes : seulement par les éditions acquises (OCR des éditions anciennes) ; pas d'HTR des originaux",
+                 "littérature : textes acquis pour une partie des notices localisées (voir literature_* et access_status)",
                  "observations visuelles localisées : non encore produites hors recadrages catalogués"],
     }
+
+
+# --------------------------------------------------------------------------- moteur explicatif (R1)
+DOSSIERS = Path(__file__).resolve().parents[2] / "research" / "dossiers"
+
+
+def build_dossier(spec: dict, save: bool = False) -> dict:
+    """Exécute le moteur explicatif sur une spécification (voir research/dossiers/specs/*.json).
+    save=False : résultat renvoyé sans être écrit ; save=True : nouvelle version versionnée."""
+    import tempfile
+    from karolin.engine import dossier as E
+    base = DOSSIERS if save else Path(tempfile.mkdtemp())
+    out_dir = base / spec["id"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    d = E.build(spec, str(DB), out_dir)
+    if save:
+        (out_dir / f"v{d['version']}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1))
+        (out_dir / f"v{d['version']}.md").write_text(E.to_markdown(d))
+    return {"saved": save, "id": d["id"], "version": d["version"], "counts": d["counts"],
+            "conclusion": d["conclusion"], "hypotheses": d["hypotheses"], "tests": d["tests"],
+            "facts": d["facts"], "historiography": d["historiography"][:40], "leads": d["leads"]}
+
+
+def list_dossiers() -> dict:
+    out = []
+    for p in sorted(DOSSIERS.glob("*/v*.json")):
+        out.append({"id": p.parent.name, "version": int(p.stem[1:]), "path": str(p.relative_to(DOSSIERS.parents[1]))})
+    return {"dossiers": out, "specs": sorted(x.stem for x in (DOSSIERS / "specs").glob("*.json"))}
+
+
+def get_dossier(dossier_id: str, version: int = 0) -> dict:
+    vs = sorted((DOSSIERS / dossier_id).glob("v*.json"), key=lambda p: int(p.stem[1:]))
+    if not vs:
+        return {"error": f"dossier inconnu : {dossier_id}"}
+    p = vs[-1] if not version else DOSSIERS / dossier_id / f"v{version}.json"
+    return json.loads(p.read_text()) if p.exists() else {"error": f"version absente : {p.name}"}
 
 
 # --------------------------------------------------------------------------- vision (index pré-calculés)

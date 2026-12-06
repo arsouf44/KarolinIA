@@ -16,7 +16,7 @@
 | P6 | Fondations visuelles génériques non adaptées aux sceaux/écritures médiévales | **KAROLIN-Adapter** : projection métrique multi-tâche apprise, puis adaptation partielle (LoRA) des fondations 🧪/📐 |
 | P7 | Fuite d'information (recadrages d'un même acte, photographies partagées) | Groupes d'indépendance par **union-find** sur témoins ↔ photographies ; partitions par groupe ✅ |
 | P8 | Classification forcée parmi des classes connues | **Reconnaissance ouverte** : score de similarité maximale, AUROC connu/inconnu ; calibration conforme 📐 |
-| P9 | Description ≠ explication | **Moteur explicatif** : dossiers versionnés (question, faits, témoins, contre-exemples, hypothèses concurrentes, implications testables) 📐 |
+| P9 | Description ≠ explication | **Moteur explicatif** `karolin.engine.dossier` : spécification → relevé exhaustif, regroupement par acte, historiographie, tests à critères fixés, hypothèses concurrentes, vérification V1–V6, conclusion déterministe, versions ; outils MCP 🧪 (dossier pilote P4) |
 | P10 | Droits hétérogènes | Registre C/S/E/R ; drapeau `trainable` propagé jusqu'aux partitions ✅ |
 
 ## 2. Espaces cognitifs (cahier §7) et leur réalisation
@@ -29,7 +29,7 @@
 | Épistémique | `proposition`, `evidence`, `proposition_dependency` | `src/karolin/epistemic/` |
 | Perceptif | plongements globaux + tuiles géoréférencées ; adaptateur | `kaggle/e1_embeddings/`, `src/karolin/vision/` |
 | Linguistique | 📐 HTR (CATMuS/CREMMA), lemmatisation latine, alignement éditions | — |
-| Conceptuel / hypothétique | 📐 ontologie diplomatique, dossiers d'hypothèses | — |
+| Conceptuel / hypothétique | dossiers d'hypothèses (moteur R1) 🧪 ; 📐 ontologie diplomatique | `src/karolin/engine/`, `research/dossiers/` |
 
 ## 3. Composants appris
 
@@ -81,10 +81,10 @@ g améliore T1–T5 par rapport à la représentation gelée. Si ce n'est pas le
 ## 4. Interfaces
 - **API Python** `src/karolin/api.py` (fonctions pures, JSON) ✅
 - **CLI** `python -m karolin.cli …` ✅
-- **Serveur MCP** `integration/mcp_server.py` (stdio, 10 outils) ✅ — testé avec un client MCP réel.
+- **Serveur MCP** `integration/mcp_server.py` (stdio, 13 outils dont `build_dossier`, `get_dossier`, `list_dossiers`) ✅ — testé avec un client MCP réel (2026-12-06).
 
 ## 5. Ressources d'inférence
-La mémoire exacte (~29 Mo) et les index de plongements (fp16) tiennent sur un poste ordinaire ;
+La mémoire exacte (~2,3 Go avec le texte intégral de la littérature) et les index de plongements (fp16) tiennent sur un poste ordinaire ;
 les fondations sont chargées séquentiellement à la demande ; les représentations du corpus sont
 pré-calculées sur Kaggle. Aucun chargement simultané de dizaines de milliards de paramètres n'est
 supposé.

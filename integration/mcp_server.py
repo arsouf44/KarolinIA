@@ -95,6 +95,26 @@ def similar_images(image_id: str, model_key: str = "default", k: int = 20) -> di
     return api.similar_images(image_id, model_key, k)
 
 
+@server.tool(description="Moteur explicatif (dossier d'enquête vérifié, cahier §17.1) : relevé exhaustif d'une formule "
+                         "dans toute la mémoire, regroupement par acte, historiographie, tests à critères fixés, hypothèses "
+                         "concurrentes, vérification V1–V6 de chaque citation. Entrée : spécification JSON (modèle : "
+                         "research/dossiers/specs/P4_recognitions.json ; get_dossier('P4_recognitions')['spec']). "
+                         "save=True écrit une nouvelle version versionnée.")
+def build_dossier(spec_json: str, save: bool = False) -> dict:
+    return api.build_dossier(json.loads(spec_json), save)
+
+
+@server.tool(description="Dossier explicatif enregistré (dernière version si version=0), avec spécification, faits "
+                         "vérifiés, tests, hypothèses, historiographie, pistes et conclusion.")
+def get_dossier(dossier_id: str, version: int = 0) -> dict:
+    return api.get_dossier(dossier_id, version)
+
+
+@server.tool(description="Liste des dossiers explicatifs et des spécifications disponibles.")
+def list_dossiers() -> dict:
+    return api.list_dossiers()
+
+
 @server.tool(description="Inventaire de couverture et lacunes déclarées de la mémoire.")
 def coverage_report() -> dict:
     return api.coverage()
