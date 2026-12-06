@@ -1,7 +1,7 @@
 # AGENTS.md — Instructions permanentes de KAROLIN UNIVERSALIS
 
 Ce fichier est le point d'entrée de tout agent (Claude Code, Codex, autre) qui reprend le projet.
-Lire ensuite, dans l'ordre : `PROJECT_STATE.md` (état réel), `registers/TASKS.md` (tâches),
+Lire ensuite, dans l'ordre : `OBJECTIF.md` (objectif mis au clair et chemin), `PROJECT_STATE.md` (état réel), `registers/TASKS.md` (tâches),
 `ARCHITECTURE.md`, `DECISIONS.md`. Le cahier des charges intégral et faisant foi est
 `docs/CAHIER_DES_CHARGES.md` : toutes ses exigences restent en vigueur.
 
