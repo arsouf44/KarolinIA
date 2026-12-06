@@ -7,6 +7,7 @@ kaggle.json
 data/cache/
 data/raw_images/
 data/literature/
+data/training/
 *.npy
 *.npz
 *.safetensors

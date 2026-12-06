@@ -1,0 +1,78 @@
+1705 articles Persée avant 1960, 65 requêtes de revue
+creator:(Molinier) AND title:("sources de l'histoire de France") : 788 articles ; cumul {'texte extrait': 712, 'volume acquis, article non localisé ou non vérifié': 76}
+title:("Bibliothèque de l'école des chartes") : 388 articles ; cumul {'texte extrait': 923, 'volume acquis, article non localisé ou non vérifié': 146, 'aucun volume IA apparié': 107}
+title:("comptes rendus") AND title:(inscriptions) AND title:(belles) : 91 articles ; cumul {'texte extrait': 933, 'volume acquis, article non localisé ou non vérifié': 149, 'aucun volume IA apparié': 185}
+title:("Annales du Midi") : 67 articles ; cumul {'texte extrait': 963, 'volume acquis, article non localisé ou non vérifié': 160, 'aucun volume IA apparié': 211}
+title:("Revue belge de philologie et d'histoire") : 40 articles ; cumul {'texte extrait': 969, 'volume acquis, article non localisé ou non vérifié': 160, 'aucun volume IA apparié': 245}
+title:("Romania") : 31 articles ; cumul {'texte extrait': 990, 'volume acquis, article non localisé ou non vérifié': 170, 'aucun volume IA apparié': 245}
+title:("Bulletin Monumental") : 30 articles ; cumul {'texte extrait': 991, 'volume acquis, article non localisé ou non vérifié': 171, 'aucun volume IA apparié': 273}
+title:("Revue d'histoire de l'Église de France") : 27 articles ; cumul {'texte extrait': 1012, 'volume acquis, article non localisé ou non vérifié': 173, 'aucun volume IA apparié': 277}
+title:("Journal des savants") : 23 articles ; cumul {'texte extrait': 1022, 'volume acquis, article non localisé ou non vérifié': 175, 'aucun volume IA apparié': 288}
+title:("Mélanges d'archéologie et d'histoire") : 20 articles ; cumul {'texte extrait': 1027, 'volume acquis, article non localisé ou non vérifié': 177, 'aucun volume IA apparié': 301}
+title:("Revue internationale de l'enseignement") : 14 articles ; cumul {'texte extrait': 1032, 'volume acquis, article non localisé ou non vérifié': 178, 'aucun volume IA apparié': 309}
+title:("Bulletin de la Société Nationale des Antiquaires de France") : 13 articles ; cumul {'texte extrait': 1032, 'volume acquis, article non localisé ou non vérifié': 178, 'aucun volume IA apparié': 322}
+title:("Annales de Bretagne") : 13 articles ; cumul {'texte extrait': 1032, 'volume acquis, article non localisé ou non vérifié': 178, 'aucun volume IA apparié': 335}
+title:("commission royale d'histoire") : 12 articles ; cumul {'texte extrait': 1034, 'volume acquis, article non localisé ou non vérifié': 179, 'aucun volume IA apparié': 344}
+title:("Bulletin Hispanique") : 12 articles ; cumul {'texte extrait': 1043, 'volume acquis, article non localisé ou non vérifié': 179, 'aucun volume IA apparié': 347}
+title:("Revue des études juives") : 9 articles ; cumul {'texte extrait': 1051, 'volume acquis, article non localisé ou non vérifié': 180, 'aucun volume IA apparié': 347}
+title:("Revue du Nord") : 8 articles ; cumul {'texte extrait': 1051, 'volume acquis, article non localisé ou non vérifié': 182, 'aucun volume IA apparié': 353}
+title:("Revue des Sciences Religieuses") : 8 articles ; cumul {'texte extrait': 1055, 'volume acquis, article non localisé ou non vérifié': 182, 'aucun volume IA apparié': 357}
+title:("Manuel général de l'instruction primaire") : 8 articles ; cumul {'texte extrait': 1055, 'volume acquis, article non localisé ou non vérifié': 182, 'aucun volume IA apparié': 365}
+title:("Mémoires de l'Institut national de France") : 8 articles ; cumul {'texte extrait': 1060, 'volume acquis, article non localisé ou non vérifié': 185, 'aucun volume IA apparié': 365}
+title:("Annales. Économies, Sociétés, Civilisations") : 7 articles ; cumul {'texte extrait': 1060, 'volume acquis, article non localisé ou non vérifié': 185, 'aucun volume IA apparié': 372}
+title:("Revue d'histoire moderne et contemporaine") : 6 articles ; cumul {'texte extrait': 1066, 'volume acquis, article non localisé ou non vérifié': 185, 'aucun volume IA apparié': 372}
+title:("Revue des Études Anciennes") : 5 articles ; cumul {'texte extrait': 1070, 'volume acquis, article non localisé ou non vérifié': 186, 'aucun volume IA apparié': 372}
+title:("Annales. Economies, sociétés, civilisations") : 5 articles ; cumul {'texte extrait': 1070, 'volume acquis, article non localisé ou non vérifié': 186, 'aucun volume IA apparié': 377}
+title:("Monuments et mémoires de la Fondation Eugène Piot") : 5 articles ; cumul {'texte extrait': 1070, 'volume acquis, article non localisé ou non vérifié': 186, 'aucun volume IA apparié': 382}
+title:("Revue d'histoire de la pharmacie") : 4 articles ; cumul {'texte extrait': 1070, 'volume acquis, article non localisé ou non vérifié': 186, 'aucun volume IA apparié': 386}
+title:("Revue Internationale d'Onomastique") : 4 articles ; cumul {'texte extrait': 1070, 'volume acquis, article non localisé ou non vérifié': 186, 'aucun volume IA apparié': 390}
+title:("Échos d'Orient") : 4 articles ; cumul {'texte extrait': 1073, 'volume acquis, article non localisé ou non vérifié': 186, 'aucun volume IA apparié': 391}
+title:("Scriptorium") : 4 articles ; cumul {'texte extrait': 1073, 'volume acquis, article non localisé ou non vérifié': 190, 'aucun volume IA apparié': 391}
+title:("École pratique des hautes études, Section des sciences histori : 3 articles ; cumul {'texte extrait': 1073, 'volume acquis, article non localisé ou non vérifié': 190, 'aucun volume IA apparié': 394}
+title:("Archivum Latinitatis Medii Aevi") : 3 articles ; cumul {'texte extrait': 1074, 'volume acquis, article non localisé ou non vérifié': 190, 'aucun volume IA apparié': 396}
+title:("Bulletin de l'Institut d'Egypte") : 3 articles ; cumul {'texte extrait': 1074, 'volume acquis, article non localisé ou non vérifié': 190, 'aucun volume IA apparié': 399}
+title:("Mémoires couronnés et autres mémoires publiés par l'Académie r : 2 articles ; cumul {'texte extrait': 1074, 'volume acquis, article non localisé ou non vérifié': 190, 'aucun volume IA apparié': 401}
+title:("Bulletin administratif de l'instruction publique") : 2 articles ; cumul {'texte extrait': 1074, 'volume acquis, article non localisé ou non vérifié': 190, 'aucun volume IA apparié': 403}
+title:("La revue pédagogique") : 2 articles ; cumul {'texte extrait': 1074, 'volume acquis, article non localisé ou non vérifié': 190, 'aucun volume IA apparié': 405}
+title:("Études théologiques et religieuses") : 2 articles ; cumul {'texte extrait': 1074, 'volume acquis, article non localisé ou non vérifié': 190, 'aucun volume IA apparié': 407}
+title:("Syria") : 2 articles ; cumul {'texte extrait': 1074, 'volume acquis, article non localisé ou non vérifié': 192, 'aucun volume IA apparié': 407}
+title:("Tome XXX - Du 28 août au 17 septembre 1791. p") : 2 articles ; cumul {'texte extrait': 1074, 'volume acquis, article non localisé ou non vérifié': 192, 'aucun volume IA apparié': 409}
+title:("Comité de Conservation des Monuments de l'Art Arabe") : 2 articles ; cumul {'texte extrait': 1074, 'volume acquis, article non localisé ou non vérifié': 192, 'aucun volume IA apparié': 411}
+title:("Mémoires présentés par divers savants à l'Académie des inscrip : 2 articles ; cumul {'texte extrait': 1074, 'volume acquis, article non localisé ou non vérifié': 192, 'aucun volume IA apparié': 413}
+title:("Nouveaux mémoires de l'Académie royale des sciences et belles- : 2 articles ; cumul {'texte extrait': 1074, 'volume acquis, article non localisé ou non vérifié': 192, 'aucun volume IA apparié': 415}
+title:("Revue d'histoire et de philosophie religieuses") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 192, 'aucun volume IA apparié': 415}
+title:("Tome XX - Du 23 octobre au 26 novembre 1790. p") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 192, 'aucun volume IA apparié': 416}
+title:("Population") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 193, 'aucun volume IA apparié': 416}
+title:("Journal des savants, Juillet-décembre 1947. pp") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 193, 'aucun volume IA apparié': 417}
+title:("Tome XIX - Du 16 septembre au 23 octobre 1790. p") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 193, 'aucun volume IA apparié': 418}
+title:("Revue des Études Grecques") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 193, 'aucun volume IA apparié': 419}
+title:("La Gazette des archives") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 193, 'aucun volume IA apparié': 420}
+title:("Mémoires couronnés et mémoires des savants étrangers, publiés  : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 193, 'aucun volume IA apparié': 421}
+title:("Journal des savants, Novembre-décembre 1933. pp") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 193, 'aucun volume IA apparié': 422}
+title:("Journal des savants, Janvier-mars 1957. pp") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 193, 'aucun volume IA apparié': 423}
+title:("Bulletin de la Classe des Beaux-Arts") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 193, 'aucun volume IA apparié': 424}
+title:("Mémoires de l'Académie royale des sciences, des lettres et des : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 194, 'aucun volume IA apparié': 424}
+title:("Bulletin de correspondance hellénique") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 194, 'aucun volume IA apparié': 425}
+title:("Annales de Normandie") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 194, 'aucun volume IA apparié': 426}
+title:("Mémoires présentés par divers savants à l'Académie des inscrip : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 194, 'aucun volume IA apparié': 427}
+title:("L'information géographique") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 194, 'aucun volume IA apparié': 428}
+title:("Journal des savants, Septembre-octobre 1933. pp") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 194, 'aucun volume IA apparié': 429}
+title:("Journal des savants, Mai-juin 1933. pp") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 194, 'aucun volume IA apparié': 430}
+title:("Journal des savants, Mars-avril 1935. pp") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 194, 'aucun volume IA apparié': 431}
+title:("Histoire et mémoires de l'Institut royal de France") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 194, 'aucun volume IA apparié': 432}
+title:("Revue numismatique") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 194, 'aucun volume IA apparié': 433}
+title:("Mémoires couronnés par l'Académie royale des sciences et belle : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 194, 'aucun volume IA apparié': 434}
+title:("Revue d'histoire moderne") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 195, 'aucun volume IA apparié': 434}
+title:("Cahiers de civilisation médiévale") : 1 articles ; cumul {'texte extrait': 1075, 'volume acquis, article non localisé ou non vérifié': 195, 'aucun volume IA apparié': 435}
+{
+ "articles": {
+  "texte extrait": 1075,
+  "volume acquis, article non localisé ou non vérifié": 195,
+  "aucun volume IA apparié": 435
+ },
+ "volumes": 229,
+ "volumes_sans_texte": {
+  "pas de couche OCR paginée (hOCR)": 26,
+  "prêt contrôlé (non contourné)": 4
+ }
+}

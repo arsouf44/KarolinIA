@@ -113,21 +113,29 @@ def legible(pages: list[str]) -> float:
     return ok / len(t)
 
 
-def ocr_pages(pdf: Path, langs: str = "fra+deu+lat+ita") -> list[str]:
-    """OCR page par page (pdftoppm 300 dpi → tesseract), quand la couche texte manque ou est illisible."""
+def _ocr_one(pdf: Path, i: int, d: str, langs: str) -> str:
+    import os
+    base = Path(d) / f"p{i}"
+    subprocess.run(["pdftoppm", "-r", "300", "-gray", "-f", str(i), "-l", str(i), "-png", str(pdf), str(base)],
+                   check=True, timeout=300)
+    img = next(Path(d).glob(f"p{i}-*.png"), None) or next(Path(d).glob(f"p{i}.png"))
+    env = dict(os.environ, OMP_THREAD_LIMIT="1")          # un fil par page : pas de surabonnement
+    r = subprocess.run(["tesseract", str(img), "-", "-l", langs, "--psm", "1"], capture_output=True, text=True,
+                       timeout=900, env=env)
+    img.unlink()
+    return r.stdout
+
+
+def ocr_pages(pdf: Path, langs: str = "fra+deu+lat+ita", workers: int | None = None) -> list[str]:
+    """OCR (pdftoppm 300 dpi → tesseract), plusieurs pages en parallèle, quand la couche texte manque ou
+    est illisible. L'ordre des pages est conservé."""
+    import os
     import tempfile
+    from concurrent.futures import ThreadPoolExecutor
     n = int(pdfinfo(pdf).get("Pages", "0"))
-    out = []
-    with tempfile.TemporaryDirectory() as d:
-        for i in range(1, n + 1):
-            base = Path(d) / f"p{i}"
-            subprocess.run(["pdftoppm", "-r", "300", "-gray", "-f", str(i), "-l", str(i), "-png", str(pdf), str(base)],
-                           check=True, timeout=300)
-            img = next(Path(d).glob(f"p{i}*.png"))
-            r = subprocess.run(["tesseract", str(img), "-", "-l", langs, "--psm", "1"], capture_output=True, text=True, timeout=600)
-            out.append(r.stdout)
-            img.unlink()
-    return out
+    workers = workers or max(1, (os.cpu_count() or 2))
+    with tempfile.TemporaryDirectory() as d, ThreadPoolExecutor(workers) as ex:
+        return list(ex.map(lambda i: _ocr_one(pdf, i, d, langs), range(1, n + 1)))
 
 
 def ingest(path: Path) -> dict:
@@ -149,8 +157,20 @@ def ingest(path: Path) -> dict:
             text_layer = f"OCR Tesseract (couche d'origine {'illisible' if leg < 0.6 else 'insuffisante'}, lisibilité {leg:.2f})"
         else:
             text_layer = f"couche illisible ou insuffisante (lisibilité {leg:.2f}) : OCR requis, Tesseract absent"
-    ident = identify(path, pages, pdfinfo(pdf))
     doc_id = sha[:16]
+    ov_p = BIB / "depot_overrides.json"
+    ov = json.loads(ov_p.read_text()).get(doc_id) if ov_p.exists() else None
+    if ov and ov.get("char_map"):            # police mal encodée, table relevée dans le document (preuve citée)
+        table = str.maketrans(ov["char_map"])
+        pages = [t.translate(table) for t in pages]
+        text_layer += f" ; caractères rétablis ({', '.join(f'{k}→{v}' for k, v in ov['char_map'].items())})"
+    ident = identify(path, pages, pdfinfo(pdf))
+    if ov and (ov.get("publication") or ov.get("label_offset") is not None):                                   # métadonnées relevées dans le PDF lui-même, avec preuve
+        ident["publication"] = (ident.get("publication") or {}) | ov.get("publication", {})
+        ident["how"] = f"relevé dans le PDF ({ov.get('evidence', '')})"
+        if ov.get("label_offset") is not None:
+            ident["labels"] = [str(i + ov["label_offset"]) if i >= ov.get("label_from", 1) else None
+                               for i in range(1, len(pages) + 1)]
     with (LIT / f"{doc_id}.pages.jsonl").open("w", encoding="utf-8") as f:
         for i, (t, lab) in enumerate(zip(pages, ident["labels"]), 1):
             f.write(json.dumps({"page": i, "label": lab, "text": t}, ensure_ascii=False) + "\n")
@@ -182,6 +202,9 @@ def main(argv=None) -> None:
     for f in files:
         rec = ingest(f)
         if "sha256" in rec:
+            prev = done.get(rec["sha256"])
+            if prev and prev.get("provenance"):          # ré-ingestion : la provenance d'origine est gardée
+                rec["provenance"] = prev["provenance"]
             done[rec["sha256"]] = rec
         print(json.dumps({k: rec.get(k) for k in ("provenance", "pub_id", "identification", "pages", "chars", "status", "printed_pages")},
                          ensure_ascii=False))

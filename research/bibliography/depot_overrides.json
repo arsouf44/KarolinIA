@@ -1,0 +1,23 @@
+{
+ "_note": "Métadonnées relevées dans le PDF lui-même (page de titre, titres courants, folios imprimés) quand l'identification automatique échoue. Chaque entrée cite sa preuve ; rien n'est déduit hors du document.",
+ "2367f773247c7c1f": {
+  "publication": {
+   "title": "Crystal clear. Rhétorique du pouvoir dans le monde carolingien : l'exemple des sceaux en cristal de roche",
+   "authors": "Marie-Adélaïde Nielen",
+   "year": "2026",
+   "venue": "Mélanges Jannic Durand (Travaux et mémoires, Orient et Méditerranée UMR 8167 / Collège de France)",
+   "category": "chapitre",
+   "title_status": "relevé dans le PDF"
+  },
+  "evidence": "titre et auteur : feuillet 5 ; « © Association des Amis du Centre d'histoire et civilisation de Byzance – 2026 » : feuillet 2 ; folios imprimés : feuillet 6 = p. 92, feuillet 7 = p. 93",
+  "label_offset": 86,
+  "label_from": 5
+ },
+ "416b1454d45857e5": {
+  "char_map": {
+   "Ř": "m",
+   "ř": "n"
+  },
+  "evidence": "police à ligatures mal encodée dans la couche texte : « docuŘeřt » (document), « téŘoigřařt tařt » (témoignant tant), « l’affirŘatioř » (l’affirmation), « d’excelleřce » (d’excellence), « uř »/« eř » (un/en) ; aucun mot tchèque dans ce document (2 329 occurrences, toutes de ce type)"
+ }
+}

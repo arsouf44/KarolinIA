@@ -1,0 +1,41 @@
+{"N": 2783, "dim": 2560, "keys": ["dinov3Hp:cls", "dinov3Hp:avg"], "inst_pairs": 1391, "n_T1": 519, "n_T4": 1256}
+frozen {"T1_seal_sovereign_top1_1nn": [0.4432, 0.3939, 0.4914], "T1_seal_sovereign_top1_knn": [0.422, 0.373, 0.4706], "T3_doc_type_top1_knn": [0.7181, 0.6937, 0.7416], "T4_doc_sovereign_top1_knn": [0.34, 0.3137, 0.3657], "T2_doc_date_mae_years": [34.6465, 31.6762, 37.9793], "T2_within_25y": [0.6207, 0.5947, 0.6462], "T5_detail_to_recto_R@1": [0.0532, 0.0419, 0.0651], "T5_R@10": [0.1653, 0.1438, 0.1855], "n": {"T1": 519, "T3": 1277, "T4": 1256, "T2": 1355, "T5": 1391}}
+/home/user/KarolinIA/src/karolin/vision/adapter.py:150: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tot[n_] += float(v) / steps_per_epoch
+  fold 0 {'epoch': 0, 'loss': 25.8183, 'sov': 5.2809, 'type': 5.5296, 'time': 15.2401, 'inst': 5.0649}
+  fold 0 {'epoch': 10, 'loss': 21.9256, 'sov': 4.2411, 'type': 5.3366, 'time': 13.0553, 'inst': 3.9217}
+  fold 0 {'epoch': 20, 'loss': 20.9076, 'sov': 3.8747, 'type': 5.4253, 'time': 12.5561, 'inst': 3.5282}
+  fold 0 {'epoch': 30, 'loss': 19.9913, 'sov': 3.6049, 'type': 5.4818, 'time': 12.1956, 'inst': 2.8998}
+  fold 0 {'epoch': 40, 'loss': 19.4622, 'sov': 3.4133, 'type': 5.4871, 'time': 12.1148, 'inst': 2.381}
+  fold 0 {'epoch': 50, 'loss': 19.3103, 'sov': 3.2975, 'type': 5.4934, 'time': 12.235, 'inst': 2.0622}
+  fold 0 {'epoch': 59, 'loss': 19.1566, 'sov': 3.2769, 'type': 5.4883, 'time': 12.1698, 'inst': 1.9316}
+  fold 1 {'epoch': 0, 'loss': 25.5628, 'sov': 5.2178, 'type': 5.4665, 'time': 15.1262, 'inst': 4.9711}
+  fold 1 {'epoch': 10, 'loss': 21.5263, 'sov': 4.1199, 'type': 5.3103, 'time': 12.8417, 'inst': 3.8191}
+  fold 1 {'epoch': 20, 'loss': 20.5228, 'sov': 3.8461, 'type': 5.3395, 'time': 12.3043, 'inst': 3.4054}
+  fold 1 {'epoch': 30, 'loss': 20.0224, 'sov': 3.6592, 'type': 5.4078, 'time': 12.1421, 'inst': 3.0345}
+  fold 1 {'epoch': 40, 'loss': 19.2369, 'sov': 3.3953, 'type': 5.3889, 'time': 11.9265, 'inst': 2.4413}
+  fold 1 {'epoch': 50, 'loss': 18.8816, 'sov': 3.2285, 'type': 5.4374, 'time': 11.9097, 'inst': 2.0494}
+  fold 1 {'epoch': 59, 'loss': 18.9702, 'sov': 3.2789, 'type': 5.3761, 'time': 11.9842, 'inst': 2.038}
+  fold 2 {'epoch': 0, 'loss': 25.6244, 'sov': 5.2504, 'type': 5.4971, 'time': 15.1225, 'inst': 5.0058}
+  fold 2 {'epoch': 10, 'loss': 21.7352, 'sov': 4.2102, 'type': 5.3074, 'time': 12.8597, 'inst': 4.0235}
+  fold 2 {'epoch': 20, 'loss': 20.6171, 'sov': 3.8449, 'type': 5.4329, 'time': 12.3324, 'inst': 3.4467}
+  fold 2 {'epoch': 30, 'loss': 19.8266, 'sov': 3.5943, 'type': 5.4547, 'time': 12.035, 'inst': 2.94}
+  fold 2 {'epoch': 40, 'loss': 19.3315, 'sov': 3.3892, 'type': 5.5074, 'time': 11.9525, 'inst': 2.4722}
+  fold 2 {'epoch': 50, 'loss': 19.0061, 'sov': 3.2663, 'type': 5.5178, 'time': 11.9693, 'inst': 2.0233}
+  fold 2 {'epoch': 59, 'loss': 18.817, 'sov': 3.2463, 'type': 5.4532, 'time': 11.8741, 'inst': 1.94}
+  fold 3 {'epoch': 0, 'loss': 25.2825, 'sov': 5.1832, 'type': 5.4319, 'time': 14.9287, 'inst': 4.9093}
+  fold 3 {'epoch': 10, 'loss': 21.371, 'sov': 4.1425, 'type': 5.2169, 'time': 12.6653, 'inst': 3.9093}
+  fold 3 {'epoch': 20, 'loss': 20.3883, 'sov': 3.8811, 'type': 5.2295, 'time': 12.1018, 'inst': 3.5812}
+  fold 3 {'epoch': 30, 'loss': 19.6324, 'sov': 3.5388, 'type': 5.3562, 'time': 11.9284, 'inst': 2.9743}
+  fold 3 {'epoch': 40, 'loss': 19.1688, 'sov': 3.3508, 'type': 5.4243, 'time': 11.8399, 'inst': 2.532}
+  fold 3 {'epoch': 50, 'loss': 18.8003, 'sov': 3.2746, 'type': 5.4071, 'time': 11.7051, 'inst': 2.234}
+  fold 3 {'epoch': 59, 'loss': 18.5017, 'sov': 3.1844, 'type': 5.3783, 'time': 11.5975, 'inst': 2.0611}
+  fold 4 {'epoch': 0, 'loss': 25.8959, 'sov': 5.3093, 'type': 5.5346, 'time': 15.3034, 'inst': 5.0319}
+  fold 4 {'epoch': 10, 'loss': 21.9598, 'sov': 4.2421, 'type': 5.323, 'time': 13.0298, 'inst': 4.0529}
+  fold 4 {'epoch': 20, 'loss': 20.7625, 'sov': 3.88, 'type': 5.3789, 'time': 12.4177, 'inst': 3.5506}
+  fold 4 {'epoch': 30, 'loss': 20.1358, 'sov': 3.6182, 'type': 5.4618, 'time': 12.2715, 'inst': 3.0304}
+  fold 4 {'epoch': 40, 'loss': 19.4183, 'sov': 3.4067, 'type': 5.4638, 'time': 12.0787, 'inst': 2.4019}
+  fold 4 {'epoch': 50, 'loss': 19.1384, 'sov': 3.2924, 'type': 5.4741, 'time': 12.105, 'inst': 2.0079}
+  fold 4 {'epoch': 59, 'loss': 19.0294, 'sov': 3.2815, 'type': 5.4902, 'time': 12.0213, 'inst': 1.9629}
+adapter {"T1_seal_sovereign_top1_1nn": [0.5376, 0.4912, 0.5826], "T1_seal_sovereign_top1_knn": [0.5356, 0.4894, 0.5833], "T3_doc_type_top1_knn": [0.7298, 0.7035, 0.753], "T4_doc_sovereign_top1_knn": [0.5279, 0.502, 0.5552], "T2_doc_date_mae_years": [20.7727, 18.7824, 23.1372], "T2_within_25y": [0.7815, 0.7576, 0.8041], "T5_detail_to_recto_R@1": [0.1855, 0.1653, 0.2076], "T5_R@10": [0.4759, 0.4459, 0.505], "n": {"T1": 519, "T3": 1277, "T4": 1256, "T2": 1355, "T5": 1391}}

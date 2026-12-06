@@ -55,3 +55,42 @@ obligatoire avant toute soumission.
 refusée aux robots génériques) et www.dmgh.de (refus explicite de ClaudeBot/anthropic-ai) ne sont
 pas collectés automatiquement, même lorsque la licence des documents le permettrait (Persée :
 CC BY-NC-SA 3.0 FR). Accès via autorisation de l'éditeur ou dépôt manuel par le commanditaire.
+
+**D-012 — 2026-12-06 — Déclaration de droits du commanditaire.** Le commanditaire déclare détenir
+les autorisations signées des auteurs pour l'usage de leurs publications (consultation, stockage,
+entraînement). Conséquence : statut E = « oui (autorisations des auteurs déclarées le 2026-12-06) »
+pour les textes acquis par des voies autorisées (Internet Archive, OpenAlex/accès ouvert, dépôts du
+commanditaire). La redistribution (R) reste « non » : aucun texte n'est versionné dans le dépôt
+public (`data/literature/` et `data/training/` exclus) ; seuls les registres le sont. La
+déclaration ne lève pas les refus des plateformes (robots.txt) : elle porte sur les droits, pas sur
+l'accès (D-013).
+
+**D-013 — 2026-12-06 — Règle robots.txt stricte et incident HAL.** Tout refus de robots.txt est
+respecté pour notre agent et pour les agents d'IA d'Anthropic (ClaudeBot, anthropic-ai,
+Claude-Web) ; les signaux `Content-Signal: ai-train=no / ai-input=no` valent refus ; le refus d'un
+hôte principal s'étend aux autres hôtes du même opérateur (HAL, Persée, Academia, MGH) ; chaque
+redirection est contrôlée (`src/karolin/sources/robots.py`). **Incident** : la collecte HAL
+antérieure n'avait pas vérifié le robots.txt de hal.science, qui nomme `anthropic-ai` ; dès le
+constat, tout accès HAL a été arrêté et les 136 textes acquis ont été mis à l'écart
+(`data/literature/_quarantaine/hal`, exclus de la mémoire et de tout entraînement). La voie CORE
+(API agrégeant les archives ouvertes) a été écrite (`src/karolin/sources/core.py`) mais **pas
+exécutée** : l'action a été refusée par le contrôle de sécurité de la session ; la décision revient
+au commanditaire. Voies effectives : Internet Archive (volumes anciens de Persée, éditions
+anciennes), OpenAlex/accès ouvert autorisé, et **dépôt manuel** des PDF par le commanditaire
+(`python -m karolin.sources.deposit`).
+
+**D-014 — 2026-12-06 — Corpus d'entraînement texte v0.** Assemblé depuis la mémoire exacte
+(`python -m karolin.training.text_corpus`) : aucun texte sans E = oui ; pages dédoublonnées ;
+pages illisibles écartées ; partition par publication (2 % test, 2 % validation) sans fuite
+(vérifiée) ; fiches (témoins, sceaux, souverains) toutes en entraînement, champs vides jamais
+complétés ; ordre de consommation par paliers (fiches → bibliographie/dépôts → découvertes →
+volumes entiers) parce que le quota ne permet pas de consommer tout le corpus (cahier §21.1).
+Sondes de mémoire exacte avec abstention (`karolin.training.probes`) pour mesurer avant/après.
+
+**D-015 — 2026-12-06 — Base du LLM adapté (L1) : Qwen3-8B, QLoRA sur T4.** Motifs : licence
+Apache 2.0 ; disponible comme entrée Kaggle Models (`qwen-lm/qwen-3/transformers/8b`, internet
+coupé possible) ; multilingue (français, allemand, latin présents dans les données de
+pré-entraînement) ; 8 B en 4 bits tient sur une T4 de 16 Go avec LoRA. Le choix est révisable par
+mesure : le noyau évalue d'abord le modèle de base inchangé (perplexité, sondes), le gain est
+déclaré même nul. Le test fumée du code se fait sur CPU avec Qwen3-0.6B (même famille, même
+tokeniseur).

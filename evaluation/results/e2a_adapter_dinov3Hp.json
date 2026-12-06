@@ -1,0 +1,177 @@
+{
+ "frozen": {
+  "T1_seal_sovereign_top1_1nn": [
+   0.4432,
+   0.3939,
+   0.4914
+  ],
+  "T1_seal_sovereign_top1_knn": [
+   0.422,
+   0.373,
+   0.4706
+  ],
+  "T3_doc_type_top1_knn": [
+   0.7181,
+   0.6937,
+   0.7416
+  ],
+  "T4_doc_sovereign_top1_knn": [
+   0.34,
+   0.3137,
+   0.3657
+  ],
+  "T2_doc_date_mae_years": [
+   34.6465,
+   31.6762,
+   37.9793
+  ],
+  "T2_within_25y": [
+   0.6207,
+   0.5947,
+   0.6462
+  ],
+  "T5_detail_to_recto_R@1": [
+   0.0532,
+   0.0419,
+   0.0651
+  ],
+  "T5_R@10": [
+   0.1653,
+   0.1438,
+   0.1855
+  ],
+  "n": {
+   "T1": 519,
+   "T3": 1277,
+   "T4": 1256,
+   "T2": 1355,
+   "T5": 1391
+  }
+ },
+ "adapter": {
+  "T1_seal_sovereign_top1_1nn": [
+   0.5376,
+   0.4912,
+   0.5826
+  ],
+  "T1_seal_sovereign_top1_knn": [
+   0.5356,
+   0.4894,
+   0.5833
+  ],
+  "T3_doc_type_top1_knn": [
+   0.7298,
+   0.7035,
+   0.753
+  ],
+  "T4_doc_sovereign_top1_knn": [
+   0.5279,
+   0.502,
+   0.5552
+  ],
+  "T2_doc_date_mae_years": [
+   20.7727,
+   18.7824,
+   23.1372
+  ],
+  "T2_within_25y": [
+   0.7815,
+   0.7576,
+   0.8041
+  ],
+  "T5_detail_to_recto_R@1": [
+   0.1855,
+   0.1653,
+   0.2076
+  ],
+  "T5_R@10": [
+   0.4759,
+   0.4459,
+   0.505
+  ],
+  "n": {
+   "T1": 519,
+   "T3": 1277,
+   "T4": 1256,
+   "T2": 1355,
+   "T5": 1391
+  },
+  "final_train_losses_per_fold": [
+   {
+    "epoch": 59,
+    "loss": 19.1566,
+    "sov": 3.2769,
+    "type": 5.4883,
+    "time": 12.1698,
+    "inst": 1.9316
+   },
+   {
+    "epoch": 59,
+    "loss": 18.9702,
+    "sov": 3.2789,
+    "type": 5.3761,
+    "time": 11.9842,
+    "inst": 2.038
+   },
+   {
+    "epoch": 59,
+    "loss": 18.817,
+    "sov": 3.2463,
+    "type": 5.4532,
+    "time": 11.8741,
+    "inst": 1.94
+   },
+   {
+    "epoch": 59,
+    "loss": 18.5017,
+    "sov": 3.1844,
+    "type": 5.3783,
+    "time": 11.5975,
+    "inst": 2.0611
+   },
+   {
+    "epoch": 59,
+    "loss": 19.0294,
+    "sov": 3.2815,
+    "type": 5.4902,
+    "time": 12.0213,
+    "inst": 1.9629
+   }
+  ]
+ },
+ "config": {
+  "keys": [
+   "dinov3Hp:cls",
+   "dinov3Hp:avg"
+  ],
+  "train_cfg": {
+   "d_hidden": 1024,
+   "d_out": 512,
+   "tau": 0.07,
+   "sigma_years": 25.0,
+   "lr": 0.001,
+   "wd": 0.01,
+   "epochs": 60,
+   "batch": 512,
+   "lam_sov": 1.0,
+   "lam_type": 0.5,
+   "lam_time": 1.0,
+   "lam_inst": 0.5,
+   "seed": 0
+  },
+  "N": 2783,
+  "dim": 2560,
+  "sec": 1151.8
+ },
+ "final_model": {
+  "path": "models/karolin_adapter_v0.pt",
+  "final_losses": {
+   "epoch": 59,
+   "loss": 19.2775,
+   "sov": 3.3345,
+   "type": 5.5021,
+   "time": 12.2347,
+   "inst": 1.9145
+  }
+ }
+}

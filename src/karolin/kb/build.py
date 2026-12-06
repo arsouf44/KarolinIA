@@ -251,7 +251,7 @@ def load_literature(con, root: Path) -> dict:
         if r["status"] != "texte extrait":
             continue
         key = r.get("hal_id") or r.get("doc_id") or pid
-        pages = root / "data" / "literature" / src / f"{key}.pages.jsonl"
+        pages = (root / r["pages_path"]) if r.get("pages_path") else root / "data" / "literature" / src / f"{key}.pages.jsonl"
         if not pages.exists() or con.execute("SELECT 1 FROM literature_page WHERE publication_id=? LIMIT 1", (pid,)).fetchone():
             continue
         for pl in pages.open(encoding="utf-8"):
