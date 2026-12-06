@@ -89,7 +89,8 @@ def header(pub: sqlite3.Row) -> str:
     return " — ".join(str(b).strip() for b in bits if b and str(b).strip())
 
 
-def literature_segments(con: sqlite3.Connection, excl: collections.Counter, seen: set[str]):
+def literature_segments(con: sqlite3.Connection, excl: collections.Counter, seen: set[str], dup_group: dict | None = None):
+    dup_group = dup_group or {}
     pubs = con.execute("""SELECT p.* FROM publication p
                           WHERE EXISTS (SELECT 1 FROM literature_page l WHERE l.publication_id = p.id)""").fetchall()
     # articles avant volumes entiers : la page dédoublonnée reste attribuée à l'article
@@ -108,7 +109,7 @@ def literature_segments(con: sqlite3.Connection, excl: collections.Counter, seen
             if buf:
                 last = buf[-1][0]
                 text = f"{head}\n" + "\n".join(t for _, t in buf)
-                yield {"id": f"lit:{pub['id']}:{first}-{last}", "kind": "littérature", "split": split_of(pub["id"]),
+                yield {"id": f"lit:{pub['id']}:{first}-{last}", "kind": "littérature", "split": split_of(dup_group.get(pub["id"], pub["id"])),
                        "ref": {"publication_id": pub["id"], "pages": [first, last], "source": rows[0]["source"]},
                        "rights_E": E, "text": text}
             buf, words, first = [], 0, None
@@ -200,7 +201,9 @@ def sovereign_cards(con: sqlite3.Connection):
                "rights_E": CARD_RIGHTS["sovereign"], "text": "\n".join(l for l in lines if l)}
 
 
-def build(db: Path, out: Path, tokenizer: str | None) -> dict:
+def build(db: Path, out: Path, tokenizer: str | None, near_dups: Path | None = None) -> dict:
+    from karolin.training.near_dups import load_groups
+    dup_group = load_groups(near_dups) if near_dups else {}
     con = sqlite3.connect(db)
     con.row_factory = sqlite3.Row
     out.mkdir(parents=True, exist_ok=True)
@@ -214,7 +217,7 @@ def build(db: Path, out: Path, tokenizer: str | None) -> dict:
     files = {s: (out / f"{s}.jsonl").open("w", encoding="utf-8") for s in ("train", "val", "test")}
     pubs_by_split = collections.defaultdict(set)
     try:
-        for gen in (literature_segments(con, excl, seen), witness_cards(con), seal_cards(con), sovereign_cards(con)):
+        for gen in (literature_segments(con, excl, seen, dup_group), witness_cards(con), seal_cards(con), sovereign_cards(con)):
             for rec in gen:
                 n_tok = len(tok(rec["text"], add_special_tokens=False)["input_ids"]) if tok else None
                 rec["n_words"] = len(rec["text"].split())
@@ -236,7 +239,8 @@ def build(db: Path, out: Path, tokenizer: str | None) -> dict:
     leak = {f"{a}∩{b}": len(pubs_by_split[a] & pubs_by_split[b])
             for a, b in (("train", "val"), ("train", "test"), ("val", "test"))}
     manifest = {
-        "dataset": "karolin-text-v0", "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "dataset": "karolin-" + out.name.replace("_", "-"), "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "near_duplicate_groups": len(set(dup_group.values())),
         "db": str(db), "db_sha256": hashlib.sha256(db.read_bytes()).hexdigest(),
         "tokenizer": tokenizer or "aucun (mots seulement)", "segment_max_words": SEG_WORDS,
         "files": {s: {"sha256": hashlib.sha256((out / f"{s}.jsonl").read_bytes()).hexdigest(),
@@ -259,8 +263,10 @@ def main(argv=None) -> None:
     ap.add_argument("--db", default=str(ROOT / "knowledge" / "karolin.db"))
     ap.add_argument("--out", default=str(ROOT / "data" / "training" / "text_v0"))
     ap.add_argument("--tokenizer", default=None, help="identifiant Hugging Face du tokeniseur de comptage")
+    ap.add_argument("--near-dups", default=None, help="paires de quasi-doublons (karolin.training.near_dups) : un groupe = une partition")
     a = ap.parse_args(argv)
-    print(json.dumps(build(Path(a.db), Path(a.out), a.tokenizer), ensure_ascii=False, indent=1))
+    print(json.dumps(build(Path(a.db), Path(a.out), a.tokenizer, Path(a.near_dups) if a.near_dups else None),
+                     ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

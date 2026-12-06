@@ -1,0 +1,394 @@
+{
+ "id": "P4_recognitions",
+ "question": "Pourquoi certaines formules de recognition mentionnent-elles le décès d'un supérieur, son remplacement ou une jussio royale ? Comparer les attestations et reconstruire les mécanismes administratifs possibles.",
+ "scope": "Clauses de recognition (recognovi/recognovit, relegi ; iussus optulit mérovingien) des actes royaux imprimés ou cités dans la littérature acquise et des notices Karolin ; toutes périodes jusqu'à 1364, la question portant surtout sur les VIIe–Xe siècles.",
+ "cdc_ref": "Cahier des charges §18.1, 4e question pilote ; §17.1 (structure du dossier)",
+ "anchor": {
+  "regex": "\\b(?:r[eéc]c[o0][gq][nu][o0][vu][i1l]t?|rel[eé]g[i1l]t?|(?:[ij]ussus|[ij]ussa)\\s+(?:\\w+\\s+){0,2}?o[bp]t[uo]l[iu]t)\\b",
+  "prefilter_like": [
+   "%cognov%",
+   "%ecoguov%",
+   "%rccognov%",
+   "%relegi%",
+   "%optulit%",
+   "%obtulit%"
+  ],
+  "exclude": "\\b(?:pr(?:a|ae|e)sentia|coram|quod|confess\\w*|significat|perpetu\\w*|custodiend\\w*|habend\\w*|tenend\\w*|possidend\\w*)\\b",
+  "exclude_after": "\\s*,?\\s*(?:quod|se\\b|sibi|nobis|coram|in\\s+pr)"
+ },
+ "clause": {
+  "before": 260,
+  "boundary": "[.:;!?]\\s",
+  "tail": "(?:\\s*,?\\s*et\\s+s[uv]bs\\w*)?",
+  "max_words": 18,
+  "max_unknown": 2
+ },
+ "facets": {
+  "death": "\\b(?:defunct\\w*|obit(?:um|us|u)\\b|obeunte|quondam|(?:bon|beat|pi|felic|recolend|div)\\w*\\s+memori\\w*|decess\\w*|deceden\\w*|mortu\\w*|migravit|migrante|ex\\s+hac\\s+luce|transeunte|transitum)",
+  "royal_order": "\\b(?:[ij]uss(?:ione|io|ionem|u)\\b|[ij]ubente|ordinante|ordinatione|ex\\s+pr(?:a|ae|e)cepto|pr(?:a|ae|e)cepto\\s+regi\\w*|mandato)",
+  "iussus": "\\b[ij]uss(?:us|a)\\b",
+  "replacement": "\\b(?:in\\s+loco|successor\\w*|succedens|subrogat\\w*|substitut\\w*)\\b",
+  "vice": "\\bad\\s+v[il1][ce]e?[mn]\\b|\\bvice\\b",
+  "relegi": "\\brel[eé]g[i1l]t?\\b",
+  "subscripsi": "s[uv]bs[cg]rips"
+ },
+ "focus": [
+  "death",
+  "royal_order",
+  "replacement"
+ ],
+ "fields": {
+  "superior": "ad\\s+v[il1][ce]e?[mn]\\s+(?:domni\\s+|domini\\s+)?([A-Z][a-zà-ÿ]{2,})",
+  "deceased": "(?:post\\s+obitum|defuncti|quondam|obitum)\\s+(?:[a-z]\\w*\\s+){0,3}?([A-Z][a-zà-ÿ]{2,})"
+ },
+ "signum": "Sig(?:num|\\.)\\W+(?:[a-z]\\w*\\W+){0,3}?([A-Z][a-zà-ÿ]{2,})",
+ "witness_regex": "[Rr]ecognition[^.]{0,200}",
+ "group_threshold": 0.55,
+ "historiography": {
+  "terms_a": "\\b(?:recognitio\\w*|rekogniti\\w*|recognov\\w*|r[ée]cognition\\w*\\s+(?:du|des|de|formula|clause|notar\\w*)|(?:formule|formules|clause|notarial|chancery)\\s+(?:de\\s+)?r[ée]cognition\\w*)",
+  "terms_b": "\\b(?:décès|deces|mort|post obitum|obitum|défunt\\w*|tod|todes|verstorb\\w*|death|died|deceased|vacance|vakanz|vacancy|jussio\\w*|iussio\\w*|jussu|iussu|ordre du roi|befehl\\w*|remplac\\w*|successeur|nachfolger)\\b",
+  "prefilter_like": [
+   "%ecogniti%",
+   "%ekogniti%",
+   "%ecognov%"
+  ],
+  "window": 300,
+  "limit": 80
+ },
+ "tests": [
+  {
+   "id": "T1",
+   "kind": "cooccurrence",
+   "label": "Mention de décès et mention explicite d'ordre royal dans la même clause",
+   "args": [
+    "death",
+    "royal_order"
+   ]
+  },
+  {
+   "id": "T2",
+   "kind": "cooccurrence",
+   "label": "Mention de décès et formule « ad vicem »",
+   "args": [
+    "death",
+    "vice"
+   ]
+  },
+  {
+   "id": "T3",
+   "kind": "cooccurrence",
+   "label": "Mention explicite d'ordre royal et formule « ad vicem »",
+   "args": [
+    "royal_order",
+    "vice"
+   ]
+  },
+  {
+   "id": "T4",
+   "kind": "concentration",
+   "label": "Concentration des clauses focales sur un même souscripteur",
+   "args": [
+    "subscriber"
+   ]
+  },
+  {
+   "id": "T5",
+   "kind": "distribution",
+   "label": "Répartition des clauses focales par souverain du Signum voisin",
+   "args": [
+    "signum_family"
+   ]
+  },
+  {
+   "id": "T6",
+   "kind": "distribution",
+   "label": "Répartition des clauses focales par souverain de la publication",
+   "args": [
+    "pub_sovereign"
+   ]
+  },
+  {
+   "id": "T7",
+   "kind": "transmission",
+   "label": "Mode de transmission des clauses focales",
+   "args": []
+  },
+  {
+   "id": "T8",
+   "kind": "cross_reference",
+   "label": "Le défunt nommé est-il ailleurs le supérieur « ad vicem » ?",
+   "focus": [
+    "death"
+   ],
+   "args": [
+    "deceased",
+    "superior"
+   ]
+  },
+  {
+   "id": "T9",
+   "kind": "concentration",
+   "label": "Concentration des mentions de décès sur un même souscripteur",
+   "focus": [
+    "death"
+   ],
+   "args": [
+    "subscriber"
+   ]
+  },
+  {
+   "id": "T10",
+   "kind": "distribution",
+   "label": "Répartition du participe « iussus » (formule ordinaire mérovingienne) par souverain du Signum",
+   "focus": [
+    "iussus"
+   ],
+   "args": [
+    "signum_family"
+   ]
+  },
+  {
+   "id": "T11",
+   "kind": "cooccurrence",
+   "label": "Participe « iussus » et formule « ad vicem »",
+   "args": [
+    "iussus",
+    "vice"
+   ]
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "origin": "hypothèse formulée par l'agent de construction pour être testée ; son antériorité historiographique est recherchée en section 5",
+   "statement": "Vacance de la direction : la mention du décès d'un supérieur signale que le responsable au nom duquel on recognoscit d'ordinaire fait défaut ; la validation est alors rattachée directement à l'ordre royal (jussio).",
+   "predictions": {
+    "T1": "association positive|co-occurrence systématique",
+    "T8": "^[1-9]\\d*/"
+   }
+  },
+  {
+   "id": "H2",
+   "origin": "explication ordinaire exigée par le cahier (§17.1 : variation individuelle)",
+   "statement": "Habitude individuelle : les mentions relèvent de la pratique d'un ou de quelques souscripteurs.",
+   "predictions": {
+    "T4": "concentration significative",
+    "T9": "concentration significative"
+   }
+  },
+  {
+   "id": "H3",
+   "origin": "explication ordinaire exigée par le cahier (§17.1 : atelier, convention)",
+   "statement": "Tradition d'une chancellerie ou d'un règne : les mentions caractérisent un royaume ou un souverain particulier.",
+   "predictions": {
+    "T5": "sur-représentation significative",
+    "T6": "sur-représentation significative"
+   }
+  },
+  {
+   "id": "H4",
+   "origin": "explication ordinaire exigée par le cahier (§17.1 : biais documentaire ou de conservation)",
+   "statement": "Biais de transmission : les formules ne sont connues que par la tradition indirecte (citations d'érudits, copies), sans contrôle sur l'original.",
+   "predictions": {
+    "T7": "transmission exclusivement indirecte"
+   }
+  },
+  {
+   "id": "H5",
+   "origin": "explication ordinaire exigée par le cahier (§17.1 : hasard)",
+   "statement": "Variation ordinaire sans portée institutionnelle : les mentions apparaissent sans lien avec l'ordre royal, sans souscripteur ni règne privilégié.",
+   "predictions": {
+    "T1": "pas d'association démontrée",
+    "T4": "pas de concentration démontrée",
+    "T5": "pas de sur-représentation démontrée"
+   }
+  }
+ ],
+ "limits": [
+  "Texte OCR des éditions anciennes : graphies altérées (« vieem », « rccognovit ») ; l'ancre et les facettes tolèrent les confusions courantes, pas toutes.",
+  "Couverture : seules les éditions et études dont le texte est acquis dans la mémoire exacte sont lues ; un acte absent de ces textes n'est pas compté (la version suivante intègre les éditions en cours d'acquisition : MGH DD, Sickel, Böhmer-Mühlbacher, Bouquet, Teulet, Delisle…).",
+  "Regroupement des réimpressions d'un même acte par similarité de la clause et de la date qui suit (seuil 0,55) : deux actes à formules identiques et dates voisines peuvent être fusionnés ; un même acte très mal océrisé peut être compté deux fois.",
+  "Champs (souscripteur, supérieur, défunt, souverain du Signum) extraits par motifs : à contrôler sur les citations jointes ; le Signum donne un nom de famille dynastique (Karolus, Ludovicus…), pas l'identité du souverain.",
+  "Les dates des actes ne sont pas extraites dans cette version : la chronologie fine (dernière attestation du supérieur vivant, délai après son décès) reste à établir.",
+  "Les tests portent sur des actes, pas sur des réimpressions ; avec de très petits effectifs, le verdict « indécidable » est la réponse correcte.",
+  "Conditions de révision : toute nouvelle édition acquise, une correction des champs, ou la découverte d'attestations hors du motif relancent le dossier (nouvelle version, différences consignées)."
+ ],
+ "subscriber_stop": [
+  "Abbas",
+  "Ac",
+  "Actum",
+  "Ad",
+  "Amen",
+  "Atque",
+  "Augustus",
+  "Celsitudini",
+  "Chrismon",
+  "Christi",
+  "Comes",
+  "Comitis",
+  "Cum",
+  "Cumque",
+  "Data",
+  "Datum",
+  "Dei",
+  "Deinde",
+  "Domini",
+  "Dominus",
+  "Domni",
+  "Domnus",
+  "Ego",
+  "Eius",
+  "Ejus",
+  "Enim",
+  "Eo",
+  "Episcopus",
+  "Ergo",
+  "Et",
+  "Haec",
+  "Hanc",
+  "Hic",
+  "Hoc",
+  "Hunc",
+  "Ideo",
+  "Igitur",
+  "Illa",
+  "Ille",
+  "Imperator",
+  "Imperatoris",
+  "In",
+  "Inde",
+  "Ipsa",
+  "Ipse",
+  "Ita",
+  "Itaque",
+  "Item",
+  "Monogramma",
+  "Nam",
+  "Nos",
+  "Postea",
+  "Propterea",
+  "Quae",
+  "Quam",
+  "Quem",
+  "Qui",
+  "Quia",
+  "Quod",
+  "Regis",
+  "Rex",
+  "Sanctae",
+  "Sancti",
+  "Sed",
+  "Seu",
+  "Si",
+  "Sicut",
+  "Signum",
+  "Tunc",
+  "Ubi",
+  "Unde",
+  "Ut",
+  "Vel"
+ ],
+ "clause_vocabulary": [
+  "notar",
+  "cancell",
+  "archicancell",
+  "summ",
+  "diacon",
+  "subdiacon",
+  "presbit",
+  "presbyt",
+  "capell",
+  "archicapell",
+  "cleric",
+  "lector",
+  "sacr",
+  "palat",
+  "ad",
+  "uicem",
+  "uice",
+  "et",
+  "seu",
+  "ac",
+  "atque",
+  "necnon",
+  "nec",
+  "archiepisc",
+  "episc",
+  "abbat",
+  "praesul",
+  "presul",
+  "magistr",
+  "sui",
+  "su",
+  "domn",
+  "domin",
+  "reg",
+  "imperat",
+  "august",
+  "iuss",
+  "iub",
+  "ordin",
+  "praecept",
+  "precept",
+  "mandat",
+  "ex",
+  "post",
+  "obit",
+  "defunct",
+  "quondam",
+  "bon",
+  "beat",
+  "pi",
+  "felic",
+  "memor",
+  "in",
+  "loco",
+  "success",
+  "subrog",
+  "eo",
+  "ipso",
+  "ipse",
+  "ipsius",
+  "hanc",
+  "hoc",
+  "epistol",
+  "donation",
+  "cart",
+  "chart",
+  "scrips",
+  "subscrips",
+  "relegi",
+  "recognou",
+  "optul",
+  "obtul",
+  "ego",
+  "eius",
+  "ius",
+  "sancti",
+  "sanct",
+  "ecclesi",
+  "cancellar",
+  "archinot",
+  "protonot",
+  "referend",
+  "vicecancell",
+  "atq",
+  "ui",
+  "comes",
+  "comit",
+  "palatii",
+  "aule",
+  "aulae",
+  "imperial",
+  "regal",
+  "regi",
+  "sum",
+  "que",
+  "qui",
+  "ut",
+  "de",
+  "a",
+  "ab",
+  "per"
+ ]
+}
