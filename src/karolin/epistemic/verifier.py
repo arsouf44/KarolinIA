@@ -123,10 +123,10 @@ class Verifier:
             def found(t):
                 return q in norm(t) or q in norm(t, dehyphenate=True)
             if page is not None:
-                # page indiquée d'abord (seule ou à cheval sur la suivante) : même verdict, sans tout relire
-                by = {r["page"]: r["text"] for r in rows}
+                # page indiquée d'abord : si la citation y figure entière, même verdict sans tout relire ;
+                # sinon (absente ou à cheval sur deux pages), recherche complète ci-dessous
                 p0 = int(page)
-                if p0 in by and (found(by[p0]) or (p0 + 1 in by and found(by[p0] + "\n" + by[p0 + 1]))):
+                if any(r["page"] == p0 and found(r["text"]) for r in rows):
                     return Check("V2_quote", True, f"citation retrouvée p. {page} (PDF) de {rid}")
             hits = [r["page"] for r in rows if found(r["text"])]
             if not hits:
