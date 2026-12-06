@@ -42,7 +42,7 @@ SMOKE = os.environ.get("KAROLIN_SMOKE") == "1"
 WORK = Path(os.environ.get("KAROLIN_WORK", "/kaggle/working"))
 DATA = Path(os.environ.get("KAROLIN_DATA", "/kaggle/input/karolin-text-v0"))
 BASE = os.environ.get("KAROLIN_BASE", "")                     # dossier du modèle ; vide = recherche dans /kaggle/input
-BUDGET_H = float(os.environ.get("KAROLIN_BUDGET_H", "0.05" if SMOKE else "3.0"))
+BUDGET_H = float(os.environ.get("KAROLIN_BUDGET_H", "0.05" if SMOKE else "2.5"))   # GPU : 2,5 h (quota hebdomadaire 6 h)
 SEQ = int(os.environ.get("KAROLIN_SEQ", "256" if SMOKE else "1024"))
 LORA_R = int(os.environ.get("KAROLIN_LORA_R", "8" if SMOKE else "32"))
 N_VAL = int(os.environ.get("KAROLIN_N_VAL", "8" if SMOKE else "200"))
