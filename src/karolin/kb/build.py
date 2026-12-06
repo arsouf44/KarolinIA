@@ -1,0 +1,210 @@
+"""Construction reproductible de la mémoire scientifique exacte (SQLite + FTS5).
+
+Entrées : instantané du site Karolin (data/sources/karolin_site/<date>/json) et manifeste des
+images (data/manifests/images.jsonl). Sortie : knowledge/karolin.db (non versionnée ; on la
+reconstruit avec cette commande, ou on la récupère sur Hugging Face).
+
+Usage : python -m karolin.kb.build [--snapshot …] [--db knowledge/karolin.db]
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import re
+import sqlite3
+from pathlib import Path
+
+SCHEMA = Path(__file__).resolve().parents[3] / "data" / "schemas" / "kb.sql"
+
+
+def classify_tradition(tr: str | None, original_flag) -> str:
+    """Classe normalisée de la tradition (cahier §9). Règles explicites, auditables."""
+    t = (tr or "").lower()
+    if not t:
+        return "indetermine"
+    if t.startswith("faux"):
+        return "faux_medieval"
+    if "pseudo-original" in t:
+        return "pseudo_original"
+    if "interpol" in t:
+        return "original_interpole"
+    if "vidimus" in t:
+        return "vidimus"
+    if "douteux" in t or "suspect" in t:
+        return "original_suspect"
+    if "inachev" in t:
+        return "acte_inacheve"
+    if "copie" in t:
+        return "copie"
+    if "fac-similé" in t or "facsimil" in t:
+        return "fac_simile"
+    if t.startswith("original"):
+        return "original"
+    return "indetermine"
+
+
+def short_id(prefix: str, s: str) -> str:
+    return f"{prefix}:{hashlib.sha1(s.encode('utf-8')).hexdigest()[:12]}"
+
+
+def j(x) -> str | None:
+    return None if x is None else json.dumps(x, ensure_ascii=False)
+
+
+def txt(x) -> str | None:
+    if x is None:
+        return None
+    if isinstance(x, list):
+        return "\n".join(str(i) for i in x)
+    return str(x)
+
+
+def build(snapshot: Path, images_jsonl: Path, db_path: Path) -> dict:
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    if db_path.exists():
+        db_path.unlink()
+    con = sqlite3.connect(db_path)
+    con.executescript(SCHEMA.read_text())
+    now = dt.datetime.now(dt.timezone.utc).isoformat()
+    snap_id = f"karolin_site@{snapshot.name}"
+    man = json.loads((snapshot / "MANIFEST.json").read_text())
+    con.execute("INSERT INTO source_snapshot VALUES (?,?,?,?,?,?,?)",
+                (snap_id, "site", str(snapshot), man["site"], man["retrieved"],
+                 man["files"]["data/actes.js"]["sha256"], "Instantané des données publiques Karolin"))
+    J = lambda name: json.loads((snapshot / "json" / f"{name}.json").read_text())
+    actes = J("actes")["ACTS_RAW"]
+    sv = J("souverains")
+    gen = J("genealogie").get("GEN", {})
+    stats = {}
+
+    # Souverains (rois) et reines
+    bios = sv.get("BIOS") or {}
+    best = sv.get("BEST_SEAL") or {}
+    fmg = sv.get("FMG") or {}
+    dyn = {k: v.get("n") for k, v in (sv.get("DYN") or {}).items()}
+    n = 0
+    for kind, lst in (("roi", sv.get("K") or []), ("reine", sv.get("Q") or [])):
+        for k in lst:
+            con.execute("INSERT OR REPLACE INTO sovereign VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+                k["id"], k.get("n"), dyn.get(k.get("dyn"), k.get("dyn")), k.get("r"), k.get("b"),
+                k.get("d"), k.get("sep"), kind, txt(k.get("txt") or bios.get(k["id"])),
+                j(gen.get(k["id"])), fmg.get(k["id"]), best.get(k["id"]),
+                f"{snap_id}:souverains.{'K' if kind == 'roi' else 'Q'}"))
+            n += 1
+    stats["sovereigns"] = n
+
+    # Témoins, actes juridiques, liens, propositions éditoriales
+    prop_n = 0
+    for a in actes:
+        wid = a["id"]
+        prov = f"{snap_id}:actes[{wid}]"
+        lid = f"act:{wid}"
+        con.execute("INSERT INTO legal_act VALUES (?,?,?,?,?,?,?,?,?,?)", (
+            lid, a.get("k"), a.get("d"), a.get("y") if a.get("y") != 9999 else None, a.get("l"),
+            a.get("g"), a.get("ty"), a.get("na"), a.get("be"), prov))
+        tclass = classify_tradition(a.get("tr"), a.get("o"))
+        con.execute("INSERT INTO witness VALUES (" + ",".join("?" * 33) + ")", (
+            wid, lid, a.get("c"), a.get("ae"), a.get("dp"), a.get("dpf"), a.get("k"), a.get("q"),
+            a.get("t"), a.get("g"), a.get("d"), a.get("y") if a.get("y") != 9999 else None, a.get("l"),
+            a.get("tr"), tclass, a.get("o"), a.get("su"), a.get("md"), a.get("dm"), a.get("se"),
+            a.get("mo"), a.get("ty"), a.get("na"), a.get("be"), a.get("bi"), txt(a.get("n")),
+            a.get("ch"), j(a.get("ta")), a.get("sv"), a.get("sa"), j(a.get("lk")), j(a), prov))
+        con.execute("INSERT INTO fts_witness VALUES (?,?,?,?,?,?,?,?,?)", (
+            wid, a.get("t"), a.get("g"), txt(a.get("n")), a.get("ch"), a.get("bi"), a.get("tr"),
+            a.get("be"), a.get("l")))
+        for link in a.get("lk") or []:
+            if isinstance(link, list) and link:
+                con.execute("INSERT OR IGNORE INTO external_link VALUES (?,?,?)",
+                            (wid, link[0], link[1] if len(link) > 1 else None))
+        # Propositions de type « information éditoriale » : ce que dit la notice, pas un fait vérifié.
+        for pred, val in (("date", a.get("d")), ("lieu", a.get("l")), ("tradition", a.get("tr")),
+                          ("support", a.get("su")), ("etat_sceau", a.get("se")),
+                          ("auteur", a.get("k")), ("beneficiaire", a.get("be"))):
+            if val in (None, ""):
+                continue
+            pid = short_id("prop", f"{wid}|{pred}|{val}")
+            con.execute("INSERT OR IGNORE INTO proposition VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+                pid, f"Selon la notice Karolin, {pred} de {wid} : {val}", "information_editoriale",
+                "witness", wid, pred, str(val), None, "non_verifie", None, prov, "import", now, None))
+            con.execute("INSERT OR IGNORE INTO evidence VALUES (?,?,?,?,?,?,?)",
+                        (pid, "soutient", "witness", wid, f"champ:{pred}", None, f"karolin_notice:{wid}"))
+            prop_n += 1
+    stats["witnesses"] = len(actes)
+    stats["editorial_propositions"] = prop_n
+
+    # Images et régions issues du catalogue (recadrages avec boîte dans l'image parente)
+    ni = nr = 0
+    for line in images_jsonl.open():
+        r = json.loads(line)
+        f = r["files"]
+        mf = r["master_format"]
+        con.execute("INSERT OR REPLACE INTO image VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+            r["image_id"], r["act_id"], r["order"], r["view"], r["width"], r["height"], mf,
+            f[mf]["r2_key"] if mf else None, f[mf]["bytes"] if mf else None,
+            f[mf]["md5"] if mf else None, (f.get("jpg") or {}).get("r2_key"),
+            (f.get("png") or {}).get("r2_key"), r["source_cliche"], r["credit"], r["caption"],
+            r["mark_kind"], r["transcription"], r["translation_note"], r["rights_class"],
+            r["acquisition_status"], json.dumps(r, ensure_ascii=False)))
+        con.execute("INSERT INTO fts_image VALUES (?,?,?,?,?)", (
+            r["image_id"], r["caption"], r["transcription"], r["translation_note"], r["credit"]))
+        ni += 1
+        if r.get("crop_box_in_parent") and r.get("crop_parent_presumed"):
+            x0, y0, x1, y1 = r["crop_box_in_parent"]
+            rid = f"reg:{r['image_id']}"
+            con.execute("INSERT OR REPLACE INTO region VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
+                rid, r["crop_parent_presumed"], x0, y0, x1, y1, r["mark_kind"] or r["view"],
+                r["caption"], r["image_id"], "catalogue", None,
+                f"{snap_id}:actes.im.box (parent présumé = recto, à vérifier par recalage)"))
+            nr += 1
+    stats["images"] = ni
+    stats["regions"] = nr
+
+    # Douët d'Arcq
+    dou = J("douet")["DOUET"]
+    snap_d = f"{snap_id}:douet"
+    for x in dou["notices"]:
+        sid = f"douet:{x['num']}"
+        con.execute("INSERT OR REPLACE INTO seal_type VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+            sid, x.get("num"), x.get("k"), x.get("personne"), x.get("type"), x.get("annee"),
+            x.get("forme_dim"), x.get("description"), x.get("legende"), x.get("page"),
+            x.get("conservation"), x.get("note_douet"), json.dumps(x, ensure_ascii=False), snap_d))
+        con.execute("INSERT INTO fts_seal_type VALUES (?,?,?,?,?,?)", (
+            sid, x.get("personne"), x.get("type"), x.get("description"), x.get("legende"),
+            x.get("note_douet")))
+    stats["seal_types_douet"] = len(dou["notices"])
+
+    # Bibliographie
+    bib = J("biblio")["BIB"]
+    nb = 0
+    for group, items in bib.items():
+        for b in items:
+            key = b.get("u") or (b.get("t", "") + "|" + str(b.get("y")))
+            pid = short_id("pub", key)
+            con.execute("INSERT OR IGNORE INTO publication VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
+                pid, b.get("t"), b.get("a"), b.get("y"), b.get("s"), b.get("u"), b.get("c"),
+                txt(b.get("p")), "localisé", "?", json.dumps(b, ensure_ascii=False), f"{snap_id}:biblio"))
+            con.execute("INSERT INTO fts_publication VALUES (?,?,?,?)",
+                        (pid, b.get("t"), b.get("a"), b.get("s")))
+            for k in b.get("k") or []:
+                con.execute("INSERT OR IGNORE INTO publication_sovereign VALUES (?,?)", (pid, k))
+            nb += 1
+    stats["publications"] = nb
+    con.commit()
+    stats["db_bytes"] = db_path.stat().st_size
+    con.close()
+    return stats
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--snapshot", default="data/sources/karolin_site/2026-12-06")
+    ap.add_argument("--images", default="data/manifests/images.jsonl")
+    ap.add_argument("--db", default="knowledge/karolin.db")
+    a = ap.parse_args(argv)
+    print(json.dumps(build(Path(a.snapshot), Path(a.images), Path(a.db)), indent=1))
+
+
+if __name__ == "__main__":
+    main()

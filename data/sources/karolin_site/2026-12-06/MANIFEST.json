@@ -1,0 +1,88 @@
+{
+ "site": "https://karolin-cf9.pages.dev/",
+ "retrieved": "2026-12-06T14:04:33.421707+00:00",
+ "files": {
+  "index.html": {
+   "sha256": "e5d298eaaabd6827c70266d9930e34acdf68b8d6450558603ebaf0f29d9d7cb9",
+   "bytes": 7804
+  },
+  "data/actes.js": {
+   "url": "https://karolin-cf9.pages.dev/data/actes.js",
+   "sha256": "e96b4b9863378148ba0e6a43b88c84ddb079951863179434684e0461a4d8bd85",
+   "bytes": 2986689,
+   "site_version": "3f546d64c1",
+   "json": "json/actes.json",
+   "json_sha256": "3ba105ae1887741c787bad05396a4935e73f6d1fc8182d5339f30acee42531c3"
+  },
+  "data/actes.csv": {
+   "url": "https://karolin-cf9.pages.dev/data/actes.csv",
+   "sha256": "6f3406e9d817fa45aa6bbf7774c15cc799a21bdd5d2f4014b4bc8ec15ddf38dc",
+   "bytes": 627185,
+   "site_version": null
+  },
+  "data/biblio.js": {
+   "url": "https://karolin-cf9.pages.dev/data/biblio.js",
+   "sha256": "1ce648bbf1753c1ac4d2e36e1b67c59afb862f898e767891551d1ff7e1208f0a",
+   "bytes": 989532,
+   "site_version": "21acc10d0d",
+   "json": "json/biblio.json",
+   "json_sha256": "7b276363d79f52a4af26a1b2961766a921a2e5a2a85212040c09ff1b6f88c570"
+  },
+  "data/douet.js": {
+   "url": "https://karolin-cf9.pages.dev/data/douet.js",
+   "sha256": "60c090b7651ea197626dfe2f3beda8196fcfe79a330df885157b0743266fe714",
+   "bytes": 75888,
+   "site_version": "e16cd92b54",
+   "json": "json/douet.json",
+   "json_sha256": "e92669595e3822e2ba4c251602766fa8e96f69f337cf06050c161ced5e703f2a"
+  },
+  "data/genealogie.js": {
+   "url": "https://karolin-cf9.pages.dev/data/genealogie.js",
+   "sha256": "0b7792fc23b56c9c3fecbe560faa793aa0542bfc56bb01a915be7ab606c12026",
+   "bytes": 31568,
+   "site_version": "691b9159ef",
+   "json": "json/genealogie.json",
+   "json_sha256": "40a157b0a0c423bc558ef9015dcd4bc55126740adda1474c7bb54ba2f5a0a7a3"
+  },
+  "data/portraits.js": {
+   "url": "https://karolin-cf9.pages.dev/data/portraits.js",
+   "sha256": "dd69ea26d628d766d3f242c537293491f966408f9e5ec3f67f841c67a44fc598",
+   "bytes": 49495,
+   "site_version": "7fbe4af0a2",
+   "json": "json/portraits.json",
+   "json_sha256": "33df5591ce42a1b2a7d247d5956ad4afac5358561130a9105eef9bd635e80545"
+  },
+  "data/souscriptions.js": {
+   "url": "https://karolin-cf9.pages.dev/data/souscriptions.js",
+   "sha256": "406618be065286bc6b881718982a3329ad8cb95d4e84ecc8fcb4ad7c88884792",
+   "bytes": 22985,
+   "site_version": "a07cd7610a",
+   "json": "json/souscriptions.json",
+   "json_sha256": "6b77a4e53215d2f492dc41fc09db99babc1432395717fe14b303829b095b3726"
+  },
+  "data/souverains.js": {
+   "url": "https://karolin-cf9.pages.dev/data/souverains.js",
+   "sha256": "3bc9f519c2af44a36c2ca6d74dbb0d2538307f9598d92aaaf16d54bc5b65f714",
+   "bytes": 180269,
+   "site_version": "591a5e191f",
+   "json": "json/souverains.json",
+   "json_sha256": "a5e1bed1c64f1e12ce42d714dba1bd5c034cc491dadd1411c29ba9a77714d6c9"
+  },
+  "data/tresors.js": {
+   "url": "https://karolin-cf9.pages.dev/data/tresors.js",
+   "sha256": "3a5e3a7b6e9841f5fae4b5a1e3f4f38b810b4cad9d93bd3a3928607cece77fa8",
+   "bytes": 93024,
+   "site_version": "b828ce230f",
+   "json": "json/tresors.json",
+   "json_sha256": "09c44e8a18782495724d3848258de9b1b07d03eb43c9f605cb6294d409f3f65c"
+  },
+  "assets/articles.js": {
+   "url": "https://karolin-cf9.pages.dev/assets/articles.js",
+   "sha256": "d41b45932fbde5439289922f74b30f5d010bf60cf67d5b6824b0b2f2935a9f39",
+   "bytes": 93309,
+   "site_version": "d6a6081a92",
+   "json": "json/articles.json",
+   "json_sha256": "fa2ca7783eec7fc333c4280e75e2e5eb2f09f47276390c22459e54588eabd8bb"
+  }
+ }
+}

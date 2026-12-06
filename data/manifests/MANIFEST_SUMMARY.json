@@ -1,0 +1,115 @@
+{
+ "catalog_snapshot": "data/sources/karolin_site/2026-12-06",
+ "catalog_version": {
+  "tv": "0e0416fbcd",
+  "bv": "65baae691a",
+  "date": "04/12/2026",
+  "featured": [
+   "AE-III-254",
+   "AE-II-SAINTE-CHAPELLE",
+   "GRAZ-C7-GILLES-RAIS-1429",
+   "K-2-3",
+   "K-2-13",
+   "AE-II-214",
+   "AE-II-386",
+   "K-6-7",
+   "AD21-1H11-1",
+   "K-21-19",
+   "K-14-1"
+  ],
+  "n": 2443,
+  "r2": "https://pub-1bea0ff585394d3992343619046b13c4.r2.dev/"
+ },
+ "acts_in_catalog": 2443,
+ "acts_with_images": 1700,
+ "images_in_catalog": 4223,
+ "images_available_r2": 4212,
+ "master_bytes": 64735253661,
+ "megapixels_total": 80503.1,
+ "views": [
+  [
+   "recto",
+   1361
+  ],
+  [
+   "vue",
+   1035
+  ],
+  [
+   "verso",
+   888
+  ],
+  [
+   "sceau",
+   511
+  ],
+  [
+   "facsimile",
+   185
+  ],
+  [
+   "souscription",
+   145
+  ],
+  [
+   "musee",
+   51
+  ],
+  [
+   "sceau-revers",
+   30
+  ],
+  [
+   "monogramme",
+   16
+  ],
+  [
+   "signature",
+   1
+  ]
+ ],
+ "rights_classes": [
+  [
+   "published_by_karolin",
+   4174
+  ],
+  [
+   "restricted_photographer_copyright",
+   49
+  ]
+ ],
+ "md5_known": 5956,
+ "r2_objects_total": 7033,
+ "r2_orphans": 698,
+ "r2_orphans_bytes": 55883941905,
+ "r2_orphan_examples": [
+  "images/ACSE-160-104-1/recto.jpg",
+  "images/ACSE-160-104-1/recto.png",
+  "images/AD10-17-H-13-1289/recto.jpg",
+  "images/AD14-H-1837-4-1273/contre-sceau.jpg",
+  "images/AD14-H-1837-4-1273/recto.jpg",
+  "images/AD14-H-1837-4-1273/sceau.jpg",
+  "images/AD14-H-1837-4-1273/verso.jpg",
+  "images/AD21-PS-155-1300/recto.jpg",
+  "images/AD59-B-1582-1297/recto.jpg",
+  "images/AD76-55-H-8-a-1313/vue-2.jpg",
+  "images/AD76-55-H-8-a-1313/vue.jpg",
+  "images/AD89-H-789-16-1288/recto.jpg",
+  "images/BNF-COLBERT344-1252/recto.jpg",
+  "images/BNF-COLBERT352-1347/recto.jpg",
+  "images/BNF-COLBERT352-1347/recto.png",
+  "images/BNF-COLBERT353-178-1369/recto.jpg",
+  "images/BNF-COLBERT353-178-1369/recto.png",
+  "images/BNF-COLBERT353-178-1369/vue.jpg",
+  "images/BNF-COLBERT353-178-1369/vue.png",
+  "images/BNF-COLBERT355-203-1435/recto.jpg",
+  "images/BNF-COLBERT355-203-1435/recto.png",
+  "images/BNF-COLBERT356-214-1449/recto.jpg",
+  "images/BNF-COLBERT356-214-1449/recto.png",
+  "images/BNF-COLBERT356-214-1449/sceau.jpg",
+  "images/BNF-COLBERT356-214-1449/sceau.png"
+ ],
+ "anomalies": {
+  "catalog_image_missing_in_r2": 11
+ }
+}

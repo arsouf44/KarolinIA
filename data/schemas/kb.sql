@@ -1,0 +1,151 @@
+-- KAROLIN UNIVERSALIS — schéma de la mémoire scientifique exacte (espace documentaire,
+-- relationnel et épistémique). SQLite ≥ 3.38 avec FTS5.
+-- Principe : on distingue l'acte juridique (legal_act), ses témoins documentaires (witness),
+-- les photographies (image) et les régions d'image (region). Toute donnée importée garde sa
+-- provenance (source_snapshot + champ d'origine) et son JSON brut.
+
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS source_snapshot (
+  id TEXT PRIMARY KEY,            -- ex. karolin_site@2026-12-06
+  kind TEXT NOT NULL,             -- site, r2_inventory, edition, publication…
+  path TEXT, url TEXT, retrieved TEXT, sha256 TEXT, notes TEXT
+);
+
+CREATE TABLE IF NOT EXISTS sovereign (
+  id TEXT PRIMARY KEY,            -- clé Karolin (ex. clotaire2)
+  name TEXT, dynasty TEXT, reign TEXT, birth TEXT, death TEXT, burial TEXT,
+  kind TEXT,                      -- roi | reine | autre
+  bio TEXT, genealogy_json TEXT, fmg_url TEXT, best_seal_witness TEXT,
+  provenance TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS legal_act (
+  id TEXT PRIMARY KEY,            -- act:<witness principal> par défaut
+  sovereign_id TEXT, date_text TEXT, year INTEGER, place TEXT, analysis TEXT,
+  act_type TEXT, act_type_label TEXT, beneficiary TEXT,
+  provenance TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS witness (
+  id TEXT PRIMARY KEY,            -- identifiant Karolin (ex. K-1-7-1)
+  legal_act_id TEXT REFERENCES legal_act(id),
+  shelfmark TEXT,                 -- cote
+  shelfmark_museum TEXT,          -- cote AE/II
+  depository TEXT, depository_full TEXT,
+  sovereign_id TEXT, queen_id TEXT,
+  title TEXT, analysis TEXT, date_text TEXT, year INTEGER, place TEXT,
+  tradition TEXT,                 -- texte de la tradition (Original, Pseudo-original…)
+  tradition_class TEXT,           -- classe normalisée (cf. cahier §9)
+  is_original INTEGER,            -- drapeau Karolin o
+  support TEXT, material TEXT, dimensions TEXT,
+  seal_status TEXT,               -- conserve | disparu | fragment | NULL
+  monogram TEXT,
+  act_type TEXT, act_type_label TEXT,
+  beneficiary TEXT,
+  bibliography TEXT,              -- chaîne bibliographique Karolin (bi)
+  notes TEXT, commentary TEXT, tardif_json TEXT,
+  siv_url TEXT, siv_museum_url TEXT,
+  links_json TEXT, raw_json TEXT NOT NULL,
+  provenance TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS image (
+  id TEXT PRIMARY KEY,            -- ex. K-1-7-1/recto
+  witness_id TEXT REFERENCES witness(id),
+  ord INTEGER, view TEXT, width INTEGER, height INTEGER,
+  master_format TEXT, master_key TEXT, master_bytes INTEGER, master_md5 TEXT,
+  jpg_key TEXT, png_key TEXT,
+  source_cliche TEXT, credit TEXT, caption TEXT, mark_kind TEXT,
+  transcription TEXT, translation_note TEXT,
+  rights_class TEXT, acquisition_status TEXT,
+  raw_json TEXT NOT NULL
+);
+
+-- Régions d'image : toute observation visuelle est localisée dans le repère du master.
+CREATE TABLE IF NOT EXISTS region (
+  id TEXT PRIMARY KEY,
+  image_id TEXT NOT NULL REFERENCES image(id),
+  x0 REAL, y0 REAL, x1 REAL, y1 REAL,  -- pixels du master
+  kind TEXT,                       -- sceau, monogramme, souscription, ligne, caractère…
+  label TEXT,
+  derived_image_id TEXT,           -- image recadrée correspondante si elle existe
+  method TEXT,                     -- catalogue | manuel | modèle:<nom@version>
+  confidence REAL,
+  provenance TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS seal_type (     -- Douët d'Arcq 1863, sceaux royaux
+  id TEXT PRIMARY KEY,             -- douet:<num>
+  num INTEGER, sovereign_id TEXT, person TEXT, type TEXT, years TEXT,
+  form_dim TEXT, description TEXT, legend TEXT, page TEXT, conservation TEXT, note TEXT,
+  raw_json TEXT NOT NULL, provenance TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS publication (
+  id TEXT PRIMARY KEY,             -- pub:<hash court de l'URL ou du titre>
+  title TEXT, authors TEXT, year TEXT, venue TEXT, url TEXT, category TEXT,
+  pages TEXT, access_status TEXT DEFAULT 'localisé',  -- localisé|acquis|lu intégralement|analysé|vérifié|inaccessible
+  rights TEXT DEFAULT '?', raw_json TEXT NOT NULL, provenance TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS publication_sovereign (
+  publication_id TEXT REFERENCES publication(id), sovereign_id TEXT,
+  PRIMARY KEY (publication_id, sovereign_id)
+);
+
+CREATE TABLE IF NOT EXISTS external_link (
+  witness_id TEXT REFERENCES witness(id), url TEXT, label TEXT,
+  PRIMARY KEY (witness_id, url)
+);
+
+-- Espace épistémique : propositions et preuves.
+CREATE TABLE IF NOT EXISTS proposition (
+  id TEXT PRIMARY KEY,
+  statement TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('observation_directe','information_editoriale',
+    'information_archivistique','resultat_experimental','fait_documente',
+    'interpretation_historiographique','inference','hypothese','reconstruction','inconnu')),
+  subject_type TEXT, subject_id TEXT,        -- witness, image, region, seal_type, sovereign…
+  predicate TEXT, value TEXT,                -- forme structurée (sujet, prédicat, valeur)
+  time_scope TEXT,
+  status TEXT NOT NULL DEFAULT 'non_verifie'
+    CHECK (status IN ('non_verifie','verifie','conteste','retire','indecidable')),
+  confidence REAL,
+  provenance TEXT NOT NULL,                  -- d'où vient l'énoncé (source_snapshot:champ)
+  created_by TEXT NOT NULL,                  -- import | modèle:<nom@version> | humain:<id>
+  created_at TEXT NOT NULL,
+  notes TEXT
+);
+CREATE TABLE IF NOT EXISTS evidence (
+  proposition_id TEXT NOT NULL REFERENCES proposition(id),
+  stance TEXT NOT NULL CHECK (stance IN ('soutient','contredit','contexte')),
+  ref_type TEXT NOT NULL,                    -- witness, image, region, publication, seal_type, experiment
+  ref_id TEXT NOT NULL,
+  locator TEXT,                              -- page, ligne, coordonnées, champ
+  quote TEXT,                                -- citation exacte si texte
+  independence_group TEXT,                   -- même groupe = même source sous-jacente
+  PRIMARY KEY (proposition_id, ref_type, ref_id, stance, locator)
+);
+CREATE TABLE IF NOT EXISTS proposition_dependency (
+  proposition_id TEXT REFERENCES proposition(id),
+  depends_on TEXT REFERENCES proposition(id),
+  PRIMARY KEY (proposition_id, depends_on)
+);
+
+-- Index lexicaux exhaustifs (mémoire exacte, pas seulement top-k vectoriel).
+CREATE VIRTUAL TABLE IF NOT EXISTS fts_witness USING fts5(
+  id UNINDEXED, title, analysis, notes, commentary, bibliography, tradition, beneficiary, place,
+  tokenize = 'unicode61 remove_diacritics 2');
+CREATE VIRTUAL TABLE IF NOT EXISTS fts_publication USING fts5(
+  id UNINDEXED, title, authors, venue, tokenize = 'unicode61 remove_diacritics 2');
+CREATE VIRTUAL TABLE IF NOT EXISTS fts_seal_type USING fts5(
+  id UNINDEXED, person, type, description, legend, note, tokenize = 'unicode61 remove_diacritics 2');
+CREATE VIRTUAL TABLE IF NOT EXISTS fts_image USING fts5(
+  id UNINDEXED, caption, transcription, translation_note, credit, tokenize = 'unicode61 remove_diacritics 2');
+
+CREATE INDEX IF NOT EXISTS ix_witness_sov ON witness(sovereign_id);
+CREATE INDEX IF NOT EXISTS ix_witness_year ON witness(year);
+CREATE INDEX IF NOT EXISTS ix_image_witness ON image(witness_id);
+CREATE INDEX IF NOT EXISTS ix_region_image ON region(image_id);
+CREATE INDEX IF NOT EXISTS ix_prop_subject ON proposition(subject_type, subject_id);
+CREATE INDEX IF NOT EXISTS ix_evidence_ref ON evidence(ref_type, ref_id);

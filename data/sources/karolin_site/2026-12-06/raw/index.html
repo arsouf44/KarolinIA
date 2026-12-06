@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Karolin · Base de données des actes et trésors royaux</title>
+<meta name="description" content="Karolin : actes royaux originaux, sceaux, souscriptions, portraits et objets personnels des rois francs et des rois de France, des Mérovingiens à Charles VIII, avec leurs photographies en pleine résolution.">
+<meta name="theme-color" content="#000091">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Karolin · Base de données des actes et trésors royaux">
+<meta property="og:description" content="Actes originaux, souscriptions, sceaux et photographies des rois francs, de Clotaire II à Charles VI.">
+<meta property="og:image" content="assets/apercu.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="assets/karolin.css?v=463b56c6cb">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="hd">
+  <div class="c hd__top">
+    <a class="brand" href="#accueil" aria-label="Karolin, accueil">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M24 16 32 24 24 32 16 24Z"/><path d="M24 16V5M24 32v11M16 24H5M32 24h11"/><path d="M20 5h8M20 43h8M5 20v8M43 20v8" stroke-width="1.6"/></svg>
+      <b>KAROLIN</b>
+    </a>
+    <div class="service"><strong>Base de données des souverains</strong><span>Actes royaux, sceaux, souscriptions, trésors et objets personnels des rois de France</span></div>
+    <button class="btn btn--2 btn--sm menu-btn" id="menu-btn" aria-expanded="false" aria-controls="hd-nav">Menu</button>
+    <div class="hd__tools">
+      <div class="quick"><a href="#photographies">Photographies</a><a href="#sources">Sources</a></div>
+      <form class="search" id="hd-search" role="search">
+        <input id="hd-q" type="search" placeholder="Rechercher" aria-label="Rechercher dans les actes">
+        <button type="submit" aria-label="Lancer la recherche"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      </form>
+    </div>
+  </div>
+  <div class="hd__nav" id="hd-nav" data-open="false">
+    <nav class="c" aria-label="Menu principal"><div class="nav">
+      <a href="#accueil" data-nav="accueil">Accueil</a>
+      <a href="#souverains" data-nav="souverains">Souverains</a>
+      <a href="#actes" data-nav="actes">Actes royaux</a>
+      <a href="#sceaux" data-nav="sceaux">Sceaux</a>
+      <a href="#tresors" data-nav="tresors">Trésors</a>
+      <a href="#signatures" data-nav="signatures">Signatures et marques</a>
+      <a href="#photographies" data-nav="photographies">Photographies</a>
+      <a href="#articles" data-nav="articles">Articles</a>
+      <a href="#inventaire" data-nav="inventaire">Inventaire</a>
+      <a href="#recherche" data-nav="recherche">Recherche</a>
+      <a href="#sources" data-nav="sources">Sources</a>
+    </div></nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <noscript><div class="noscript"><strong>JavaScript est désactivé.</strong> Karolin affiche ses notices avec JavaScript. Les notices restent consultables dans <a href="data/actes.csv">data/actes.csv</a> et la liste des clichés dans <a href="data/images.csv">data/images.csv</a>.</div></noscript>
+</main>
+
+<footer>
+  <div class="follow"><div class="c" id="ft-progress"></div></div>
+  <div class="ft__top"><div class="c ft__cols">
+    <div><h4>La base</h4><a href="#actes">Actes royaux</a><a href="#sceaux">Sceaux</a><a href="#signatures">Signatures et marques</a><a href="#photographies">Photographies</a><a href="#tresors">Trésors et objets personnels</a><a href="#souverains">Souverains</a><a href="#autres">Autres pièces des cartons</a></div>
+    <div><h4>Mérovingiens</h4><a href="#roi-childeric1">Childéric Ier</a><a href="#roi-clotaire2">Clotaire II</a><a href="#roi-clovis2">Clovis II</a><a href="#roi-thierry3">Thierry III</a><a href="#roi-childebert4">Childebert IV</a><a href="#roi-chilperic2">Chilpéric II</a></div>
+    <div><h4>Carolingiens</h4><a href="#roi-pepin">Pépin le Bref</a><a href="#roi-charlemagne">Charlemagne</a><a href="#roi-louis1">Louis le Pieux</a><a href="#roi-charles2">Charles le Chauve</a><a href="#roi-charles3">Charles le Simple</a></div>
+    <div><h4>Capétiens</h4><a href="#roi-hugues">Hugues Capet</a><a href="#roi-robert2">Robert II</a><a href="#roi-henri1">Henri Ier</a><a href="#roi-philippe1">Philippe Ier</a><a href="#roi-louis6">Louis VI</a><a href="#roi-louis7">Louis VII</a></div>
+    <div><h4>Ressources</h4><a href="#inventaire">Inventaire et bibliographie</a><a href="#sources">Sources</a><a href="#recherche">Recherche</a><a href="data/actes.csv">Données (CSV)</a><a href="#legalite">Légalité</a></div>
+  </div></div>
+  <div class="c">
+    <div class="ft__body">
+      <a class="brand" href="#accueil" aria-label="Karolin, accueil"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M24 16 32 24 24 32 16 24Z"/><path d="M24 16V5M24 32v11M16 24H5M32 24h11"/></svg><b>KAROLIN</b></a>
+      <p>Actes royaux originaux, sceaux, souscriptions, portraits et objets personnels des rois francs et des rois de France, des Mérovingiens à Charles VIII.</p>
+      <div class="ft__ext"><a href="https://www.dmgh.de/">dMGH</a><a href="https://fmg.ac/Projects/MedLands/index.htm">MedLands</a><a href="https://www.monasterium.net/">Monasterium</a><a href="https://archive.org/details/collectiondescea01douuoft">Douët d'Arcq</a></div>
+    </div>
+    <div class="ft__bot"><a href="#legalite">Légalité</a><a href="#sources">Sources</a><a href="#sources-images">Crédits photographiques</a><span id="ft-date"></span><button type="button" id="theme-btn">Affichage : système</button></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Visionneuse">
+  <div class="lb__bar"><span id="lb-cap"></span>
+    <div class="lb__btns"><button type="button" id="lb-out" aria-label="Réduire">−</button><button type="button" id="lb-in" aria-label="Agrandir">+</button><button type="button" id="lb-rot">Pivoter</button><button type="button" id="lb-fit">Ajuster</button><button type="button" id="lb-hd">Pleine résolution</button><a id="lb-dl" href="#" download>Télécharger</a><button type="button" id="lb-x">Fermer</button></div>
+  </div>
+  <div class="lb__stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"><button type="button" class="lb__nav lb__prev" id="lb-prev" aria-label="Vue précédente">‹</button><button type="button" class="lb__nav lb__next" id="lb-next" aria-label="Vue suivante">›</button><span class="lb__load" id="lb-load" hidden></span></div>
+</div>
+
+<script src="data/souverains.js?v=591a5e191f"></script>
+<script src="data/actes.js?v=3f546d64c1"></script>
+<script src="data/douet.js?v=e16cd92b54"></script>
+<script src="data/portraits.js?v=7fbe4af0a2"></script>
+<script src="data/tresors.js?v=b828ce230f"></script>
+<script src="data/biblio.js?v=21acc10d0d"></script>
+<script src="data/souscriptions.js?v=a07cd7610a"></script>
+<script src="assets/karolin.js?v=3e460d766d"></script>
+<script src="data/genealogie.js?v=691b9159ef"></script>
+<script src="assets/souverains.js?v=6e15ff244d"></script>
+<script src="assets/articles.js?v=d6a6081a92"></script>
+</body>
+</html>

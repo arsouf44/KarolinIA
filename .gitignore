@@ -1,0 +1,23 @@
+# Secrets — never commit
+*.env
+secrets*
+.kaggle/
+kaggle.json
+# Heavy / regenerable data
+data/cache/
+data/raw_images/
+*.npy
+*.npz
+*.safetensors
+*.pt
+*.bin
+*.ckpt
+knowledge/*.db
+knowledge/*.db-*
+experiments/**/outputs/
+kaggle/**/output/
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
