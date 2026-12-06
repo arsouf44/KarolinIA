@@ -368,6 +368,8 @@ def main():
             pb = torch.tensor([pos[c] for a, c in bp], dtype=torch.long, device=DEV)
             l_inst = A.instance_infonce(e, pa, pb, cfg.tau) if len(bp) else e.new_zeros(())
             loss = cfg.lam_sov * l_sov + cfg.lam_type * l_typ + cfg.lam_time * l_time + cfg.lam_inst * l_inst
+            if not loss.requires_grad:                    # lot sans paire utilisable (ex. dernier lot d'un élément)
+                continue
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()
             scaler.unscale_(opt)
