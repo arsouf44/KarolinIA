@@ -15,15 +15,15 @@ Chaque tâche a des critères d'acceptation ; « vérifiée » exige une preuve 
 | D5 | Politique master JPEG (PNG = décodage) | D3 | comparaison pixel sur échantillon | vérifiée (5 paires) |
 | D6 | Acquisition littérature HAL (licences via API) | D4 | registre de couverture + textes acquis | exécutée (132 textes extraits / 149 dépôts ; 969 notices seules) |
 | D7 | Acquisition littérature Persée (conditions d'usage) | D4 | idem ; statut E par document | bloquée (robots.txt) ; licences établies (2 457 × CC BY-NC-SA) |
-| D7b | Internet Archive (domaine public) | D4 | textes + pagination imprimée | en cours |
-| D8 | Alignement transcriptions/éditions (MGH, CARo, Tardif) | D4 | jeu aligné ligne ↔ image | à faire |
-| D9 | Jeu d'images prétraité (noyau Kaggle CPU `karolin-d0-images`, pyramide 1024/2048, tar + READY.json) | D3 | READY.json ready=true, 0 erreur MD5 | en cours |
+| D7b | Internet Archive (domaine public) | D4 | textes + pagination imprimée | exécutée (229 volumes IA entiers + 1 075 articles des premiers volumes Persée, pagination imprimée) |
+| D8 | Alignement transcriptions/éditions (MGH, CARo, Tardif) | D4 | jeu aligné ligne ↔ image | en cours (étape 1 vérifiée : 501 mentions de cotes AN dans 56 publications, sous-numéros respectés ; Tardif reporté : OCR IA brouillé) |
+| D9 | Jeu d'images prétraité (noyau Kaggle CPU `karolin-d0-images`, pyramide 1024/2048, tar + READY.json) | D3 | READY.json ready=true, 0 erreur MD5 | vérifiée (READY.json : 4 142 photographies, 0 erreur MD5/taille, 172 corrections EXIF) |
 | C1 | Contrôle avant lancement GPU/TPU (`karolin.compute.preflight`) | — | refuse E1 a posteriori (pas de PREFLIGHT), accepte CPU | vérifiée |
 | E0 | Protocole d'évaluation + partitions sans fuite | D4 | `evaluation/PROTOCOL.md`, tests partitions | vérifiée |
-| E1 | Kaggle : matériel + plongements multi-fondations + HOG | E0 | sorties récupérées, débits mesurés | en cours |
+| E1 | Kaggle : matériel + plongements multi-fondations + HOG | E0 | sorties récupérées, débits mesurés | exécutée (ERREUR après dinov3Hp ; plongements dinov2L, dinov3Hp, siglip2 récupérés) |
 | E1e | Évaluation des baselines (T1–T5) | E1 | `evaluation/results/e1_baselines.json` | à faire |
-| E2a | KAROLIN-Adapter (projection multi-tâche) — CV groupée | E1 | gain mesuré vs gelé, même protocole | à faire |
-| E2b | LoRA de la meilleure fondation (Kaggle) | E2a | gain mesuré vs E2a | à faire |
+| E2a | KAROLIN-Adapter (projection multi-tâche) — CV groupée | E1 | gain mesuré vs gelé, même protocole | vérifiée (dinov3Hp, CV groupée 5 plis : T1 sceau→souverain 0,42→0,54 ; T4 0,34→0,53 ; T2 MAE 34,6→20,8 ans ; T5 R@10 0,17→0,48 ; IC bootstrap disjoints) |
+| E2b | LoRA de la meilleure fondation (Kaggle) | E2a | gain mesuré vs E2a | en cours (jeu d0 prêt ; noyau à écrire, protocole pli 0 tenu à l'écart) |
 | E3 | Reconnaissance ouverte conforme | E2a | couverture empirique ≥ niveau visé | à faire |
 | E4 | Appariement local géométrique (sceaux/monogrammes) | E1 | preuve localisée sur paires connues | à faire |
 | E5 | HTR (CATMuS/CREMMA) évalué puis affiné | D8 | CER mesuré | à faire |
@@ -32,3 +32,7 @@ Chaque tâche a des critères d'acceptation ; « vérifiée » exige une preuve 
 | I2 | Serveur MCP | I1 | appel réel par client MCP | vérifiée |
 | R1 | Moteur explicatif : schéma de dossier + 1er dossier pilote (P4 recognitions) | D4, D8 | dossier vérifié par K1 | à faire |
 | P1 | Publication des artefacts (HF) + récupération reproductible | E2a | `deployment/ARTIFACTS.md`, test de rechargement | à faire |
+| D10 | Corpus texte v0 (fiches + littérature à droit E), manifeste, sondes | D4, D6, D7b | partitions par publication sans fuite ; sha256 ; jeu Kaggle privé « ready » | vérifiée (≈ 168 M jetons Qwen3 en train ; 22 k sondes train / 2,4 k éval tenues à l'écart ; `arsenegomez/karolin-text-v0`) |
+| D11 | Dépôt KAROLINDataset du commanditaire (264 PDF, manifestes) | D4 | provenance + licences déclarées ; texte ou OCR | vérifiée (264 PDF ingérés) |
+| D12 | Suivi des citations : sources citées dans chaque PDF ingéré | D10 | références extraites, résolues sans invention (titre ≥ 0,8 + auteur/année), acquises si robots.txt l'autorise | en cours (≈ 12 % identifiées sur les premiers 2 200 renvois ; le reste consigné « non identifié ») |
+| L1 | LLM Qwen3-8B QLoRA : CPT + SFT, mesure avant/après (perplexité, sondes, invention) | D10, C1 | test CPU réussi ; préflight PRÊT ; gain déclaré même nul | en cours (préflight PRÊT ; noyau `arsenegomez/karolin-l1-text-qlora` soumis le 2026-12-06, en file d'attente) |

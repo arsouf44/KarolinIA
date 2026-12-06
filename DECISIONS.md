@@ -94,3 +94,20 @@ pré-entraînement) ; 8 B en 4 bits tient sur une T4 de 16 Go avec LoRA. Le choi
 mesure : le noyau évalue d'abord le modèle de base inchangé (perplexité, sondes), le gain est
 déclaré même nul. Le test fumée du code se fait sur CPU avec Qwen3-0.6B (même famille, même
 tokeniseur).
+
+## D-016 — L1 v0 : protocole de mesure et garde-fous GPU (2026-12-06)
+- Fiches répétées 2 fois et entrelacées à 50 % (en mots) avec la littérature ordonnée par priorité : à
+  budget de quelques millions de jetons, la mesure des sondes en livre fermé n'a de sens que si les
+  fiches sont vues plus d'une fois. La part de corpus réellement consommée est consignée (`last_segment`).
+- Évaluation par lots ; sondes tenues à l'écart (questions jamais vues en SFT, fiches vues en CPT) et
+  sondes rejouées (vues) rapportées séparément ; taux d'invention = réponse donnée là où la notice est muette.
+- fp16 sur T4 : GradScaler ; embeddings d'entrée remis en fp16 après préparation 4 bits ; repli
+  automatique à séquences de 512 si la mémoire déborde ; adaptateur CPT enregistré avant la SFT.
+- Budget 2,5 h (quota hebdomadaire 6 h) : réserve pour E2b la même semaine.
+
+## D-017 — Citations : résolution sans invention (2026-12-06)
+Une référence est rattachée seulement si le titre candidat est couvert à ≥ 0,8 par la référence ET que
+l'auteur ou l'année (±1) concorde. Ordre : mémoire exacte (sans réseau) → OpenAlex par titre
+(`title.search`) → OpenAlex plein texte → Internet Archive (avant 1931). Le reste est consigné
+« non identifié », jamais complété. Sous-numéros de cote : « n° 12/1 » ne désigne que 12/1 ;
+sans sous-numéro, rattachement marqué ambigu.
