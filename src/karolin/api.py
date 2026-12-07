@@ -438,7 +438,8 @@ def open_questions(topic: str = "", sovereign: str = "", category: str = "", que
     """Passages où un auteur déclare une question non résolue, un débat, une anomalie ou une étude à faire.
     Précision mesurée sur un échantillon tenu à l'écart : 55 % (IC 95 % 40–69 %) : passages à examiner."""
     sql = ("SELECT q.publication_id, q.page, q.label, q.cue, q.categories, q.topics, q.sovereigns, q.snippet, "
-           "p.title, p.authors, p.year FROM lit_open_question q LEFT JOIN publication p ON p.id = q.publication_id WHERE 1=1")
+           "p.title, p.authors, p.year FROM lit_open_question q LEFT JOIN publication p ON p.id = q.publication_id "
+           "WHERE q.doublon_de IS NULL")
     args: list = []
     for col, val in (("q.topics", topic), ("q.sovereigns", sovereign), ("q.categories", category)):
         if val:
@@ -461,7 +462,8 @@ def seal_legends(sovereign: str = "", query: str = "", limit: int = 100) -> dict
                 "WHERE (? = '' OR sovereign_id = ?) AND (? = '' OR legend LIKE ? OR description LIKE ?)",
                 [sovereign, sovereign, query, f"%{query}%", f"%{query}%"])
     sql = ("SELECT m.legend, m.normalized, m.latin_names, m.context_sovereigns, m.publication_id, m.page, m.label, "
-           "p.title, p.authors, p.year FROM lit_legend_mention m LEFT JOIN publication p ON p.id = m.publication_id WHERE 1=1")
+           "p.title, p.authors, p.year FROM lit_legend_mention m LEFT JOIN publication p ON p.id = m.publication_id "
+           "WHERE m.doublon_de IS NULL")
     args: list = []
     if sovereign:
         sql += " AND m.context_sovereigns LIKE ?"
@@ -478,7 +480,7 @@ def seal_legends(sovereign: str = "", query: str = "", limit: int = 100) -> dict
 def monogram_passages(sovereign: str = "", query: str = "", limit: int = 100) -> dict:
     """Passages de la littérature sur les monogrammes (+ mentions des notices Karolin)."""
     sql = ("SELECT m.publication_id, m.page, m.label, m.sovereigns, m.latin_names, m.snippet, p.title, p.authors, p.year "
-           "FROM lit_monogram_mention m LEFT JOIN publication p ON p.id = m.publication_id WHERE 1=1")
+           "FROM lit_monogram_mention m LEFT JOIN publication p ON p.id = m.publication_id WHERE m.doublon_de IS NULL")
     args: list = []
     if sovereign:
         sql += " AND m.sovereigns LIKE ?"

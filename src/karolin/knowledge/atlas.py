@@ -64,7 +64,7 @@ def build_one(con: sqlite3.Connection, sid: str) -> dict:
                        "GROUP BY 1", (sid,)).fetchall()
     legends = collections.defaultdict(lambda: {"lectures": collections.Counter(), "refs": [], "noms_latins": collections.Counter()})
     for r in con.execute("SELECT legend, normalized, latin_names, publication_id, page, label FROM lit_legend_mention "
-                         "WHERE context_sovereigns LIKE ?", (like,)):
+                         "WHERE context_sovereigns LIKE ? AND doublon_de IS NULL", (like,)):
         L = legends[r["normalized"]]
         L["lectures"][r["legend"]] += 1
         L["refs"].append({"publication_id": r["publication_id"], "page": r["page"], "label": r["label"]})
@@ -76,17 +76,17 @@ def build_one(con: sqlite3.Connection, sid: str) -> dict:
                       key=lambda x: -x["publications"])
     passages = [dict(r) for r in con.execute(
         "SELECT s.publication_id, s.page, s.label, s.features, s.snippet, p.title, p.authors, p.year "
-        "FROM lit_seal_passage s LEFT JOIN publication p ON p.id=s.publication_id WHERE s.sovereigns LIKE ?", (like,))]
+        "FROM lit_seal_passage s LEFT JOIN publication p ON p.id=s.publication_id WHERE s.sovereigns LIKE ? AND s.doublon_de IS NULL", (like,))]
     feat = collections.Counter(f for p in passages for f in _j(p["features"]))
     for p in passages:
         p["features"] = _j(p["features"])
     oq = [dict(r) for r in con.execute(
         "SELECT q.publication_id, q.page, q.label, q.cue, q.categories, q.topics, q.snippet, p.title, p.authors, p.year "
-        "FROM lit_open_question q LEFT JOIN publication p ON p.id=q.publication_id WHERE q.sovereigns LIKE ?", (like,))]
+        "FROM lit_open_question q LEFT JOIN publication p ON p.id=q.publication_id WHERE q.sovereigns LIKE ? AND q.doublon_de IS NULL", (like,))]
     oq = [q for q in oq if set(_j(q["topics"])) & set(SEAL_TOPICS)]
     mono_rows = [dict(r) for r in con.execute(
         "SELECT m.publication_id, m.page, m.label, m.snippet, m.latin_names, p.title, p.authors, p.year "
-        "FROM lit_monogram_mention m LEFT JOIN publication p ON p.id=m.publication_id WHERE m.sovereigns LIKE ?", (like,))]
+        "FROM lit_monogram_mention m LEFT JOIN publication p ON p.id=m.publication_id WHERE m.sovereigns LIKE ? AND m.doublon_de IS NULL", (like,))]
     mfeat = collections.Counter()
     for m in mono_rows:
         fs = fold(m["snippet"] or "")

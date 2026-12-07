@@ -311,12 +311,72 @@ def load_tables(con: sqlite3.Connection) -> None:
     CREATE INDEX IF NOT EXISTS ix_lm_norm ON lit_legend_mention(normalized);
     """)
     con.commit()
+    for t in DEDUP_TABLES:
+        mark_duplicates(con, t)
+
+
+def _bigrams(text: str) -> set:
+    w = re.findall(r"[a-z]{3,}", fold(text or ""))
+    return {(w[i], w[i + 1]) for i in range(len(w) - 1)}
+
+
+def mark_duplicates(con: sqlite3.Connection, table: str, threshold: float = 0.5) -> dict:
+    """Même passage relevé dans deux publications (autre numérisation, réimpression, tiré à part) : colonne
+    `doublon_de` = identifiant du passage retenu (palier « coeur » d'abord, puis le plus petit identifiant).
+    Critère : Jaccard des bigrammes de mots repliés ≥ `threshold` entre publications différentes (comparé à
+    l'identité sémantique e5 ≥ 0,95 sur les questions ouvertes : 157 paires communes sur 163 et 177)."""
+    cols = [r[1] for r in con.execute(f"PRAGMA table_info({table})")]
+    if "doublon_de" not in cols:
+        con.execute(f"ALTER TABLE {table} ADD COLUMN doublon_de INTEGER")
+    con.execute(f"UPDATE {table} SET doublon_de = NULL")
+    rows = con.execute(f"SELECT id, publication_id, tier, snippet FROM {table} ORDER BY id").fetchall()
+    sh = [_bigrams(r[3]) for r in rows]
+    index = collections.defaultdict(list)
+    for i, g in enumerate(sh):
+        for b in g:
+            index[b].append(i)
+    parent = list(range(len(rows)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for i, g in enumerate(sh):
+        if len(g) < 4:
+            continue
+        cnt = collections.Counter(j for b in g for j in index[b] if j > i)
+        for j, c in cnt.items():
+            if rows[i][1] != rows[j][1] and c / len(g | sh[j]) >= threshold:
+                parent[find(j)] = find(i)
+    groups = collections.defaultdict(list)
+    for i in range(len(rows)):
+        groups[find(i)].append(i)
+    n_dup = 0
+    for members in groups.values():
+        if len(members) < 2:
+            continue
+        keep = min(members, key=lambda i: (rows[i][2] != "coeur", rows[i][0]))
+        for i in members:
+            if i != keep:
+                con.execute(f"UPDATE {table} SET doublon_de = ? WHERE id = ?", (rows[keep][0], rows[i][0]))
+                n_dup += 1
+    con.commit()
+    return {"table": table, "passages": len(rows), "doublons": n_dup}
+
+
+DEDUP_TABLES = ("lit_open_question", "lit_legend_mention", "lit_monogram_mention", "lit_seal_passage")
 
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--dedupe-only", action="store_true", help="marquer les doublons sans relire la littérature")
     a = ap.parse_args(argv)
+    if a.dedupe_only:
+        con = sqlite3.connect(DB)
+        print(json.dumps([mark_duplicates(con, t) for t in DEDUP_TABLES], ensure_ascii=False, indent=1))
+        return
     s = scan(a.limit)
     print(json.dumps({k: s[k] for k in ("counts", "open_questions_by_topic", "open_questions_by_category", "distinct_legends")}, ensure_ascii=False, indent=1))
 

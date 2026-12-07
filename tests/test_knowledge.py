@@ -47,3 +47,19 @@ def test_bh_and_families():
     q = bh([0.01, 0.04, 0.03, 0.5])
     assert all(0 <= x <= 1 for x in q) and q[0] <= q[3]
     assert family("sceau:conserve") == family("sceau:disparu") and family("inv_trinitas") == "inv_"
+
+
+def test_duplicate_passages_across_publications():
+    import sqlite3
+    from karolin.knowledge.scan import mark_duplicates
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, publication_id TEXT, tier TEXT, snippet TEXT)")
+    a = "Ces sceaux, n'étant pas annoncés dans les clauses finales des diplômes, on ignore comment on les désignait."
+    b = "REX FRANCORVM Ces sccaux, n*étant pas annoncés dans les clauses finales des diplômes, on ignore comment on les désignait."
+    con.executemany("INSERT INTO t VALUES (?,?,?,?)", [(1, "p1", "pertinent", a), (2, "p2", "coeur", b),
+                                                       (3, "p3", "coeur", "Nous ignorons quand Étienne quitta la chancellerie royale."),
+                                                       (4, "p1", "coeur", a)])
+    r = mark_duplicates(con, "t")
+    rows = dict(con.execute("SELECT id, doublon_de FROM t").fetchall())
+    assert rows[1] == 2 and rows[2] is None and rows[3] is None   # même publication : pas un doublon entre publications
+    assert r["doublons"] >= 1

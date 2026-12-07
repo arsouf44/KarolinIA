@@ -215,7 +215,7 @@ registre fixe l'écart, poste par poste.
 ### Connaissance de la littérature pour l'étude et l'inédit (D-025, 2026-12-07)
 | Exigence (cahier §11, §16-17, conclusion) | État | Preuve / limite |
 |---|---|---|
-| Identifier les questions non résolues, débats, anomalies signalées | 🧪 | `lit_open_question` (1 723 passages), précision 0,55 [0,40–0,69] sur test tenu à l'écart ; rappel non mesuré |
+| Identifier les questions non résolues, débats, anomalies signalées | 🧪 | `lit_open_question` (1 795 passages dont 141 doublons entre publications écartés), précision 0,55 [0,40–0,69] sur test tenu à l'écart ; rappel non mesuré |
 | Ne pas confondre la répétition de travaux anciens avec une contribution nouvelle | 🧪 | `novelty_check` : verdict relatif au corpus lu ; recherche lexicale (paraphrase sans mot commun non vue) ; index sémantique à faire |
 | Chercher de nouvelles relations (régularités, exceptions) | 🧪 | `pattern_candidates` : 237 candidats testés (Fisher+BH, règles, débuts/abandons) ; la plupart déjà décrits dans la littérature (vérifié) ; les 8 « non trouvés » sont connus (corpus allemand sur les chancelleries ottoniennes absent) |
 | Mettre à l'épreuve chaque hypothèse avant de l'avancer | ✅ outil / 🧪 portée | `test_hypothesis` (API, MCP) : table 2×2, Fisher, exceptions nommées avec extrait, comparaisons, nouveauté ; années des actes : 19/19 justes sur tirage tenu à l'écart (abstention 52 %, `evaluation/knowledge/act_years_eval.json`) ; actes carolingiens peu datés (années de règne non converties) |
