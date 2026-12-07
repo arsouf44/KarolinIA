@@ -19,5 +19,31 @@
    "ř": "n"
   },
   "evidence": "police à ligatures mal encodée dans la couche texte : « docuŘeřt » (document), « téŘoigřařt tařt » (témoignant tant), « l’affirŘatioř » (l’affirmation), « d’excelleřce » (d’excellence), « uř »/« eř » (un/en) ; aucun mot tchèque dans ce document (2 329 occurrences, toutes de ce type)"
+ },
+ "186ed1c498c3a34d": {
+  "publication": {
+   "title": "Crystal clear, rhetoric of power in the Carolingian world: the example of royal seals in rock crystal",
+   "authors": "Marie-Adélaïde Nielen",
+   "category": "manuscrit révisé (version anglaise)",
+   "language": "en",
+   "title_status": "relevé dans le PDF (feuillet 1)",
+   "version_of": "pub:depot:2367f773247c7c1f",
+   "note": "tapuscrit révisé (« copyedited ») déposé par le commanditaire le 2026-12-07 ; date et lieu de publication non indiqués dans le document"
+  },
+  "evidence": "titre : feuillet 1 ; auteur : nom du fichier déposé (« Nielen_copyedited_clean_from DR.pdf »), titre identique à la version française publiée pub:depot:2367f773247c7c1f (même autrice) ; pagination : numéro en tête de chaque feuillet (feuillet 1 = 1, feuillet 2 = 2)",
+  "label_offset": 0,
+  "label_from": 1,
+  "ocr_langs": "eng+fra+lat"
+ },
+ "4a53a68cf056efbc": {
+  "publication": {
+   "title": "Extrait pour Arsène (intaille antique du sceau d'Henri de France, 1141 ; intailles des contre-sceaux de Louis VII)",
+   "authors": null,
+   "category": "extrait (dépôt)",
+   "language": "fr",
+   "title_status": "nom du fichier déposé, complété par l'objet du texte ; auteur et publication d'origine non indiqués",
+   "note": "extrait d'un paragraphe transmis par le commanditaire le 2026-12-07 ; source non indiquée : à citer comme « extrait déposé par le commanditaire », jamais comme publication identifiée"
+  },
+  "evidence": "document Word d'un seul paragraphe, sans auteur ni référence ; objet relevé dans le texte (sceau d'Henri de France, acte de 1141 ; intaille à l'abraxas et intaille à l'effigie de Diane de Louis VII)"
  }
 }

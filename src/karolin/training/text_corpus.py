@@ -108,12 +108,28 @@ def load_relevance(path: Path) -> dict:
     return rel
 
 
+def sponsor_deposits() -> set[str]:
+    """Publications déposées par le commanditaire (research/bibliography/coverage_depot.jsonl)."""
+    p = ROOT / "research" / "bibliography" / "coverage_depot.jsonl"
+    if not p.exists():
+        return set()
+    out = set()
+    for line in p.open(encoding="utf-8"):
+        r = json.loads(line)
+        if (r.get("provenance") or {}).get("deposited_by") == "commanditaire" and r.get("pub_id"):
+            out.add(r["pub_id"])
+    return out
+
+
 def literature_segments(con: sqlite3.Connection, excl: collections.Counter, seen: set[str], dup_group: dict | None = None,
-                        relevance: dict | None = None):
+                        relevance: dict | None = None, force_train: set[str] | None = None):
     """Segments de littérature. Avec ``relevance``, un segment ne mêle jamais deux paliers : il est coupé
-    au changement de palier et porte ``relevance`` et ``weight`` (poids d'échantillonnage)."""
+    au changement de palier et porte ``relevance`` et ``weight`` (poids d'échantillonnage).
+    ``force_train`` : publications déposées par le commanditaire pour l'entraînement ; elles vont en
+    entraînement avec tout leur groupe de quasi-doublons (aucune fuite vers validation ou test)."""
     from karolin.training.relevance import TIER_WEIGHT
     dup_group = dup_group or {}
+    forced_keys = {dup_group.get(p, p) for p in (force_train or ())}
     pubs = con.execute("""SELECT p.* FROM publication p
                           WHERE EXISTS (SELECT 1 FROM literature_page l WHERE l.publication_id = p.id)""").fetchall()
     # articles avant volumes entiers : la page dédoublonnée reste attribuée à l'article
@@ -132,7 +148,7 @@ def literature_segments(con: sqlite3.Connection, excl: collections.Counter, seen
             if buf:
                 last = buf[-1][0]
                 text = f"{head}\n" + "\n".join(t for _, t in buf)
-                rec = {"id": f"lit:{pub['id']}:{first}-{last}", "kind": "littérature", "split": split_of(dup_group.get(pub["id"], pub["id"])),
+                rec = {"id": f"lit:{pub['id']}:{first}-{last}", "kind": "littérature", "split": "train" if dup_group.get(pub["id"], pub["id"]) in forced_keys else split_of(dup_group.get(pub["id"], pub["id"])),
                        "ref": {"publication_id": pub["id"], "pages": [first, last], "source": rows[0]["source"]},
                        "rights_E": E, "text": text}
                 if relevance is not None:
@@ -241,6 +257,7 @@ def build(db: Path, out: Path, tokenizer: str | None, near_dups: Path | None = N
     from karolin.training.relevance import TIER_WEIGHT
     dup_group = load_groups(near_dups) if near_dups else {}
     relevance = load_relevance(relevance_path) if relevance_path else None
+    forced = sponsor_deposits()
     con = sqlite3.connect(db)
     con.row_factory = sqlite3.Row
     out.mkdir(parents=True, exist_ok=True)
@@ -254,7 +271,7 @@ def build(db: Path, out: Path, tokenizer: str | None, near_dups: Path | None = N
     files = {s: (out / f"{s}.jsonl").open("w", encoding="utf-8") for s in ("train", "val", "test")}
     pubs_by_split = collections.defaultdict(set)
     try:
-        for gen in (literature_segments(con, excl, seen, dup_group, relevance), witness_cards(con), seal_cards(con), sovereign_cards(con)):
+        for gen in (literature_segments(con, excl, seen, dup_group, relevance, forced), witness_cards(con), seal_cards(con), sovereign_cards(con)):
             for rec in gen:
                 n_tok = len(tok(rec["text"], add_special_tokens=False)["input_ids"]) if tok else None
                 rec["n_words"] = len(rec["text"].split())
@@ -292,7 +309,8 @@ def build(db: Path, out: Path, tokenizer: str | None, near_dups: Path | None = N
                        "weights": TIER_WEIGHT,
                        "priority": "0 fiches, 1 coeur, 2 pertinent, 3 peripherique, 4 hors_sujet (poids 0)"}
                       if relevance_path else None),
-        "rule": "aucun texte sans droit E = oui ; fiches : champs vides jamais complétés",
+        "rule": "aucun texte sans droit E = oui ; fiches : champs vides jamais complétés ; dépôts du commanditaire toujours en entraînement",
+        "sponsor_deposits_forced_train": sorted(forced),
     }
     (out / "MANIFEST.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     reg = ROOT / "research" / "training"

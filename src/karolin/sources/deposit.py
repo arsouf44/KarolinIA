@@ -15,10 +15,16 @@ Identification, dans l'ordre :
   3. sinon publication `pub:depot:<sha12>`, titre à confirmer (premières lignes du PDF).
 Le PDF n'est jamais versionné (data/literature/ est gitignoré) ; seul le registre l'est.
 
-Usage : python -m karolin.sources.deposit <fichier.pdf|dossier> [...]
+Un document Word (.docx) déposé est lu paragraphe par paragraphe (une seule « page », sans
+pagination imprimée) ; il reçoit `pub:depot:<sha12>` et un titre à confirmer, sauf métadonnées
+relevées dans `depot_overrides.json`. Une entrée d'override peut aussi fixer `ocr_langs` (langues
+Tesseract) quand le document n'est pas dans les langues par défaut.
+
+Usage : python -m karolin.sources.deposit <fichier.pdf|fichier.docx|dossier> [...]
 """
 from __future__ import annotations
 
+import datetime
 import hashlib
 import json
 import re
@@ -126,7 +132,7 @@ def _ocr_one(pdf: Path, i: int, d: str, langs: str) -> str:
     return r.stdout
 
 
-def ocr_pages(pdf: Path, langs: str = "fra+deu+lat+ita", workers: int | None = None) -> list[str]:
+def ocr_pages(pdf: Path, langs: str = "fra+eng+deu+lat+ita", workers: int | None = None) -> list[str]:
     """OCR (pdftoppm 300 dpi → tesseract), plusieurs pages en parallèle, quand la couche texte manque ou
     est illisible. L'ordre des pages est conservé."""
     import os
@@ -138,28 +144,73 @@ def ocr_pages(pdf: Path, langs: str = "fra+deu+lat+ita", workers: int | None = N
         return list(ex.map(lambda i: _ocr_one(pdf, i, d, langs), range(1, n + 1)))
 
 
+def docx_paragraphs(data: bytes) -> list[str]:
+    """Texte d'un .docx (paragraphes de word/document.xml), sans exécuter quoi que ce soit."""
+    import html
+    import io
+    import zipfile
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        xml = z.read("word/document.xml").decode("utf-8", "replace")
+    paras = []
+    for p in re.findall(r"<w:p[ >].*?</w:p>", xml, re.S):
+        p = re.sub(r"<w:tab/>", "\t", p)
+        t = "".join(re.findall(r"<w:t(?: [^>]*)?>(.*?)</w:t>", p, re.S))
+        if t.strip():
+            paras.append(html.unescape(t).strip())
+    return paras
+
+
+def ingest_docx(path: Path, data: bytes) -> dict:
+    sha = hashlib.sha256(data).hexdigest()
+    doc_id = sha[:16]
+    LIT.mkdir(parents=True, exist_ok=True)
+    src = LIT / f"{doc_id}.docx"
+    if not src.exists():
+        shutil.copyfile(path, src)
+    text = "\n\n".join(docx_paragraphs(data))
+    ov_p = BIB / "depot_overrides.json"
+    ov = json.loads(ov_p.read_text()).get(doc_id) if ov_p.exists() else None
+    pub = {"title": re.sub(r"\.docx$", "", re.sub(r"^[0-9a-f]{8}-", "", path.name)), "authors": None,
+           "category": "dépôt", "title_status": "à confirmer (nom du fichier déposé)"}
+    how = "non identifié (titre à confirmer : nom du fichier)"
+    if ov and ov.get("publication"):
+        pub |= ov["publication"]
+        how = f"relevé dans le document ({ov.get('evidence', '')})"
+    with (LIT / f"{doc_id}.pages.jsonl").open("w", encoding="utf-8") as f:
+        f.write(json.dumps({"page": 1, "label": None, "text": text}, ensure_ascii=False) + "\n")
+    return {"pub_id": f"pub:depot:{doc_id}", "doc_id": doc_id, "sha256": sha, "pages": 1, "chars": len(text),
+            "rights": RIGHTS, "identification": how,
+            "provenance": {"deposited_by": "commanditaire", "date": datetime.date.today().isoformat(),
+                           "original_name": re.sub(r"^[0-9a-f]{8}-", "", path.name)},
+            "status": "texte extrait" if text.strip() else "vide", "printed_pages": False,
+            "text_layer": "document Word (paragraphes)", "legibility": round(legible([text]), 3), "publication": pub}
+
+
 def ingest(path: Path) -> dict:
     data = path.read_bytes()
+    if path.suffix.lower() == ".docx" and data.startswith(b"PK"):
+        return ingest_docx(path, data)
     if not data.startswith(b"%PDF"):
-        return {"file": path.name, "status": "refusé (pas un PDF)"}
+        return {"file": path.name, "status": "refusé (ni PDF ni .docx)"}
     sha = hashlib.sha256(data).hexdigest()
     LIT.mkdir(parents=True, exist_ok=True)
     pdf = LIT / f"{sha[:16]}.pdf"
     if not pdf.exists():
         shutil.copyfile(path, pdf)
     pages = extract_pages(pdf)
+    ov_p = BIB / "depot_overrides.json"
+    ov = json.loads(ov_p.read_text()).get(sha[:16]) if ov_p.exists() else None
     text_layer = "couche texte du PDF"
     leg = legible(pages)
     sparse = sum(len(t) for t in pages) < max(500, 100 * len(pages))
     if leg < 0.6 or sparse:
         if shutil.which("tesseract"):
-            pages = ocr_pages(pdf)
-            text_layer = f"OCR Tesseract (couche d'origine {'illisible' if leg < 0.6 else 'insuffisante'}, lisibilité {leg:.2f})"
+            langs = (ov or {}).get("ocr_langs", "fra+eng+deu+lat+ita")
+            pages = ocr_pages(pdf, langs)
+            text_layer = f"OCR Tesseract {langs} (couche d'origine {'illisible' if leg < 0.6 else 'insuffisante'}, lisibilité {leg:.2f})"
         else:
             text_layer = f"couche illisible ou insuffisante (lisibilité {leg:.2f}) : OCR requis, Tesseract absent"
     doc_id = sha[:16]
-    ov_p = BIB / "depot_overrides.json"
-    ov = json.loads(ov_p.read_text()).get(doc_id) if ov_p.exists() else None
     if ov and ov.get("char_map"):            # police mal encodée, table relevée dans le document (preuve citée)
         table = str.maketrans(ov["char_map"])
         pages = [t.translate(table) for t in pages]
@@ -177,7 +228,7 @@ def ingest(path: Path) -> dict:
     chars = sum(len(t) for t in pages)
     rec = {"pub_id": ident["pub_id"] or f"pub:depot:{doc_id}", "doc_id": doc_id, "sha256": sha, "pages": len(pages),
            "chars": chars, "rights": RIGHTS, "identification": ident["how"],
-           "provenance": {"deposited_by": "commanditaire", "date": "2026-12-06", "original_name": re.sub(r"^[0-9a-f]{8}-", "", path.name)},
+           "provenance": {"deposited_by": "commanditaire", "date": datetime.date.today().isoformat(), "original_name": re.sub(r"^[0-9a-f]{8}-", "", path.name)},
            "status": "texte extrait" if chars >= max(500, 100 * len(pages)) else "acquis (couche texte absente ou insuffisante : OCR requis)",
            "printed_pages": bool(any(ident["labels"])), "text_layer": text_layer, "legibility": round(legible(pages), 3)}
     if text_layer.startswith("couche illisible"):
@@ -192,7 +243,7 @@ def main(argv=None) -> None:
     files = []
     for a in args:
         p = Path(a)
-        files += sorted(p.rglob("*.pdf")) if p.is_dir() else [p]
+        files += sorted(list(p.rglob("*.pdf")) + list(p.rglob("*.docx"))) if p.is_dir() else [p]
     cov = BIB / "coverage_depot.jsonl"
     done = {}
     if cov.exists():
