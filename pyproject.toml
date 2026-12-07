@@ -12,6 +12,8 @@ dependencies = ["numpy>=1.26", "pillow>=10"]
 [project.optional-dependencies]
 vision = ["torch>=2.2", "timm>=1.0.20", "transformers>=4.50", "scikit-learn>=1.4", "scikit-image>=0.22"]
 mcp = ["mcp>=2.0"]
+llm = ["torch>=2.2", "transformers>=4.51", "peft>=0.15", "safetensors>=0.4", "h5py>=3.10"]   # L2 : export LoRA → PEFT, génération
+knowledge = ["scipy>=1.11", "scikit-learn>=1.4", "rapidfuzz>=3.0"]
 dev = ["pytest>=8"]
 
 [project.scripts]

@@ -1,0 +1,15 @@
+{
+  "id": "arsenegomez/karolin-l2-reload-test",
+  "title": "KAROLIN L2 reload test",
+  "code_file": "l2_reload.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["arsenegomez/karolin-grounded-sft-v1", "arsenegomez/karolin-l2-adapter-v1"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": ["qwen-lm/qwen-3/transformers/8b/1"]
+}
