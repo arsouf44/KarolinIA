@@ -23,7 +23,7 @@ Chaque tâche a des critères d'acceptation ; « vérifiée » exige une preuve 
 | E1 | Kaggle : matériel + plongements multi-fondations + HOG | E0 | sorties récupérées, débits mesurés | exécutée (ERREUR après dinov3Hp ; plongements dinov2L, dinov3Hp, siglip2 récupérés) |
 | E1e | Évaluation des baselines (T1–T5) | E1 | `evaluation/results/e1_baselines.json` | exécutée (fichier présent : 3 fondations × cls/avg, kNN + sonde, IC bootstrap ; reconnaissance ouverte AUROC 0,69 seulement) |
 | E2a | KAROLIN-Adapter (projection multi-tâche) — CV groupée | E1 | gain mesuré vs gelé, même protocole | vérifiée (dinov3Hp, CV groupée 5 plis : T1 sceau→souverain 0,42→0,54 ; T4 0,34→0,53 ; T2 MAE 34,6→20,8 ans ; T5 R@10 0,17→0,48 ; IC bootstrap disjoints) |
-| E2b | LoRA de la meilleure fondation (Kaggle) | E2a | gain mesuré vs E2a | v1 : ERROR (défaut du code : cible InfoNCE sur CPU, 0,22 h perdues) ; corrigé, test sur l'appareil meta, fumée refaite avec la perte d'instance ; v2 soumise le 2026-12-07 après préflight PRÊT, en cours d'exécution : résultat en attente |
+| E2b | LoRA de la meilleure fondation (Kaggle) | E2a | gain mesuré vs E2a | **fait, mesuré** (v2, 1,08 h T4×2) : LoRA > gelé (sceau +11,5 pts, document +9,6, datation −10,3 ans) mais < adaptateur E2a (document −14,6 pts [−20,5 ; −7,5], détail→recto −19,5) ; ablation : adaptateur E2a conservé (§22). `evaluation/results/e2b_lora.json` |
 | E3 | Reconnaissance ouverte conforme | E2a | couverture empirique ≥ niveau visé | à faire |
 | E4 | Appariement local géométrique (sceaux/monogrammes) | E1 | preuve localisée sur paires connues | à faire |
 | E5 | HTR (CATMuS/CREMMA) évalué puis affiné | D8 | CER mesuré | à faire |

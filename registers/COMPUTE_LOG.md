@@ -12,7 +12,7 @@ Toute consommation de quota est consignée ici (date, noyau, accélérateur, dur
 | 2026-12-06/07 | Kaggle `arsenegomez/karolin-l1-text-qlora` v1 | GPU T4 (un seul) | 2,44 h (8 790 s ; budget 2,5 h) | L1 : Qwen3-8B QLoRA, CPT + SFT, mesure avant/après | COMPLETE. CPT 117 pas, 958 464 jetons (1 786 segments sur 60 950, ≈ 3 % du corpus v0) à 161 jetons/s ; SFT 185 pas ; aucun gradient non fini. Résultats : `evaluation/results/l1_text_qlora.json` ; adaptateur LoRA (349 Mo) hors dépôt, empreinte dans ARTIFACTS_MANIFEST |
 | 2026-12-07 | Kaggle `arsenegomez/karolin-e2b-lora` v1 | GPU T4 | 0,22 h (13 min) | E2b : LoRA DINOv3-H+ (pli 0 tenu à l'écart) | ERROR après l'adaptateur E2a, au premier pas LoRA : cible d'InfoNCE créée sur CPU (`adapter.instance_infonce`). Défaut du code, invisible au test CPU. Corrigé (commit 523ed37), test sur l'appareil meta (`tests/test_vision_device.py`), test fumée refait avec la perte d'instance exercée |
 | 2026-12-07 | Claude Code (conteneur) | CPU | 2 × ~1 min | Tests fumée E2b (vit_small, 120 images avec paires détail-recto) | perte d'instance calculée (6 pas) ; chaîne complète jusqu'à la sauvegarde |
-| 2026-12-07 | Kaggle `arsenegomez/karolin-e2b-lora` v2 | GPU T4 | estimé 1,3 h (délai max 7 020 s) | E2b relancé sur le code corrigé | soumis après préflight PRÊT (quota restant 2,53 h) ; résultat en attente |
+| 2026-12-07 | Kaggle `arsenegomez/karolin-e2b-lora` v2 | GPU T4 ×2 | 1,08 h (3 885 s) | E2b relancé sur le code corrigé | COMPLETE (4 époques, arrêt au budget). LoRA > gelé (sceau +11,5 pts, document +9,6, datation −10,3 ans) mais < adaptateur E2a (document −14,6 pts, détail→recto R@1 −19,5). Adaptateur E2a conservé. `evaluation/results/e2b_lora.json` |
 | 2026-12-07 | Kaggle `arsenegomez/karolin-l1-reload-test` v1 | CPU (aucun quota) | < 1 min | Rechargement de L1 dans un conteneur propre | ERROR au chargement de PEFT : torchao 0.10 de l'image CPU refusé par PEFT. Contrôles SHA-256 des 5 fichiers et tirage des sondes reproduits avant l'erreur |
 | 2026-12-07 | Kaggle `arsenegomez/karolin-l1-reload-test` v2 | CPU (aucun quota) | en cours | Idem, torchao déclaré absent | résultat en attente |
 | 2026-12-07 | Claude Code (conteneur) | CPU, 8 appareils simulés | 4 × ~1 min | Tests fumée L2-TPU (Qwen3-0.6B, maillage 2×4) | deux saturations mémoire. Cause : facteurs LoRA répliqués, d'où une correction A·B entière par appareil. Corrigé en les répartissant comme leur poids. Perte 4,71 → 3,71 sur 4 pas |
@@ -20,7 +20,7 @@ Toute consommation de quota est consignée ici (date, noyau, accélérateur, dur
 
 Quota réel (API `GetAcceleratorQuotaStatistics`, 2026-12-06 19:40 UTC, avant L1) : GPU 6 h/semaine (0,8 h
 consommées par E1), TPU 20 h/semaine (0 h), renouvellement 2026-12-12. Le 2026-12-07 avant E2b v2 :
-GPU 3,47 h consommées, 2,53 h restantes ; TPU 0 h consommée.
+GPU 3,47 h consommées, 2,53 h restantes ; TPU 0 h consommée. Après E2b v2 : GPU 4,55 h consommées, 1,45 h restantes.
 
 Débit mesuré de L1 (Qwen3-8B 4 bits, LoRA r = 32, séquences de 1 024, un T4) : 161 jetons/s en CPT,
 140 en SFT. À ce débit, une passe sur la partition d'entraînement du corpus v0 (1,68 × 10⁸ jetons

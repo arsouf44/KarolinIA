@@ -164,7 +164,7 @@ registre fixe l'écart, poste par poste.
 | Exigence | Implémentation | État | Preuves | Lacunes |
 |---|---|---|---|---|
 | L1 : LLM Qwen3-8B QLoRA, CPT + SFT, avant/après | `kaggle/l1_text` | 🧪 | `evaluation/results/l1_text_qlora.json` : val 9,65 → 7,92 ; sondes tenues à l'écart 9,6 % → 48,2 % (majorité 32,8 %) ; abstention 90,7 % (majorité 77,1 %) | CPT sur 0,96 M jetons sur 168 M. Dates 2/57. Adaptateur hors dépôt (SHA-256 dans ARTIFACTS_MANIFEST), non publié. |
-| E2b : LoRA vision | `kaggle/e2b_lora` | ⏳ | v1 ERROR (défaut corrigé, test sur l'appareil meta) ; v2 en cours d'exécution | Résultat en attente. |
+| E2b : LoRA vision | `kaggle/e2b_lora` | 🧪 | `evaluation/results/e2b_lora.json` : LoRA > gelé, mais < adaptateur E2a sur le pli 0 | Ablation : la LoRA (plus coûteuse) n'est pas retenue ; 4 époques seulement dans le budget. |
 | E2a : adaptateur multitâche | `karolin.vision.adapter` | ✅ | `models/karolin_adapter_v0.pt` (sha256 a7e2e27b…), CV groupée | Non publié sur HF. |
 | Stratégie TPU v5e-8 | — | ❌ | — | Ni noyau JAX/XLA ni mesure de débit. |
 | Partitions sans fuite (même acte, même matrice, réimpressions) | groupes union-find (vision), publications + quasi-doublons (texte) | ✅ texte et photos / ❌ matrices | `evaluation/PROTOCOL.md` | Pas de groupes par matrice (données de matrice absentes). |
