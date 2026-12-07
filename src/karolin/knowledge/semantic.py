@@ -128,3 +128,74 @@ def semantic_neighbors(claim: str, k: int = 10) -> dict:
         out.append({"segment": ch["id"], "publication_id": ch.get("publication_id"), "pages": ch.get("pages"),
                     "score": round(float(scores[i]), 4), "passage": piece})
     return {"available": True, "claim": claim, "model": MODEL, "neighbors": out}
+
+
+# ----------------------------------------------------------------------------- assemblage des tranches Kaggle
+def merge_shards(dirs: list[Path], out: Path = INDEX, corpus_sha256: str | None = None, allow_partial: bool = False) -> dict:
+    """Réunit les tranches produites par les noyaux `karolin-semantic-index-s{n}` en un seul index local.
+    Contrôles : empreintes SHA-256 des fichiers de chaque tranche, même modèle et même découpage, une tranche par
+    numéro, nombre de vecteurs = nombre de morceaux, corpus d'origine identique (et égal à `corpus_sha256` s'il
+    est donné). Une tranche arrêtée par le budget de temps est signalée : l'index est alors PARTIEL."""
+    import hashlib
+    import numpy as np
+    mans = []
+    for d in dirs:
+        d = Path(d)
+        m = json.loads((d / "MANIFEST.json").read_text())
+        for f, key in (("emb.npy", "emb_sha256"), ("chunks.jsonl", "chunks_sha256")):
+            h = hashlib.sha256((d / f).read_bytes()).hexdigest()
+            if h != m[key]:
+                raise ValueError(f"{d}/{f} : empreinte {h[:12]}… différente du manifeste {m[key][:12]}…")
+        mans.append((d, m))
+    shards = sorted(m["shard"] for _, m in mans)
+    nsh = {m["nshards"] for _, m in mans}
+    if len(nsh) != 1 or len(set(shards)) != len(shards):
+        raise ValueError(f"tranches incohérentes : {shards}, nshards {nsh}")
+    if not allow_partial and shards != list(range(nsh.pop())):
+        raise ValueError(f"tranches manquantes : {shards}")
+    for key in ("model", "chunk_words", "max_tokens", "corpus_train_sha256"):
+        vals = {m[key] for _, m in mans}
+        if len(vals) != 1:
+            raise ValueError(f"tranches de {key} différents : {vals}")
+    if corpus_sha256 and mans[0][1]["corpus_train_sha256"] != corpus_sha256:
+        raise ValueError("index calculé sur un autre corpus que le corpus local")
+    out.mkdir(parents=True, exist_ok=True)
+    embs, n_chunks = [], 0
+    with (out / "chunks.jsonl").open("w", encoding="utf-8") as fo:
+        for d, m in sorted(mans, key=lambda x: x[1]["shard"]):
+            e = np.load(d / "emb.npy")
+            lines = (d / "chunks.jsonl").read_text(encoding="utf-8").splitlines()
+            if e.shape[0] != len(lines) or e.shape[0] != m["chunks"]:
+                raise ValueError(f"{d} : {e.shape[0]} vecteurs pour {len(lines)} morceaux")
+            embs.append(e)
+            for line in lines:
+                fo.write(line + "\n")
+            n_chunks += len(lines)
+    emb = np.concatenate(embs)
+    np.save(out / "emb.npy", emb)
+    res = {"model": mans[0][1]["model"], "revision": mans[0][1].get("model_revision_used"),
+           "chunk_words": mans[0][1]["chunk_words"], "max_tokens": mans[0][1]["max_tokens"],
+           "corpus_train_sha256": mans[0][1]["corpus_train_sha256"], "chunks": n_chunks, "dim": int(emb.shape[1]),
+           "shards": [{"shard": m["shard"], "chunks": m["chunks"], "stopped": m.get("stopped"), "seconds": m.get("seconds"),
+                       "emb_sha256": m["emb_sha256"]} for _, m in sorted(mans, key=lambda x: x[1]["shard"])],
+           "partiel": any(m.get("stopped") for _, m in mans) or len(mans) < len(shards),
+           "emb_sha256": hashlib.sha256((out / "emb.npy").read_bytes()).hexdigest(),
+           "chunks_sha256": hashlib.sha256((out / "chunks.jsonl").read_bytes()).hexdigest()}
+    (out / "MANIFEST.json").write_text(json.dumps(res, indent=1))
+    _cache.clear()
+    return res
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(description="index sémantique : assemblage des tranches et requête")
+    ap.add_argument("--merge", nargs="+", help="dossiers des tranches téléchargées (MANIFEST.json, emb.npy, chunks.jsonl)")
+    ap.add_argument("--allow-partial", action="store_true")
+    ap.add_argument("--query")
+    a = ap.parse_args()
+    if a.merge:
+        man = ROOT / "research" / "training" / "text_v1_manifest.json"
+        sha = json.loads(man.read_text())["files"]["train"]["sha256"] if man.exists() else None
+        print(json.dumps(merge_shards([Path(d) for d in a.merge], corpus_sha256=sha, allow_partial=a.allow_partial), indent=1))
+    if a.query:
+        print(json.dumps(semantic_neighbors(a.query, 5), ensure_ascii=False, indent=1))

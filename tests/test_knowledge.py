@@ -1,4 +1,5 @@
 """Connaissance de la littérature : entités, indices de question ouverte, nouveauté, fouille."""
+import json
 from karolin.knowledge.entities import CUE_RE, NEGATED, OPEN_RE, fold, sovereigns_in, topics_in
 from karolin.knowledge.novelty import decompose
 from karolin.knowledge.patterns import bh, family, roman_value, year_of
@@ -63,3 +64,30 @@ def test_duplicate_passages_across_publications():
     rows = dict(con.execute("SELECT id, doublon_de FROM t").fetchall())
     assert rows[1] == 2 and rows[2] is None and rows[3] is None   # même publication : pas un doublon entre publications
     assert r["doublons"] >= 1
+
+
+def test_semantic_shard_merge(tmp_path):
+    import hashlib
+    import numpy as np
+    import pytest
+    from karolin.knowledge.semantic import merge_shards
+    dirs = []
+    for shard in (0, 1):
+        d = tmp_path / f"s{shard}"
+        d.mkdir()
+        e = np.full((2, 4), shard, dtype=np.float16)
+        np.save(d / "emb.npy", e)
+        (d / "chunks.jsonl").write_text("".join(json.dumps({"id": f"seg{shard}{k}", "k": 0, "start": 0}) + "\n" for k in range(2)))
+        man = {"shard": shard, "nshards": 2, "model": "m", "chunk_words": 160, "max_tokens": 256, "chunks": 2,
+               "corpus_train_sha256": "abc", "stopped": None,
+               "emb_sha256": hashlib.sha256((d / "emb.npy").read_bytes()).hexdigest(),
+               "chunks_sha256": hashlib.sha256((d / "chunks.jsonl").read_bytes()).hexdigest()}
+        (d / "MANIFEST.json").write_text(json.dumps(man))
+        dirs.append(d)
+    out = tmp_path / "index"
+    r = merge_shards(dirs, out, corpus_sha256="abc")
+    assert r["chunks"] == 4 and not r["partiel"] and np.load(out / "emb.npy").shape == (4, 4)
+    with pytest.raises(ValueError):
+        merge_shards(dirs[:1], tmp_path / "x")                 # tranche manquante
+    with pytest.raises(ValueError):
+        merge_shards(dirs, tmp_path / "y", corpus_sha256="zzz")  # autre corpus
