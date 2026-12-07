@@ -42,9 +42,15 @@ FIRST_CUE = re.compile(
     r"first appear\w*|for the first time|the earliest|earliest known|first attested|not before")
 YEAR_RE = re.compile(r"\b(5\d\d|6\d\d|7\d\d|8\d\d|9\d\d|1[0-3]\d\d)\b")
 # notions retenues : objets et usages observables dans la mémoire
-CONCEPTS = ["contre-sceau", "intaille", "cristal", "plomb", "or", "cire", "buste", "couronne", "sceptre", "trone",
-            "lauree", "lys", "globe", "croix", "monogramme", "chrisme", "ruche", "legende", "souscription",
-            "recognition", "lacs", "datation", "invocation", "arenga"]
+# notions à date d'apparition significative (les usages ubiquitaires — cire, date, invocation — sont exclus)
+CONCEPTS = ["contre-sceau", "intaille", "cristal", "plomb", "or", "buste", "couronne", "sceptre", "trone",
+            "lauree", "lys", "globe", "monogramme", "lacs"]
+ROYAL = re.compile(r"\b(?:roi|rois|royal\w*|reine|rex|regis|konig\w*|kaiser\w*|king\w*|queen|emperor\w*|empereur\w*|imperial\w*|souverain\w*|herrscher\w*)\b")
+
+
+def near(fs: str, a: int, rx: re.Pattern, window: int = 90) -> bool:
+    lo, hi = max(0, a - window), a + window
+    return bool(rx.search(fs[lo:hi]))
 
 
 def literature_claims(con) -> list[dict]:
@@ -62,8 +68,10 @@ def literature_claims(con) -> list[dict]:
             m = FIRST_CUE.search(fs)
             if not m:
                 continue
-            concepts = [c for c in CONCEPTS if c in CONCEPT_RE and CONCEPT_RE[c].search(fs)]
-            years = [int(y) for y in YEAR_RE.findall(fs)]
+            if not (ROYAL.search(fs) or sovereigns_in(fs)):
+                continue
+            concepts = [c for c in CONCEPTS if c in CONCEPT_RE and near(fs, m.start(), CONCEPT_RE[c])]
+            years = [int(y.group(0)) for y in YEAR_RE.finditer(fs) if abs(y.start() - m.start()) <= 90 and int(y.group(0)) >= 500]
             if not concepts or not years:
                 continue
             out.append({"publication_id": pid, "page": page, "label": label, "cue": m.group(0), "concepts": concepts,
@@ -100,7 +108,7 @@ def memory_attestations(con) -> dict[str, list[dict]]:
             continue
         for f in a["features"]:
             c = concept_of.get(f)
-            if c:
+            if c in att:
                 att[c].append({"source": "acte d'édition", "id": a["id"], "publication_id": a["publication_id"],
                                "number": a["number"], "page": a["page"], "issuer": a["issuer"], "year": a["year"],
                                "trait": FORMULA_FEATURES[f][1]})
@@ -118,11 +126,17 @@ def run() -> dict:
         for c in claims:
             f.write(json.dumps(c, ensure_ascii=False) + "\n")
     att = memory_attestations(con)
+    dyn = {sid: d for sid, d in con.execute("SELECT id, dynasty FROM sovereign")}
     cands = []
     for i, c in enumerate(claims):
         claimed = min(c["years"])
         for concept in c["concepts"]:
             earlier = [a for a in att.get(concept, []) if a["year"] < claimed - 5]
+            dyns = {dyn.get(sv) for sv in c["sovereigns"] if dyn.get(sv)}
+            if dyns:   # l'affirmation porte sur une dynastie : seules ses attestations comptent
+                earlier = [a for a in earlier if dyn.get(a.get("sovereign") or a.get("issuer")) in dyns]
+            else:      # sans souverain nommé : attestations des 150 ans qui précèdent seulement
+                earlier = [a for a in earlier if a["year"] >= claimed - 150]
             if not earlier:
                 continue
             pub = con.execute("SELECT title, authors, year FROM publication WHERE id=?", (c["publication_id"],)).fetchone()
@@ -137,7 +151,7 @@ def run() -> dict:
                            f"ancienne en {earlier[0]['year']} ({earlier[0]['source']} {earlier[0]['id']}).")})
     # un candidat par (notion, publication, page) ; les écarts les plus nets d'abord, mais bornés
     seen, uniq = set(), []
-    for c in sorted(cands, key=lambda x: (-min(x["ecart_ans"], 300), x["notion"])):
+    for c in sorted(cands, key=lambda x: (x["ecart_ans"], x["notion"])):
         k = (c["notion"], c["affirmation"]["publication_id"], c["affirmation"]["page"])
         if k not in seen:
             seen.add(k)

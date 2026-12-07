@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-07T12:22:06Z",
- "seconds": 21.9,
+ "built_at": "2026-12-07T12:45:36Z",
+ "seconds": 20.5,
  "populations": {
   "actes des éditions": 2603,
   "témoins Karolin": 2443,
@@ -2655,21 +2655,21 @@
       "coverage": 1.0
      },
      {
+      "publication_id": "pub:iavol:manueldesigillog00roma",
+      "page": 398,
+      "page_imprimee": "378",
+      "authors": "Roman, Joseph, 1840-",
+      "year": "1912",
+      "title": "Manuel de sigillographie française",
+      "coverage": 1.0
+     },
+     {
       "publication_id": "pub:iavol:annalesdumidi2728univuoft",
       "page": 403,
       "page_imprimee": "395",
       "authors": "Université de Toulouse",
       "year": "",
       "title": "Annales du Midi — vol. 27-28",
-      "coverage": 1.0
-     },
-     {
-      "publication_id": "pub:iavol:journaldessavant1916acaduoft",
-      "page": 98,
-      "page_imprimee": "94",
-      "authors": "Académie des inscriptions & belles-lettres (France); Institut de France",
-      "year": "1816",
-      "title": "Journal des savants — vol. 1916",
       "coverage": 1.0
      }
     ]
@@ -3250,88 +3250,6 @@
    "group": "l1",
    "n_groupe": 264,
    "si": "data_per_manum",
-   "alors": "dat_regni",
-   "cas": 41,
-   "conformes": 37,
-   "confiance": 0.902,
-   "frequence_de_base": 0.777,
-   "exceptions": [
-    {
-     "id": "act:a88587c7d870",
-     "publication_id": "pub:b3f86d78507a",
-     "page": 54,
-     "label": "6",
-     "year": 1180,
-     "chars": 1109,
-     "texte_court": true
-    },
-    {
-     "id": "act:caec2e051b67",
-     "publication_id": "pub:b3f86d78507a",
-     "page": 54,
-     "label": "6",
-     "chars": 1444
-    },
-    {
-     "id": "act:f3784eec2a96",
-     "publication_id": "pub:b3f86d78507a",
-     "page": 156,
-     "label": "108",
-     "year": 1219,
-     "chars": 3178
-    },
-    {
-     "id": "act:d50929ed3ecf",
-     "publication_id": "pub:b3f86d78507a",
-     "page": 222,
-     "label": "174",
-     "chars": 2800
-    }
-   ],
-   "exceptions_texte_court": 1,
-   "enonce": "Chez l1 (actes des éditions), « data per manum » (du chancelier) s'accompagne de année de règne dans 37/41 cas (fréquence de base 78%) ; 4 exception(s) nommée(s).",
-   "id": "cand:00035",
-   "requete_nouveaute": "Philippe Auguste data per manum anno regni",
-   "nouveaute": {
-    "verdict": "deja_formule_probable",
-    "couverture": 1.0,
-    "passages": [
-     {
-      "publication_id": "pub:iavol:bibliothquedel60sociuoft",
-      "page": 27,
-      "page_imprimee": "19",
-      "authors": "Société de l'Ecole des chartes (France)",
-      "year": "1840",
-      "title": "Bibliothèque de l'École des chartes — vol. 60",
-      "coverage": 1.0
-     },
-     {
-      "publication_id": "pub:b3f86d78507a",
-      "page": 252,
-      "page_imprimee": "204",
-      "authors": "France. Laws, statutes, etc. (1180-1223 : Philip II Augustus), Delaborde, H.-François (Henri-François), 1854-1927",
-      "year": "1916",
-      "title": "Recueil des actes de Philippe Auguste, roi de France, t. 1",
-      "coverage": 1.0
-     },
-     {
-      "publication_id": "pub:a5e6f344fba8",
-      "page": 341,
-      "page_imprimee": "323",
-      "authors": "Wailly, Natalis de, 1805-1886",
-      "year": "1838",
-      "title": "Éléments de paléographie, t. t.1",
-      "coverage": 1.0
-     }
-    ]
-   }
-  },
-  {
-   "kind": "regle_et_exceptions",
-   "population": "actes des éditions",
-   "group": "l1",
-   "n_groupe": 264,
-   "si": "data_per_manum",
    "alors": "palatium",
    "cas": 41,
    "conformes": 37,
@@ -3373,7 +3291,7 @@
    ],
    "exceptions_texte_court": 1,
    "enonce": "Chez l1 (actes des éditions), « data per manum » (du chancelier) s'accompagne de palais (actum in palatio…) dans 37/41 cas (fréquence de base 73%) ; 4 exception(s) nommée(s).",
-   "id": "cand:00036",
+   "id": "cand:00035",
    "requete_nouveaute": "Philippe Auguste data per manum palatio",
    "nouveaute": {
     "verdict": "regle_generale_connue",
@@ -3404,6 +3322,88 @@
       "authors": "Toustain, Charles François, 1700-1754; Tassin, René Prosper, 1697-1777; Baussonnet, Jean Baptiste, 1700-1780",
       "year": "1750",
       "title": "Nouveau traité de diplomatique : où l'on examine les fondemens de cet art : on établit des règles sur le discernement des titres, et l'on expose historiquement les caractères des bulles pontificales et des diplömes donnés en chaque siècle : avec des éclaircissemens sur un nombre considérable de points d'histoire, de chronologie, de critique & de discipline ...",
+      "coverage": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "kind": "regle_et_exceptions",
+   "population": "actes des éditions",
+   "group": "l1",
+   "n_groupe": 264,
+   "si": "data_per_manum",
+   "alors": "dat_regni",
+   "cas": 41,
+   "conformes": 37,
+   "confiance": 0.902,
+   "frequence_de_base": 0.777,
+   "exceptions": [
+    {
+     "id": "act:a88587c7d870",
+     "publication_id": "pub:b3f86d78507a",
+     "page": 54,
+     "label": "6",
+     "year": 1180,
+     "chars": 1109,
+     "texte_court": true
+    },
+    {
+     "id": "act:caec2e051b67",
+     "publication_id": "pub:b3f86d78507a",
+     "page": 54,
+     "label": "6",
+     "chars": 1444
+    },
+    {
+     "id": "act:f3784eec2a96",
+     "publication_id": "pub:b3f86d78507a",
+     "page": 156,
+     "label": "108",
+     "year": 1219,
+     "chars": 3178
+    },
+    {
+     "id": "act:d50929ed3ecf",
+     "publication_id": "pub:b3f86d78507a",
+     "page": 222,
+     "label": "174",
+     "chars": 2800
+    }
+   ],
+   "exceptions_texte_court": 1,
+   "enonce": "Chez l1 (actes des éditions), « data per manum » (du chancelier) s'accompagne de année de règne dans 37/41 cas (fréquence de base 78%) ; 4 exception(s) nommée(s).",
+   "id": "cand:00036",
+   "requete_nouveaute": "Philippe Auguste data per manum anno regni",
+   "nouveaute": {
+    "verdict": "deja_formule_probable",
+    "couverture": 1.0,
+    "passages": [
+     {
+      "publication_id": "pub:iavol:bibliothquedel60sociuoft",
+      "page": 27,
+      "page_imprimee": "19",
+      "authors": "Société de l'Ecole des chartes (France)",
+      "year": "1840",
+      "title": "Bibliothèque de l'École des chartes — vol. 60",
+      "coverage": 1.0
+     },
+     {
+      "publication_id": "pub:b3f86d78507a",
+      "page": 252,
+      "page_imprimee": "204",
+      "authors": "France. Laws, statutes, etc. (1180-1223 : Philip II Augustus), Delaborde, H.-François (Henri-François), 1854-1927",
+      "year": "1916",
+      "title": "Recueil des actes de Philippe Auguste, roi de France, t. 1",
+      "coverage": 1.0
+     },
+     {
+      "publication_id": "pub:a5e6f344fba8",
+      "page": 341,
+      "page_imprimee": "323",
+      "authors": "Wailly, Natalis de, 1805-1886",
+      "year": "1838",
+      "title": "Éléments de paléographie, t. t.1",
       "coverage": 1.0
      }
     ]
@@ -4012,12 +4012,12 @@
       "coverage": 1.0
      },
      {
-      "publication_id": "pub:iavol:bibliothquedel15sociuoft",
-      "page": 50,
-      "page_imprimee": "42",
-      "authors": "Société de l'Ecole des chartes (France)",
-      "year": "1840",
-      "title": "Bibliothèque de l'École des chartes — vol. 15",
+      "publication_id": "pub:iavol:manueldesigillog00roma",
+      "page": 398,
+      "page_imprimee": "378",
+      "authors": "Roman, Joseph, 1840-",
+      "year": "1912",
+      "title": "Manuel de sigillographie française",
       "coverage": 1.0
      }
     ]
@@ -7462,12 +7462,12 @@
       "coverage": 1.0
      },
      {
-      "publication_id": "pub:iavol:dieregestendeska01bhme",
-      "page": 115,
+      "publication_id": "pub:kd:c51e23f9500c7b27",
+      "page": 45,
       "page_imprimee": null,
-      "authors": "Böhmer, Johann Friedrich, 1795-1863; Mühlbacher, Engelbert, 1843-1903; Lechner, Johann",
-      "year": "1908",
-      "title": "Die Regesten des Kaiserreichs unter den Karolingern, 751-918",
+      "authors": "Robert-Henri Bautier",
+      "year": "",
+      "title": "La chancellerie et les actes royaux dans les royaumes carolingiens",
       "coverage": 1.0
      }
     ]
@@ -8062,12 +8062,12 @@
       "coverage": 1.0
      },
      {
-      "publication_id": "pub:oa:W4404378519",
-      "page": 4,
+      "publication_id": "pub:5aeaa65d12e3",
+      "page": 662,
       "page_imprimee": null,
-      "authors": "Emmanuel Roumier",
-      "year": "",
-      "title": "Sceaux hier, archives aujourd’hui : les défis de la conservation des sources sigillaires médiévales",
+      "authors": "GIRY Arthur",
+      "year": "1925",
+      "title": "Manuel De Diplomatique (Nouvelle Édition) Giry Arthur",
       "coverage": 1.0
      }
     ]

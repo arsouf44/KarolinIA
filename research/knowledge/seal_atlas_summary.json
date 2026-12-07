@@ -74,7 +74,7 @@
     "couronne": 1
    },
    "questions_ouvertes_sceaux": 0,
-   "passages_monogramme": 4,
+   "passages_monogramme": 5,
    "monogramme_traits": {},
    "monogramme_notices": 0,
    "monogramme_images": 0,
@@ -321,11 +321,13 @@
      "publications": 1
     }
    ],
-   "passages": 21,
+   "passages": 22,
    "traits_observes": {
     "dimensions": 2,
     "plaque": 2,
     "legende": 2,
+    "equestre": 1,
+    "contre_sceau": 1,
     "cire": 1
    },
    "questions_ouvertes_sceaux": 1,
@@ -528,11 +530,12 @@
      "publications": 1
     }
    ],
-   "passages": 11,
+   "passages": 13,
    "traits_observes": {
     "plaque": 4,
-    "buste": 2,
-    "legende": 2
+    "buste": 3,
+    "legende": 2,
+    "laure": 1
    },
    "questions_ouvertes_sceaux": 0,
    "passages_monogramme": 0,
@@ -751,6 +754,10 @@
      "publications": 1
     },
     {
+     "forme": "CHRISTE PROTEGE CAROLUM REGEM FRANCORUM",
+     "publications": 1
+    },
+    {
      "forme": "S UNE CORE QUE LE TITRE DE ROI KNROHIS GRATIA DEI REX",
      "publications": 1
     },
@@ -769,38 +776,34 @@
     {
      "forme": "XPE PROTEGE HLOTHARIUM",
      "publications": 1
-    },
-    {
-     "forme": "PE PROTEGE CAROLUM REGE FRANCR H",
-     "publications": 1
     }
    ],
-   "passages": 222,
+   "passages": 246,
    "traits_observes": {
-    "legende": 30,
-    "intaille_antique": 23,
-    "plomb_or": 18,
+    "legende": 33,
+    "intaille_antique": 26,
+    "plomb_or": 25,
+    "matrice": 15,
     "buste": 15,
-    "couronne": 11,
-    "cire": 10,
+    "couronne": 12,
+    "cire": 11,
     "plaque": 10,
     "pendant": 9,
-    "matrice": 9,
     "faux": 7,
-    "trone_majeste": 5,
+    "trone_majeste": 6,
     "laure": 4,
+    "contre_sceau": 2,
     "cristal": 1,
-    "forme_ronde": 1,
-    "contre_sceau": 1
+    "forme_ronde": 1
    },
    "questions_ouvertes_sceaux": 8,
-   "passages_monogramme": 137,
+   "passages_monogramme": 139,
    "monogramme_traits": {
     "lettres": 19,
-    "position": 3,
+    "position": 4,
+    "cruciforme": 3,
     "losange": 3,
     "faux": 3,
-    "cruciforme": 2,
     "ruche_chrisme": 1,
     "trait_achevement": 1
    },
@@ -843,6 +846,22 @@
      "publications": 1
     },
     {
+     "forme": "XPE PROTEGE HLUDOUICUM IMPERATORE E",
+     "publications": 1
+    },
+    {
+     "forme": "HLUDOUICUS IMP K",
+     "publications": 1
+    },
+    {
+     "forme": "T XRE ADIUUA HLOTHARIUM AUG S",
+     "publications": 1
+    },
+    {
+     "forme": "KAROLUS MISERICORDIA DI IMPERATOR AUG K",
+     "publications": 1
+    },
+    {
      "forme": "XPE PROTEGE II LE PREMIER SCEAU",
      "publications": 1
     },
@@ -871,25 +890,26 @@
      "publications": 1
     }
    ],
-   "passages": 149,
+   "passages": 163,
    "traits_observes": {
     "plaque": 15,
-    "legende": 10,
-    "plomb_or": 10,
-    "intaille_antique": 9,
+    "plomb_or": 13,
+    "intaille_antique": 12,
+    "legende": 12,
     "faux": 8,
     "cire": 7,
-    "matrice": 4,
+    "matrice": 6,
+    "couronne": 3,
     "pendant": 3,
     "forme_ovale": 2,
     "buste": 2,
-    "couronne": 2,
     "dimensions": 1,
     "cristal": 1,
+    "laure": 1,
     "forme_ronde": 1
    },
    "questions_ouvertes_sceaux": 4,
-   "passages_monogramme": 50,
+   "passages_monogramme": 51,
    "monogramme_traits": {
     "trait_achevement": 4,
     "ruche_chrisme": 4,
@@ -982,6 +1002,22 @@
      "publications": 1
     },
     {
+     "forme": "XPE PROTEGE HLUDOUICUM IMPERATORE E",
+     "publications": 1
+    },
+    {
+     "forme": "HLUDOUICUS IMP K",
+     "publications": 1
+    },
+    {
+     "forme": "T XRE ADIUUA HLOTHARIUM AUG S",
+     "publications": 1
+    },
+    {
+     "forme": "KAROLUS MISERICORDIA DI IMPERATOR AUG K",
+     "publications": 1
+    },
+    {
      "forme": "S UNE CORE QUE LE TITRE DE ROI KNROHIS GRATIA DEI REX",
      "publications": 1
     },
@@ -996,39 +1032,23 @@
     {
      "forme": "EN SERTISSANT LA PIERRE DANS UNE BORDURE DE METAL SUR LAQUELLE ON PUT LA XPE PROTEGE",
      "publications": 1
-    },
-    {
-     "forme": "HUGO DEI MISERICORDIA FRANCORUM REX",
-     "publications": 1
-    },
-    {
-     "forme": "HUGO DEI M",
-     "publications": 1
-    },
-    {
-     "forme": "SERIGORDIA FRANCORUM REX",
-     "publications": 1
-    },
-    {
-     "forme": "LE MOT IMPERATOREM REMPLACE LES MOTS REGEM FRANCORUM BULLE DE PLOMB SUR LA FACE MEME",
-     "publications": 1
     }
    ],
-   "passages": 108,
+   "passages": 124,
    "traits_observes": {
-    "plomb_or": 13,
-    "couronne": 8,
+    "plomb_or": 18,
+    "couronne": 9,
+    "buste": 8,
     "faux": 8,
-    "buste": 7,
     "legende": 7,
-    "cire": 4,
+    "cire": 5,
+    "laure": 5,
+    "intaille_antique": 4,
     "matrice": 4,
-    "laure": 4,
-    "intaille_antique": 3,
     "sceptre": 3,
+    "contre_sceau": 3,
     "pendant": 3,
     "lys": 2,
-    "contre_sceau": 2,
     "cristal": 1,
     "plaque": 1,
     "trone_majeste": 1,
@@ -1037,13 +1057,14 @@
     "dimensions": 1
    },
    "questions_ouvertes_sceaux": 4,
-   "passages_monogramme": 64,
+   "passages_monogramme": 66,
    "monogramme_traits": {
-    "position": 9,
+    "position": 10,
     "lettres": 6,
     "losange": 4,
     "faux": 3,
-    "trait_achevement": 1
+    "trait_achevement": 1,
+    "cruciforme": 1
    },
    "monogramme_notices": 0,
    "monogramme_images": 1,
@@ -1090,14 +1111,15 @@
      "publications": 1
     }
    ],
-   "passages": 19,
+   "passages": 24,
    "traits_observes": {
     "forme_ovale": 2,
+    "laure": 1,
     "cire": 1,
     "pendant": 1
    },
    "questions_ouvertes_sceaux": 0,
-   "passages_monogramme": 8,
+   "passages_monogramme": 9,
    "monogramme_traits": {
     "faux": 1,
     "ruche_chrisme": 1
@@ -1172,6 +1194,10 @@
    },
    "legendes_relevees": [
     {
+     "forme": "KAROLUS IMPERATOR",
+     "publications": 2
+    },
+    {
      "forme": "ARNOLFUS REX OCCUPE L HEMICYCLE SUPERIEUR DU SCEAU",
      "publications": 2
     },
@@ -1192,10 +1218,6 @@
      "publications": 1
     },
     {
-     "forme": "KAROLUS IMPERATOR",
-     "publications": 1
-    },
-    {
      "forme": "EN SIND FUR LUDWIG DEN DEUTCHENI HLUDOWICUS REX",
      "publications": 1
     },
@@ -1204,21 +1226,21 @@
      "publications": 1
     }
    ],
-   "passages": 48,
+   "passages": 58,
    "traits_observes": {
-    "couronne": 9,
+    "couronne": 10,
+    "plomb_or": 8,
     "legende": 8,
     "buste": 7,
-    "plomb_or": 6,
-    "laure": 5,
-    "intaille_antique": 5,
+    "laure": 6,
+    "intaille_antique": 6,
+    "cire": 4,
     "trone_majeste": 2,
-    "cire": 2,
     "matrice": 2,
     "forme_ovale": 1,
     "dimensions": 1
    },
-   "questions_ouvertes_sceaux": 0,
+   "questions_ouvertes_sceaux": 1,
    "passages_monogramme": 7,
    "monogramme_traits": {},
    "monogramme_notices": 0,
@@ -1329,7 +1351,7 @@
      "publications": 1
     }
    ],
-   "passages": 25,
+   "passages": 27,
    "traits_observes": {
     "legende": 8,
     "cire": 2,
@@ -1420,7 +1442,7 @@
    },
    "photographies_de_sceaux": {},
    "legendes_relevees": [],
-   "passages": 7,
+   "passages": 9,
    "traits_observes": {
     "couronne": 2,
     "buste": 2,
@@ -1452,12 +1474,14 @@
     "sceau": 3
    },
    "legendes_relevees": [],
-   "passages": 9,
+   "passages": 10,
    "traits_observes": {
     "couronne": 3,
     "sceptre": 3,
     "lys": 2,
-    "plaque": 2
+    "plaque": 2,
+    "forme_ronde": 1,
+    "dimensions": 1
    },
    "questions_ouvertes_sceaux": 0,
    "passages_monogramme": 12,
@@ -1486,7 +1510,7 @@
      "publications": 1
     }
    ],
-   "passages": 22,
+   "passages": 23,
    "traits_observes": {
     "plomb_or": 5,
     "pendant": 3,
@@ -1539,6 +1563,22 @@
      "publications": 1
     },
     {
+     "forme": "XPE PROTEGE HLUDOUICUM IMPERATORE E",
+     "publications": 1
+    },
+    {
+     "forme": "HLUDOUICUS IMP K",
+     "publications": 1
+    },
+    {
+     "forme": "T XRE ADIUUA HLOTHARIUM AUG S",
+     "publications": 1
+    },
+    {
+     "forme": "KAROLUS MISERICORDIA DI IMPERATOR AUG K",
+     "publications": 1
+    },
+    {
      "forme": "XPE PROTEGE HLUDOUICUM IMPERATOREM L",
      "publications": 1
     },
@@ -1555,7 +1595,7 @@
      "publications": 1
     }
    ],
-   "passages": 9,
+   "passages": 10,
    "traits_observes": {
     "intaille_antique": 2,
     "legende": 2,
@@ -1634,12 +1674,15 @@
      "publications": 1
     }
    ],
-   "passages": 7,
+   "passages": 9,
    "traits_observes": {
     "matrice": 2,
     "intaille_antique": 2,
     "cristal": 2,
-    "legende": 2
+    "legende": 2,
+    "couronne": 1,
+    "forme_ronde": 1,
+    "dimensions": 1
    },
    "questions_ouvertes_sceaux": 2,
    "passages_monogramme": 1,
@@ -1665,15 +1708,27 @@
    },
    "legendes_relevees": [
     {
+     "forme": "T XRE ADIUUA HLOTHARIUM AUG S",
+     "publications": 1
+    },
+    {
+     "forme": "KAROLUS MISERICORDIA DI IMPERATOR AUG K",
+     "publications": 1
+    },
+    {
+     "forme": "XRE PROTEGE HLUDOUICUM REGEM D",
+     "publications": 1
+    },
+    {
      "forme": "EN SIND FUR LUDWIG DEN DEUTCHENI HLUDOWICUS REX",
      "publications": 1
     }
    ],
-   "passages": 41,
+   "passages": 48,
    "traits_observes": {
-    "intaille_antique": 7,
-    "legende": 4,
-    "matrice": 4,
+    "intaille_antique": 10,
+    "matrice": 8,
+    "legende": 5,
     "plaque": 2,
     "cire": 1,
     "pendant": 1,
@@ -1681,7 +1736,7 @@
     "laure": 1,
     "plomb_or": 1
    },
-   "questions_ouvertes_sceaux": 1,
+   "questions_ouvertes_sceaux": 2,
    "passages_monogramme": 3,
    "monogramme_traits": {},
    "monogramme_notices": 0,
@@ -1703,17 +1758,23 @@
    "photographies_de_sceaux": {
     "sceau": 2
    },
-   "legendes_relevees": [],
-   "passages": 4,
-   "traits_observes": {},
-   "questions_ouvertes_sceaux": 0,
+   "legendes_relevees": [
+    {
+     "forme": "KAROLUS IMPERATOR",
+     "publications": 1
+    }
+   ],
+   "passages": 5,
+   "traits_observes": {
+    "intaille_antique": 1
+   },
+   "questions_ouvertes_sceaux": 1,
    "passages_monogramme": 0,
    "monogramme_traits": {},
    "monogramme_notices": 0,
    "monogramme_images": 0,
    "lacunes": [
     "aucun type dans le catalogue Douët d'Arcq (mémoire exacte)",
-    "aucune légende relevée dans la littérature lue avec ce souverain nommé autour",
     "monogramme : aucun passage ni notice (souverain nommé)"
    ]
   },
@@ -1767,9 +1828,10 @@
      "publications": 1
     }
    ],
-   "passages": 3,
+   "passages": 6,
    "traits_observes": {
-    "couronne": 1
+    "couronne": 1,
+    "matrice": 1
    },
    "questions_ouvertes_sceaux": 0,
    "passages_monogramme": 2,
@@ -1816,7 +1878,12 @@
    "photographies_de_sceaux": {
     "sceau": 34
    },
-   "legendes_relevees": [],
+   "legendes_relevees": [
+    {
+     "forme": "ARNULFUS PIUS REX",
+     "publications": 1
+    }
+   ],
    "passages": 1,
    "traits_observes": {},
    "questions_ouvertes_sceaux": 0,
@@ -1826,7 +1893,6 @@
    "monogramme_images": 2,
    "lacunes": [
     "aucun type dans le catalogue Douët d'Arcq (mémoire exacte)",
-    "aucune légende relevée dans la littérature lue avec ce souverain nommé autour",
     "monogramme : aucun passage ni notice (souverain nommé)"
    ]
   },
@@ -1896,6 +1962,10 @@
      "publications": 1
     },
     {
+     "forme": "EOMANORU REX IL A",
+     "publications": 1
+    },
+    {
      "forme": "HLUDOUUICUS REX S ETEND SUR TOUTE LA PARTIE DE LA CIRCONFERENCE QUI N EST PAS OCCUPEE PAR LE",
      "publications": 1
     },
@@ -1912,11 +1982,12 @@
      "publications": 1
     }
    ],
-   "passages": 9,
+   "passages": 10,
    "traits_observes": {
-    "couronne": 2,
+    "couronne": 3,
     "trone_majeste": 1,
     "sceptre": 1,
+    "plomb_or": 1,
     "lys": 1
    },
    "questions_ouvertes_sceaux": 0,
@@ -2035,8 +2106,11 @@
    },
    "photographies_de_sceaux": {},
    "legendes_relevees": [],
-   "passages": 0,
-   "traits_observes": {},
+   "passages": 3,
+   "traits_observes": {
+    "matrice": 1,
+    "legende": 1
+   },
    "questions_ouvertes_sceaux": 0,
    "passages_monogramme": 0,
    "monogramme_traits": {},
@@ -2045,7 +2119,6 @@
    "lacunes": [
     "aucun type dans le catalogue Douët d'Arcq (mémoire exacte)",
     "aucune légende relevée dans la littérature lue avec ce souverain nommé autour",
-    "aucun passage descriptif ou interprétatif relevé (souverain nommé dans la phrase)",
     "aucune photographie de sceau rattachée à ses témoins",
     "monogramme : aucun passage ni notice (souverain nommé)"
    ]
@@ -2086,8 +2159,10 @@
     "sceau": 1
    },
    "legendes_relevees": [],
-   "passages": 2,
-   "traits_observes": {},
+   "passages": 4,
+   "traits_observes": {
+    "matrice": 1
+   },
    "questions_ouvertes_sceaux": 0,
    "passages_monogramme": 0,
    "monogramme_traits": {},
@@ -2111,8 +2186,10 @@
     "sceau": 1
    },
    "legendes_relevees": [],
-   "passages": 0,
-   "traits_observes": {},
+   "passages": 1,
+   "traits_observes": {
+    "trone_majeste": 1
+   },
    "questions_ouvertes_sceaux": 0,
    "passages_monogramme": 0,
    "monogramme_traits": {},
@@ -2121,7 +2198,6 @@
    "lacunes": [
     "aucun type dans le catalogue Douët d'Arcq (mémoire exacte)",
     "aucune légende relevée dans la littérature lue avec ce souverain nommé autour",
-    "aucun passage descriptif ou interprétatif relevé (souverain nommé dans la phrase)",
     "monogramme : aucun passage ni notice (souverain nommé)"
    ]
   },
@@ -2156,14 +2232,15 @@
      "publications": 1
     }
    ],
-   "passages": 25,
+   "passages": 27,
    "traits_observes": {
     "faux": 3,
     "matrice": 3,
+    "forme_ovale": 3,
     "legende": 3,
     "plomb_or": 2,
-    "forme_ovale": 2,
     "buste": 2,
+    "globe": 1,
     "couronne": 1
    },
    "questions_ouvertes_sceaux": 1,
@@ -2274,11 +2351,18 @@
     "fragment": 5
    },
    "photographies_de_sceaux": {},
-   "legendes_relevees": [],
-   "passages": 18,
+   "legendes_relevees": [
+    {
+     "forme": "SECRETUM MEUM MICHI",
+     "publications": 1
+    }
+   ],
+   "passages": 19,
    "traits_observes": {
     "pendant": 3,
     "cire": 2,
+    "forme_ronde": 1,
+    "dimensions": 1,
     "legende": 1,
     "plaque": 1,
     "trone_majeste": 1,
@@ -2293,7 +2377,6 @@
    "monogramme_notices": 0,
    "monogramme_images": 2,
    "lacunes": [
-    "aucune légende relevée dans la littérature lue avec ce souverain nommé autour",
     "aucune photographie de sceau rattachée à ses témoins"
    ]
   },
@@ -2347,7 +2430,7 @@
      "publications": 1
     }
    ],
-   "passages": 115,
+   "passages": 120,
    "traits_observes": {
     "pendant": 24,
     "plaque": 15,
@@ -2355,13 +2438,14 @@
     "contre_sceau": 6,
     "trone_majeste": 4,
     "couronne": 4,
+    "equestre": 4,
     "sceptre": 3,
-    "equestre": 3,
     "legende": 2,
     "lys": 2,
     "faux": 2,
     "forme_ronde": 1,
-    "dimensions": 1
+    "dimensions": 1,
+    "plomb_or": 1
    },
    "questions_ouvertes_sceaux": 3,
    "passages_monogramme": 69,
@@ -2476,16 +2560,16 @@
      "publications": 1
     }
    ],
-   "passages": 241,
+   "passages": 247,
    "traits_observes": {
-    "contre_sceau": 65,
+    "contre_sceau": 68,
     "pendant": 23,
     "cire": 18,
     "legende": 18,
     "equestre": 13,
-    "intaille_antique": 11,
-    "plomb_or": 11,
-    "matrice": 11,
+    "intaille_antique": 12,
+    "plomb_or": 12,
+    "matrice": 12,
     "lys": 9,
     "forme_ronde": 9,
     "plaque": 9,
@@ -2597,6 +2681,10 @@
      "publications": 1
     },
     {
+     "forme": "SIGILLUM BUR WINI MAGNI POLONENSIS",
+     "publications": 1
+    },
+    {
      "forme": "OTTO DEI GRATIA PIOMANORU",
      "publications": 1
     },
@@ -2609,19 +2697,20 @@
      "publications": 1
     }
    ],
-   "passages": 32,
+   "passages": 39,
    "traits_observes": {
+    "plomb_or": 6,
     "couronne": 6,
-    "plomb_or": 4,
     "lys": 4,
     "legende": 4,
-    "contre_sceau": 2,
+    "matrice": 3,
+    "contre_sceau": 3,
     "sceptre": 2,
     "forme_ronde": 1,
     "dimensions": 1,
     "plaque": 1,
-    "matrice": 1,
     "cristal": 1,
+    "cire": 1,
     "globe": 1
    },
    "questions_ouvertes_sceaux": 0,
@@ -2761,10 +2850,10 @@
      "publications": 1
     }
    ],
-   "passages": 75,
+   "passages": 76,
    "traits_observes": {
-    "contre_sceau": 11,
-    "lys": 9,
+    "contre_sceau": 12,
+    "lys": 10,
     "legende": 8,
     "dimensions": 5,
     "forme_ronde": 5,
@@ -2885,25 +2974,26 @@
      "publications": 1
     }
    ],
-   "passages": 338,
+   "passages": 349,
    "traits_observes": {
     "forme_ronde": 41,
     "dimensions": 28,
-    "contre_sceau": 22,
-    "lys": 18,
-    "legende": 18,
-    "pendant": 11,
-    "couronne": 9,
+    "contre_sceau": 23,
+    "legende": 20,
+    "lys": 19,
+    "pendant": 13,
+    "couronne": 12,
     "plomb_or": 8,
+    "trone_majeste": 7,
     "matrice": 5,
     "equestre": 5,
-    "trone_majeste": 5,
     "cire": 4,
     "laure": 3,
     "forme_ovale": 3,
+    "sceptre": 2,
     "buste": 2,
     "intaille_antique": 2,
-    "sceptre": 1
+    "plaque": 1
    },
    "questions_ouvertes_sceaux": 2,
    "passages_monogramme": 5,
@@ -2984,21 +3074,21 @@
      "publications": 1
     }
    ],
-   "passages": 150,
+   "passages": 159,
    "traits_observes": {
-    "legende": 16,
-    "lys": 14,
-    "forme_ronde": 13,
-    "dimensions": 13,
-    "contre_sceau": 12,
-    "pendant": 8,
-    "couronne": 8,
+    "legende": 19,
+    "forme_ronde": 16,
+    "dimensions": 15,
+    "lys": 15,
+    "contre_sceau": 14,
+    "pendant": 9,
+    "couronne": 9,
     "cire": 6,
+    "equestre": 6,
     "trone_majeste": 6,
-    "equestre": 5,
+    "plomb_or": 3,
     "intaille_antique": 2,
     "sceptre": 2,
-    "plomb_or": 2,
     "laure": 1,
     "matrice": 1
    },
@@ -3066,6 +3156,10 @@
      "publications": 1
     },
     {
+     "forme": "DE LA FACE LUDOUICUS DEI GRACIA FRANCORUM ET NAUARRE REX",
+     "publications": 1
+    },
+    {
      "forme": "S PHI DEI GR",
      "publications": 1
     },
@@ -3082,14 +3176,14 @@
      "publications": 1
     }
    ],
-   "passages": 279,
+   "passages": 284,
    "traits_observes": {
-    "forme_ronde": 43,
-    "dimensions": 22,
-    "contre_sceau": 21,
+    "forme_ronde": 44,
+    "dimensions": 23,
+    "contre_sceau": 22,
     "cire": 20,
     "pendant": 12,
-    "legende": 10,
+    "legende": 11,
     "trone_majeste": 9,
     "sceptre": 6,
     "couronne": 6,
@@ -3162,19 +3256,19 @@
      "publications": 1
     }
    ],
-   "passages": 87,
+   "passages": 90,
    "traits_observes": {
-    "contre_sceau": 10,
-    "trone_majeste": 7,
+    "contre_sceau": 12,
+    "trone_majeste": 8,
     "legende": 6,
     "forme_ronde": 4,
+    "equestre": 4,
     "couronne": 3,
     "lys": 3,
     "dimensions": 2,
     "pendant": 2,
     "sceptre": 2,
-    "buste": 2,
-    "equestre": 2
+    "buste": 2
    },
    "questions_ouvertes_sceaux": 0,
    "passages_monogramme": 3,
@@ -3245,7 +3339,7 @@
      "publications": 1
     }
    ],
-   "passages": 83,
+   "passages": 86,
    "traits_observes": {
     "trone_majeste": 4,
     "forme_ronde": 4,
@@ -3262,7 +3356,7 @@
     "sceptre": 1
    },
    "questions_ouvertes_sceaux": 0,
-   "passages_monogramme": 6,
+   "passages_monogramme": 7,
    "monogramme_traits": {},
    "monogramme_notices": 3,
    "monogramme_images": 0,
@@ -3377,11 +3471,31 @@
    },
    "legendes_relevees": [
     {
+     "forme": "SIGILLUM REGIUM IN ABSENTIA MAGNI ORDINATUM",
+     "publications": 2
+    },
+    {
      "forme": "ANCORUM REGIS PRO NUNDINIS C",
      "publications": 2
     },
     {
      "forme": "SIGILLUM REGIUM IN ABSENTIA MAGNI ORDINATUM C",
+     "publications": 1
+    },
+    {
+     "forme": "DE LA FACE LUDOUICUS DEI GRACIA FRANCORUM ET NAUARRE REX",
+     "publications": 1
+    },
+    {
+     "forme": "S SIGILLAIRES LES TITRES DE LEURS OFFICES MAIS LA PLUPART LES INSCRIUENT SIGILLUM MATHCI DE",
+     "publications": 1
+    },
+    {
+     "forme": "SIGILLUM LUDOUICI DEI GRATIA FRANCORUM REGIS IN PARTIBUS TRANSMARINIS AGENTIS",
+     "publications": 1
+    },
+    {
+     "forme": "SIGILLUM REGIUM IN ABSENTIA ORDINATUM",
      "publications": 1
     },
     {
@@ -3391,16 +3505,12 @@
     {
      "forme": "SIGILLUM REGIUM IN AFSENTIA MAGNI ORDINATUM L",
      "publications": 1
-    },
-    {
-     "forme": "SIGILLUM REGIUM IN ABSENTIA MAGNI ORDINATUM",
-     "publications": 1
     }
    ],
-   "passages": 180,
+   "passages": 188,
    "traits_observes": {
-    "contre_sceau": 19,
-    "legende": 11,
+    "contre_sceau": 20,
+    "legende": 13,
     "lys": 10,
     "trone_majeste": 9,
     "forme_ronde": 8,
@@ -3484,10 +3594,11 @@
      "publications": 1
     }
    ],
-   "passages": 19,
+   "passages": 20,
    "traits_observes": {
     "pendant": 5,
     "contre_sceau": 2,
+    "plaque": 1,
     "trone_majeste": 1,
     "legende": 1
    },
@@ -3549,7 +3660,7 @@
      "publications": 1
     }
    ],
-   "passages": 4,
+   "passages": 5,
    "traits_observes": {
     "legende": 2
    },
@@ -4663,10 +4774,10 @@
      "publications": 1
     }
    ],
-   "passages": 3,
+   "passages": 4,
    "traits_observes": {
+    "matrice": 2,
     "dimensions": 1,
-    "matrice": 1,
     "contre_sceau": 1
    },
    "questions_ouvertes_sceaux": 0,
@@ -4834,10 +4945,10 @@
      "publications": 1
     }
    ],
-   "passages": 25,
+   "passages": 26,
    "traits_observes": {
-    "forme_ronde": 5,
-    "dimensions": 2,
+    "forme_ronde": 6,
+    "dimensions": 3,
     "cire": 1,
     "pendant": 1,
     "contre_sceau": 1,
@@ -5168,8 +5279,8 @@
  "totaux": {
   "souverains": 139,
   "avec_type_douet": 34,
-  "avec_legende_relevee": 40,
-  "avec_passages": 63,
+  "avec_legende_relevee": 43,
+  "avec_passages": 65,
   "sans_rien": [
    "thierry4",
    "merov-x",
@@ -5180,9 +5291,7 @@
    "charles-prov",
    "boson",
    "charles-provence",
-   "louis-aveugle",
    "rodolphe1-bg",
-   "rodolphe3-bg",
    "offa",
    "byzance",
    "l7",

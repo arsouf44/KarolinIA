@@ -2,6 +2,19 @@
  "note": "lectures de légendes sigillaires relevées dans la littérature (textes médiévaux ; références dans la base)",
  "legends": [
   {
+   "normalized": "SECRETUM MEUM MICHI",
+   "readings": {
+    "SECRETVM MEVM MICHI": 6
+   },
+   "publications": 5,
+   "pages": 6,
+   "latin_names": {},
+   "context_sovereigns": {
+    "l3": 1,
+    "philippe1": 1
+   }
+  },
+  {
    "normalized": "XPE PROTEGE CAROLUM REGE FRANCR",
    "readings": {
     "XPE PROTEGE CAROLVM REGE FRANCR": 3,
@@ -15,20 +28,8 @@
    },
    "context_sovereigns": {
     "charlemagne": 2,
-    "pepin": 2,
-    "charles2": 2
-   }
-  },
-  {
-   "normalized": "SECRETUM MEUM MICHI",
-   "readings": {
-    "SECRETVM MEVM MICHI": 5
-   },
-   "publications": 4,
-   "pages": 5,
-   "latin_names": {},
-   "context_sovereigns": {
-    "l3": 1
+    "charles2": 2,
+    "pepin": 2
    }
   },
   {
@@ -56,6 +57,23 @@
     "charles3": 3,
     "louis2": 2,
     "charles2": 1
+   }
+  },
+  {
+   "normalized": "OTTO IMPERATOR AUGUSTUS",
+   "readings": {
+    "OTTO IMPERATOR AVGVSTVS.": 2,
+    "OTTO IMPERATOR. AUGUSTUS.": 1,
+    "Otto imperator avgvstvs": 1
+   },
+   "publications": 3,
+   "pages": 4,
+   "latin_names": {
+    "otto": 4
+   },
+   "context_sovereigns": {
+    "conrad1": 1,
+    "louis-enfant": 1
    }
   },
   {
@@ -134,8 +152,8 @@
    },
    "context_sovereigns": {
     "charlemagne": 1,
-    "pepin": 1,
-    "charles2": 1
+    "charles2": 1,
+    "pepin": 1
    }
   },
   {
@@ -163,8 +181,8 @@
     "karolus": 2
    },
    "context_sovereigns": {
-    "louis1": 1,
-    "charlemagne": 1
+    "charlemagne": 1,
+    "louis1": 1
    }
   },
   {
@@ -331,8 +349,8 @@
     "karolus": 2
    },
    "context_sovereigns": {
-    "pepin": 2,
-    "charles2": 2
+    "charles2": 2,
+    "pepin": 2
    }
   },
   {
@@ -426,6 +444,47 @@
    }
   },
   {
+   "normalized": "KAROLUS IMPERATOR",
+   "readings": {
+    "KAROLUS IMPERATOR.": 1,
+    ".: Karolvs imperator": 1
+   },
+   "publications": 2,
+   "pages": 2,
+   "latin_names": {
+    "karolus": 2
+   },
+   "context_sovereigns": {
+    "charles-gros": 2,
+    "louis-jeune": 1,
+    "charles3": 1
+   }
+  },
+  {
+   "normalized": "F SIGILLUM",
+   "readings": {
+    "f SIGILLUM": 2
+   },
+   "publications": 2,
+   "pages": 2,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM REGIUM IN ABSENTIA MAGNI ORDINATUM",
+   "readings": {
+    "Sigillum regium in absentia magni ordinatum": 1,
+    "SIGILLUM REGIUM IN ABSENTIA MAGNI ORDINATUM": 1
+   },
+   "publications": 2,
+   "pages": 2,
+   "latin_names": {},
+   "context_sovereigns": {
+    "l10": 2,
+    "l11": 1
+   }
+  },
+  {
    "normalized": "SIGNUM N REGIS CASTELLE",
    "readings": {
     "SIGNVM N. REGIS CASTELLE": 2
@@ -514,8 +573,8 @@
     "arnulfus": 2
    },
    "context_sovereigns": {
-    "charles-gros": 2,
-    "charlemagne": 2
+    "charlemagne": 2,
+    "charles-gros": 2
    }
   },
   {
@@ -804,8 +863,8 @@
     "pippinus": 2
    },
    "context_sovereigns": {
-    "pepin": 1,
-    "l2": 1
+    "l2": 1,
+    "pepin": 1
    }
   },
   {
@@ -861,6 +920,18 @@
    },
    "publications": 2,
    "pages": 2,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM",
+   "readings": {
+    "7 Sigillum": 32,
+    "7 SIGILLUM": 5,
+    "+ Sigillum": 3
+   },
+   "publications": 1,
+   "pages": 40,
    "latin_names": {},
    "context_sovereigns": {}
   },
@@ -1002,6 +1073,48 @@
    "context_sovereigns": {}
   },
   {
+   "normalized": "R SIGILLUM",
+   "readings": {
+    "r SIGILLUM": 1,
+    "r Sigillum": 1
+   },
+   "publications": 1,
+   "pages": 2,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T SECRETUM",
+   "readings": {
+    "T Secretum": 2
+   },
+   "publications": 1,
+   "pages": 2,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "F SECRETUM",
+   "readings": {
+    "<f Secretum": 1,
+    "F Secretum": 1
+   },
+   "publications": 1,
+   "pages": 2,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SECRETUM",
+   "readings": {
+    "7 Secretum": 2
+   },
+   "publications": 1,
+   "pages": 2,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
    "normalized": "PHILIPPLS II AUGUSTUS",
    "readings": {
     "PHILIPPLS II AUGUSTUS.": 2
@@ -1064,22 +1177,6 @@
     "regina": 2
    },
    "context_sovereigns": {}
-  },
-  {
-   "normalized": "OTTO IMPERATOR AUGUSTUS",
-   "readings": {
-    "Otto imperator avgvstvs": 1,
-    "OTTO IMPERATOR AVGVSTVS.": 1
-   },
-   "publications": 1,
-   "pages": 2,
-   "latin_names": {
-    "otto": 2
-   },
-   "context_sovereigns": {
-    "louis-enfant": 1,
-    "conrad1": 1
-   }
   },
   {
    "normalized": "CONSTRUCTION IN THE NORTHEAST OF THE REGNUM FRANCORUM",
@@ -1555,8 +1652,8 @@
     "lotharius": 1
    },
    "context_sovereigns": {
-    "lothaire1": 1,
-    "lothaire2": 1
+    "lothaire2": 1,
+    "lothaire1": 1
    }
   },
   {
@@ -3138,8 +3235,8 @@
     "hludowicus": 1
    },
    "context_sovereigns": {
-    "louis1": 1,
-    "charlemagne": 1
+    "charlemagne": 1,
+    "louis1": 1
    }
   },
   {
@@ -5359,9 +5456,9 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
-    "otton2": 1,
     "conrad1": 1,
     "lothaire1": 1,
+    "otton2": 1,
     "lothaire2": 1
    }
   },
@@ -5915,6 +6012,2157 @@
    "normalized": "RADUS DEI GRATIA ROMANOR IMPR AUG",
    "readings": {
     "RADVS DEI GRATIA ROMANOR IMPR AVG.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "XPE ADIUUA D",
+   "readings": {
+    "XPE ADIVVA. D.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "XPE PROTEGE HLUDOUICUM REGEM S",
+   "readings": {
+    "XPE PROTEGE HLVDOVICVM REGEM. S": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "hludowicus": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "BADUS REX C",
+   "readings": {
+    "BADVS REX C": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "BICUS REX A",
+   "readings": {
+    "BICVS REX. A": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "HRTN BICUS REX",
+   "readings": {
+    "HRTN- BICVS REX": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "OTTO DI GRA REX C",
+   "readings": {
+    "OTTO DI GRA. REX. C": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "otto": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "ODDO REX A",
+   "readings": {
+    "ODDO REX. A": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "F ODDO REX",
+   "readings": {
+    "f- ODDO REX": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "MANORU IMP AUG N",
+   "readings": {
+    "MANORV. IMP. AVG. N": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "HEINRICHUS DI GRATIA REX A",
+   "readings": {
+    "HEINRICHVS DI GRATIA REX. A": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "HEINRICHUS DI GRA ROMANOEU IMP AUG Z",
+   "readings": {
+    "HEINRICHVS DI. GRA. ROMANOEV. IMP. AVG. Z": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "L GRATIA EEX Z",
+   "readings": {
+    "L GRATIA EEX. Z": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "HEIKRICUS TERTIUS DI GRA REX G",
+   "readings": {
+    "HEIKRICVS TERTIVS DI GRA.REX G": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "HEINRICUS DL GRA ROMANOR IMPR AUG S",
+   "readings": {
+    "HEINRICVS DL GRA. ROMANOR. IMPR. AVG. S": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "henricus": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "HEINBICUS DI GRA REX H",
+   "readings": {
+    "HEINBICVS DI. GRA. REX. H": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "CUS DI GRA TERCIUS ROM",
+   "readings": {
+    "CVS DI GRA. TERCIVS ROM": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "NORUM IMPERATOB AUG D",
+   "readings": {
+    "NORVM IMPERATOB AVG. D.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "EOMANORU REX IL A",
+   "readings": {
+    "EOMANORV. REX IL A": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {
+    "conrad1": 1
+   }
+  },
+  {
+   "normalized": "DEI GRA KOMANOB IMPERATOR AUGS H",
+   "readings": {
+    "DEI GRA. KOMANOB IMPERATOR AVGS. H": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "CUS DEI GBACL",
+   "readings": {
+    "CVS DEI GBACL": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "OB REX ET SEMP AUG",
+   "readings": {
+    "OB. REX ET SEMP. AVG": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "REX ET SEP AUGUST ET EEX SICIL H",
+   "readings": {
+    "REX ET SEP. AVGVST ET EEX SICIL. H": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "HENRICUS DI GRA ROMA",
+   "readings": {
+    "HENRICVS. DI. GRA. ROMA": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "henricus": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SEMP AUGUSTUS G",
+   "readings": {
+    "SEMP. AVGVSTVS. G": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "DI GRA ROMANOR I REGE ELECT",
+   "readings": {
+    "DI. GRA. ROMANOR. I. REGE. ELECT": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "NORUM IMPERATOR SEMPEB AUGUSTUS D",
+   "readings": {
+    "NORVM. IMPERATOR. SEMPEB. AVGVSTVS. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "CUS DEI GRACU BOMANORUM KEX SEMPER AUGUSTUS H",
+   "readings": {
+    "CVS. DEI. GRACU. BOMANORVM.KEX SEMPER. AVGVSTVS. H": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SECB GUNTHERI DEI GRA ROMANOB REG SEP AUG G",
+   "readings": {
+    "SECB. GVNTHERI. DEI. GRA. ROMANOB. REG. SEP. AVG. G": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "TOR SEMP AUGUSTUS",
+   "readings": {
+    "TOR. SEMP. AVGVSTVS.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "ET BOEMIE REX",
+   "readings": {
+    "ET BOEMIE REX.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "TORIS SEMPER AUGUSTI ET BOEMIE REGIS A",
+   "readings": {
+    "TORIS. SEMPER AVGVSTI. ET BOEMIE REGIS. A": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T DIUINA FAUENTE CLEMENCIA ROMANORUM",
+   "readings": {
+    "T. DIVINA FAVENTE. CLEMENCIA. ROMANORVM": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "REGIS SEMPER AUGUSTL ET BOEMIE REGIS D",
+   "readings": {
+    "REGIS. SEMPER. AVGVSTL ET BOEMIE. REGIS. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "ROMANOEUM IMPERATOR SEMPER AUGUSTUS",
+   "readings": {
+    "ROMANOEVM. IMPERATOR. SEMPER.AVGVSTVS.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "CTE RA ME SERUIE GALLICIE LODOMERIE COMMIE BULGAEIEQ REX ET LUCEMBURGEN",
+   "readings": {
+    "CTE. RA ME. SERVIE. GALLICIE. LODOMERIE. COMMIE. BVLGAEIEQ. REX ET LVCEMBVRGEN": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "S MAXIMILIANI DEI GBA BO BEGIS SIEMPER AUGUSTI ABDU",
+   "readings": {
+    "S. MAXIMILIANI. DEI. GBA. BO. BEGIS. SJEMPER. AVGVSTI. ABDV": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "S MAXIMIL ROMAN ET HUNG REGIS ARCHIDUO AUST DUC BURG BRA COM PALA H",
+   "readings": {
+    "S. MAXIMIL. ROMAN. ET. HVNG. REGIS. ARCHIDVO. AVST. DVC. BVRG. BRA. COM. PALA. H": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "HISPANIE UTRIUSQ SIOILIE ET HIERIM REX",
+   "readings": {
+    "HISPANIE. VTRIVSQ. SIOILIE ET HIERIM. REX": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "O IMPERATOR SEP AUG HISP",
+   "readings": {
+    "O. IMPERATOR. SEP. AVG. HISP": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "R UTRL SICILIE HIER ZC REX",
+   "readings": {
+    "R. VTRL SICILIE. HIER. ZC. REX": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "GAROLUS RO IMPERATOR HISPANIARUM UTRIUS SICILIE D",
+   "readings": {
+    "GAROLVS RO IMPERATOR HISPANIARVM VTRIVS SICILIE D.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "TUS REX CATHOLICUS W",
+   "readings": {
+    "TVS REX CATHOLICVS. W": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "KOMANOR IPERATOR REX HISPA UTRIUSQ CICIL ARCHA DUX BURG LIL",
+   "readings": {
+    "KOMANOR. IPERATOR REX HISPA. VTRIVSQ. CICIL ARCHA DVX BVRG. LIL": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "NDUS DEI GRA ROM KEX SEMP AUGUST AC GERMAN HUNG BOEM DALM CROAT BOSNE LODMERIE BULGARIE SLAUO",
+   "readings": {
+    "NDVS DEI GRA. ROM. KEX. SEMP. AVGVST. AC. GERMAN. HVNG. BOEM. DALM. CROAT. BOSNE. LODMERIE. BVLGARIE. SLAVO.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "FERDINANDUS DEI GRACU ROMANOR HUNGARIAE ET BOEMTAE ETC REX D",
+   "readings": {
+    "FERDINANDVS DEI GRACU ROMANOR. HVNGARIAE ET BOEMTAE ETC. REX. D.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "FEKDINANDUS DEI GRATIA ELECTUS BO IM",
+   "readings": {
+    "FEKDINANDVS DEI GRATIA ELECTVS BO. IM": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "PERATOR SEMPER AUGUSTUS GERMANIAE HUNGARIE BOHEMIAE DALMATIE CROATIE SC",
+   "readings": {
+    "PERATOR SEMPER AVGVSTVS GERMANIAE HVNGARIE, BOHEMIAE DALMATIE CROATIE SC": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "UONIE ZC REX INFAHS HISPANIARUM AR",
+   "readings": {
+    "VONIE ZC. REX INFAHS HISPANIARUM AR": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "DUS D G EL RO IMP SEMP",
+   "readings": {
+    "DUS D. G. EL. RO. IMP. SEMP.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "FERDINANDUS D G ELEC ROM IMP SEMPER AUG GER HUNG BOHE DAL CROA SOLA ETC REX",
+   "readings": {
+    "FERDINANDVS D. G. ELEC. ROM. IMP. SEMPER AVG. GER. HVNG. BOHE. DAL. CROA. SOLA ETC. REX.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "O IMP SEMP",
+   "readings": {
+    "O. IMP. SEMP.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "UG GER H UNG BOH DAL CRO A SCLA ETC REX D",
+   "readings": {
+    "VG. GER. H VNG. BOH. DAL. CRO A. SCLA. ETC.REX. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "RUDOLPHUS SECUNDUS DEI GRATIA ELECTUS ROMANORUM IMPERATOB SEMPER AUGUSTUS GERMANIAE HUNGARIE BOHEMIAE DALMATIE OR",
+   "readings": {
+    "RVDOLPHVS SECVNDVS DEI GRATIA ELECTVS ROMANORVM IMPERATOB SEMPER AVGVSTVS GERMANIAE HVNGARIE BOHEMIAE DALMATIE OR": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "ATIAE SCLAUONEE ZC REX AR",
+   "readings": {
+    "ATIAE SCLAVONEE ZC. REX AR": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "MATTHIAS DEIGRATIA ELECTUS ROMANORUM IMPEEATOE",
+   "readings": {
+    "MATTHIAS DEIGRATIA.ELECTVS ROMANORVM IMPEEATOE.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "MATTHIAS D G ELECT EOM IMP",
+   "readings": {
+    "MATTHIAS D. G. ELECT EOM. IMP.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "MATTHIAS D G EL ROM IMP SEMP",
+   "readings": {
+    "MATTHIAS. D. G. EL. ROM. IMP. SEMP.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SEMPER AUG GER HUNG BOHE ETC REX ARCHID AUST DUX BURG ETC CO T",
+   "readings": {
+    "SEMPER. AVG. GER. HVNG. BOHE ETC. REX. ARCHID. AVST. DVX. BVRG. ETC. CO. T": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "FERDINANDUS TERTIUS DEI GRATI",
+   "readings": {
+    "FERDINANDVS TERTIVS. DEI GRATI": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "ELECTUS ROMANORUM IIIPERATOE",
+   "readings": {
+    "ELECTVS ROMANORVM IJIPERATOE": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "LEOPOLDUS DEI GBATIA ELECTUS",
+   "readings": {
+    "LEOPOLDVS DEI GBATIA ELECTVS": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "CAEOL UI D G ROM IMP SA GEE",
+   "readings": {
+    "CAEOL. VI. D. G. ROM. IMP. SA. GEE": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "CAEOLUS UI D G EL RO IMP",
+   "readings": {
+    "CAEOLVS VI. D. G. EL. RO. IMP.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "PEBATOR SEMPER AUGUSTUS G",
+   "readings": {
+    "PEBATOR. SEMPER. AVGVSTVS. G": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "CAROLUS SEPTIMUS DEI G",
+   "readings": {
+    "CAROLUS SEPTIMUS DEI G": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "karolus": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "S ROM IMPERAT SEMP AUG GERMAN HIEROS REX LOTHAR BARR ET MAGNUS HETR D",
+   "readings": {
+    "S ROM. IMPERAT. SEMP. AUG. GERMAN. HIEROS. REX. LOTHAR. BARR. ET MAGNUS HETR D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "OSEPHUS IL D Q ELECT ROM IMP SEMP AUG GERM ET HIEROS REX CORREG ET HERES REGN",
+   "readings": {
+    "OSEPHVS IL D. Q. ELECT. ROM. IMP. SEMP. AVG. GERM. ET HIEROS REX. CORREG. ET HERES REGN.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "D G E ROM IMP",
+   "readings": {
+    "D. G. E. ROM. IMP.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "RA ROMANORU IMPERATOR SEMP AUGUST",
+   "readings": {
+    "RA. ROMANORV. IMPERATOR SEMP. AVGVST": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM FERENFIS SPARUERIUNI EST CURIEUSE",
+   "readings": {
+    "Sigillum ferenfis sparveriuni, est curieuse": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM HERUEI PARISIENSIS DECANI",
+   "readings": {
+    "Sigillum Hervei Parisiensis decani": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "S DES SCEAUX GRATIA FFRA EST PAR DEUX FOIS EN ET MARQUEE PAR",
+   "readings": {
+    "S DES SCEAUX 231 gratia [ffra), est par deux fois, en 882 et 943, marquée par": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "DE LA FACE LUDOUICUS DEI GRACIA FRANCORUM ET NAUARRE REX",
+   "readings": {
+    "de la face : Ludovicus dei gracia francorum et Navarre rex": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "hludowicus": 1
+   },
+   "context_sovereigns": {
+    "l5": 1,
+    "l10": 1
+   }
+  },
+  {
+   "normalized": "S SIGILLAIRES LES TITRES DE LEURS OFFICES MAIS LA PLUPART LES INSCRIUENT SIGILLUM MATHCI DE",
+   "readings": {
+    "s sigillaires les titres de leurs offices, mais la plupart les inscrivent : Sigillum Mathci de": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {
+    "l10": 1
+   }
+  },
+  {
+   "normalized": "BICARDNS DEI GRACIA REX ANGLO UM S IT L AUTRE RICARDUS DUX NORMANNORUM ET AQUITA NORURN ET CORNES",
+   "readings": {
+    "Bicardns dei gracia rex Anglo- 7'um,s\\iT l'autre : Ricardus dux Normannorum et Aquita- norurn et cornes": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T XPE PROTEGE CAROLUM REGE FRANCK D",
+   "readings": {
+    "T XPE PROTEGE. CAROLUM. REGE. FRANCK. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "karolus": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "XPE PROTEGE HLUDOUICUM IMPERATORE E",
+   "readings": {
+    "XPE. PROTEGE. HLUDOVICUM. IMPERATORE. E": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "hludowicus": 1
+   },
+   "context_sovereigns": {
+    "charles2": 1,
+    "louis1": 1,
+    "lothaire1": 1
+   }
+  },
+  {
+   "normalized": "HLUDOUICUS IMP K",
+   "readings": {
+    "HLUDOVICUS. IMP. K": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "hludowicus": 1
+   },
+   "context_sovereigns": {
+    "charles2": 1,
+    "louis1": 1,
+    "lothaire1": 1
+   }
+  },
+  {
+   "normalized": "T XRE ADIUUA HLOTHARIUM AUG S",
+   "readings": {
+    "T XRE. ADIUVA. HLOTHARIUM. AUG. S": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "lotharius": 1
+   },
+   "context_sovereigns": {
+    "charles2": 1,
+    "louis-germ": 1,
+    "louis1": 1,
+    "lothaire1": 1
+   }
+  },
+  {
+   "normalized": "KAROLUS MISERICORDIA DI IMPERATOR AUG K",
+   "readings": {
+    "KAROLUS. MISERICORDIA. DI. IMPERATOR. AUG. K": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "karolus": 1
+   },
+   "context_sovereigns": {
+    "charles2": 1,
+    "louis-germ": 1,
+    "louis1": 1,
+    "lothaire1": 1
+   }
+  },
+  {
+   "normalized": "XRE PROTEGE HLUDOUICUM REGEM D",
+   "readings": {
+    "XRE. PROTEGE. HLUDOVICUM. REGEM D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "hludowicus": 1
+   },
+   "context_sovereigns": {
+    "louis-germ": 1
+   }
+  },
+  {
+   "normalized": "ARNULFUS PIUS REX",
+   "readings": {
+    "Arnulfus Pius Rex": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "arnulfus": 1
+   },
+   "context_sovereigns": {
+    "arnulf": 1
+   }
+  },
+  {
+   "normalized": "T BERENGARIUS REX D",
+   "readings": {
+    "T BERENGARIUS REX. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "RODULFUS GRA DEI P",
+   "readings": {
+    "RODULFUS. GRA. DEI. P": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "rodulfus": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T BERTA DEI GRACIA HUMILIS REGINA D",
+   "readings": {
+    "T BERTA. DEI. GRACIA. HUMILIS. REGINA. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "regina": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "IM ABGEGRENZTEN RAND BEGINNT LINKS OBEN T BERENGARIUS REX",
+   "readings": {
+    "im abgegrenzten Rand beginnt links oben: T BERENGARIUS REX": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "ICI ROMANI DEI GRACIA MARCHIONIS BRANDENBURGENSIS E",
+   "readings": {
+    "ICI. ROMANI. DEI. GRACIA. MARCHIONIS. BRANDENBURGENSIS. E": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "GRA MARCHIO MISINENSIS F",
+   "readings": {
+    "GRA. MARCHIO. MISINENSIS F": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM MEINERI BURCRAUI MISNESIS D",
+   "readings": {
+    "SIGILLUM. MEINERI. BURCRAVI. MISNESIS. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM NICOLAI FILI BURWINI",
+   "readings": {
+    "SIGILLUM. NICOLAI. FILI. BURWINI.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM WERNHERI DE BONLANDIA IMPERIALIS AULE DAPIFERI F",
+   "readings": {
+    "+ SIGILLUM. WERNHERI. DE. BONLANDIA. IMPERIALIS AULE. DAPIFERI. F": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T SIGILLUM SCE MARIE I",
+   "readings": {
+    "T SIGILLUM SCE. MARIE. I": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM CU UERKEHRT",
+   "readings": {
+    "Sigillum Cu verkehrt": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T SIGILLUM NICOLAI DEPLOT D",
+   "readings": {
+    "T SIGILLUM. NICOLAI. DEPLOT. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "DES SIEGELS ALS SECRETUM BEZEICHNET",
+   "readings": {
+    "des Siegels als secretum bezeichnet": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGNUM SECRETUM",
+   "readings": {
+    "Signum Secretum": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T SIGILLUM",
+   "readings": {
+    "T Sigillum": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM COMITUM DE NASSOUUE H",
+   "readings": {
+    "SIGILLUM. COMITUM. DE. NASSOVVE. H": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T SECRETUM MEUM M",
+   "readings": {
+    "T SECRETUM. MEUM. M": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "F SECRETUM COMITIS",
+   "readings": {
+    "f Secretum Comitis": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM SE CRETI",
+   "readings": {
+    "7 Sigillum Se- creti": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM SECRETI",
+   "readings": {
+    "Sigillum Secreti": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "RENOUATIO IMPERII ROMANORUM D",
+   "readings": {
+    "RENOVATIO IMPERII. ROMANORUM. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "CHUONRADUS DEI GRATIA ROMANORUM IMPERAT AUGUSTUS",
+   "readings": {
+    "CHUONRADUS DEI GRATIA ROMANORUM IMPERAT. AUGUSTUS": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "conradus": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T CHUONRADUS DI GRA ROMANORUM IMP AUG R",
+   "readings": {
+    "T CHUONRADUS. DI. GRA. ROMANORUM IMP. AUG. R": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "conradus": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T XRE PROTEGE HEINRICUM IMPRM R",
+   "readings": {
+    "T XRE. PROTEGE HEINRICUM IMPRM. R": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "henricus": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T FREDERICUS DEI GRA ROMANOR REX",
+   "readings": {
+    "T FREDERICUS. DEI. GRA. ROMANOR. REX": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "DEI GRA ROMANOR IMPERATOR AUGS",
+   "readings": {
+    "DEI. GRA. ROMANOR. IMPERATOR. AUGS.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "DI GRA HALBERSTAD ECCLE EPC A",
+   "readings": {
+    "DI. GRA. HALBERSTAD. ECCLE. EPC. A": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T ERICUS DEI GRACIA DANORUM SCLAUORUM QUE REX R",
+   "readings": {
+    "T ERICUS. DEI. GRACIA. DANORUM. SCLAVORUM. QUE. REX. R": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "CLIPEUS ERICI DANORUM SCLAUORUM QUE REGIS",
+   "readings": {
+    "+ CLIPEUS. ERICI.. DANORUM. SCLAVORUM. QUE. REGIS.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T CRISTOFORUS DEI GRA DANORUM SCLAUORUM QUE REX D",
+   "readings": {
+    "T CRISTOFORUS. DEI. GRA. DANORUM. SCLAVORUM. QUE. REX. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T GALEA CRISTOFORI DEI GRA DANOR SCLAUOR QUE REGIS F",
+   "readings": {
+    "T GALEA. CRISTOFORI. DEI. GRA.DANOR. SCLAVOR. QUE. REGIS. F": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "LIUPOLDUS DEI GRACIA DU",
+   "readings": {
+    "LIUPOLDUS. DEI. GRACIA. DU": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T LIUPOLDUS DEI GRACIA DU",
+   "readings": {
+    "T LIUPOLDUS. DEI. GRACIA. DU": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM HENRICI DUCIS",
+   "readings": {
+    "Sigillum Henrici Ducis": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "henricus": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "E SIGILLUM",
+   "readings": {
+    "e: 7 Sigillum": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "GRA ARCHIEPS PRUS BAPTIZO GE",
+   "readings": {
+    "GRA. ARCHIEPS. PRUS. BAPTIZO. GE": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM BURGENSIUM WISELENSIS CIUITATIS G",
+   "readings": {
+    "SIGILLUM. BURGENSIUM. WISELENSIS. CIVITATIS. G": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "S OTTONIS DEI GRACIA COMITIS D UORSTENBERGHE D",
+   "readings": {
+    "S. OTTONIS. DEI. GRACIA. COMITIS. D. VORSTENBERGHE. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "otto": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "CUNRADUS DI GRA ROMANORUM REX D",
+   "readings": {
+    "CUNRADUS. DI. GRA. ROMANORUM. REX. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "FREDERICUS DEI G",
+   "readings": {
+    "FREDERICUS. DEI. G..": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "IA ROMANORUM REX I",
+   "readings": {
+    "IA. ROMANORUM. REX. I": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "RICHARDUS DEI GRACIA ROMANORUM REX SEMPER AUGUSTUS D",
+   "readings": {
+    "RICHARDUS. DEI GRACIA ROMANORUM. REX. SEMPER. AUGUSTUS. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "S SECRETU ALEP TI ROM REGIS D",
+   "readings": {
+    "S. SECRETU. ALEP'TI. ROM, REGIS. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGISMUNDUS DEI GRACIA ROMANORUM IMPERATOR SEMPER AUGUSTUS HUNGARIE",
+   "readings": {
+    "SIGISMUNDUS. DEI. GRACIA. ROMANORUM. IMPERATOR. SEMPER. AUGUSTUS. HUNGARIE.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "DOMERIE CUMARIE BULGARIEQ REX ET LUCEMBURGENSIS HERES D",
+   "readings": {
+    "DOMERIE. CUMARIE. BULGARIEQ. REX. ET. LUCEMBURGENSIS. HERES. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "DER HAUPT SEITE IN ZWEI ZEILEN LAUTET SIGILLUM",
+   "readings": {
+    "der Haupt- seite in zwei Zeilen lautet: Sigillum": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM MAIEHNTIS",
+   "readings": {
+    "Sigillum maiehntis": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "GRA MISNENSIS ECCLE E",
+   "readings": {
+    "GRA. MISNENSIS. ECCLE. E": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "AUF DEM SCHRIFTBAND SIGILLUM",
+   "readings": {
+    "auf dem Schriftband: sigillum": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM BOPPONIS PPTI BABGC MAIOR ECCLIE F",
+   "readings": {
+    "SIGILLUM. BOPPONIS. PPTI. BABGC. MAIOR. ECCLIE. F": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM HENRICI DEI GRACIA DUCIS ZLESIE",
+   "readings": {
+    "SIGILLUM. HENRICI. DEI. GRACIA. DUCIS. ZLESIE.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "henricus": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM RENRICI",
+   "readings": {
+    "Sigillum renrici": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM COMITIS DE TEKENEBURG D",
+   "readings": {
+    "SIGILLUM. COMITIS. DE. TEKENEBURG. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM AGNETIS I",
+   "readings": {
+    "SIGILLUM. AGNETIS...... I": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "IST NUR NOCH LESBAR F SIGILLUM",
+   "readings": {
+    "ist nur noch lesbar: f SIGILLUM": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SANCTA COLONIA DEI GRATIA ROMANAE ECCLESIAE FIDELIS FILIA D",
+   "readings": {
+    "SANCTA. COLONIA. DEI. GRATIA. ROMANAE. ECCLESIAE. FIDELIS. FILIA. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "KAROLUS MAGNUS ROMANORU IMPR AUGUSTUS",
+   "readings": {
+    "KAROLUS. MAGNUS. ROMANORU. IMPR. AUGUSTUS.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "karolus": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM CIUIU UUERDE IM",
+   "readings": {
+    "SIGILLUM, CIVIU. VVERDE. IM": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM CIUIU",
+   "readings": {
+    "7 SIGILLUM, CIVIU": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "S BURGENSIUM DE SWEINUORT OD HABENT DE GRA REGIS",
+   "readings": {
+    "S. BURGENSIUM. DE. SWEINVORT. OD. HABENT. DE. GRA. REGIS.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "F XPE MAGUNTINI POPULI SECRETA TUERE HIC T INI TECTU QUI I",
+   "readings": {
+    "F XPE. MAGUNTINI. POPULI. SECRETA. TUERE. HIC. T...INI. TECTU. QUI. I": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "NACH ANDEREN ABDRUCKEN CHRISTE MAGUNTINI POPULI SECRETA TUERE HIC TE MARTINI TECTU",
+   "readings": {
+    "nach anderen Abdrücken: Christe Maguntini populi secreta tuere Hic te Martini tectu": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM NOUE",
+   "readings": {
+    "7 Sigillum Nove": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T SIGILLUM CIUITATIS COPENIC D",
+   "readings": {
+    "T SIGILLUM. CIVITATIS. COPENIC. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM PABULATORUM DE HALLE F",
+   "readings": {
+    "SIGILLUM. PABULATORUM. DE. HALLE. F": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "S PACIS PER DOM WENZESLAUM ROMANORUM ET BOEMIE REGEM ORDINATE D",
+   "readings": {
+    "S. PACIS. PER. DOM. WENZESLAUM. ROMANORUM. ET. BOEMIE. REGEM. ORDINATE. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "BERTOLDUS DEI GRACIA HERBIPOLENSIS ECCLESIE EPC I",
+   "readings": {
+    "BERTOLDUS. DEI. GRACIA. HERBIPOLENSIS. ECCLESIE. EPC. I": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "RUDOLFFUS DEI GRACIA DUX AUSTRIE STYRIE ET KARINTHIE",
+   "readings": {
+    "RUDOLFFUS DEI GRACIA DUX AUSTRIE STYRIE ET KARINTHIE.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SERUI FORMA DEI PRESENS EST BARTHOLOMEI",
+   "readings": {
+    "SERVI. FORMA. DEI. PRESENS. EST. BARTHOLOMEI.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "ABER BEGINNT LINKS UNTEN SIGILLUM",
+   "readings": {
+    "aber beginnt links unten: Sigillum": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "IST NUNMEHR SIGILLUM WORAUF DER NAME DES INHABERS IM GENITIU FOLGT",
+   "readings": {
+    "ist nunmehr: 7 SIGILLUM, worauf der Name des Inhabers im Genitiv folgt": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "DAS WORT SIGILLUM UORSETZT",
+   "readings": {
+    "das Wort Sigillum vorsetzt": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "HOC EST REGALE SIGILLUM OPIDI DURENSIS",
+   "readings": {
+    "Hoc: Est: Regale: Sigillum: Opidi: Durensis": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "T SIGILLUM BURGENSIUM DE BERLIN SUM D",
+   "readings": {
+    "T SIGILLUM. BURGENSIUM. DE. BERLIN. SUM. D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "OTTO DEI GRA ID QUOD EST",
+   "readings": {
+    "OTTO. DEI. GRA. ID. QUOD. EST.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "otto": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM ANTIQUE UERONE NUNC OPIDI BUNNENSIS I",
+   "readings": {
+    "SIGILLUM. ANTIQUE. VERONE. NUNC. OPIDI. BUNNENSIS. I": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "WIRD MIT DEN BEISCHRIFTEN FORTLAUFEND WIE FOLGT ZU LESEN SEIN SIGILLUM QUOD FECIT DE FECLEPRUCKE RUDOLFUS",
+   "readings": {
+    "wird mit den Beischriften fortlaufend wie folgt zu lesen sein: Sigillum quod fecit de Fecleprucke Rudolfus": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM BUR WINI MAGNI POLONENSIS",
+   "readings": {
+    "7 Sigillum: Bur- wini: Magni: Polonensis": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {
+    "otton2": 1
+   }
+  },
+  {
+   "normalized": "THEODERICUS DEI GRATIA FLANDRENSIUM COMES",
+   "readings": {
+    "Theodericus Dei gratia Flandrensium comes": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "theudericus": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM LIBERTATIS WESELENSIS AN",
+   "readings": {
+    "Sigillum libertatis Weselensis 469 ) an": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "AUF SIGILLUM ADELFONSI REGIS LEGIONIS",
+   "readings": {
+    "auf: Sigillum Adelfonsi regis Legionis": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "DES SIGILLUM AUTHENTICUM BESTANDEN ZU HABEN",
+   "readings": {
+    "des sigillum authenticum bestanden zu haben": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM LUDOUICI DEI GRATIA FRANCORUM REGIS IN PARTIBUS TRANSMARINIS AGENTIS",
+   "readings": {
+    "Sigillum Ludovici dei gratia Francorum regis in partibus transmarinis agentis": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "hludowicus": 1
+   },
+   "context_sovereigns": {
+    "l10": 1
+   }
+  },
+  {
+   "normalized": "SIGILLUM REGIUM IN ABSENTIA ORDINATUM",
+   "readings": {
+    "sigillum regium in absentia ordinatum^)": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {
+    "l10": 1
+   }
+  },
+  {
+   "normalized": "AUF DEM SIEGEL UON KORNEUBURG SIGILLUM FUNDI CIUITATIS N EUNBURG FORENSIS",
+   "readings": {
+    "auf dem Siegel von Korneuburg: Sigillum Fundi Civitatis N'eunburg forensis": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "MEIST SECRETUM GENANNT WIRD DEUTLICH UNTERSCHIEDEN",
+   "readings": {
+    "meist secretum genannt wird, deutlich unterschieden": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "HENRICUS DEI GRATIA IMPERATOR UII",
+   "readings": {
+    "Henricus dei gratia Imperator VII": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "henricus": 1
+   },
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "EDWARDUS DEI GRATIA REX FRANCIE ET NGLIE ET DOMINUS LLIBERNIE",
+   "readings": {
+    "Edwardus dei gratia Rex Francie et .\\nglie et dominus llibernie": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "ANBRINGEN CAPUT SANETI OSWALDI REGIS",
+   "readings": {
+    "anbringen: Caput saneti Oswaldi regis*)": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "MEIST MIT DEM WORTE SIGNUM ODER SIGILLUM",
+   "readings": {
+    "meist mit dem Worte Signum oder Sigillum": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "MIT DEM WORTE SIGILLUM ODER",
+   "readings": {
+    "mit dem Worte Sigillum oder": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "CHRISTE PROTEGE CAROLUM REGEM FRANCORUM",
+   "readings": {
+    "Christe protege Carolum regem francorum": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {
+    "karolus": 1
+   },
+   "context_sovereigns": {
+    "charlemagne": 1
+   }
+  },
+  {
+   "normalized": "XPE ADI WA UM REG",
+   "readings": {
+    "XPE ADI WA VM REG": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SEMPER S AUGUSTUS",
+   "readings": {
+    "SEMPER S AVGVSTVS": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "ERIRDU DEI G RUCIIL",
+   "readings": {
+    "ERJRDV. DEI G’RUCIJL": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM R DULFI COMITIS SUESSIOM",
+   "readings": {
+    "SIGILLVM R.DVLFI COMITIS SVESSIOM": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM IACOBI D",
+   "readings": {
+    "SIGILLVM IACOBI D": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM BRLDUIHI DQ WRT",
+   "readings": {
+    "SIGILLVM BRLDVIHI DQ WRT": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM URBIS DUACEN",
+   "readings": {
+    "SIGILLUM URBIS DUACENÆ": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM URBIS DUACENSIS M",
+   "readings": {
+    "SIGILLVM VRBIS DVACENSIS M": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM AD CAUSAS BARONATUS SE GERTRUD",
+   "readings": {
+    "SIGILLVM AD CAVSAS BARONATVS SE GERTRVD": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM AD CAUSAS UILLE MALBODIENSIS C",
+   "readings": {
+    "SIGILLVM AD CAVSAS VILLE MALBODIENSIS C": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM BAILLI ATUS MORTA",
+   "readings": {
+    "SIGILLVM BAILLI ATVS MORTA": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "LGTARDUS DEI ARATIA CAMGRAC",
+   "readings": {
+    "LGTARDVS DEI ARATIA CAMGRAC": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM PGTRI CHOTGRHC EPISCOPI",
+   "readings": {
+    "SIGILLVM PGTRI CHOTGRHC’ EPISCOPI": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM IORHNNIS GHSIS",
+   "readings": {
+    "SIGILLVM IORHNNIS GHSIS": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "IOHIANNES DEI GR A MORIHOR E",
+   "readings": {
+    "IOHJANNES DEI GR'A MORIHOR’ E": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM ARCHIEPISCOPALE COLONIENSE AD SPIRITUALIA L",
+   "readings": {
+    "SIGILLVM ARCHIEPISCOPALE COLONIENSE AD SPIRITVALIA L": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "DOUZIEME SERIE SIGILLUM SAHCT MARIG DG LOBIIS",
+   "readings": {
+    "DOUZIEME SERIE SIGILLVM SAHCT. MARIG DG LOBIIS": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM HUGOII OMG DGCAHI",
+   "readings": {
+    "SIGILLVM HVGOII OMG DGCAHI": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM FAC U LT ATI S ACADEMI DUACEN R",
+   "readings": {
+    "SIGILLUM FAC U LT ATI S ACADEMIÆ DUACENÆ R": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM CONUENTUS AQU",
+   "readings": {
+    "SIGILLVM CONVENTVS AQV": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM BEATE MARIE T",
+   "readings": {
+    "SIGILLVM BEATE MARIE T": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "ABBAYES D HOMMES SIGILLUM",
+   "readings": {
+    "ABBAYES D’HOMMES. SIGILLVM": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM GUGOHIS HBB IS SG F SGPULCG CHMGR",
+   "readings": {
+    "SIGILLVM GVGOHIS HBB’IS SG F SGPVLCG CHMGR'": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM SIMOHIS ABBATIS RUNOHIS CURIG",
+   "readings": {
+    "SIGILLVM SIMOHIS ABBATIS RVNOHIS CVRIG": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "ABBATIS SAMTI AUG USTIMI OR",
+   "readings": {
+    "ABBATIS SAMTI AVG’VSTIMI ŒOR...": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "TRA SIGILLUM D MARRBT",
+   "readings": {
+    "TRA SIGILLVM D’ MARRBT": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "ARIA GRATIA PL",
+   "readings": {
+    "ARIA GRATIA PL": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "AUQ MARIA GRA",
+   "readings": {
+    "AVQ MARIA GRA.": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "AUG ARIA G",
+   "readings": {
+    "AVG ŒARIA G": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "ECCE AGNUS DEI",
+   "readings": {
+    "ECCE AGNVS DEI": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "SIGILLUM ORCHIAC M",
+   "readings": {
+    "SIGILLVM ORCHIAC M": 1
+   },
+   "publications": 1,
+   "pages": 1,
+   "latin_names": {},
+   "context_sovereigns": {}
+  },
+  {
+   "normalized": "GRQDITQ P SIGILLUM",
+   "readings": {
+    "GRQDITQ P’ SIGILLVM": 1
    },
    "publications": 1,
    "pages": 1,
@@ -6677,9 +8925,9 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
-    "louis1": 1,
     "charles2": 1,
-    "charlemagne": 1
+    "charlemagne": 1,
+    "louis1": 1
    }
   },
   {
@@ -6831,8 +9079,8 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
-    "pepin": 1,
-    "charles2": 1
+    "charles2": 1,
+    "pepin": 1
    }
   },
   {
@@ -6941,8 +9189,8 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
-    "l4": 1,
-    "l3": 1
+    "l3": 1,
+    "l4": 1
    }
   },
   {
@@ -7060,9 +9308,9 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
+    "l3": 1,
     "l4": 1,
-    "l10": 1,
-    "l3": 1
+    "l10": 1
    }
   },
   {
@@ -7139,21 +9387,8 @@
    "latin_names": {},
    "context_sovereigns": {
     "l5": 1,
-    "l4": 1,
-    "l3": 1
-   }
-  },
-  {
-   "normalized": "SIGILLUM REGIUM IN ABSENTIA MAGNI ORDINATUM",
-   "readings": {
-    "SIGILLUM REGIUM IN ABSENTIA MAGNI ORDINATUM": 1
-   },
-   "publications": 1,
-   "pages": 1,
-   "latin_names": {},
-   "context_sovereigns": {
-    "l11": 1,
-    "l10": 1
+    "l3": 1,
+    "l4": 1
    }
   },
   {
@@ -7329,8 +9564,8 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
-    "louis6": 1,
-    "louis7": 1
+    "louis7": 1,
+    "louis6": 1
    }
   },
   {
@@ -7342,8 +9577,8 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
-    "louis6": 1,
-    "louis7": 1
+    "louis7": 1,
+    "louis6": 1
    }
   },
   {
@@ -7377,8 +9612,8 @@
     "pippinus": 1
    },
    "context_sovereigns": {
-    "louis1": 1,
-    "charlemagne": 1
+    "charlemagne": 1,
+    "louis1": 1
    }
   },
   {
@@ -7431,8 +9666,8 @@
    "latin_names": {},
    "context_sovereigns": {
     "pepin": 1,
-    "louis1": 1,
-    "charlemagne": 1
+    "charlemagne": 1,
+    "louis1": 1
    }
   },
   {
@@ -8277,8 +10512,8 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
-    "charles-gros": 1,
-    "charlemagne": 1
+    "charlemagne": 1,
+    "charles-gros": 1
    }
   },
   {
@@ -8292,21 +10527,6 @@
     "karolus": 1
    },
    "context_sovereigns": {}
-  },
-  {
-   "normalized": "KAROLUS IMPERATOR",
-   "readings": {
-    ".: Karolvs imperator": 1
-   },
-   "publications": 1,
-   "pages": 1,
-   "latin_names": {
-    "karolus": 1
-   },
-   "context_sovereigns": {
-    "charles3": 1,
-    "charles-gros": 1
-   }
   },
   {
    "normalized": "SIGILLUM KAROLI PRIMOGENITI REGIS FRANCOR",
@@ -9789,16 +12009,6 @@
    "context_sovereigns": {}
   },
   {
-   "normalized": "F SIGILLUM",
-   "readings": {
-    "f SIGILLUM": 1
-   },
-   "publications": 1,
-   "pages": 1,
-   "latin_names": {},
-   "context_sovereigns": {}
-  },
-  {
    "normalized": "IN NOMINE DEI SUMMI ORDO QUOMODO IN SANCTA RONANA ECCLESIA LECTOR ORDINATUR D",
    "readings": {
     "IN NOMINE DEI SUMMI ORDO QUOMODO IN SANCTA RONANA ECCLESIA LECTOR ORDINATUR. D": 1
@@ -10558,10 +12768,10 @@
     "hludowicus": 1
    },
    "context_sovereigns": {
-    "louis1": 1,
     "charles2": 1,
-    "lothaire1": 1,
-    "charlemagne": 1
+    "charlemagne": 1,
+    "louis1": 1,
+    "lothaire1": 1
    }
   },
   {
@@ -10575,10 +12785,10 @@
     "lotharius": 1
    },
    "context_sovereigns": {
-    "louis1": 1,
     "charles2": 1,
-    "lothaire1": 1,
-    "charlemagne": 1
+    "charlemagne": 1,
+    "louis1": 1,
+    "lothaire1": 1
    }
   },
   {
@@ -10592,10 +12802,10 @@
     "karolus": 1
    },
    "context_sovereigns": {
-    "charlemagne": 1,
     "charles2": 1,
-    "charles3": 1,
-    "lothaire1": 1
+    "lothaire1": 1,
+    "charlemagne": 1,
+    "charles3": 1
    }
   },
   {
@@ -10609,10 +12819,10 @@
     "karolus": 1
    },
    "context_sovereigns": {
-    "charlemagne": 1,
     "charles2": 1,
-    "charles3": 1,
-    "lothaire1": 1
+    "lothaire1": 1,
+    "charlemagne": 1,
+    "charles3": 1
    }
   },
   {
@@ -10827,8 +13037,8 @@
    },
    "context_sovereigns": {
     "charles2": 1,
-    "charles3": 1,
-    "charlemagne": 1
+    "charlemagne": 1,
+    "charles3": 1
    }
   },
   {
@@ -10978,11 +13188,11 @@
     "hludowicus": 1
    },
    "context_sovereigns": {
+    "louis-germ": 1,
+    "charles-gros": 1,
     "conrad1": 1,
     "charlemagne": 1,
-    "louis-germ": 1,
-    "louis-enfant": 1,
-    "charles-gros": 1
+    "louis-enfant": 1
    }
   },
   {
@@ -10996,8 +13206,8 @@
     "otto": 1
    },
    "context_sovereigns": {
-    "louis-enfant": 1,
-    "conrad1": 1
+    "conrad1": 1,
+    "louis-enfant": 1
    }
   },
   {

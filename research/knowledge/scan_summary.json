@@ -1,82 +1,82 @@
 {
- "built_at": "2026-12-07T12:30:50Z",
+ "built_at": "2026-12-07T12:45:15Z",
  "counts": {
-  "pages": 230218,
-  "open_questions": 1723,
-  "monogram_mentions": 3607,
-  "seal_passages": 2320,
-  "legend_mentions": 1210
+  "pages": 233111,
+  "open_questions": 1795,
+  "monogram_mentions": 3690,
+  "seal_passages": 2446,
+  "legend_mentions": 1470
  },
  "open_questions_by_topic": {
-  "acte": 1079,
-  "chancellerie": 371,
-  "formulaire": 345,
-  "sceau": 327,
-  "authenticite": 182,
-  "legende": 93,
+  "acte": 1101,
+  "sceau": 391,
+  "chancellerie": 377,
+  "formulaire": 346,
+  "authenticite": 185,
+  "legende": 103,
   "souscription": 83,
+  "monogramme": 38,
   "recognition": 37,
-  "monogramme": 36,
-  "iconographie": 30,
-  "intaille": 10,
+  "iconographie": 34,
+  "intaille": 14,
   "chrisme": 9
  },
  "open_questions_by_category": {
-  "anomalie": 1179,
-  "question_ouverte": 396,
-  "debat": 97,
-  "etude_a_faire": 56
+  "anomalie": 1243,
+  "question_ouverte": 399,
+  "debat": 99,
+  "etude_a_faire": 59
  },
  "by_sovereign": {
   "charlemagne": {
    "open_questions": 21,
-   "seal_passages": 222,
-   "monogram_mentions": 137,
-   "legend_mentions": 36
+   "seal_passages": 246,
+   "monogram_mentions": 139,
+   "legend_mentions": 37
   },
   "l3": {
-   "seal_passages": 338,
+   "seal_passages": 349,
    "monogram_mentions": 5,
    "legend_mentions": 17,
    "open_questions": 10
   },
   "l5": {
-   "seal_passages": 279,
-   "legend_mentions": 9,
+   "seal_passages": 284,
+   "legend_mentions": 10,
    "monogram_mentions": 29,
    "open_questions": 7
   },
   "louis7": {
    "monogram_mentions": 36,
-   "seal_passages": 241,
+   "seal_passages": 247,
    "legend_mentions": 19,
    "open_questions": 6
   },
-  "louis1": {
-   "seal_passages": 149,
-   "monogram_mentions": 50,
-   "legend_mentions": 10,
-   "open_questions": 19
-  },
   "charles2": {
    "open_questions": 29,
-   "seal_passages": 108,
-   "monogram_mentions": 64,
-   "legend_mentions": 26
+   "seal_passages": 124,
+   "monogram_mentions": 66,
+   "legend_mentions": 30
+  },
+  "louis1": {
+   "seal_passages": 163,
+   "monogram_mentions": 51,
+   "legend_mentions": 14,
+   "open_questions": 19
+  },
+  "l10": {
+   "seal_passages": 188,
+   "open_questions": 5,
+   "legend_mentions": 11
   },
   "louis6": {
-   "seal_passages": 115,
+   "seal_passages": 120,
    "monogram_mentions": 69,
    "legend_mentions": 7,
    "open_questions": 7
   },
-  "l10": {
-   "seal_passages": 180,
-   "open_questions": 5,
-   "legend_mentions": 6
-  },
   "l4": {
-   "seal_passages": 150,
+   "seal_passages": 159,
    "monogram_mentions": 11,
    "open_questions": 3,
    "legend_mentions": 6
@@ -88,7 +88,7 @@
    "open_questions": 6
   },
   "l6": {
-   "seal_passages": 87,
+   "seal_passages": 90,
    "legend_mentions": 8,
    "monogram_mentions": 3,
    "open_questions": 1
@@ -100,16 +100,22 @@
    "open_questions": 5
   },
   "l8": {
-   "seal_passages": 83,
+   "seal_passages": 86,
    "legend_mentions": 1,
-   "monogram_mentions": 6,
+   "monogram_mentions": 7,
    "open_questions": 2
   },
   "l2": {
-   "seal_passages": 75,
+   "seal_passages": 76,
    "monogram_mentions": 12,
    "open_questions": 2,
    "legend_mentions": 3
+  },
+  "charles-gros": {
+   "monogram_mentions": 7,
+   "seal_passages": 58,
+   "open_questions": 1,
+   "legend_mentions": 13
   },
   "childebert4": {
    "seal_passages": 68,
@@ -120,57 +126,52 @@
   "charles3": {
    "monogram_mentions": 21,
    "legend_mentions": 14,
-   "seal_passages": 25,
+   "seal_passages": 27,
    "open_questions": 9
   },
-  "charles-gros": {
-   "monogram_mentions": 7,
+  "louis-germ": {
    "seal_passages": 48,
-   "legend_mentions": 12
+   "monogram_mentions": 3,
+   "legend_mentions": 4,
+   "open_questions": 5
+  },
+  "childeric1": {
+   "seal_passages": 36,
+   "legend_mentions": 14,
+   "monogram_mentions": 5
   },
   "chilperic2": {
    "seal_passages": 53,
    "legend_mentions": 1,
    "open_questions": 1
   },
-  "childeric1": {
-   "seal_passages": 36,
-   "legend_mentions": 14,
-   "monogram_mentions": 4
-  },
-  "louis-germ": {
-   "seal_passages": 41,
-   "monogram_mentions": 3,
-   "open_questions": 4,
-   "legend_mentions": 1
-  },
   "otton2": {
-   "seal_passages": 32,
-   "legend_mentions": 7,
+   "seal_passages": 39,
+   "legend_mentions": 8,
    "open_questions": 1,
    "monogram_mentions": 5
   },
   "louis5": {
    "monogram_mentions": 19,
-   "seal_passages": 22,
+   "seal_passages": 23,
    "open_questions": 2,
    "legend_mentions": 1
   },
   "hugues": {
    "monogram_mentions": 9,
    "legend_mentions": 6,
-   "seal_passages": 25,
+   "seal_passages": 27,
    "open_questions": 2
+  },
+  "louis2": {
+   "seal_passages": 24,
+   "monogram_mentions": 9,
+   "legend_mentions": 6
   },
   "clovis2": {
    "seal_passages": 7,
    "monogram_mentions": 24,
    "open_questions": 5
-  },
-  "louis2": {
-   "seal_passages": 19,
-   "monogram_mentions": 8,
-   "legend_mentions": 6
   },
   "clovis4": {
    "seal_passages": 23,
@@ -178,31 +179,37 @@
    "monogram_mentions": 4
   },
   "jeanne-navarre": {
-   "seal_passages": 25,
+   "seal_passages": 26,
    "legend_mentions": 2,
    "monogram_mentions": 2
   },
+  "philippe1": {
+   "monogram_mentions": 7,
+   "seal_passages": 19,
+   "open_questions": 3,
+   "legend_mentions": 1
+  },
   "thierry3": {
-   "seal_passages": 21,
+   "seal_passages": 22,
    "monogram_mentions": 4,
    "open_questions": 1,
    "legend_mentions": 2
   },
-  "philippe1": {
-   "monogram_mentions": 7,
-   "seal_passages": 18,
-   "open_questions": 3
-  },
   "lothaire": {
-   "seal_passages": 9,
+   "seal_passages": 10,
    "monogram_mentions": 12,
    "open_questions": 6
   },
   "l11": {
    "monogram_mentions": 1,
-   "seal_passages": 19,
+   "seal_passages": 20,
    "legend_mentions": 2,
    "open_questions": 2
+  },
+  "lothaire1": {
+   "seal_passages": 10,
+   "open_questions": 3,
+   "legend_mentions": 10
   },
   "eudes": {
    "monogram_mentions": 15,
@@ -220,10 +227,15 @@
    "legend_mentions": 1,
    "open_questions": 1
   },
-  "lothaire1": {
+  "conrad1": {
+   "open_questions": 1,
+   "seal_passages": 10,
+   "legend_mentions": 6,
+   "monogram_mentions": 1
+  },
+  "louis4": {
    "seal_passages": 9,
-   "open_questions": 3,
-   "legend_mentions": 6
+   "monogram_mentions": 9
   },
   "clotaire2": {
    "seal_passages": 7,
@@ -235,16 +247,6 @@
    "seal_passages": 9,
    "open_questions": 1
   },
-  "conrad1": {
-   "open_questions": 1,
-   "seal_passages": 9,
-   "legend_mentions": 5,
-   "monogram_mentions": 1
-  },
-  "louis4": {
-   "seal_passages": 7,
-   "monogram_mentions": 9
-  },
   "dagobert1": {
    "seal_passages": 11,
    "monogram_mentions": 1,
@@ -252,18 +254,28 @@
    "open_questions": 2
   },
   "childeric3": {
-   "seal_passages": 11,
+   "seal_passages": 13,
    "legend_mentions": 1
   },
   "lothaire2": {
-   "seal_passages": 7,
+   "seal_passages": 9,
    "open_questions": 2,
    "legend_mentions": 2,
    "monogram_mentions": 1
   },
+  "zwentibold": {
+   "monogram_mentions": 2,
+   "seal_passages": 6,
+   "legend_mentions": 1
+  },
   "childebert1": {
    "legend_mentions": 3,
    "seal_passages": 5
+  },
+  "louis-jeune": {
+   "open_questions": 2,
+   "seal_passages": 5,
+   "legend_mentions": 1
   },
   "jeanne-evreux": {
    "seal_passages": 7
@@ -278,14 +290,13 @@
    "seal_passages": 4,
    "open_questions": 1
   },
-  "zwentibold": {
-   "monogram_mentions": 2,
-   "seal_passages": 3,
-   "legend_mentions": 1
-  },
   "raoul": {
    "monogram_mentions": 1,
    "open_questions": 5
+  },
+  "l12": {
+   "seal_passages": 5,
+   "legend_mentions": 1
   },
   "blanche-castille": {
    "seal_passages": 5
@@ -297,20 +308,15 @@
   "carloman1": {
    "seal_passages": 5
   },
-  "l12": {
+  "isabelle-hainaut": {
    "seal_passages": 4,
    "legend_mentions": 1
-  },
-  "louis-jeune": {
-   "seal_passages": 4,
-   "open_questions": 1
   },
   "marguerite-provence": {
    "seal_passages": 4
   },
-  "isabelle-hainaut": {
-   "seal_passages": 3,
-   "legend_mentions": 1
+  "conrad-bg": {
+   "seal_passages": 4
   },
   "henri1": {
    "monogram_mentions": 3,
@@ -325,6 +331,9 @@
   "jeanne-bourbon": {
    "seal_passages": 3
   },
+  "louis-aveugle": {
+   "seal_passages": 3
+  },
   "childeric2": {
    "legend_mentions": 1,
    "open_questions": 1
@@ -332,8 +341,9 @@
   "adele-champagne": {
    "seal_passages": 2
   },
-  "conrad-bg": {
-   "seal_passages": 2
+  "arnulf": {
+   "seal_passages": 1,
+   "legend_mentions": 1
   },
   "edgar": {
    "seal_passages": 2
@@ -348,7 +358,7 @@
   "anne-kiev": {
    "monogram_mentions": 1
   },
-  "arnulf": {
+  "rodolphe3-bg": {
    "seal_passages": 1
   },
   "bertrade-montfort": {
@@ -373,6 +383,6 @@
    "open_questions": 1
   }
  },
- "distinct_legends": 1050,
+ "distinct_legends": 1261,
  "note": "rattachements aux souverains = candidats par formes de nom ; extraits hors dépôt (data/knowledge/)"
 }

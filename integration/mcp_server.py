@@ -68,6 +68,14 @@ def seal_legends(sovereign: str = "", query: str = "", limit: int = 100) -> dict
     return api.seal_legends(sovereign, query, limit)
 
 
+@server.tool(description="PREMIÈRES ATTESTATIONS : affirmations de la littérature (« pour la première fois », « n'est pas connu "
+                         "avant », « erstmals », « earliest »…) et attestations datées de la mémoire, côte à côte, pour une notion "
+                         "(contre-sceau, intaille, cristal, plomb, or, buste, couronne, sceptre, trone, lauree, lys, globe, "
+                         "monogramme, lacs) : vérifier ou réfuter une antériorité.")
+def first_attestations(concept: str, sovereign: str = "") -> dict:
+    return api.first_attestations(concept, sovereign)
+
+
 @server.tool(description="ATLAS d'un souverain ou d'une reine (id, ex. charles2, louis7, l1, judith) : sceaux (types Douët d'Arcq, "
                          "état des sceaux des témoins, photographies, légendes lues dans la littérature, passages descriptifs "
                          "et traits observés, questions ouvertes) et monogrammes (passages, traits, notices, images), avec les lacunes.")

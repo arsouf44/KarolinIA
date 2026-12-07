@@ -1,0 +1,368 @@
+{
+ "built_at": "2026-12-07T12:50:04Z",
+ "seconds": 58.3,
+ "affirmations_de_premiere_attestation": 20,
+ "attestations_memoire": {
+  "contre-sceau": 16,
+  "intaille": 1,
+  "cristal": 0,
+  "plomb": 9,
+  "or": 0,
+  "buste": 10,
+  "couronne": 33,
+  "sceptre": 12,
+  "trone": 49,
+  "lauree": 3,
+  "lys": 20,
+  "globe": 1,
+  "monogramme": 105,
+  "lacs": 220
+ },
+ "candidats": 13,
+ "avertissement": "rapprochement lexical : la notion, l'année et le territoire doivent être vérifiés pièces en main (copie tardive, autre objet, autre royaume) ; un candidat n'est pas une découverte",
+ "liste": [
+  {
+   "notion": "contre-sceau",
+   "annee_affirmee": 1223,
+   "affirmation": {
+    "publication_id": "pub:iavol:bub_gb_sx6GAAAAMAAJ",
+    "page": 105,
+    "label": null,
+    "indice": "zuerst",
+    "souverains": [],
+    "titre": "Siegelkunde",
+    "auteurs": "Ewald, Wilhelm, 1878-1955; Hauptmann, Felix, 1856-",
+    "annee_publication": "1914"
+   },
+   "plus_ancienne_attestation_memoire": {
+    "source": "témoin Karolin (original)",
+    "id": "AMDUN-1175-LOUIS7",
+    "sovereign": "louis7",
+    "year": 1175
+   },
+   "attestations_anterieures": 4,
+   "ecart_ans": 48,
+   "enonce": "Une publication associe « contre-sceau » à 1223 avec un indice de première attestation (« zuerst ») ; la mémoire contient 4 attestation(s) antérieure(s), la plus ancienne en 1175 (témoin Karolin (original) AMDUN-1175-LOUIS7)."
+  },
+  {
+   "notion": "monogramme",
+   "annee_affirmee": 954,
+   "affirmation": {
+    "publication_id": "pub:be82dff78f4f",
+    "page": 113,
+    "label": "41",
+    "indice": "apparait",
+    "souverains": [
+     "lothaire"
+    ],
+    "titre": "Examen d'un diplôme de Charles le Chauve pour Saint-Pierre de Gand",
+    "auteurs": "Maurice Prou",
+    "annee_publication": "1919"
+   },
+   "plus_ancienne_attestation_memoire": {
+    "source": "témoin Karolin (original)",
+    "id": "ACA-WIFREDO-AP-2-899",
+    "sovereign": "charles3",
+    "year": 899
+   },
+   "attestations_anterieures": 5,
+   "ecart_ans": 55,
+   "enonce": "Une publication associe « monogramme » à 954 avec un indice de première attestation (« apparait ») ; la mémoire contient 5 attestation(s) antérieure(s), la plus ancienne en 899 (témoin Karolin (original) ACA-WIFREDO-AP-2-899)."
+  },
+  {
+   "notion": "monogramme",
+   "annee_affirmee": 954,
+   "affirmation": {
+    "publication_id": "pub:iavol:bulletindelacomm84acaduoft",
+    "page": 113,
+    "label": "41",
+    "indice": "apparait",
+    "souverains": [
+     "lothaire"
+    ],
+    "titre": "Bulletin de la Commission royale d'histoire = Handelingen van de Koninklijke Commissie voor Geschiedenis — vol. 84",
+    "auteurs": "Académie royale des sciences, des lettres et des beaux-arts de Belgique. Commission royale d'histoire; Académie royale des sciences, des lettres et des beaux-arts de Belgique. Commission royale d'histoire. Compte rendu des séances",
+    "annee_publication": "1834"
+   },
+   "plus_ancienne_attestation_memoire": {
+    "source": "témoin Karolin (original)",
+    "id": "ACA-WIFREDO-AP-2-899",
+    "sovereign": "charles3",
+    "year": 899
+   },
+   "attestations_anterieures": 5,
+   "ecart_ans": 55,
+   "enonce": "Une publication associe « monogramme » à 954 avec un indice de première attestation (« apparait ») ; la mémoire contient 5 attestation(s) antérieure(s), la plus ancienne en 899 (témoin Karolin (original) ACA-WIFREDO-AP-2-899)."
+  },
+  {
+   "notion": "couronne",
+   "annee_affirmee": 1002,
+   "affirmation": {
+    "publication_id": "pub:iavol:bibliothquedel65sociuoft",
+    "page": 200,
+    "label": "194",
+    "indice": "introduisit",
+    "souverains": [],
+    "titre": "Bibliothèque de l'École des chartes — vol. 65",
+    "auteurs": "Société de l'Ecole des chartes (France)",
+    "annee_publication": "1840"
+   },
+   "plus_ancienne_attestation_memoire": {
+    "source": "catalogue Douët d'Arcq",
+    "id": "douet:26",
+    "num": 26,
+    "sovereign": "charles2",
+    "years": "877",
+    "year": 877
+   },
+   "attestations_anterieures": 3,
+   "ecart_ans": 125,
+   "enonce": "Une publication associe « couronne » à 1002 avec un indice de première attestation (« introduisit ») ; la mémoire contient 3 attestation(s) antérieure(s), la plus ancienne en 877 (catalogue Douët d'Arcq douet:26)."
+  },
+  {
+   "notion": "couronne",
+   "annee_affirmee": 1307,
+   "affirmation": {
+    "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1855_21",
+    "page": 282,
+    "label": "195",
+    "indice": "des l'an",
+    "souverains": [
+     "l6",
+     "l8"
+    ],
+    "titre": "Recueil des historiens des Gaules et de la France  1855: Vol 21",
+    "auteurs": "",
+    "annee_publication": "1855"
+   },
+   "plus_ancienne_attestation_memoire": {
+    "source": "catalogue Douët d'Arcq",
+    "id": "douet:153",
+    "num": 153,
+    "sovereign": "l1",
+    "years": "1180-1190",
+    "year": 1180
+   },
+   "attestations_anterieures": 6,
+   "ecart_ans": 127,
+   "enonce": "Une publication associe « couronne » à 1307 avec un indice de première attestation (« des l'an ») ; la mémoire contient 6 attestation(s) antérieure(s), la plus ancienne en 1180 (catalogue Douët d'Arcq douet:153)."
+  },
+  {
+   "notion": "couronne",
+   "annee_affirmee": 877,
+   "affirmation": {
+    "publication_id": "pub:a777e964d0ed",
+    "page": 352,
+    "label": "332",
+    "indice": "pour la premiere fois",
+    "souverains": [
+     "charles2"
+    ],
+    "titre": "Éléments de paléographie, t. 1",
+    "auteurs": "Wailly, Natalis de, 1805-1886",
+    "annee_publication": "1838"
+   },
+   "plus_ancienne_attestation_memoire": {
+    "source": "catalogue Douët d'Arcq",
+    "id": "douet:11",
+    "num": 11,
+    "sovereign": "pepin",
+    "years": "750",
+    "year": 750
+   },
+   "attestations_anterieures": 8,
+   "ecart_ans": 127,
+   "enonce": "Une publication associe « couronne » à 877 avec un indice de première attestation (« pour la premiere fois ») ; la mémoire contient 8 attestation(s) antérieure(s), la plus ancienne en 750 (catalogue Douët d'Arcq douet:11)."
+  },
+  {
+   "notion": "couronne",
+   "annee_affirmee": 877,
+   "affirmation": {
+    "publication_id": "pub:a5e6f344fba8",
+    "page": 350,
+    "label": "332",
+    "indice": "pour la premiere fois",
+    "souverains": [
+     "charles2",
+     "louis2"
+    ],
+    "titre": "Éléments de paléographie, t. t.1",
+    "auteurs": "Wailly, Natalis de, 1805-1886",
+    "annee_publication": "1838"
+   },
+   "plus_ancienne_attestation_memoire": {
+    "source": "catalogue Douët d'Arcq",
+    "id": "douet:11",
+    "num": 11,
+    "sovereign": "pepin",
+    "years": "750",
+    "year": 750
+   },
+   "attestations_anterieures": 8,
+   "ecart_ans": 127,
+   "enonce": "Une publication associe « couronne » à 877 avec un indice de première attestation (« pour la premiere fois ») ; la mémoire contient 8 attestation(s) antérieure(s), la plus ancienne en 750 (catalogue Douët d'Arcq douet:11)."
+  },
+  {
+   "notion": "trone",
+   "annee_affirmee": 1201,
+   "affirmation": {
+    "publication_id": "pub:5aeaa65d12e3",
+    "page": 496,
+    "label": null,
+    "indice": "introduisit",
+    "souverains": [],
+    "titre": "Manuel De Diplomatique (Nouvelle Édition) Giry Arthur",
+    "auteurs": "GIRY Arthur",
+    "annee_publication": "1925"
+   },
+   "plus_ancienne_attestation_memoire": {
+    "source": "catalogue Douët d'Arcq",
+    "id": "douet:33",
+    "num": 33,
+    "sovereign": "philippe1",
+    "years": "1068",
+    "year": 1068
+   },
+   "attestations_anterieures": 8,
+   "ecart_ans": 133,
+   "enonce": "Une publication associe « trone » à 1201 avec un indice de première attestation (« introduisit ») ; la mémoire contient 8 attestation(s) antérieure(s), la plus ancienne en 1068 (catalogue Douët d'Arcq douet:33)."
+  },
+  {
+   "notion": "trone",
+   "annee_affirmee": 1204,
+   "affirmation": {
+    "publication_id": "pub:iavol:manueldediploma00girygoog",
+    "page": 497,
+    "label": "473",
+    "indice": "introduisit",
+    "souverains": [],
+    "titre": "Manuel de diplomatique. Diplomes et chartes. - Chronologie technique. - Éléments critiques et parties constitutives de la teneur des chartes. - Les chancelleries. - Les actes privés",
+    "auteurs": "Giry, Arthur, 1848-1899",
+    "annee_publication": "1894"
+   },
+   "plus_ancienne_attestation_memoire": {
+    "source": "catalogue Douët d'Arcq",
+    "id": "douet:33",
+    "num": 33,
+    "sovereign": "philippe1",
+    "years": "1068",
+    "year": 1068
+   },
+   "attestations_anterieures": 8,
+   "ecart_ans": 136,
+   "enonce": "Une publication associe « trone » à 1204 avec un indice de première attestation (« introduisit ») ; la mémoire contient 8 attestation(s) antérieure(s), la plus ancienne en 1068 (catalogue Douët d'Arcq douet:33)."
+  },
+  {
+   "notion": "trone",
+   "annee_affirmee": 1204,
+   "affirmation": {
+    "publication_id": "pub:eb098232d038",
+    "page": 494,
+    "label": "474",
+    "indice": "introduisit",
+    "souverains": [],
+    "titre": "Manuel de diplomatique : diplmes et chartes, chronologie technique, lments critiques, et parties constitutives de la teneur des chartes, les chancelleries, les actes privs",
+    "auteurs": "Giry, Arthur, 1848-1899",
+    "annee_publication": "1960"
+   },
+   "plus_ancienne_attestation_memoire": {
+    "source": "catalogue Douët d'Arcq",
+    "id": "douet:33",
+    "num": 33,
+    "sovereign": "philippe1",
+    "years": "1068",
+    "year": 1068
+   },
+   "attestations_anterieures": 8,
+   "ecart_ans": 136,
+   "enonce": "Une publication associe « trone » à 1204 avec un indice de première attestation (« introduisit ») ; la mémoire contient 8 attestation(s) antérieure(s), la plus ancienne en 1068 (catalogue Douët d'Arcq douet:33)."
+  },
+  {
+   "notion": "couronne",
+   "annee_affirmee": 1298,
+   "affirmation": {
+    "publication_id": "pub:a777e964d0ed",
+    "page": 279,
+    "label": "259",
+    "indice": "pour la premiere fois",
+    "souverains": [],
+    "titre": "Éléments de paléographie, t. 1",
+    "auteurs": "Wailly, Natalis de, 1805-1886",
+    "annee_publication": "1838"
+   },
+   "plus_ancienne_attestation_memoire": {
+    "source": "catalogue Douët d'Arcq",
+    "id": "douet:151",
+    "num": 151,
+    "sovereign": "louis7",
+    "years": "1154-1160",
+    "year": 1154
+   },
+   "attestations_anterieures": 6,
+   "ecart_ans": 144,
+   "enonce": "Une publication associe « couronne » à 1298 avec un indice de première attestation (« pour la premiere fois ») ; la mémoire contient 6 attestation(s) antérieure(s), la plus ancienne en 1154 (catalogue Douët d'Arcq douet:151)."
+  },
+  {
+   "notion": "couronne",
+   "annee_affirmee": 1298,
+   "affirmation": {
+    "publication_id": "pub:a5e6f344fba8",
+    "page": 277,
+    "label": "259",
+    "indice": "pour la premiere fois",
+    "souverains": [],
+    "titre": "Éléments de paléographie, t. t.1",
+    "auteurs": "Wailly, Natalis de, 1805-1886",
+    "annee_publication": "1838"
+   },
+   "plus_ancienne_attestation_memoire": {
+    "source": "catalogue Douët d'Arcq",
+    "id": "douet:151",
+    "num": 151,
+    "sovereign": "louis7",
+    "years": "1154-1160",
+    "year": 1154
+   },
+   "attestations_anterieures": 6,
+   "ecart_ans": 144,
+   "enonce": "Une publication associe « couronne » à 1298 avec un indice de première attestation (« pour la premiere fois ») ; la mémoire contient 6 attestation(s) antérieure(s), la plus ancienne en 1154 (catalogue Douët d'Arcq douet:151)."
+  },
+  {
+   "notion": "couronne",
+   "annee_affirmee": 1300,
+   "affirmation": {
+    "publication_id": "pub:a777e964d0ed",
+    "page": 57,
+    "label": "37",
+    "indice": "des l'an",
+    "souverains": [],
+    "titre": "Éléments de paléographie, t. 1",
+    "auteurs": "Wailly, Natalis de, 1805-1886",
+    "annee_publication": "1838"
+   },
+   "plus_ancienne_attestation_memoire": {
+    "source": "catalogue Douët d'Arcq",
+    "id": "douet:151",
+    "num": 151,
+    "sovereign": "louis7",
+    "years": "1154-1160",
+    "year": 1154
+   },
+   "attestations_anterieures": 7,
+   "ecart_ans": 146,
+   "enonce": "Une publication associe « couronne » à 1300 avec un indice de première attestation (« des l'an ») ; la mémoire contient 7 attestation(s) antérieure(s), la plus ancienne en 1154 (catalogue Douët d'Arcq douet:151)."
+  }
+ ],
+ "evaluation_par_lecture": {
+  "date": "2026-12-07",
+  "candidats_lus": 13,
+  "retenus": 0,
+  "motifs": [
+   "« couronné/couronnement » (sacre) confondu avec la couronne figurée sur le sceau",
+   "« trône de Constantinople » confondu avec le type de majesté",
+   "affirmation portant sur un autre royaume (Ewald : premier contre-sceau d'un roi allemand, 1223 ; Louis VII : 1175) — comparaison connue, pas une antériorité",
+   "monogramme de Lothaire : la forme particulière (A en Y) n'est pas le monogramme en général"
+  ],
+  "conclusion": "le rapprochement lexical ne suffit pas : la première attestation affirmée doit être lue (objet exact, territoire) ; l'outil first_attestations met côte à côte les affirmations et les attestations datées pour cette lecture"
+ }
+}

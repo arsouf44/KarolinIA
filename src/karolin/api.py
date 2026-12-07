@@ -512,6 +512,25 @@ def pattern_candidates(kind: str = "", verdict: str = "", group: str = "", limit
             "qualification": "candidats mesurés, pas des conclusions : relire les actes nommés, chercher les explications ordinaires"}
 
 
+def first_attestations(concept: str, sovereign: str = "") -> dict:
+    """Affirmations de « première attestation » relevées dans la littérature pour une notion (contre-sceau, intaille,
+    cristal, plomb, or, buste, couronne, sceptre, trone, lauree, lys, globe, monogramme, lacs) et attestations datées
+    de la même notion dans la mémoire exacte, côte à côte, pour vérifier une antériorité par la lecture."""
+    from karolin.knowledge import anteriority as A
+    claims = []
+    if A.PRIVATE.exists():
+        for line in A.PRIVATE.open(encoding="utf-8"):
+            c = json.loads(line)
+            if concept in c["concepts"] and (not sovereign or sovereign in c["sovereigns"]):
+                claims.append(c)
+    con = _con()
+    att = A.memory_attestations(con).get(concept, [])
+    if sovereign:
+        att = [x for x in att if (x.get("sovereign") or x.get("issuer")) == sovereign]
+    return {"notion": concept, "affirmations_litterature": claims, "attestations_memoire": att[:200],
+            "evaluation": "rapprochement lexical mesuré : 0 antériorité retenue sur 13 candidats lus ; lire avant de conclure"}
+
+
 def sovereign_atlas(sovereign: str) -> dict:
     """Atlas d'un souverain ou d'une reine : sceaux (catalogue, témoins, photographies, légendes lues,
     passages descriptifs et traits observés, questions ouvertes) et monogrammes, avec les LACUNES."""
