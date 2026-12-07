@@ -159,8 +159,10 @@ def evaluate(model, items: list[dict], tag: str) -> dict:
     outs = []
     for i in range(0, len(prompts), GEN_BATCH):
         chunk = prompts[i:i + GEN_BATCH]
+        k = len(chunk)
+        chunk = chunk + [chunk[-1]] * ((-k) % MESH[0])     # lot divisible par l'axe « batch » du maillage
         gen = model.generate(chunk, max_length=SFT_SEQ + MAX_NEW, strip_prompt=True)
-        outs += [g.split("\n")[0].strip() for g in (gen if isinstance(gen, list) else list(gen))]
+        outs += [g.split("\n")[0].strip() for g in (gen if isinstance(gen, list) else list(gen))][:k]
     agg, by = {"n": 0, "ok": 0, "invention": 0, "premise_accepted": 0, "other_errors": 0, "false_abstention": 0,
                "unanswerable": 0}, {}
     examples = []
