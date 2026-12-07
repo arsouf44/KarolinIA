@@ -43,7 +43,7 @@ ROOT = Path(__file__).resolve().parents[3]
 EDITION_CATS = ("ed", "édition de sources")
 
 INVOCATION = re.compile(
-    r"(?:\b[I1lJ]n|(?<![A-Za-z])N|\bIN|(?<![A-Za-z])N\s)\s*(?:nomine|NOMINE)\s+(?:sanct|domini|dei|patris|summ|"
+    r"(?:\b[I1lJ]n|(?<![A-Za-z])N|\bIN|(?<![A-Za-z])N\s)\s*(?:nomine|NOMINE|n[o0](?:m|rn|ra)[i1l]?ne)\s+(?:sanct|domini|dei|patris|summ|"
     r"individu|christi|xpisti|salvatoris|altissimi|sancte|sancti|s\.|D\.)", re.I)
 # « In Dei nomine » : seulement en début de ligne ou de phrase, avec majuscule (« … in Dei nomine obtineat
 # vigorem » est la clause finale, pas une invocation)
@@ -53,11 +53,12 @@ INVOCATION3 = re.compile(r"(?:^|\n)[^\n]{0,40}?\b(?:sanct\w*|s\.)\s*\W{0,4}\s*et
 KINGS = (r"Chlodov\w+|Chlodoveus|Childeber\w+|Chlothar\w+|Clothar\w+|Dagober\w+|Theuderic\w+|Theoderic\w+|"
          r"Chilperic\w+|Sigiber\w+|Pippin\w*|Pipin\w*|Carlomann\w*|Karlomann\w*|Carlom\w+|Karol\w+|Carol\w+|"
          r"Hludow\w+|Ludow\w+|Ludov\w+|Hlodow\w+|Lothar\w+|Hlothar\w+|Odo|Rodulf\w+|Radulf\w+|Robert\w+|"
-         r"Hugo|Philipp\w+|Henric\w+|Heinric\w+|Otto|Conrad\w+|Chuonrad\w+|Arnulf\w+|Zuendibold\w*|Boso|"
+         r"Hugo|Philipp\w+|P\w{1,4}ipp\w+|Phil[il1]?p[uv]s|Henric\w+|Heinric\w+|Otto|Conrad\w+|Chuonrad\w+|Arnulf\w+|Zuendibold\w*|Boso|"
+         r"L[uo]dov\w+|L[uo]dow\w+|"   # OCR : « Phiiippus », « Pliilippus », « Pbilippus », « LoDOviCDS »
          r"Berengar\w+|Wido|Lambert\w+")
 INTITULATIO = re.compile(
-    r"\b(?:" + KINGS + r")\s*,?\s*(?:\w+\s+){0,2}?(?:divina\s+(?:ordinante|propitiante|propiciante|favente|annuente|"
-    r"largiente|disponente|providente)|dei\s+gratia|gratia\s+dei|misericordia\s+dei|dei\s+misericordia|"
+    r"\b(?:" + KINGS + r")\b[\s,'\"`^*’”]{0,8}(?:\w+\s+){0,2}?(?:divina\s+(?:ordinante|propitiante|propiciante|favente|annuente|"
+    r"largiente|disponente|providente)|dei\s+gra[tc]ia|gra[tc]ia\s+dei|misericordia\s+dei|dei\s+misericordia|"
     r"rex\s+francorum|propitiante\s+divina|propiciante\s+clementia|clementia\s+dei)", re.I)
 SIGNUM = re.compile(r"\bs\s*ignum\w*|(?-i:\bS\.\s*[(*&A-Z])|\bmonogramm\w*|\blocus\s+sigilli|\bdata\s+per\s+manum", re.I)
 CORROB = re.compile(r"\b(?:anul[io]\s+nostr\w*|annul[io]\s+nostr\w*|sigill\w+|signari|insigniri|manu\s+propria|"
@@ -171,6 +172,37 @@ def starts(text: str):
     return sorted(set(out))
 
 
+SIGNA_ITEM = re.compile(r"(?-i:\bS\.\s*\[?\s*[A-Z][\w']+)|\b(?:Signum|Sig\.)\s+\w+|"
+                        r"\b\w+\s+(?:cancellari\w*|notari\w*)\s+(?:\w+\s+){0,2}?(?:subscrip\w+|relegendo\s+\w+|recognov\w+)|"
+                        r"\bdata\s+per\s+manum\s+[^.]{0,120}", re.I)
+
+
+ROYAL_SIGN = re.compile(r"\bS(?:ignum|\.)?\s*\]?\s*(?:domni\s+|domini\s+)?\[?\s*(?:\w+\s*\]?\s*,?\s*)?(?:gloriosissimi\s+)?"
+                        r"(?:r[eé]gis|imperatoris)\b|\bcancellari\w*\s+(?:\w+\s+){0,2}?(?:subscrip|relegendo|recognov)|"
+                        r"\bdata\s+per\s+manum|\bvacante\s+\W*\w*\s*cancellari", re.I)
+
+
+def extend_to_signa(text: str, end: int, limit: int, window: int = 1800) -> int:
+    """Actes capétiens : après la date viennent souvent une clause pénale, puis la liste des souscriptions
+    (« S. Hugonis comitis. S. … ») et la souscription du chancelier. Si un tel bloc (deux souscriptions au moins,
+    ou celle du chancelier) suit à faible distance, sans nouveau début d'acte ni numéro d'édition entre les deux,
+    la fin de l'acte est portée à la fin de ce bloc."""
+    stop = min(limit, end + window)
+    for rx in (INVOCATION, INVOCATION3, NUMBER_LINE):
+        m = rx.search(text, end, stop)
+        if m:
+            stop = m.start()
+    items = list(SIGNA_ITEM.finditer(text, end, stop))
+    block = text[end:items[-1].end()] if items else ""
+    # le bloc doit être celui d'un acte royal : signum du roi ou souscription du chancelier (une liste de « S. »
+    # seule peut être celle d'une charte de comte, ou des « S. » = saint dans une chronique)
+    if not items or not ROYAL_SIGN.search(block):
+        return end
+    last = items[-1]
+    dot = re.compile(r"[.;]").search(text, last.end(), min(stop, last.end() + 160))
+    return dot.end() if dot else last.end()
+
+
 def find_end(text: str, s: int, next_start: int | None):
     """Fin de l'acte commençant en s : clause de date puis Amen/feliciter (ou fin de la proposition).
     Renvoie (début de la date, fin, « amen » | « proposition »)."""
@@ -206,6 +238,7 @@ def find_end(text: str, s: int, next_start: int | None):
                     if not m or m.end() - end > 260 or m.end() > limit:
                         break
                     end = m.end()
+                end = extend_to_signa(text, end, limit)
                 best = (d.start(), end, "proposition")
     return best
 

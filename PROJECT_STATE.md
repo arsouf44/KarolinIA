@@ -55,7 +55,7 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
     dossiers `research/dossiers/P4_recognitions/v2` (contrôle de contexte D-019 : citation éditoriale
     Arnulfus écartée) et `P1_iconographie_feminine/v1` (contrôle de pertinence : sceau-gemme de Carloman,
     antériorité Geib 1891).
-- **Actes d'édition (D-020)** : 2 603 actes extraits un par un de 50 éditions (`edition_act` + FTS ;
+- **Actes d'édition (D-020)** : 2 668 actes (version 3, 2026-12-07) extraits un par un de 50 éditions (`edition_act` + FTS ;
   textes dans `data/acts/acts.jsonl`, non versionné ; index `research/acts/acts_index.jsonl`) ;
   segmentation 34/40 correcte aux deux bornes sur échantillon tenu à l'écart ; liens aux témoins :
   7 forts (cote imprimée) + 42 probables (métadonnées, lus) ; formulaire segmenté
@@ -76,7 +76,7 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
 - Outils MCP/API pour la session d'étude : `novelty_check`, `open_questions`, `seal_legends`, `monogram_passages`,
   `pattern_candidates`, `sovereign_atlas`, `test_hypothesis`, `list_traits` (27 outils au total). Tables `lit_*`,
   `pattern_candidate` dans la base.
-- `test_hypothesis` : toute hypothèse de l'étude se confronte aux 2 603 actes des éditions ou aux 2 443 témoins
+- `test_hypothesis` : toute hypothèse de l'étude se confronte aux 2 668 actes des éditions, aux 2 443 témoins ou aux 96 types de sceaux
   (traits nommés ou `re:` sur le latin normalisé ; Fisher ; exceptions nommées ; comparaisons ; nouveauté).
 - Mesures : questions ouvertes : relevé brut 0,55 [0,40–0,69], filtre appris 0,74 [0,54–0,88] (rappel 0,77) sur 40 extraits
   de test ; nouveauté : retrouve comme connu

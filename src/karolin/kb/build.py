@@ -253,6 +253,19 @@ def load_edition_acts(con, root: Path) -> dict:
     return st
 
 
+def reload_edition_acts(db: Path | None = None) -> dict:
+    """Recharge seulement les actes des éditions (après une nouvelle extraction), sans reconstruire la base."""
+    root = Path(__file__).resolve().parents[3]
+    con = sqlite3.connect(db or root / "knowledge" / "karolin.db")
+    con.execute("DELETE FROM edition_act_link")
+    con.execute("DELETE FROM fts_edition_act")
+    con.execute("DELETE FROM edition_act")
+    st = load_edition_acts(con, root)
+    con.commit()
+    con.close()
+    return st
+
+
 RANK = {"texte extrait": 4, "acquis": 3}
 
 

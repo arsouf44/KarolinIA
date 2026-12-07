@@ -53,5 +53,51 @@
   "probable_by_metadata": 42,
   "review": "les 54 liens proposés pendant le développement ont tous été lus par l'agent ; 5 jugés faux ou douteux (CARO-PA-1388, -1103, -444, -1620, -291) ont conduit aux règles actuelles qui les écartent ; les 42 liens restants appartiennent à l'ensemble lu et ont été jugés plausibles. Pas d'échantillon tenu à l'écart : précision non mesurée indépendamment.",
   "limit": "rappel faible : seuls 42 des 2 441 actes Karolin datés sont reliés ; beaucoup de témoins Karolin ne sont pas édités dans les éditions acquises, et l'alignement exige un recoupement de noms ou de date"
+ },
+ "version_3": {
+  "date": "2026-12-07",
+  "changements": [
+   "formes OCR des noms et de l'invocation (« Phiiippus », « Pliilippus », « Philipus », « LoDOviCDS », « In noraine »)",
+   "« Dei gracia » ; guillemets et virgules d'OCR entre le nom et le titre",
+   "fin d'acte capétien portée sur le bloc des souscriptions qui suit la clause pénale, seulement s'il contient le signum du roi ou la souscription du chancelier"
+  ],
+  "extraction": {
+   "acts": 2668,
+   "stats": {
+    "début rejeté (protocole ou eschatocole insuffisant)": 637,
+    "début sans eschatocole retrouvé": 964,
+    "début abandonné (date trop lointaine)": 113,
+    "actes": 2668,
+    "acte contenant un autre début (insertion probable)": 479,
+    "acte long (aucun autre début avant la date)": 78,
+    "numéro hors séquence": 409,
+    "numéro corrigé par un autre candidat de l'en-tête": 171
+   }
+  },
+  "actes_ajoutes": 88,
+  "actes_disparus_ou_redecoupes": 23,
+  "evaluation_des_actes_ajoutes": {
+   "methode": "tirages aléatoires parmi les actes absents de la version 2, lus par l'agent (mêmes critères que ci-dessus)",
+   "tirage_1": {
+    "n": 20,
+    "both_ok": 12,
+    "faux_actes": 3,
+    "note": "version intermédiaire ; a servi à corriger (prénom suivi d'un mot plus long, signa de charte de comte)"
+   },
+   "tirage_2": {
+    "n": 20,
+    "both_ok": 13,
+    "faux_actes": 2,
+    "note": "version intermédiaire ; a servi à corriger (séparateur trop large)"
+   },
+   "tirage_3": {
+    "n": 15,
+    "both_ok": 11,
+    "faux_actes": 2,
+    "note": "version retenue, mesure seule : récit de chronique (Bouquet), description de sceau (Collection de sceaux)"
+   },
+   "estimation": "actes ajoutés : 11/15 aux deux bornes correctes (contre 34/40 pour la version 2) ; qualité moindre, gain de couverture (Philippe Auguste, Philippe Ier, MGH)"
+  },
+  "liens_temoins": "56 lignes de liens, inchangées ; aucun lien probable perdu"
  }
 }
