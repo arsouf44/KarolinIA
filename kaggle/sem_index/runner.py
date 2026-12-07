@@ -13,6 +13,12 @@ SMOKE = _os.environ.get("KAROLIN_SMOKE") == "1"
 WORK = Path("/kaggle/working") if Path("/kaggle/working").exists() and not SMOKE else ROOT / "data" / "knowledge" / "sem_index_smoke"
 BUDGET_S = float(_os.environ.get("KAROLIN_BUDGET_H", "10.5")) * 3600
 BATCH = 64
+NSHARDS = 2
+SHARD = int(_os.environ.get("KAROLIN_SHARD", "__SHARD__"))   # remplacé par package.py dans chaque dossier de noyau
+
+
+def in_shard(seg_id: str) -> bool:
+    return int(_hashlib.sha1(seg_id.encode()).hexdigest(), 16) % NSHARDS == SHARD
 
 
 def find_corpus() -> Path:
@@ -50,7 +56,7 @@ def kaggle_main() -> None:
         with (data / f"{split}.jsonl").open(encoding="utf-8") as f:
             for line in f:
                 rec = json.loads(line)
-                if not eligible(rec) or rec.get("relevance") not in tiers:
+                if not eligible(rec) or rec.get("relevance") not in tiers or not in_shard(rec["id"]):
                     continue
                 ref = rec.get("ref") or {}
                 for k, start, text in chunks_of(rec):
@@ -72,7 +78,7 @@ def kaggle_main() -> None:
     meta_f.close()
     emb = _np.concatenate(parts) if parts else _np.zeros((0, 768), _np.float16)
     _np.save(WORK / "emb.npy", emb)
-    out = {"model": MODEL, "revision": MODEL_REVISION, "chunk_words": CHUNK_WORDS, "max_tokens": MAX_TOKENS,
+    out = {"shard": SHARD, "nshards": NSHARDS, "model": MODEL, "revision": MODEL_REVISION, "chunk_words": CHUNK_WORDS, "max_tokens": MAX_TOKENS,
            "chunks": int(emb.shape[0]), "dim": int(emb.shape[1]) if emb.size else 768,
            "model_revision_used": getattr(enc.model.config, "_commit_hash", None),
            "corpus_train_sha256": man["files"]["train"]["sha256"], "stopped": stopped,
