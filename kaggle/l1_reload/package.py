@@ -33,9 +33,9 @@ def main(argv=None):
     ap.add_argument("--dataset-id", default="arsenegomez/karolin-l1-adapter-v1")
     a = ap.parse_args(argv)
     out = Path(a.out)
-    (out / "l1_adapter").mkdir(parents=True, exist_ok=True)
-    for f in KEEP:
-        shutil.copy(Path(a.adapter) / f, out / "l1_adapter" / f)
+    out.mkdir(parents=True, exist_ok=True)
+    for f in KEEP:                                   # à plat : l'envoi Kaggle ignore les sous-dossiers
+        shutil.copy(Path(a.adapter) / f, out / f)
     shutil.copy(ROOT / "kaggle" / "l1_text" / "l1_text.py", out / "l1_text.py")
     shutil.copy(a.results, out / "l1_results.json")
     files = {str(p.relative_to(out)): sha(p) for p in sorted(out.rglob("*"))

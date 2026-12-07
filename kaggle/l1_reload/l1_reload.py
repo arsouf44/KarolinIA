@@ -106,7 +106,7 @@ def main():
     t = time.time()
     model = AutoModelForCausalLM.from_pretrained(base, torch_dtype=torch.float32 if SMOKE else torch.bfloat16,
                                                  low_cpu_mem_usage=True)
-    model = PeftModel.from_pretrained(model, str(root / "l1_adapter"))
+    model = PeftModel.from_pretrained(model, str(root))       # adaptateur à plat à la racine du jeu
     model.eval()
     n_lora = sum(p.numel() for n, p in model.named_parameters() if "lora_" in n)
     log(event="loaded", base=base, lora_params=n_lora, seconds=round(time.time() - t, 1),
