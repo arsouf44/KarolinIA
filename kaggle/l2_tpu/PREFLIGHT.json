@@ -1,0 +1,11 @@
+{
+  "estimated_hours": 0.75,
+  "smoke": {
+    "command": "KAROLIN_SMOKE=1 KAROLIN_SEQ=64 KAROLIN_BATCH=2 KAROLIN_BASE=<instantané HF de Qwen3-0.6B> KAROLIN_DATA=data/training/text_v1 XLA_FLAGS=--xla_force_host_platform_device_count=8 python kaggle/l2_tpu/l2_tpu.py (CPU, 8 appareils simulés, maillage 2×4, LoRA sur 7 projections, tirage pondéré du corpus v1, 4 pas, perte 4,71 → 3,71)",
+    "passed_commit": "c7bbf5b155d94215216673f4d6e6fb5087ae15069e01c0712ea209a792250118",
+    "date": "2026-12-07"
+  },
+  "inputs_ready": [],
+  "internet_justification": "installation de keras-hub 0.34.0 seulement si l'image TPU de Kaggle en fournit une version antérieure (Qwen3) ; modèle de base et corpus montés en entrée (Kaggle Models qwen-lm/qwen-3/transformers/8b/1, jeu privé karolin-text-v1)",
+  "budget_note": "mesure : chargement réparti de Qwen3-8B, compilation, 3 pas d'échauffement et 40 pas chronométrés (lot 16 × 1 024 jetons) ; aucun entraînement long avant lecture du débit mesuré ; délai maximal Kaggle = 1,5 × estimation"
+}
