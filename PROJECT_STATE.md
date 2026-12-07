@@ -6,7 +6,7 @@ Dernière mise à jour : 2026-12-07 matin (session Claude Code, branche `claude/
 ```
 source ~/.config/karolin/secrets.env && export PYTHONPATH=src
 python3 -m karolin.kb.build                       # reconstruit knowledge/karolin.db (~2,3 Go, ~55 s)
-python3 -m pytest -q tests                        # 58 tests (répertoires temporaires non conservés)
+python3 -m pytest -q tests                        # 67 tests (répertoires temporaires non conservés)
 python3 -m karolin.acts.extract && python3 -m karolin.acts.align   # actes des éditions (~1 min) puis reconstruire la base
 python3 -m karolin.training.relevance             # paliers de pertinence par page (~10 min) ; --eval : mesure
 python3 -m karolin.training.text_corpus --out data/training/text_v1 --near-dups research/training/near_duplicates.jsonl \
@@ -36,6 +36,11 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
     corrigé et testé (`tests/test_vision_device.py`, fumée avec perte d'instance) ; **v2 soumise** le
     2026-12-07 (préflight PRÊT, quota GPU restant 2,53 h jusqu'au 2026-12-12).
   - Vérificateur V1–V6, API, CLI, serveur MCP : vérifiés.
+  - **Inférence vérifiée (D-022)** `karolin.inference.grounded` : outil MCP `answer_question`, CLI
+    `karolin ask "…"`. Banc `python -m karolin.evaluation.grounded_eval` : 0 affirmation fausse sur
+    9 911 questions (test B2 jamais utilisé pour régler : 4 220/4 220 correctes ; 422 témoins inventés
+    refusés ; 589 prémisses fausses corrigées). Couvre les champs des notices ; les questions
+    ouvertes passent par le moteur de dossiers.
   - **Moteur explicatif R1** (`karolin.engine.dossier`, outils MCP `build_dossier`/`get_dossier`) :
     dossiers `research/dossiers/P4_recognitions/v2` (contrôle de contexte D-019 : citation éditoriale
     Arnulfus écartée) et `P1_iconographie_feminine/v1` (contrôle de pertinence : sceau-gemme de Carloman,

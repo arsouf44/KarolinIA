@@ -40,6 +40,14 @@ def search_acts(query: str = "", sovereign: str = "", year_from: int | None = No
                                 seal_status or None, act_type or None, None, limit, exhaustive)
 
 
+@server.tool(description="Réponse VÉRIFIÉE à une question sur un témoin (date, lieu, type, tradition, support, sceau, "
+                         "monogramme, cote, bénéficiaire, souverain) : valeur tirée de la notice et contrôlée mot pour mot "
+                         "par le vérificateur, prémisse fausse signalée, témoin inexistant refusé, abstention sinon. "
+                         "Statuts : repondu, premisse_corrigee, abstention, entite_inconnue, question_non_prise_en_charge.")
+def answer_question(question: str) -> dict:
+    return api.answer_question(question)
+
+
 @server.tool(description="Dossier intégral d'un témoin (ex. K-1-7-1) : notice, acte juridique, images et repères, "
                          "régions, propositions éditoriales, types de sceaux du souverain, liens externes.")
 def get_act_dossier(witness_id: str) -> dict:

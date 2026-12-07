@@ -154,6 +154,7 @@ def validate(raw: str, title: str, year, authors: list[str]) -> float:
 class OA:
     def __init__(self, budget: int):
         self.budget, self.used, self.cache = budget, 0, {}
+        self.network_failed, self.last_error, self.consecutive_failures = False, None, 0
         if CACHE.exists():
             for l in CACHE.open(encoding="utf-8"):
                 r = json.loads(l)
@@ -167,9 +168,16 @@ class OA:
             return None
         params = {"filter": "title.search:" + re.sub(r"[,|:]", " ", q)} if title else {"search": q}
         u = "https://api.openalex.org/works?" + urllib.parse.urlencode(params | {"per-page": 5})
-        try:
-            d = get_json(u, timeout=60)
-        except Exception:
+        d = None
+        for attempt in range(4):                      # erreur réseau passagère : nouvel essai avec attente
+            try:
+                d = get_json(u, timeout=60)
+                break
+            except Exception as e:                    # noqa: BLE001 — toute erreur réseau est consignée
+                self.last_error = f"{type(e).__name__}: {str(e)[-200:]}"
+                time.sleep(2 ** attempt)
+        if d is None:
+            self.network_failed = True
             return None
         self.used += 1
         time.sleep(0.12)
@@ -299,8 +307,20 @@ def main(argv=None) -> None:
                         best = max(((validate(raw, c["title"] or "", c["year"], c["authors"]), c) for c in (res or [])),
                                    key=lambda x: x[0], default=(0.0, None))
                     if res is None:
-                        stats["budget de requêtes atteint"] += 1
+                        if oa.network_failed:
+                            # une requête refusée ne bloque pas le suivi : la référence n'est pas consignée,
+                            # elle sera reprise au prochain passage ; arrêt après 10 échecs consécutifs
+                            oa.network_failed = False
+                            oa.consecutive_failures += 1
+                            stats["références non interrogées (erreur réseau, reprises au passage suivant)"] += 1
+                            if oa.consecutive_failures < 10:
+                                continue
+                            oa.network_failed = True
+                            stats[f"arrêt après 10 erreurs réseau consécutives ({oa.last_error})"] += 1
+                        else:
+                            stats["budget de requêtes atteint"] += 1
                         raise Budget()
+                    oa.consecutive_failures = 0
                     if best[0] > 0:
                         c = best[1]
                         wid = c["id"].rsplit("/", 1)[-1]
@@ -370,7 +390,8 @@ def main(argv=None) -> None:
                 for r in cov.values():
                     f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
     except Budget:
-        print("ARRÊT : budget de requêtes atteint (reprise possible)", file=sys.stderr)
+        why = f"erreur réseau ({oa.last_error})" if oa.network_failed else "budget de requêtes atteint"
+        print(f"ARRÊT : {why} (reprise possible)", file=sys.stderr)
     finally:
         fe.close()
         with cov_p.open("w", encoding="utf-8") as f:

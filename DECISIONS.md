@@ -216,3 +216,35 @@ Corpus v1 (`text_corpus --relevance`) :
 - le corpus v0 reste figé, car c'est la référence de L1.
 
 Le noyau L1 actuel n'utilise pas encore `weight`. Le prochain noyau échantillonnera selon ce poids.
+
+## D-022 — Réponse vérifiée : aucune affirmation tirée des poids (2026-12-07)
+Le commanditaire demande un modèle qui n'hallucine jamais. Aucun modèle de langue ne garantit cela
+par ses poids : L1 invente encore dans 9,3 % des cas sur les questions sans réponse. La garantie
+vient donc de l'architecture (P1, P4). `karolin.inference.grounded` répond à une question sur un
+témoin en quatre étapes :
+1. **Entité** : un identifiant inconnu est refusé.
+2. **Champ** : le champ demandé est fixé par le foyer interrogatif, puis par des indices lexicaux.
+3. **Prémisse** : une prémisse contredite par la notice est signalée.
+4. **Réponse** : la valeur est tirée de la notice, puis vérifiée mot pour mot (V1–V6) dans la notice
+   brute. Sinon, le système s'abstient.
+
+Pour un texte rédigé par un modèle, `gate_text` retire toute phrase qui ne reprend pas une
+proposition validée.
+
+Banc (`karolin.evaluation.grounded_eval`) sur les témoins tenus à l'écart de L1 :
+- 9 911 questions : gabarits, paraphrases de développement et de test, entités inventées, prémisses
+  fausses, hors domaine ;
+- résultat : **0 affirmation fausse**.
+
+La première mesure avait trouvé 26 erreurs. Toutes venaient d'un même défaut : un identifiant long
+tronqué, que le système déclarait inexistant. Elle avait aussi trouvé 209 réponses vraies mais hors
+question.
+
+Ces erreurs ont été corrigées sur le jeu de développement. Le jeu de test (B2) avait été écrit avant
+les corrections : 4 220/4 220 questions correctes.
+
+Limites :
+- le banc ne couvre que les champs des notices ;
+- les questions ouvertes relèvent du moteur de dossiers, dont le taux d'erreur à grande échelle n'est
+  pas mesuré ;
+- questions et paraphrases sont écrites par l'agent.

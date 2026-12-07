@@ -156,14 +156,15 @@ registre fixe l'écart, poste par poste.
 |---|---|---|---|
 | Existence de la référence, citation exacte à la page, chronologie, indépendance (V1–V6) | ✅ | tests adversariaux verts | — |
 | Pertinence, contexte et sens de la citation | ❌ | — | À construire : contexte, voix, pertinence. |
-| Abstention calibrée et évaluée | ❌ | — | — |
+| Abstention calibrée et évaluée | 🧪 | `karolin.inference.grounded` (D-022) ; `evaluation/results/grounded_inference.json` : **0 affirmation fausse sur 9 911 questions** sur des témoins tenus à l'écart. Test jamais utilisé pour régler le système (B2, 4 220 paraphrases) : 3 124 réponses exactes et 1 096 abstentions correctes ; 422/422 témoins inventés refusés ; 589/589 prémisses fausses signalées et corrigées | Le banc ne couvre que les questions sur les champs des notices. Les questions ouvertes passent par le moteur de dossiers (V1–V6), mais leur taux d'erreur n'est pas mesuré à cette échelle. Questions et paraphrases sont écrites par l'agent. |
+| Barrière de sortie pour un texte rédigé par un modèle | 🧪 | `gate_text` : seules les phrases qui reprennent une proposition validée sortent | Pas encore branchée sur L1 en génération réelle (L1 non chargeable sur ce conteneur : 15 Go de RAM). |
 
 ### §20–21. Entraînement
 
 | Exigence | Implémentation | État | Preuves | Lacunes |
 |---|---|---|---|---|
 | L1 : LLM Qwen3-8B QLoRA, CPT + SFT, avant/après | `kaggle/l1_text` | 🧪 | `evaluation/results/l1_text_qlora.json` : val 9,65 → 7,92 ; sondes tenues à l'écart 9,6 % → 48,2 % (majorité 32,8 %) ; abstention 90,7 % (majorité 77,1 %) | CPT sur 0,96 M jetons sur 168 M. Dates 2/57. Adaptateur hors dépôt (SHA-256 dans ARTIFACTS_MANIFEST), non publié. |
-| E2b : LoRA vision | `kaggle/e2b_lora` | ⏳ | PREFLIGHT PRÊT ; QUEUED | Aucun résultat. |
+| E2b : LoRA vision | `kaggle/e2b_lora` | ⏳ | v1 ERROR (défaut corrigé, test sur l'appareil meta) ; v2 en cours d'exécution | Résultat en attente. |
 | E2a : adaptateur multitâche | `karolin.vision.adapter` | ✅ | `models/karolin_adapter_v0.pt` (sha256 a7e2e27b…), CV groupée | Non publié sur HF. |
 | Stratégie TPU v5e-8 | — | ❌ | — | Ni noyau JAX/XLA ni mesure de débit. |
 | Partitions sans fuite (même acte, même matrice, réimpressions) | groupes union-find (vision), publications + quasi-doublons (texte) | ✅ texte et photos / ❌ matrices | `evaluation/PROTOCOL.md` | Pas de groupes par matrice (données de matrice absentes). |
@@ -182,7 +183,7 @@ registre fixe l'écart, poste par poste.
 
 | Opération exigée | État |
 |---|---|
-| Rechercher dans la littérature ; rechercher des actes ; dossier d'un acte ; chronologie ; contre-exemples ; statistiques ; vérifier une affirmation ; dossier de preuves | ✅ 16 outils MCP (`integration/mcp_server.py`), testés par un client réel |
+| Rechercher dans la littérature ; rechercher des actes ; dossier d'un acte ; chronologie ; contre-exemples ; statistiques ; vérifier une affirmation ; dossier de preuves ; **répondre de façon vérifiée** | ✅ 17 outils MCP (`integration/mcp_server.py`, dont `answer_question`), testés par un client réel (sauf `answer_question`, testé par l'API et la CLI `karolin ask`) |
 | Identifier un sceau ; comparer des sceaux | 🧪 `similar_images` (global, image du corpus seulement ; pas d'image nouvelle) |
 | Empreintes d'une matrice ; reconstitution ; monogrammes ; écriture ; transcription ; traduction ; formulaires ; planches | ❌ |
 

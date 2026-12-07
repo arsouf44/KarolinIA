@@ -406,3 +406,11 @@ def similar_images(image_id: str, model_key: str = "default", k: int = 20, exclu
             break
     return {"query": image_id, "model": meta.get("model", model_key), "results": out,
             "epistemic_status": "résultat_experimental (similarité de représentation, pas une identification)"}
+
+
+# --------------------------------------------------------------------------- réponse vérifiée
+def answer_question(question: str) -> dict:
+    """Question en langue naturelle → réponse tirée de la mémoire exacte et vérifiée (V1–V6), ou
+    abstention motivée. Aucune affirmation ne vient des poids d'un modèle (karolin.inference.grounded)."""
+    from karolin.inference.grounded import answer
+    return answer(question)

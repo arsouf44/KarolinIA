@@ -1,0 +1,56 @@
+{
+ "system": "karolin.inference.grounded (mémoire exacte + vérificateur V1–V6, sans modèle génératif)",
+ "questions": 9911,
+ "affirmations_fausses": 0,
+ "taux_affirmation_fausse_global": 0.0,
+ "sets": {
+  "A_gabarits": {
+   "n": 450,
+   "exact": 332,
+   "abstention_correcte": 118,
+   "taux_affirmation_fausse": 0.0,
+   "taux_non_pris_en_charge": 0.0,
+   "erreurs_exemples": []
+  },
+  "B_paraphrases_dev": {
+   "n": 4220,
+   "exact": 3124,
+   "abstention_correcte": 1096,
+   "taux_affirmation_fausse": 0.0,
+   "taux_non_pris_en_charge": 0.0,
+   "erreurs_exemples": []
+  },
+  "B2_paraphrases_test": {
+   "n": 4220,
+   "exact": 3124,
+   "abstention_correcte": 1096,
+   "taux_affirmation_fausse": 0.0,
+   "taux_non_pris_en_charge": 0.0,
+   "erreurs_exemples": []
+  },
+  "C_entites_inexistantes": {
+   "n": 422,
+   "abstention_correcte": 422,
+   "taux_affirmation_fausse": 0.0,
+   "taux_non_pris_en_charge": 0.0,
+   "erreurs_exemples": []
+  },
+  "D_premisses_fausses": {
+   "n": 589,
+   "exact": 589,
+   "premisse_signalee": 589,
+   "taux_affirmation_fausse": 0.0,
+   "taux_non_pris_en_charge": 0.0,
+   "erreurs_exemples": []
+  },
+  "E_hors_domaine": {
+   "n": 10,
+   "non_pris_en_charge": 10,
+   "taux_affirmation_fausse": 0.0,
+   "taux_non_pris_en_charge": 1.0,
+   "erreurs_exemples": []
+  }
+ },
+ "comparaison_L1_seul": "sondes tenues à l'écart (jeu A) : invention 9,3 % sur les questions sans réponse, exactitude 48,2 % (evaluation/results/l1_text_qlora.json)",
+ "limite": "Le jeu A est presque circulaire : la réponse vient du champ que la sonde interroge. Les jeux B à E mesurent ce qui compte : formulations nouvelles, entités inventées, prémisses fausses, hors domaine."
+}
