@@ -73,14 +73,23 @@ def evidence(wid: str) -> tuple[dict, str | None, str]:
     return w, s_name, notice(w, s_name, set(LABEL))
 
 
+CHAT_OPEN = "<|im_start|>user\n"
+CHAT_MID = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+
+
+def chat(prompt: str) -> str:
+    """Gabarit de conversation Qwen3 (mode sans réflexion), identique à l'entraînement de L2 v3."""
+    return CHAT_OPEN + prompt + CHAT_MID
+
+
 def generate(prompts: list[str], model, tok, max_new: int = 48) -> list[str]:
     import torch
     outs = []
     for p in prompts:
-        enc = tok(p, return_tensors="pt")
+        enc = tok(chat(p), return_tensors="pt")
         with torch.inference_mode():
             g = model.generate(**enc, max_new_tokens=max_new, do_sample=False, pad_token_id=tok.pad_token_id,
-                               stop_strings=["\n"], tokenizer=tok)
+                               stop_strings=["\n", "<|im_end|>"], tokenizer=tok)
         outs.append(tok.decode(g[0, enc["input_ids"].shape[1]:], skip_special_tokens=True).strip().split("\n")[0].strip())
     return outs
 

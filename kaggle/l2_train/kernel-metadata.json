@@ -9,7 +9,7 @@
   "enable_tpu": true,
   "enable_internet": true,
   "accelerator": "TpuV5E8",
-  "dataset_sources": ["arsenegomez/karolin-text-v1", "arsenegomez/karolin-grounded-sft-v2"],
+  "dataset_sources": ["arsenegomez/karolin-text-v1", "arsenegomez/karolin-grounded-sft-v3"],
   "competition_sources": [],
   "kernel_sources": [],
   "model_sources": ["qwen-lm/qwen-3/transformers/8b/1"]

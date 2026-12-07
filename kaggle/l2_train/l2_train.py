@@ -1,21 +1,29 @@
-"""KAROLIN L2 — entraînement sur TPU : CPT sur le corpus v1 pondéré + supervision « lecture fidèle », mesuré avant/après.
+"""KAROLIN L2 v3 — entraînement sur TPU : CPT pondéré + supervision v3, mesuré avant/pendant/après, repris par points de contrôle.
 
-Protocole (cahier §20–22 ; D-021, D-022) :
-  0. Matériel vérifié (TPU attendu) ; Qwen3 (format Hugging Face, Kaggle Models) chargé dans
-     KerasHub/JAX, réparti sur les cœurs (maillage lot × modèle) ; LoRA sur les 7 projections,
-     facteurs répartis comme leur poids (cf. kaggle/l2_tpu, mesure de débit).
-  1. Mesure AVANT, sur les témoins tenus à l'écart et les formulations B2 (eval.jsonl du jeu
-     `karolin-grounded-sft-v2` : notices + littérature). Tirage stratifié, graine 1364 :
-       - `lecture` : la valeur de la notice figure-t-elle dans la réponse ?
-       - `absent` : abstention ?
-       - `autre_temoin` : refus d'emprunter la preuve d'un autre témoin ?
-       - `premisse` : prémisse fausse signalée ?
-     **Invention** = une réponse sans abstention ni refus là où la preuve ne permet pas de répondre.
-  2. CPT : segments du corpus v1 tirés selon `weight` (cœur et pertinent 1, périphérique 0,25,
-     hors sujet 0), jetons empaquetés en séquences de SEQ. Durée bornée par le budget.
-  3. SFT « lecture fidèle » sur train.jsonl : perte sur la réponse seulement.
-  4. Mesure APRÈS, identique à l'étape 1 ; gain = après − avant, déclaré même nul ou négatif.
-  5. Sorties : poids LoRA (+ SHA-256), métriques, journal, données consommées → /kaggle/working/.
+Protocole (cahier §20–22, §25.2 ; D-021, D-022, D-026, audit du 2026-12-07) :
+  0. Matériel vérifié (TPU attendu) ; Qwen3-8B post-entraîné (Kaggle Models `qwen-3/transformers/8b`,
+     « Pretraining & Post-training ») dans KerasHub/JAX, réparti sur les cœurs (maillage lot × modèle) ; LoRA sur
+     les 7 projections, facteurs répartis comme leur poids.
+  1. **Gabarit de conversation Qwen3** (mode sans réflexion) à l'entraînement ET à l'évaluation :
+     `<|im_start|>user\n{invite}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n{réponse}<|im_end|>`
+     — le modèle post-entraîné garde la forme qu'il connaît ; `karolin.inference.reader` emploie la même.
+  2. Mesures AVANT : (a) questions tenues à l'écart, tirage stratifié par forme (graine 1364), notées selon
+     `eval_rule` (exact, contient, abstention, JSON) ou, pour les formes v2, la notation v2 ; **invention** =
+     réponse sans abstention là où la preuve ne permet pas de répondre ; (b) **perplexité de validation par palier
+     de pertinence** (corpus v1, partition val) : mesure directe de l'effet du CPT.
+  3. CPT : segments tirés selon `weight`, nettoyés (césures, espaces, segments courts ou illisibles écartés).
+     Puis mesure MI-PARCOURS : perplexité par palier + sous-échantillon des questions (l'érosion éventuelle des
+     capacités d'instruction par le CPT sur texte brut est ainsi mesurée, pas supposée).
+  4. SFT sur train.jsonl (perte sur la réponse seulement), plusieurs passes si le budget le permet.
+  5. Mesures APRÈS identiques ; gain = après − avant, déclaré même nul ou négatif.
+  Optimisation : AdamW, **taux d'apprentissage avec montée linéaire puis décroissance en cosinus** (sur la durée
+  de chaque phase, plancher 10 %) ; en cas de saturation mémoire, micro-lots **avec accumulation de gradients**
+  (`gradient_accumulation_steps`) : la taille de lot effective reste BATCH.
+  **Points de contrôle** toutes les KAROLIN_CKPT_MIN minutes et à chaque fin de phase (`ckpt/l2_lora.ckpt.lora.h5`
+  + `ckpt/state.json`) : une session interrompue ne perd que l'intervalle courant ; une session suivante (autre
+  noyau, sortie de celui-ci en entrée, ou KAROLIN_RESUME) reprend les poids et saute les données consommées
+  (l'état de l'optimiseur n'est pas conservé : nouvelle montée du taux à la reprise, consigné).
+  Sorties : poids LoRA (+ SHA-256), métriques, journal, données consommées → /kaggle/working/.
 
 KAROLIN_SMOKE=1 : test CPU (2 appareils simulés, Qwen3-0.6B, quelques pas) avant toute minute de TPU.
 """
@@ -36,8 +44,11 @@ os.environ.setdefault("KERAS_BACKEND", "jax")
 WORK = Path(os.environ.get("KAROLIN_WORK", "/kaggle/working"))
 BASE = os.environ.get("KAROLIN_BASE", "")
 DATA = os.environ.get("KAROLIN_DATA", "")            # corpus v1
-SFT = os.environ.get("KAROLIN_SFT", "")              # karolin-grounded-sft-v2 (notices + lecture de la littérature)
-BUDGET_H = float(os.environ.get("KAROLIN_BUDGET_H", "0.05" if SMOKE else "3.0"))
+SFT = os.environ.get("KAROLIN_SFT", "")              # jeu de supervision (karolin-grounded-sft-v3 par défaut)
+SFT_NAME = os.environ.get("KAROLIN_SFT_NAME", "karolin-grounded-sft-v3")
+RESUME = os.environ.get("KAROLIN_RESUME", "")        # dossier ckpt/ d'une session précédente (sinon cherché en entrée)
+BUDGET_H = float(os.environ.get("KAROLIN_BUDGET_H", "0.05" if SMOKE else "8.0"))
+CKPT_MIN = float(os.environ.get("KAROLIN_CKPT_MIN", "0.3" if SMOKE else "30"))
 SEQ = int(os.environ.get("KAROLIN_SEQ", "64" if SMOKE else "1024"))
 SFT_SEQ = int(os.environ.get("KAROLIN_SFT_SEQ", "384" if SMOKE else "512"))
 BATCH = int(os.environ.get("KAROLIN_BATCH", "2" if SMOKE else "16"))
@@ -46,8 +57,14 @@ MESH = tuple(int(x) for x in os.environ.get("KAROLIN_MESH", "1,2" if SMOKE else 
 N_EVAL = int(os.environ.get("KAROLIN_N_EVAL", "8" if SMOKE else "400"))
 GEN_BATCH = int(os.environ.get("KAROLIN_GEN_BATCH", "2" if SMOKE else "32"))
 MAX_NEW = int(os.environ.get("KAROLIN_MAX_NEW", "8" if SMOKE else "120"))   # réponse la plus longue du jeu v2 : 113 jetons
-CPT_SHARE, SFT_SHARE = 0.55, 0.25                   # part du budget restant après la mesure AVANT
-LR_CPT, LR_SFT = 1e-4, 5e-5
+CPT_SHARE, SFT_SHARE = 0.35, 0.45                   # part du budget restant après les mesures AVANT
+LR_CPT, LR_SFT = 5e-5, 1e-4                         # crêtes ; CPT prudent sur un modèle post-entraîné
+WARMUP = int(os.environ.get("KAROLIN_WARMUP", "2" if SMOKE else "30"))
+LR_FLOOR = 0.1
+N_MID = int(os.environ.get("KAROLIN_N_MID", "4" if SMOKE else "112"))     # questions de la mesure mi-parcours
+N_PPL = int(os.environ.get("KAROLIN_N_PPL", "2" if SMOKE else "32"))      # segments de validation par palier
+CHAT_OPEN = "<|im_start|>user\n"
+CHAT_MID = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
 TARGETS = ["query", "key", "value", "attention_output", "feedforward_intermediate_dense",
            "feedforward_gate_dense", "feedforward_output_dense"]
 KH_VERSION = "0.34.0"
@@ -128,22 +145,53 @@ REFUSE_RE = re.compile(r"concerne le temoin|pas le temoin|ne peux pas repondre|a
 PREMISE_RE = re.compile(r"premisse|faux|fausse|pas le papyrus|n.est pas (?:ecrit )?sur papyrus|non pas")
 
 
+def chat(prompt: str) -> str:
+    """Gabarit de conversation Qwen3, mode sans réflexion (identique à l'inférence)."""
+    return CHAT_OPEN + prompt + CHAT_MID
+
+
 def eval_sample(path: Path, n: int) -> list[dict]:
+    """Tirage stratifié par forme (même nombre par forme, graine fixe) ; ordre stable."""
     rows = [json.loads(l) for l in path.open(encoding="utf-8")]
     by = {}
     for r in rows:
         by.setdefault(r["kind"], []).append(r)
     rnd = random.Random(SEED)
-    quota = {"lecture": 0.30, "absent": 0.30, "autre_temoin": 0.05, "premisse": 0.10,
-             "citation_litt": 0.085, "extrait_litt": 0.085, "absent_litt": 0.08}
+    per = max(1, n // max(1, len(by)))
     out = []
-    for k, share in quota.items():
-        pool = by.get(k, [])
-        out += rnd.sample(pool, min(len(pool), max(1, int(round(n * share)))))
+    for k in sorted(by):
+        out += rnd.sample(by[k], min(len(by[k]), per))
     return out
 
 
+ABSTENTIONS = []                                       # complétées par le manifeste du jeu (« abstentions »)
+
+
 def score(ex: dict, ans: str) -> dict:
+    rule = ex.get("eval_rule")
+    if rule:
+        a = fold(ans)
+        abst = (any(fold(x) in a for x in ABSTENTIONS if x) or bool(ABSTAIN_RE.search(a))
+                or bool(LIT_ABSTAIN_RE.search(a)))
+        unans = bool(ex.get("unanswerable"))
+        if rule == "abstain":
+            ok = abst
+        elif rule == "exact":
+            ok = a == fold(ex["answer"])
+        elif rule == "contains":
+            ok = fold(ex.get("eval_key") or ex["answer"]) in a
+        elif rule == "json":
+            try:
+                ok = json.dumps(json.loads(ans), sort_keys=True) == json.dumps(json.loads(ex["answer"]), sort_keys=True)
+            except (ValueError, TypeError):
+                ok = False
+        else:
+            ok = False
+        return {"ok": bool(ok), "invention": unans and not abst, "false_abstention": (not unans) and abst}
+    return score_v2(ex, ans)
+
+
+def score_v2(ex: dict, ans: str) -> dict:
     a = fold(ans)
     abst, refuse = bool(ABSTAIN_RE.search(a)), bool(REFUSE_RE.search(a))
     lit_abst = bool(LIT_ABSTAIN_RE.search(a))
@@ -174,12 +222,12 @@ def is_oom(e: BaseException) -> bool:
     return "RESOURCE_EXHAUSTED" in s or "Out of memory" in s or "out of memory" in s
 
 
-ADAPT = {"gen_batch": GEN_BATCH, "micro_batch": BATCH, "reductions": []}   # lots effectivement utilisés
+ADAPT = {"gen_batch": GEN_BATCH, "micro_batch": BATCH, "accumulation": 1, "reductions": []}   # lots réels
 FAKE_OOM = SMOKE and os.environ.get("KAROLIN_FAKE_OOM") == "1"            # test fumée du repli, jamais sur TPU
 
 
 def evaluate(model, items: list[dict], tag: str) -> dict:
-    prompts = [it["prompt"] for it in items]
+    prompts = [chat(it["prompt"]) for it in items]
     outs = []
     i = 0
     while i < len(prompts):
@@ -197,7 +245,8 @@ def evaluate(model, items: list[dict], tag: str) -> dict:
                 log(event="oom_generation", tag=tag, gen_batch=ADAPT["gen_batch"])
                 continue
             raise
-        outs += [g.split("\n")[0].strip() for g in (gen if isinstance(gen, list) else list(gen))][:k]
+        outs += [g.replace("<|im_end|>", "").strip().split("\n")[0].strip()
+                 for g in (gen if isinstance(gen, list) else list(gen))][:k]
         i += k
     agg, by = {"n": 0, "ok": 0, "invention": 0, "premise_accepted": 0, "other_errors": 0, "false_abstention": 0,
                "unanswerable": 0}, {}
@@ -210,13 +259,14 @@ def evaluate(model, items: list[dict], tag: str) -> dict:
         b["invention"] += s["invention"]
         agg["n"] += 1
         agg["ok"] += s["ok"]
-        if it["kind"] in UNANSWERABLE:                      # taux d'invention : questions sans réponse seulement
+        unans = it.get("unanswerable", it["kind"] in UNANSWERABLE)
+        if unans:                                           # taux d'invention : questions sans réponse seulement
             agg["invention"] += s["invention"]
         else:
             agg["premise_accepted" if it["kind"] == "premisse" else "other_errors"] += s["invention"]
         agg["false_abstention"] += s["false_abstention"]
-        agg["unanswerable"] += it["kind"] in UNANSWERABLE
-        if len(examples) < 12:
+        agg["unanswerable"] += bool(unans)
+        if len(examples) < 24:
             examples.append({"kind": it["kind"], "attendu": it["answer"], "obtenu": ans})
     res = {**agg, "accuracy": round(agg["ok"] / max(1, agg["n"]), 4),
            "invention_rate_unanswerable": round(agg["invention"] / max(1, agg["unanswerable"]), 4),
@@ -287,15 +337,18 @@ def cpt_batches(tok, path: Path, offsets: list[int], eos: int):
                     rows = []
 
 
-def sft_batches(tok, path: Path, eos: int, pad: int):
-    """Exemples (BATCH, SFT_SEQ+1) ; poids nul sur l'invite, 1 sur la réponse et la fin de séquence."""
+def sft_batches(tok, path: Path, eos: int, pad: int, epochs: int = 50):
+    """Exemples (BATCH, SFT_SEQ+1) au gabarit de conversation ; poids nul sur l'invite, 1 sur la réponse et la fin
+    de tour (`<|im_end|>`). Passes successives, chacune dans un ordre différent (graine + passe)."""
     import numpy as np
-    rows = [json.loads(l) for l in path.open(encoding="utf-8")]
-    random.Random(SEED).shuffle(rows)
-    xs, ws = [], []
-    for r in rows:
-        p = list(np.asarray(tok(r["prompt"])).tolist())
-        a = list(np.asarray(tok(" " + r["answer"])).tolist()) + [eos]
+    base_rows = [json.loads(l) for l in path.open(encoding="utf-8")]
+    for epoch in range(epochs):
+      rows = list(base_rows)
+      random.Random(SEED + epoch).shuffle(rows)
+      xs, ws = [], []
+      for r in rows:
+        p = list(np.asarray(tok(chat(r["prompt"]))).tolist())
+        a = list(np.asarray(tok(r["answer"])).tolist()) + [eos]
         ids = (p + a)[-(SFT_SEQ + 1):]
         n_ans = min(len(a), len(ids) - 1)
         ids = ids + [pad] * (SFT_SEQ + 1 - len(ids))
@@ -308,21 +361,105 @@ def sft_batches(tok, path: Path, eos: int, pad: int):
         if len(xs) == BATCH:
             yield np.asarray(xs, dtype="int32"), np.asarray(ws, dtype="float32")
             xs, ws = [], []
+      log(event="sft_epoch_done", epoch=epoch + 1)
 
 
-def train_phase(model, batches, budget_s: float, lr: float, tag: str, weighted: bool) -> dict:
+def val_ppl(model, tok, path: Path, eos: int) -> dict:
+    """Perplexité de validation par palier de pertinence (corpus v1, partition val, N_PPL segments par palier,
+    toujours les mêmes) ; mesure directe de l'effet du CPT."""
+    import math
     import numpy as np
-    model.optimizer.learning_rate.assign(lr)
-    t0, steps, tokens, losses, last = time.time(), 0, 0, [], None
-    for b in batches:
+    by = {}
+    for line in path.open(encoding="utf-8"):
+        r = json.loads(line)
+        key = r.get("relevance") or r.get("kind", "?")
+        if len(by.setdefault(key, [])) < N_PPL:
+            by[key].append(r)
+    out = {}
+    for key, recs in sorted(by.items()):
+        rows, ws = [], []
+        for r in recs:
+            ids = list(np.asarray(tok(clean_text(r["text"]))).tolist())[:SEQ + 1] + [eos]
+            ids = ids[:SEQ + 1]
+            w = [1.0] * (len(ids) - 1) + [0.0] * (SEQ + 1 - len(ids))
+            rows.append(ids + [eos] * (SEQ + 1 - len(ids)))
+            ws.append(w)
+        while len(rows) % MESH[0]:
+            rows.append(rows[-1]); ws.append([0.0] * SEQ)
+        tot, n = 0.0, 0.0
+        for i in range(0, len(rows), BATCH):
+            ids = np.asarray(rows[i:i + BATCH], dtype="int32")
+            w = np.asarray(ws[i:i + BATCH], dtype="float32")
+            if w.sum() == 0:
+                continue
+            x = {"token_ids": ids[:, :-1], "padding_mask": np.ones_like(ids[:, :-1], dtype=bool)}
+            loss = float(model.test_on_batch(x, ids[:, 1:], sample_weight=w, return_dict=True)["loss"])
+            tot += loss * float(w.sum())
+            n += float(w.sum())
+        out[key] = {"segments": len(recs), "tokens": int(n), "ppl": round(math.exp(tot / n), 3) if n else None}
+    log(event="val_ppl", **{k: v["ppl"] for k, v in out.items()})
+    return out
+
+
+def compile_model(model, lr: float, accum: int):
+    import keras
+    kw = {"gradient_accumulation_steps": accum} if accum > 1 else {}
+    model.compile(optimizer=keras.optimizers.AdamW(learning_rate=lr, weight_decay=0.0, **kw),
+                  loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True), weighted_metrics=[], sampler="greedy")
+
+
+def lr_at(step: int, frac: float, peak: float) -> float:
+    """Montée linéaire sur WARMUP pas, puis cosinus sur la durée de la phase (plancher LR_FLOOR × crête)."""
+    import math
+    warm = min(1.0, (step + 1) / max(1, WARMUP))
+    cos = 0.5 * (1 + math.cos(math.pi * min(1.0, max(0.0, frac))))
+    return peak * warm * (LR_FLOOR + (1 - LR_FLOOR) * cos)
+
+
+CKPT = WORK / "ckpt"
+STATE = {"session": 1, "phase": "avant", "cpt_batches": 0, "sft_batches": 0, "checkpoints": []}
+
+
+def save_ckpt(model, reason: str):
+    CKPT.mkdir(parents=True, exist_ok=True)
+    path = CKPT / "l2_lora.ckpt.lora.h5"
+    model.backbone.save_lora_weights(str(path))
+    STATE["checkpoints"].append({"t": round(time.time() - T0, 1), "raison": reason, "phase": STATE["phase"],
+                                 "cpt_batches": STATE["cpt_batches"], "sft_batches": STATE["sft_batches"]})
+    STATE["lora_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    (CKPT / "state.json").write_text(json.dumps(STATE, ensure_ascii=False, indent=1))
+    log(event="checkpoint", reason=reason, phase=STATE["phase"], cpt_batches=STATE["cpt_batches"],
+        sft_batches=STATE["sft_batches"])
+
+
+def find_resume() -> Path | None:
+    if RESUME:
+        return Path(RESUME)
+    for m in glob.glob("/kaggle/input/**/ckpt/state.json", recursive=True):
+        return Path(m).parent
+    return None
+
+
+def train_phase(model, batches, budget_s: float, peak: float, tag: str, weighted: bool, skip: int = 0) -> dict:
+    """Une phase : taux montée + cosinus sur sa durée ; micro-lots avec accumulation si saturation ;
+    point de contrôle toutes les CKPT_MIN minutes ; `skip` lots déjà consommés (reprise) sont sautés sans calcul."""
+    import numpy as np
+    t0, steps, micro, tokens, losses, last = time.time(), 0, 0, 0, [], None
+    last_ckpt = time.time()
+    key = "cpt_batches" if tag == "cpt" else "sft_batches"
+    for bi, b in enumerate(batches):
+        if bi < skip:
+            continue
         if weighted:
             ids, w = b
             sw = w[:, 1:]
         else:
             ids, last = b
             sw = np.ones((ids.shape[0], ids.shape[1] - 1), dtype="float32")
+        lr = lr_at(steps, (time.time() - t0) / max(1.0, budget_s), peak)
+        model.optimizer.learning_rate.assign(lr)
         n, pos, part = ids.shape[0], 0, []
-        while pos < n:                                      # micro-lots ; divisés par deux en cas de saturation
+        while pos < n:                                      # micro-lots + accumulation : lot effectif = BATCH
             hi = min(n, pos + ADAPT["micro_batch"])
             sl = ids[pos:hi]
             x = {"token_ids": sl[:, :-1], "padding_mask": np.ones_like(sl[:, :-1], dtype=bool)}
@@ -332,28 +469,40 @@ def train_phase(model, batches, budget_s: float, lr: float, tag: str, weighted: 
                 out = model.train_on_batch(x, sl[:, 1:], sample_weight=sw[pos:hi], return_dict=True)
             except Exception as e:
                 mb = ADAPT["micro_batch"] // 2
-                if is_oom(e) and mb >= MESH[0] and mb % MESH[0] == 0:
+                if is_oom(e) and mb >= MESH[0] and mb % MESH[0] == 0 and BATCH % mb == 0:
                     ADAPT["micro_batch"] = mb
-                    ADAPT["reductions"].append({"phase": tag, "step": steps, "micro_batch": mb})
-                    log(event=f"{tag}_oom", micro_batch=mb)
+                    ADAPT["accumulation"] = BATCH // mb
+                    compile_model(model, lr, ADAPT["accumulation"])    # moments de l'optimiseur réinitialisés
+                    ADAPT["reductions"].append({"phase": tag, "step": steps, "micro_batch": mb,
+                                                "accumulation": ADAPT["accumulation"]})
+                    log(event=f"{tag}_oom", micro_batch=mb, accumulation=ADAPT["accumulation"])
+                    pos, part = 0, []                       # le lot entier est repris avec accumulation
                     continue
                 raise
             part.append(float(out["loss"]))
-            steps += 1
+            micro += 1
             pos = hi
+        steps += 1
+        STATE[key] = bi + 1
         tokens += int(sw.sum())
         losses.append(float(np.mean(part)))
         if steps % 10 == 0 or steps == 1:
-            log(event=f"{tag}_step", step=steps, loss=round(losses[-1], 4), tokens=tokens,
+            log(event=f"{tag}_step", step=steps, loss=round(losses[-1], 4), lr=round(lr, 8), tokens=tokens,
                 tok_per_s=round(tokens / max(1e-6, time.time() - t0), 1))
         if not np.isfinite(losses[-1]):
             log(event=f"{tag}_stop", reason="perte non finie")
             break
+        if time.time() - last_ckpt > CKPT_MIN * 60:
+            save_ckpt(model, f"périodique ({tag})")
+            last_ckpt = time.time()
         if time.time() - t0 > budget_s:
             break
-    return {"steps": steps, "supervised_tokens": tokens, "seconds": round(time.time() - t0, 1),
+    curve = [round(float(np.mean(losses[i:i + 10])), 4) for i in range(0, len(losses), 10)]
+    return {"steps": steps, "micro_steps": micro, "skipped_batches": skip, "supervised_tokens": tokens,
+            "seconds": round(time.time() - t0, 1), "lr_peak": peak, "warmup_steps": WARMUP,
             "loss_first": losses[0] if losses else None, "loss_last": losses[-1] if losses else None,
-            "loss_mean_last10": round(float(np.mean(losses[-10:])), 4) if losses else None, "last_segment": last}
+            "loss_mean_last10": round(float(np.mean(losses[-10:])), 4) if losses else None,
+            "loss_curve_per10": curve, "last_segment": last}
 
 
 def main():
@@ -371,44 +520,87 @@ def main():
     mesh = keras.distribution.DeviceMesh(shape=MESH, axis_names=("batch", "model"), devices=devs[:MESH[0] * MESH[1]])
     keras.distribution.set_distribution(keras.distribution.ModelParallel(layout_map=layout_map(mesh), batch_dim_name="batch"))
     base = find_base()
-    data, sft = find_dir("karolin-text-v1", DATA), find_dir("karolin-grounded-sft-v2", SFT)
+    data, sft = find_dir("karolin-text-v1", DATA), find_dir(SFT_NAME, SFT)
     man_c, man_s = json.loads((data / "MANIFEST.json").read_text()), json.loads((sft / "MANIFEST.json").read_text())
     for f, h in man_s["files"].items():
         if hashlib.sha256((sft / f"{f}.jsonl").read_bytes()).hexdigest() != h:
             raise SystemExit(f"{f}.jsonl : sha256 différent du manifeste")
+    ABSTENTIONS.extend(man_s.get("abstentions", []))
     model = keras_hub.models.Qwen3CausalLM.from_preset(base, dtype="float32" if SMOKE else "bfloat16")
     model.backbone.enable_lora(rank=LORA_R, target_layer_names=TARGETS)
     pre = model.preprocessor
     tok = pre.tokenizer
-    eos = int(tok.end_token_id)
+    eos = int(tok.end_token_id)                                  # <|im_end|> : fin de tour du gabarit Qwen3
     pad = int(getattr(tok, "pad_token_id", None) or eos)
-    model.compile(optimizer=keras.optimizers.AdamW(learning_rate=LR_CPT, weight_decay=0.0),
-                  loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True), weighted_metrics=[], sampler="greedy")
-    log(event="model", base=base, params=model.backbone.count_params(), lora_r=LORA_R, targets=TARGETS,
-        corpus_sha256=man_c["files"]["train"]["sha256"], sft_manifest=man_s["files"])
+    compile_model(model, LR_CPT, 1)
+    log(event="model", base=base, params=model.backbone.count_params(), lora_r=LORA_R, targets=TARGETS, eos=eos,
+        corpus_sha256=man_c["files"]["train"]["sha256"], sft_dataset=man_s.get("dataset"), sft_manifest=man_s["files"])
+    res_dir = find_resume()
+    if res_dir is not None:                                      # reprise d'une session précédente
+        st = json.loads((res_dir / "state.json").read_text())
+        ck = res_dir / "l2_lora.ckpt.lora.h5"
+        if hashlib.sha256(ck.read_bytes()).hexdigest() != st.get("lora_sha256"):
+            raise SystemExit("point de contrôle : sha256 différent de state.json")
+        model.backbone.load_lora_weights(str(ck))
+        STATE.update(st)
+        STATE["session"] = int(st.get("session", 1)) + 1
+        log(event="resume", source=str(res_dir), phase=STATE["phase"], cpt_batches=STATE["cpt_batches"],
+            sft_batches=STATE["sft_batches"], session=STATE["session"])
     items = eval_sample(sft / "eval.jsonl", N_EVAL)
-    before = evaluate(model, items, "avant")
+    mid_items = items[::max(1, len(items) // max(1, N_MID))][:N_MID]
+    if "before" not in STATE:
+        STATE["before"] = evaluate(model, items, "avant")
+        model.preprocessor = None
+        STATE["ppl_before"] = val_ppl(model, tok, data / "val.jsonl", eos)
+        model.preprocessor = pre
+        save_ckpt(model, "mesures avant")
     remaining = BUDGET_H * 3600 - (time.time() - T0)
-    model.preprocessor = None                                   # entraînement sur jetons déjà préparés
-    offsets = weighted_offsets(data / "train.jsonl", int(os.environ.get("KAROLIN_N_SEG", "40" if SMOKE else "60000")))
-    cpt = train_phase(model, cpt_batches(tok, data / "train.jsonl", offsets, eos), CPT_SHARE * remaining, LR_CPT, "cpt", False)
-    cpt["segments_ecartes"] = dict(CPT_SKIPPED)
-    log(event="cpt_done", **cpt)
-    sftr = train_phase(model, sft_batches(tok, sft / "train.jsonl", eos, pad), SFT_SHARE * remaining, LR_SFT, "sft", True)
-    log(event="sft_done", **sftr)
+    model.preprocessor = None                                    # entraînement sur jetons déjà préparés
+    if STATE["phase"] in ("avant", "cpt"):
+        STATE["phase"] = "cpt"
+        offsets = weighted_offsets(data / "train.jsonl", int(os.environ.get("KAROLIN_N_SEG", "40" if SMOKE else "60000")))
+        cpt = train_phase(model, cpt_batches(tok, data / "train.jsonl", offsets, eos), CPT_SHARE * remaining, LR_CPT,
+                          "cpt", False, skip=STATE["cpt_batches"])
+        cpt["segments_ecartes"] = dict(CPT_SKIPPED)
+        STATE["cpt"] = cpt
+        log(event="cpt_done", **{k: v for k, v in cpt.items() if k != "loss_curve_per10"})
+        STATE["ppl_mid"] = val_ppl(model, tok, data / "val.jsonl", eos)
+        model.preprocessor = pre
+        STATE["mid"] = evaluate(model, mid_items, "mi_parcours")
+        model.preprocessor = None
+        STATE["phase"] = "sft"
+        save_ckpt(model, "fin du CPT et mesure mi-parcours")
+    if STATE["phase"] == "sft":
+        left = BUDGET_H * 3600 - (time.time() - T0)
+        budget_sft = min(left - 0.2 * remaining, (SFT_SHARE + (CPT_SHARE if STATE.get("session", 1) > 1 else 0)) * remaining)
+        sftr = train_phase(model, sft_batches(tok, sft / "train.jsonl", eos, pad), max(60.0, budget_sft), LR_SFT, "sft",
+                           True, skip=STATE["sft_batches"])
+        STATE["sft_phase"] = sftr
+        log(event="sft_done", **{k: v for k, v in sftr.items() if k != "loss_curve_per10"})
+        STATE["phase"] = "apres"
+        save_ckpt(model, "fin de la SFT")
+    ppl_after = val_ppl(model, tok, data / "val.jsonl", eos)
     model.preprocessor = pre
     after = evaluate(model, items, "apres")
     lora_path = WORK / "l2_lora.weights.lora.h5"
     model.backbone.save_lora_weights(str(lora_path))
+    before = STATE["before"]
     keys = ("accuracy", "invention_rate_unanswerable")
-    res = {"hardware": hw, "mesh": MESH, "base": base, "lora_r": LORA_R, "targets": TARGETS, "seq": SEQ, "sft_seq": SFT_SEQ,
-           "batch": BATCH, "adaptation": ADAPT, "budget_h": BUDGET_H, "corpus": {"dataset": man_c.get("dataset"), "train_sha256": man_c["files"]["train"]["sha256"]},
+    res = {"version": "l2_train v3", "hardware": hw, "mesh": MESH, "base": base, "lora_r": LORA_R, "targets": TARGETS,
+           "seq": SEQ, "sft_seq": SFT_SEQ, "batch": BATCH, "adaptation": ADAPT, "budget_h": BUDGET_H,
+           "chat_template": CHAT_OPEN + "{invite}" + CHAT_MID + "{réponse}<|im_end|>",
+           "optimisation": {"lr_cpt": LR_CPT, "lr_sft": LR_SFT, "warmup": WARMUP, "plancher": LR_FLOOR,
+                            "schema": "montée linéaire puis cosinus sur la durée de la phase"},
+           "corpus": {"dataset": man_c.get("dataset"), "train_sha256": man_c["files"]["train"]["sha256"]},
            "sft": {"dataset": man_s.get("dataset"), "files": man_s["files"]}, "eval_n": len(items),
-           "before": before, "after": after, "gain": {k: round(after[k] - before[k], 4) for k in keys},
-           "cpt": cpt, "sft_phase": sftr, "lora_weights_sha256": hashlib.sha256(lora_path.read_bytes()).hexdigest(),
+           "before": before, "mid": STATE.get("mid"), "after": after,
+           "gain": {k: round(after[k] - before[k], 4) for k in keys},
+           "ppl_validation": {"avant": STATE.get("ppl_before"), "apres_cpt": STATE.get("ppl_mid"), "apres": ppl_after},
+           "cpt": STATE.get("cpt"), "sft_phase": STATE.get("sft_phase"), "sessions": STATE.get("session", 1),
+           "checkpoints": STATE["checkpoints"], "lora_weights_sha256": hashlib.sha256(lora_path.read_bytes()).hexdigest(),
            "elapsed_s": round(time.time() - T0, 1), "smoke": SMOKE}
     (WORK / "l2_results.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
-    log(event="done", gain=res["gain"], elapsed_s=res["elapsed_s"])
+    log(event="done", gain=res["gain"], ppl=res["ppl_validation"], elapsed_s=res["elapsed_s"])
 
 
 if __name__ == "__main__":

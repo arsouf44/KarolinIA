@@ -39,6 +39,7 @@ N_CHECK = int(os.environ.get("KAROLIN_N_CHECK", "9" if SMOKE else "64"))
 GEN_BATCH = int(os.environ.get("KAROLIN_GEN_BATCH", "4" if SMOKE else "8"))
 INT8 = os.environ.get("KAROLIN_INT8", "1") == "1"
 T0 = time.time()
+L2 = None                                                  # module l2_train du jeu de l'adaptateur
 
 
 def log(**kw):
@@ -81,13 +82,14 @@ def answers(model, tok, items, total):
     """Décodage glouton, première ligne ; chaque question garde sa limite totale (invite + réponse), comme KerasHub."""
     import torch
     outs = []
+    wrap = getattr(L2, "chat", lambda p: p)                 # gabarit de conversation de l'entraînement (v3)
     for i in range(0, len(items), GEN_BATCH):
-        chunk = [it["prompt"] for it in items[i:i + GEN_BATCH]]
+        chunk = [wrap(it["prompt"]) for it in items[i:i + GEN_BATCH]]
         lens = [len(tok(c)["input_ids"]) for c in chunk]
         enc = tok(chunk, return_tensors="pt", padding=True)
         with torch.inference_mode():
             gen = model.generate(**enc, max_new_tokens=max(1, max(total - n for n in lens)), do_sample=False,
-                                 pad_token_id=tok.pad_token_id, stop_strings=["\n"], tokenizer=tok)
+                                 pad_token_id=tok.pad_token_id, stop_strings=["\n", "<|im_end|>"], tokenizer=tok)
         new = gen[:, enc["input_ids"].shape[1]:]
         for row, n in zip(new, lens):
             text = tok.decode(row[:max(0, total - n)], skip_special_tokens=True)
@@ -109,7 +111,8 @@ def main():
             raise SystemExit(f"{f} : sha256 {got[:12]}… différent du manifeste {h[:12]}…")
     log(event="manifest_ok", files=len(man["files"]))
     os.environ["KAROLIN_WORK"] = str(WORK)                       # l2_train écrit son journal sous WORK
-    l2 = load_module(ad / "l2_train.py", "l2_train")
+    global L2
+    l2 = L2 = load_module(ad / "l2_train.py", "l2_train")
     ex = load_module(ad / "l2_export.py", "l2_export")
     tpu = json.loads((ad / "l2_results.json").read_text())
     base = find_base()
@@ -125,7 +128,7 @@ def main():
     model = PeftModel.from_pretrained(model, str(peft_dir)).eval()
     torch.set_num_threads(os.cpu_count() or 4)
     log(event="model_loaded", base=base, dtype=str(dtype))
-    sft = find("karolin-grounded-sft-v2", SFT)
+    sft = find(os.environ.get("KAROLIN_SFT_NAME", "karolin-grounded-sft-v3"), SFT)
     items = l2.eval_sample(sft / "eval.jsonl", int(tpu["eval_n"]))[:N_CHECK]
     # même budget que KerasHub dans l2_train : longueur totale (invite + réponse) ≤ sft_seq + max_new, par question
     total = int(tpu.get("sft_seq", 512)) + int(os.environ.get("KAROLIN_MAX_NEW", "8" if SMOKE else "120"))
