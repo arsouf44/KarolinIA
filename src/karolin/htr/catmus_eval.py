@@ -313,7 +313,7 @@ def summarize() -> dict:
            "metrics": {"cer": "NFC, espaces réduits (convention CATMuS, abréviations non résolues)",
                        "cer_base": "lettres de base (voir karolin.htr.catmus_eval.norm_base)"},
            "runs": {}}
-    for p in sorted(PREDS.glob("*.jsonl")):
+    for p in sorted(list(PREDS.glob("kraken__*.jsonl")) + list(PREDS.glob("trocr*__*.jsonl"))):
         res["runs"][p.stem] = summarize_file(p)
     prev = json.loads(RESULTS.read_text()) if RESULTS.exists() else {}
     for k in ("models", "decision", "readings", "contamination"):

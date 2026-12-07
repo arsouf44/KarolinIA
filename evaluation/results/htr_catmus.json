@@ -10,393 +10,134 @@
   "cer_base": "lettres de base (voir karolin.htr.catmus_eval.norm_base)"
  },
  "runs": {
-  "kraken__catmus-medieval-1.6.0.mlmodel@bbox__dev__cap40": {
-   "file": "kraken__catmus-medieval-1.6.0.mlmodel@bbox__dev__cap40.jsonl",
-   "sha256": "344d6aab1a68ef30981042b0904519c34bad54bde045e4005f2511d944fd79d7",
-   "all": {
-    "lines": 60,
-    "chars": 3156,
-    "errors": 1092,
-    "chars_base": 2963,
-    "errors_base": 938,
-    "seconds_per_line": 0.137,
-    "cer": 0.346,
-    "cer_base": 0.3166,
-    "cer_macro_shelfmark": 0.3264
-   },
-   "by_genre": {
-    "documentaire": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 802,
-     "chars_base": 1802,
-     "errors_base": 722,
-     "seconds_per_line": 0.172,
-     "cer": 0.4208,
-     "cer_base": 0.4007
-    },
-    "livresque": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 290,
-     "chars_base": 1161,
-     "errors_base": 216,
-     "seconds_per_line": 0.087,
-     "cer": 0.232,
-     "cer_base": 0.186
-    }
-   },
-   "by_century": {
-    "12": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 802,
-     "chars_base": 1802,
-     "errors_base": 722,
-     "seconds_per_line": 0.172,
-     "cer": 0.4208,
-     "cer_base": 0.4007
-    },
-    "14": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 290,
-     "chars_base": 1161,
-     "errors_base": 216,
-     "seconds_per_line": 0.087,
-     "cer": 0.232,
-     "cer_base": 0.186
-    }
-   },
-   "by_script": {
-    "Cursiva": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 290,
-     "chars_base": 1161,
-     "errors_base": 216,
-     "seconds_per_line": 0.087,
-     "cer": 0.232,
-     "cer_base": 0.186
-    },
-    "Praegothica": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 802,
-     "chars_base": 1802,
-     "errors_base": 722,
-     "seconds_per_line": 0.172,
-     "cer": 0.4208,
-     "cer_base": 0.4007
-    }
-   },
-   "by_shelfmark": {
-    "Archives départementales des Yvelines, 45H8 17": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 802,
-     "chars_base": 1802,
-     "errors_base": 722,
-     "seconds_per_line": 0.172,
-     "cer": 0.4208,
-     "cer_base": 0.4007
-    },
-    "Cambridge, University Library, MS Ff.1.28": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 290,
-     "chars_base": 1161,
-     "errors_base": 216,
-     "seconds_per_line": 0.087,
-     "cer": 0.232,
-     "cer_base": 0.186
-    }
-   }
-  },
-  "kraken__catmus-medieval-1.6.0.mlmodel@frac_0.65__dev__cap40": {
-   "file": "kraken__catmus-medieval-1.6.0.mlmodel@frac_0.65__dev__cap40.jsonl",
-   "sha256": "92a296660492aa89cf777962da472c65631d32955b8864846b46adadad38505a",
-   "all": {
-    "lines": 60,
-    "chars": 3156,
-    "errors": 93,
-    "chars_base": 2963,
-    "errors_base": 47,
-    "seconds_per_line": 0.191,
-    "cer": 0.0295,
-    "cer_base": 0.0159,
-    "cer_macro_shelfmark": 0.0301
-   },
-   "by_genre": {
-    "documentaire": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 52,
-     "chars_base": 1802,
-     "errors_base": 30,
-     "seconds_per_line": 0.168,
-     "cer": 0.0273,
-     "cer_base": 0.0166
-    },
-    "livresque": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 41,
-     "chars_base": 1161,
-     "errors_base": 17,
-     "seconds_per_line": 0.224,
-     "cer": 0.0328,
-     "cer_base": 0.0146
-    }
-   },
-   "by_century": {
-    "12": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 52,
-     "chars_base": 1802,
-     "errors_base": 30,
-     "seconds_per_line": 0.168,
-     "cer": 0.0273,
-     "cer_base": 0.0166
-    },
-    "14": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 41,
-     "chars_base": 1161,
-     "errors_base": 17,
-     "seconds_per_line": 0.224,
-     "cer": 0.0328,
-     "cer_base": 0.0146
-    }
-   },
-   "by_script": {
-    "Cursiva": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 41,
-     "chars_base": 1161,
-     "errors_base": 17,
-     "seconds_per_line": 0.224,
-     "cer": 0.0328,
-     "cer_base": 0.0146
-    },
-    "Praegothica": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 52,
-     "chars_base": 1802,
-     "errors_base": 30,
-     "seconds_per_line": 0.168,
-     "cer": 0.0273,
-     "cer_base": 0.0166
-    }
-   },
-   "by_shelfmark": {
-    "Archives départementales des Yvelines, 45H8 17": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 52,
-     "chars_base": 1802,
-     "errors_base": 30,
-     "seconds_per_line": 0.168,
-     "cer": 0.0273,
-     "cer_base": 0.0166
-    },
-    "Cambridge, University Library, MS Ff.1.28": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 41,
-     "chars_base": 1161,
-     "errors_base": 17,
-     "seconds_per_line": 0.224,
-     "cer": 0.0328,
-     "cer_base": 0.0146
-    }
-   }
-  },
-  "kraken__catmus-medieval-1.6.0.mlmodel@frac_0.75__dev__cap40": {
-   "file": "kraken__catmus-medieval-1.6.0.mlmodel@frac_0.75__dev__cap40.jsonl",
-   "sha256": "54d269dce5d02ff5b12eecb9816035044409e30939f2589d544254c4b15995a6",
-   "all": {
-    "lines": 60,
-    "chars": 3156,
-    "errors": 93,
-    "chars_base": 2963,
-    "errors_base": 47,
-    "seconds_per_line": 0.111,
-    "cer": 0.0295,
-    "cer_base": 0.0159,
-    "cer_macro_shelfmark": 0.0301
-   },
-   "by_genre": {
-    "documentaire": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 52,
-     "chars_base": 1802,
-     "errors_base": 30,
-     "seconds_per_line": 0.107,
-     "cer": 0.0273,
-     "cer_base": 0.0166
-    },
-    "livresque": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 41,
-     "chars_base": 1161,
-     "errors_base": 17,
-     "seconds_per_line": 0.117,
-     "cer": 0.0328,
-     "cer_base": 0.0146
-    }
-   },
-   "by_century": {
-    "12": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 52,
-     "chars_base": 1802,
-     "errors_base": 30,
-     "seconds_per_line": 0.107,
-     "cer": 0.0273,
-     "cer_base": 0.0166
-    },
-    "14": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 41,
-     "chars_base": 1161,
-     "errors_base": 17,
-     "seconds_per_line": 0.117,
-     "cer": 0.0328,
-     "cer_base": 0.0146
-    }
-   },
-   "by_script": {
-    "Cursiva": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 41,
-     "chars_base": 1161,
-     "errors_base": 17,
-     "seconds_per_line": 0.117,
-     "cer": 0.0328,
-     "cer_base": 0.0146
-    },
-    "Praegothica": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 52,
-     "chars_base": 1802,
-     "errors_base": 30,
-     "seconds_per_line": 0.107,
-     "cer": 0.0273,
-     "cer_base": 0.0166
-    }
-   },
-   "by_shelfmark": {
-    "Archives départementales des Yvelines, 45H8 17": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 52,
-     "chars_base": 1802,
-     "errors_base": 30,
-     "seconds_per_line": 0.107,
-     "cer": 0.0273,
-     "cer_base": 0.0166
-    },
-    "Cambridge, University Library, MS Ff.1.28": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 41,
-     "chars_base": 1161,
-     "errors_base": 17,
-     "seconds_per_line": 0.117,
-     "cer": 0.0328,
-     "cer_base": 0.0146
-    }
-   }
-  },
   "kraken__catmus-medieval-1.6.0.mlmodel@ink__dev__cap40": {
    "file": "kraken__catmus-medieval-1.6.0.mlmodel@ink__dev__cap40.jsonl",
-   "sha256": "ce94662afe8f590e7e6e4f20a44c821d12ce75a6e05ae78537095d843dcc9bcb",
+   "sha256": "b318f6fb561d7eb0a6b33a519c3d2a1240077d3aa16498f612bdb6538e0fc891",
    "all": {
-    "lines": 60,
-    "chars": 3156,
-    "errors": 93,
-    "chars_base": 2963,
-    "errors_base": 47,
-    "seconds_per_line": 0.14,
-    "cer": 0.0295,
-    "cer_base": 0.0159,
-    "cer_macro_shelfmark": 0.0301
+    "lines": 345,
+    "chars": 15259,
+    "errors": 474,
+    "chars_base": 13990,
+    "errors_base": 252,
+    "seconds_per_line": 1.741,
+    "cer": 0.0311,
+    "cer_base": 0.018,
+    "cer_macro_shelfmark": 0.0329
    },
    "by_genre": {
     "documentaire": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 52,
-     "chars_base": 1802,
-     "errors_base": 30,
-     "seconds_per_line": 0.164,
-     "cer": 0.0273,
-     "cer_base": 0.0166
+     "lines": 124,
+     "chars": 6817,
+     "errors": 235,
+     "chars_base": 6168,
+     "errors_base": 125,
+     "seconds_per_line": 3.235,
+     "cer": 0.0345,
+     "cer_base": 0.0203
     },
     "livresque": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 41,
-     "chars_base": 1161,
-     "errors_base": 17,
-     "seconds_per_line": 0.107,
-     "cer": 0.0328,
-     "cer_base": 0.0146
+     "lines": 221,
+     "chars": 8442,
+     "errors": 239,
+     "chars_base": 7822,
+     "errors_base": 127,
+     "seconds_per_line": 0.903,
+     "cer": 0.0283,
+     "cer_base": 0.0162
     }
    },
    "by_century": {
     "12": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 52,
-     "chars_base": 1802,
-     "errors_base": 30,
-     "seconds_per_line": 0.164,
-     "cer": 0.0273,
-     "cer_base": 0.0166
+     "lines": 195,
+     "chars": 9028,
+     "errors": 230,
+     "chars_base": 8195,
+     "errors_base": 131,
+     "seconds_per_line": 2.087,
+     "cer": 0.0255,
+     "cer_base": 0.016
+    },
+    "13": {
+     "lines": 49,
+     "chars": 1946,
+     "errors": 68,
+     "chars_base": 1796,
+     "errors_base": 28,
+     "seconds_per_line": 0.07,
+     "cer": 0.0349,
+     "cer_base": 0.0156
     },
     "14": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 41,
-     "chars_base": 1161,
-     "errors_base": 17,
-     "seconds_per_line": 0.107,
-     "cer": 0.0328,
-     "cer_base": 0.0146
+     "lines": 80,
+     "chars": 3187,
+     "errors": 144,
+     "chars_base": 2991,
+     "errors_base": 80,
+     "seconds_per_line": 2.355,
+     "cer": 0.0452,
+     "cer_base": 0.0267
+    },
+    "9": {
+     "lines": 21,
+     "chars": 1098,
+     "errors": 32,
+     "chars_base": 1008,
+     "errors_base": 13,
+     "seconds_per_line": 0.096,
+     "cer": 0.0291,
+     "cer_base": 0.0129
     }
    },
    "by_script": {
-    "Cursiva": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 41,
-     "chars_base": 1161,
-     "errors_base": 17,
-     "seconds_per_line": 0.107,
-     "cer": 0.0328,
+    "Caroline": {
+     "lines": 101,
+     "chars": 3372,
+     "errors": 83,
+     "chars_base": 3141,
+     "errors_base": 46,
+     "seconds_per_line": 0.064,
+     "cer": 0.0246,
      "cer_base": 0.0146
     },
+    "Cursiva": {
+     "lines": 80,
+     "chars": 3187,
+     "errors": 144,
+     "chars_base": 2991,
+     "errors_base": 80,
+     "seconds_per_line": 2.355,
+     "cer": 0.0452,
+     "cer_base": 0.0267
+    },
+    "Gothic Documentary Script": {
+     "lines": 49,
+     "chars": 3759,
+     "errors": 101,
+     "chars_base": 3290,
+     "errors_base": 40,
+     "seconds_per_line": 0.159,
+     "cer": 0.0269,
+     "cer_base": 0.0122
+    },
     "Praegothica": {
-     "lines": 35,
-     "chars": 1906,
-     "errors": 52,
-     "chars_base": 1802,
-     "errors_base": 30,
-     "seconds_per_line": 0.164,
-     "cer": 0.0273,
-     "cer_base": 0.0166
+     "lines": 75,
+     "chars": 3912,
+     "errors": 121,
+     "chars_base": 3597,
+     "errors_base": 75,
+     "seconds_per_line": 5.284,
+     "cer": 0.0309,
+     "cer_base": 0.0209
+    },
+    "Semitextualis": {
+     "lines": 40,
+     "chars": 1029,
+     "errors": 25,
+     "chars_base": 971,
+     "errors_base": 11,
+     "seconds_per_line": 0.046,
+     "cer": 0.0243,
+     "cer_base": 0.0113
     }
    },
    "by_shelfmark": {
@@ -406,21 +147,442 @@
      "errors": 52,
      "chars_base": 1802,
      "errors_base": 30,
-     "seconds_per_line": 0.164,
+     "seconds_per_line": 11.181,
      "cer": 0.0273,
      "cer_base": 0.0166
     },
     "Cambridge, University Library, MS Ff.1.28": {
-     "lines": 25,
-     "chars": 1250,
-     "errors": 41,
-     "chars_base": 1161,
+     "lines": 40,
+     "chars": 2035,
+     "errors": 62,
+     "chars_base": 1915,
+     "errors_base": 25,
+     "seconds_per_line": 4.659,
+     "cer": 0.0305,
+     "cer_base": 0.0131
+    },
+    "London, British Library, Egerton 821": {
+     "lines": 40,
+     "chars": 2006,
+     "errors": 69,
+     "chars_base": 1795,
+     "errors_base": 45,
+     "seconds_per_line": 0.124,
+     "cer": 0.0344,
+     "cer_base": 0.0251
+    },
+    "London, British Library, Egerton ms. 3031": {
+     "lines": 40,
+     "chars": 2842,
+     "errors": 58,
+     "chars_base": 2465,
+     "errors_base": 23,
+     "seconds_per_line": 0.155,
+     "cer": 0.0204,
+     "cer_base": 0.0093
+    },
+    "Munich, Bayerische Staatsbibliothek, Clm 29302": {
+     "lines": 21,
+     "chars": 1098,
+     "errors": 32,
+     "chars_base": 1008,
+     "errors_base": 13,
+     "seconds_per_line": 0.096,
+     "cer": 0.0291,
+     "cer_base": 0.0129
+    },
+    "Nice, AM, AA 1/04": {
+     "lines": 9,
+     "chars": 917,
+     "errors": 43,
+     "chars_base": 825,
      "errors_base": 17,
-     "seconds_per_line": 0.107,
-     "cer": 0.0328,
-     "cer_base": 0.0146
+     "seconds_per_line": 0.176,
+     "cer": 0.0469,
+     "cer_base": 0.0206
+    },
+    "Paris, Archives nationales, LL 108A": {
+     "lines": 40,
+     "chars": 1152,
+     "errors": 82,
+     "chars_base": 1076,
+     "errors_base": 55,
+     "seconds_per_line": 0.05,
+     "cer": 0.0712,
+     "cer_base": 0.0511
+    },
+    "Paris, BnF, lat. 12270": {
+     "lines": 40,
+     "chars": 1100,
+     "errors": 30,
+     "chars_base": 1030,
+     "errors_base": 20,
+     "seconds_per_line": 0.055,
+     "cer": 0.0273,
+     "cer_base": 0.0194
+    },
+    "Paris, BnF, lat. 12449": {
+     "lines": 40,
+     "chars": 1174,
+     "errors": 21,
+     "chars_base": 1103,
+     "errors_base": 13,
+     "seconds_per_line": 0.055,
+     "cer": 0.0179,
+     "cer_base": 0.0118
+    },
+    "Paris, BnF, lat. 16085": {
+     "lines": 40,
+     "chars": 1029,
+     "errors": 25,
+     "chars_base": 971,
+     "errors_base": 11,
+     "seconds_per_line": 0.046,
+     "cer": 0.0243,
+     "cer_base": 0.0113
+    }
+   }
+  },
+  "kraken__catmus-medieval-1.6.0.mlmodel@ink__test__cap60": {
+   "file": "kraken__catmus-medieval-1.6.0.mlmodel@ink__test__cap60.jsonl",
+   "sha256": "1806d619ee6248e84fca8fb82e7a694377455e7b50bc4f756eb6048a9070ca7e",
+   "all": {
+    "lines": 855,
+    "chars": 41978,
+    "errors": 1305,
+    "chars_base": 38415,
+    "errors_base": 720,
+    "seconds_per_line": 1.253,
+    "cer": 0.0311,
+    "cer_base": 0.0187,
+    "cer_macro_shelfmark": 0.0331
+   },
+   "by_genre": {
+    "documentaire": {
+     "lines": 195,
+     "chars": 12500,
+     "errors": 473,
+     "chars_base": 11546,
+     "errors_base": 248,
+     "seconds_per_line": 0.119,
+     "cer": 0.0378,
+     "cer_base": 0.0215
+    },
+    "livresque": {
+     "lines": 660,
+     "chars": 29478,
+     "errors": 832,
+     "chars_base": 26869,
+     "errors_base": 472,
+     "seconds_per_line": 1.588,
+     "cer": 0.0282,
+     "cer_base": 0.0176
+    }
+   },
+   "by_century": {
+    "10": {
+     "lines": 60,
+     "chars": 1705,
+     "errors": 57,
+     "chars_base": 1573,
+     "errors_base": 24,
+     "seconds_per_line": 1.702,
+     "cer": 0.0334,
+     "cer_base": 0.0153
+    },
+    "11": {
+     "lines": 97,
+     "chars": 6883,
+     "errors": 180,
+     "chars_base": 6405,
+     "errors_base": 102,
+     "seconds_per_line": 0.119,
+     "cer": 0.0262,
+     "cer_base": 0.0159
+    },
+    "12": {
+     "lines": 145,
+     "chars": 9930,
+     "errors": 232,
+     "chars_base": 8945,
+     "errors_base": 125,
+     "seconds_per_line": 1.179,
+     "cer": 0.0234,
+     "cer_base": 0.014
+    },
+    "13": {
+     "lines": 253,
+     "chars": 10839,
+     "errors": 362,
+     "chars_base": 9843,
+     "errors_base": 194,
+     "seconds_per_line": 2.031,
+     "cer": 0.0334,
+     "cer_base": 0.0197
+    },
+    "14": {
+     "lines": 240,
+     "chars": 9850,
+     "errors": 419,
+     "chars_base": 8977,
+     "errors_base": 242,
+     "seconds_per_line": 0.778,
+     "cer": 0.0425,
+     "cer_base": 0.027
+    },
+    "9": {
+     "lines": 60,
+     "chars": 2771,
+     "errors": 55,
+     "chars_base": 2672,
+     "errors_base": 33,
+     "seconds_per_line": 1.437,
+     "cer": 0.0198,
+     "cer_base": 0.0124
+    }
+   },
+   "by_script": {
+    "Caroline": {
+     "lines": 240,
+     "chars": 11233,
+     "errors": 251,
+     "chars_base": 10432,
+     "errors_base": 134,
+     "seconds_per_line": 1.308,
+     "cer": 0.0223,
+     "cer_base": 0.0128
+    },
+    "Cursiva": {
+     "lines": 120,
+     "chars": 5131,
+     "errors": 326,
+     "chars_base": 4527,
+     "errors_base": 188,
+     "seconds_per_line": 0.115,
+     "cer": 0.0635,
+     "cer_base": 0.0415
+    },
+    "Gothic Documentary Script": {
+     "lines": 98,
+     "chars": 6441,
+     "errors": 251,
+     "chars_base": 5976,
+     "errors_base": 127,
+     "seconds_per_line": 0.106,
+     "cer": 0.039,
+     "cer_base": 0.0213
+    },
+    "Praegothica": {
+     "lines": 180,
+     "chars": 7901,
+     "errors": 263,
+     "chars_base": 6940,
+     "errors_base": 162,
+     "seconds_per_line": 2.597,
+     "cer": 0.0333,
+     "cer_base": 0.0233
+    },
+    "Semitextualis": {
+     "lines": 97,
+     "chars": 5518,
+     "errors": 96,
+     "chars_base": 5065,
+     "errors_base": 36,
+     "seconds_per_line": 1.716,
+     "cer": 0.0174,
+     "cer_base": 0.0071
+    },
+    "Textualis": {
+     "lines": 60,
+     "chars": 2983,
+     "errors": 63,
+     "chars_base": 2803,
+     "errors_base": 40,
+     "seconds_per_line": 0.223,
+     "cer": 0.0211,
+     "cer_base": 0.0143
+    },
+    "Uncial": {
+     "lines": 60,
+     "chars": 2771,
+     "errors": 55,
+     "chars_base": 2672,
+     "errors_base": 33,
+     "seconds_per_line": 1.437,
+     "cer": 0.0198,
+     "cer_base": 0.0124
+    }
+   },
+   "by_shelfmark": {
+    "Angers, Archives départementales de Maine-et-Loire - H(039) 2 n° 176-177": {
+     "lines": 37,
+     "chars": 3782,
+     "errors": 66,
+     "chars_base": 3418,
+     "errors_base": 22,
+     "seconds_per_line": 0.184,
+     "cer": 0.0175,
+     "cer_base": 0.0064
+    },
+    "Auxerre, Archives départementales de l'Yonne - H 2404": {
+     "lines": 13,
+     "chars": 1229,
+     "errors": 74,
+     "chars_base": 1129,
+     "errors_base": 37,
+     "seconds_per_line": 0.117,
+     "cer": 0.0602,
+     "cer_base": 0.0328
+    },
+    "Cambridge, Corpus Christi College, MS 29": {
+     "lines": 60,
+     "chars": 2118,
+     "errors": 121,
+     "chars_base": 1839,
+     "errors_base": 76,
+     "seconds_per_line": 0.056,
+     "cer": 0.0571,
+     "cer_base": 0.0413
+    },
+    "Liege, Archives de l'État, T51.13": {
+     "lines": 25,
+     "chars": 2152,
+     "errors": 76,
+     "chars_base": 2045,
+     "errors_base": 42,
+     "seconds_per_line": 0.08,
+     "cer": 0.0353,
+     "cer_base": 0.0205
+    },
+    "Montpellier, Bibliothèque universitaire Historique de Médecine, H318": {
+     "lines": 60,
+     "chars": 3672,
+     "errors": 123,
+     "chars_base": 3102,
+     "errors_base": 73,
+     "seconds_per_line": 0.91,
+     "cer": 0.0335,
+     "cer_base": 0.0235
+    },
+    "Paris, Archives nationales, LL 108B": {
+     "lines": 60,
+     "chars": 2277,
+     "errors": 156,
+     "chars_base": 2152,
+     "errors_base": 99,
+     "seconds_per_line": 0.102,
+     "cer": 0.0685,
+     "cer_base": 0.046
+    },
+    "Paris, Bibliothèque inter-universitaire de la Sorbonne, 193": {
+     "lines": 60,
+     "chars": 2854,
+     "errors": 170,
+     "chars_base": 2375,
+     "errors_base": 89,
+     "seconds_per_line": 0.128,
+     "cer": 0.0596,
+     "cer_base": 0.0375
+    },
+    "Paris, BnF, NAL 730": {
+     "lines": 60,
+     "chars": 2983,
+     "errors": 63,
+     "chars_base": 2803,
+     "errors_base": 40,
+     "seconds_per_line": 0.223,
+     "cer": 0.0211,
+     "cer_base": 0.0143
+    },
+    "Paris, BnF, lat. 10996": {
+     "lines": 60,
+     "chars": 3060,
+     "errors": 101,
+     "chars_base": 2802,
+     "errors_base": 48,
+     "seconds_per_line": 0.114,
+     "cer": 0.033,
+     "cer_base": 0.0171
+    },
+    "Paris, BnF, lat. 130": {
+     "lines": 60,
+     "chars": 4106,
+     "errors": 33,
+     "chars_base": 3798,
+     "errors_base": 10,
+     "seconds_per_line": 1.907,
+     "cer": 0.008,
+     "cer_base": 0.0026
+    },
+    "Paris, BnF, lat. 14137": {
+     "lines": 60,
+     "chars": 1736,
+     "errors": 30,
+     "chars_base": 1647,
+     "errors_base": 14,
+     "seconds_per_line": 2.661,
+     "cer": 0.0173,
+     "cer_base": 0.0085
+    },
+    "Paris, BnF, lat. 17903": {
+     "lines": 60,
+     "chars": 2111,
+     "errors": 19,
+     "chars_base": 1999,
+     "errors_base": 13,
+     "seconds_per_line": 6.826,
+     "cer": 0.009,
+     "cer_base": 0.0065
+    },
+    "Paris, BnF, lat. 7499": {
+     "lines": 60,
+     "chars": 1705,
+     "errors": 57,
+     "chars_base": 1573,
+     "errors_base": 24,
+     "seconds_per_line": 1.702,
+     "cer": 0.0334,
+     "cer_base": 0.0153
+    },
+    "Paris, BnF, lat. 8001": {
+     "lines": 60,
+     "chars": 2321,
+     "errors": 47,
+     "chars_base": 2074,
+     "errors_base": 20,
+     "seconds_per_line": 1.543,
+     "cer": 0.0202,
+     "cer_base": 0.0096
+    },
+    "Saint-Omer, BM 764": {
+     "lines": 60,
+     "chars": 2771,
+     "errors": 55,
+     "chars_base": 2672,
+     "errors_base": 33,
+     "seconds_per_line": 1.437,
+     "cer": 0.0198,
+     "cer_base": 0.0124
+    },
+    "Semur-en-Auxois, Bibliothèque municipale, Ms. 1": {
+     "lines": 60,
+     "chars": 3101,
+     "errors": 114,
+     "chars_base": 2987,
+     "errors_base": 80,
+     "seconds_per_line": 0.079,
+     "cer": 0.0368,
+     "cer_base": 0.0268
     }
    }
   }
+ },
+ "decision": {
+  "test_run": "kraken__catmus-medieval-1.6.0.mlmodel@ink__test__cap60",
+  "choix": "Kraken + CATMuS Medieval 1.6.0, ligne de base estimée sur le profil d'encre (choisi sur dev : boîte entière CER 0,346 sur 60 lignes, ligne de base 0,030)",
+  "test": "CER 3,11 % (lettres de base 1,87 %) sur 855 lignes tenues à l'écart, chartes 3,78 % (195 lignes) ; jamais utilisé pour régler",
+  "contamination": "le test CATMuS est réputé non vu à l'entraînement du modèle (convention du jeu) ; non vérifiable de l'extérieur",
+  "souscriptions_karolin": "essai dans le domaine (70 souscriptions transcrites) interrompu le 2026-12-07 sur instruction du commanditaire (priorité à la littérature) après 3 images : aucune ligne trouvée en mode page, lecture inexploitable en mode ligne (lettres allongées des souscriptions, quasi absentes de CATMuS). Non mesuré : 3 images ne font pas une mesure.",
+  "trocr": "comparaison TrOCR en cours sur Kaggle CPU (karolin-htr-trocr-eval), sans quota"
  }
 }
