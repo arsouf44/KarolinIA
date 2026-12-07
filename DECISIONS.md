@@ -248,3 +248,41 @@ Limites :
 - les questions ouvertes relèvent du moteur de dossiers, dont le taux d'erreur à grande échelle n'est
   pas mesuré ;
 - questions et paraphrases sont écrites par l'agent.
+
+## D-023 — Vision : l'adaptateur E2a reste ; texte : entraînement L2 sur TPU (2026-12-07)
+
+**Vision (§22, ablation).** E2b, une LoRA sur 8 blocs de DINOv3-H+, a été mesurée sur le pli 0 tenu
+à l'écart, avec 4 époques dans le budget de 1,2 h.
+
+Contre le modèle gelé, elle gagne :
+- souverain d'un sceau : +11,5 points ;
+- souverain d'un document : +9,6 points ;
+- datation : erreur réduite de 10,3 ans.
+
+Contre l'adaptateur E2a sur les représentations gelées, elle perd :
+- souverain d'un document : −14,6 points [−20,5 ; −7,5] ;
+- détail → recto, R@1 : −19,5 points.
+
+Le cahier interdit de garder une architecture coûteuse pour son seul nombre de paramètres. Le
+composant visuel reste donc l'adaptateur E2a. Une reprise de la LoRA n'aurait de sens qu'avec
+l'adaptateur E2a entraîné sur les représentations LoRA, et plus d'époques.
+
+**Texte.** Le débit de L1 sur un T4 (161 jetons/s) rend le CPT intégral infaisable sur GPU. La voie
+retenue est le TPU v5e-8 (20 h par semaine), avec ce montage :
+- Qwen3-8B dans KerasHub/JAX, réparti en 2 × 4 (lot × modèle) ;
+- LoRA sur les 7 projections ;
+- chaque facteur LoRA réparti comme son poids. Sinon la correction A·B est calculée en entier sur
+  chaque cœur, ce qui a saturé la mémoire au test sur 8 appareils simulés.
+
+`kaggle/l2_tpu` mesure le débit.
+
+`kaggle/l2_train` entraîne, en quatre étapes :
+1. CPT sur le corpus v1 pondéré (D-021) ;
+2. supervision « lecture fidèle » : `karolin.training.grounded_sft`, preuve → réponse ou abstention,
+   preuve d'un autre témoin refusée, prémisse fausse corrigée ;
+3. mesure avant/après sur les témoins tenus à l'écart et les formulations B2 ;
+4. LoRA enregistrée avec son SHA-256.
+
+Le commanditaire a demandé (2026-12-07) de lancer L2 dès la mesure du débit TPU. Le budget est fixé
+d'après ce débit. Le modèle de langue reste un lecteur derrière la barrière de D-022 : son taux
+d'invention est mesuré, mais ce n'est pas lui qui garantit l'absence d'affirmation fausse.
