@@ -18,6 +18,12 @@ Toute consommation de quota est consignée ici (date, noyau, accélérateur, dur
 | 2026-12-07 | Claude Code (conteneur) | CPU, 8 appareils simulés | 4 × ~1 min | Tests fumée L2-TPU (Qwen3-0.6B, maillage 2×4) | deux saturations mémoire. Cause : facteurs LoRA répliqués, d'où une correction A·B entière par appareil. Corrigé en les répartissant comme leur poids. Perte 4,71 → 3,71 sur 4 pas |
 | 2026-12-07 | Kaggle `arsenegomez/karolin-l2-tpu` v1 | TPU v5e-8 | estimé 0,75 h (délai max 4 050 s) | Première mesure TPU : Qwen3-8B + LoRA (7 projections) réparti 2×4, corpus v1 pondéré, 40 pas chronométrés | soumis après préflight PRÊT (quota TPU restant 20 h) ; résultat en attente |
 
+| 2026-12-07 | Claude Code (conteneur) | CPU | ~40 min | HTR : Kraken CATMuS Medieval 1.6 sur CATMuS latin ≤ XIVe s. (dev 345 + test 855 lignes) | test : CER 3,11 % (chartes 3,78 %) ; `evaluation/results/htr_catmus.json` |
+| 2026-12-07 | Kaggle `arsenegomez/karolin-htr-trocr-eval` v1 | CPU (aucun quota) | en cours | Comparaison TrOCR (4 moteurs) sur CATMuS | soumis ; priorité abaissée (D-025) |
+| 2026-12-07 | Claude Code (conteneur) | CPU | ~10 min | OCR du dépôt du commanditaire (Crystal clear EN, 22 feuillets) | lisibilité 0,994 ; D-024 |
+| 2026-12-07 | Claude Code (conteneur) | CPU | 3 × ~4 min | Passe sur toute la littérature (`karolin.knowledge.scan`), atlas, fouille, antériorités | D-025 ; tables `lit_*`, `pattern_candidate` |
+| 2026-12-07 | Kaggle `arsenegomez/karolin-semantic-index-s0` et `-s1` v1 | CPU (aucun quota) | en cours (≤ 10,5 h chacun) | Index sémantique multilingue (e5-base) du corpus v1, deux fragments | soumis après test fumée local |
+
 Quota réel (API `GetAcceleratorQuotaStatistics`, 2026-12-06 19:40 UTC, avant L1) : GPU 6 h/semaine (0,8 h
 consommées par E1), TPU 20 h/semaine (0 h), renouvellement 2026-12-12. Le 2026-12-07 avant E2b v2 :
 GPU 3,47 h consommées, 2,53 h restantes ; TPU 0 h consommée. Après E2b v2 : GPU 4,55 h consommées, 1,45 h restantes.
