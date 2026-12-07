@@ -17,9 +17,23 @@ Configuration Claude Code — fichier `.mcp.json` à la racine d'un projet :
 }
 ```
 
-Outils exposés : `search_acts`, `get_act_dossier`, `search_literature`, `get_seal_types`,
-`build_chronology`, `corpus_statistics`, `find_counterexamples`, `verify_proposition`,
-`similar_images`, `coverage_report`.
+Outils exposés (27), par usage :
+
+- **Étude de la littérature et inédit (D-025)** : `open_questions` (questions, débats, anomalies déclarés par
+  les auteurs ; filtre appris, précision 0,74), `novelty_check` (une idée a-t-elle déjà été formulée dans le
+  corpus lu ?), `pattern_candidates` (régularités et exceptions mesurées), `test_hypothesis` et `list_traits`
+  (mettre une hypothèse à l'épreuve sur les actes, les témoins ou les types de sceaux), `first_attestations`.
+- **Sceaux et monogrammes** : `sovereign_atlas`, `seal_legends`, `monogram_passages`, `get_seal_types`.
+- **Actes** : `search_acts`, `get_act_dossier`, `search_edition_acts`, `get_edition_act`, `build_chronology`,
+  `corpus_statistics`, `find_counterexamples`.
+- **Littérature** : `search_literature`, `search_literature_fulltext`.
+- **Réponse vérifiée et dossiers** : `answer_question`, `verify_proposition`, `build_dossier`, `get_dossier`,
+  `list_dossiers`, `coverage_report`.
+- **Images et écriture** : `similar_images`, `read_handwriting` (Kraken CATMuS, CER 3,1 % ; `available:false`
+  si le moteur n'est pas installé).
+
+Chaque réponse porte ses sources, sa qualification (mesure, limites) et ne présente jamais une capacité
+absente comme disponible.
 
 ## CLI
 ```bash
@@ -32,7 +46,7 @@ PYTHONPATH=src python -m karolin.cli dossier K-1-7-1
 PYTHONPATH=src python -m karolin.cli counter seal_status conserve --sovereign louis7
 ```
 
-## Capacités prévues (non encore exposées)
-identification de sceau avec dossier d'expertise, comparaison de sceaux et de monogrammes,
-reconstitution d'empreinte, transcription, traduction, comparaison de formulaires, dossiers
-explicatifs. Elles seront ajoutées après validation expérimentale.
+## Capacités non exposées (déclarées)
+identification de sceau avec dossier d'expertise, comparaison visuelle de sceaux et de monogrammes,
+reconstitution d'empreinte, traduction, collation des variantes entre témoins : non implémentées
+(voir `registers/REQUIREMENTS_MATRIX.md`). Le LLM affiné (L2) n'est pas encore entraîné.
