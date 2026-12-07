@@ -286,3 +286,28 @@ retenue est le TPU v5e-8 (20 h par semaine), avec ce montage :
 Le commanditaire a demandé (2026-12-07) de lancer L2 dès la mesure du débit TPU. Le budget est fixé
 d'après ce débit. Le modèle de langue reste un lecteur derrière la barrière de D-022 : son taux
 d'invention est mesuré, mais ce n'est pas lui qui garantit l'absence d'affirmation fausse.
+
+## D-024 — Dépôts du commanditaire : toujours en entraînement (2026-12-07)
+
+Le commanditaire a déposé le 2026-12-07 deux documents, « à ajouter dans le jeu de données » :
+- la version anglaise révisée de *Crystal clear* (M.-A. Nielen), 22 feuillets numérisés sans couche
+  texte, lus par OCR Tesseract eng+fra+lat (lisibilité 0,994). Elle est rattachée à la version
+  française déjà en base (`pub:depot:2367f773247c7c1f`) ;
+- un extrait Word sans auteur ni référence, sur l'intaille du sceau d'Henri de France (1141) et
+  celles de Louis VII. Il est cité seulement comme « extrait déposé par le commanditaire ».
+
+La partition du corpus par empreinte (2 % test, 2 % validation) avait placé l'extrait en test, donc
+hors entraînement. Règle adoptée : une publication déposée par le commanditaire va en entraînement,
+avec tout son groupe de quasi-doublons, pour qu'aucune fuite ne reste vers la validation ou le test
+(`karolin.training.text_corpus.sponsor_deposits`).
+
+Effet sur le corpus v1 reconstruit :
+- une seule publication a changé de partition (test : 31 → 30 publications) ;
+- aucune fuite entre partitions ;
+- aucune mesure antérieure n'est touchée, car aucune ne reposait sur le test du corpus v1.
+
+La nouvelle version du jeu Kaggle `karolin-text-v1` (train sha256 `e1450dd8…`) est prête avant le
+lancement de L2.
+
+Lecteur : `karolin.sources.deposit` accepte désormais les .docx et date chaque dépôt au jour réel. Le
+champ `ocr_langs` des overrides fixe, document par document, les langues de l'OCR.
