@@ -85,7 +85,7 @@ def instance_infonce(e, pair_a, pair_b, tau):
         return e.new_zeros(())
     a, b = e[pair_a], e[pair_b]
     s = a @ b.T / tau
-    t = torch.arange(len(pair_a))
+    t = torch.arange(len(pair_a), device=s.device)       # cible sur le même appareil que les scores (GPU)
     return 0.5 * (F.cross_entropy(s, t) + F.cross_entropy(s.T, t))
 
 
