@@ -95,8 +95,9 @@ def pattern_candidates(kind: str = "", verdict: str = "", group: str = "", limit
     return api.pattern_candidates(kind, verdict, group, limit)
 
 
-@server.tool(description="METTRE À L'ÉPREUVE UNE HYPOTHÈSE sur les actes des éditions (population=actes) ou les témoins "
-                         "Karolin (temoins). si = trait A, alors = trait B (facultatif). Trait : nom (list_traits), "
+@server.tool(description="METTRE À L'ÉPREUVE UNE HYPOTHÈSE sur les actes des éditions (population=actes), les témoins "
+                         "Karolin (temoins) ou les types de sceaux royaux du catalogue Douët d'Arcq (sceaux : traits de "
+                         "légende leg_* et d'image img_*). si = trait A, alors = trait B (facultatif). Trait : nom (list_traits), "
                          "re:<regex> sur le texte latin normalisé, a & b & !c, ou a | b. Renvoie table 2×2, Fisher, "
                          "exceptions NOMMÉES avec extrait, répartition par émetteur et quart de siècle, bornes datées ; "
                          "comparer_emetteur ou coupure_annee pour comparer deux groupes ; enonce = l'hypothèse en une "

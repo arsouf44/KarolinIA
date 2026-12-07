@@ -86,3 +86,17 @@ def test_canonical_names():
     assert P.canon_name("Uuilligisi") == P.canon_name("Willigisi")
     pred, _, _ = H.compile_trait("superieur:Willigisi")
     assert pred({"features": {"superieur:" + P.canon_name("Uuilligisi")}, "text": ""})
+
+
+def test_seal_legend_features():
+    def feats(legend, desc=""):
+        raw = legend
+        leg = H.re.sub(r"\s+", " ", H.re.sub(r"[·:•⁝,;]|(?<=\w)\.(?=\s|$)", " ", H.fold(legend))).strip()
+        fields = {"legende": leg, "brut": raw, "description": H.fold(desc)}
+        return {k for k, (f, rx) in H.SEAL_RE.items() if rx.search(fields[f])}
+    f = feats("LVDOVICVS · DĪ · GRĀ · FRANCORVM · REX", "Un roi assis sur un trône à têtes de lions, sceptre fleurdelisé")
+    assert {"leg_dei_gratia", "leg_francorum_avant_rex", "leg_abreviations", "img_trone", "img_lions", "img_sceptre"} <= f
+    assert "leg_gratia_dei" not in f
+    f = feats("† KAROLVS GRATIA DI· REX")
+    assert {"leg_gratia_dei", "leg_croix_initiale"} <= f and "leg_dei_gratia" not in f
+    assert "leg_xpe" in feats("† XPE PROTEGE HLVDOVVICVM IMPERATORE")

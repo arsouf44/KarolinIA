@@ -6,7 +6,10 @@ avoir été confrontée aux actes. Il ne formule rien lui-même : il compte, tes
 Populations :
 - `actes` : les actes des éditions (`edition_act`, texte latin d'OCR), avec émetteur et année estimés
   (voir `karolin.knowledge.patterns`) ;
-- `temoins` : les témoins de la base Karolin (`witness`), traits du sceau, de l'attache, du support.
+- `temoins` : les témoins de la base Karolin (`witness`), traits du sceau, de l'attache, du support ;
+- `sceaux` : les types de sceaux du catalogue Douët d'Arcq (`seal_type`, 96), traits de la légende (`leg_*` :
+  ordre GRATIA DEI / DEI GRATIA, place de REX, SIGILLUM au génitif, croix initiale, séparateurs…) et de
+  l'image (`img_*` : trône, lions, sceptre, fleur de lis, couronne, buste, profil, intaille, écu…).
 
 Un trait s'écrit :
 - un nom de `patterns.FORMULA_FEATURES` (ex. `corrob_anulo`), un trait dérivé (`notaire:hildibaldvs`,
@@ -50,6 +53,65 @@ def _reigns(con) -> dict:
     return out
 
 
+# Traits des sceaux (catalogue Douët d'Arcq, table `seal_type`) : légende (texte replié, abréviations
+# résolues par la forme : « DĪ GRĀ » → « di gra ») et description de l'image.
+SEAL_FEATURES: dict[str, tuple[str, str, str]] = {   # nom : (champ, expression, libellé)
+    "leg_absente": ("legende", r"^$|sans legende", "sans légende"),
+    "leg_croix_initiale": ("brut", r"^\s*[†✱+✠✚☩*]", "légende ouverte par une croix ou une étoile"),
+    "leg_gratia_dei": ("legende", r"\bgra(?:t|c)?i?a\.? d(?:e)?i\b|\bgra\.? di\b", "ordre « GRATIA DEI »"),
+    "leg_dei_gratia": ("legende", r"\bd(?:e)?i\.? gr(?:a|ā)(?:t|c)?i?a?\b", "ordre « DEI GRATIA »"),
+    "leg_xpe": ("legende", r"\bxpe\b", "invocation au Christ (« XPE PROTEGE / CONSERVA / ADIUVA »)"),
+    "leg_misericordia_dei": ("legende", r"misericordia d(?:e)?i\b", "« MISERICORDIA DEI »"),
+    "leg_francorum": ("legende", r"\bfrancor|\bfrancie\b|\bfranco\b|\bfraco", "« FRANCORUM / FRANCIE »"),
+    "leg_rex_avant_francorum": ("legende", r"\brex\b.{0,4}\bfra", "« REX FRANCORUM » (titre avant le peuple)"),
+    "leg_francorum_avant_rex": ("legende", r"\bfranc\w*\b.{0,30}\brex\b", "« FRANCORUM … REX » (peuple avant le titre)"),
+    "leg_imperator": ("legende", r"\bimp(?:erator)?\b|\bmp\b|\bags\b|\baug(?:ustus)?\b|\bimperatore\b", "titre impérial"),
+    "leg_navarre": ("legende", r"navar", "« ET NAVARRE »"),
+    "leg_sigillum": ("legende", r"^\W*(?:s|sig|sigillum|sigillu)\b", "légende au génitif ouverte par SIGILLUM / S'"),
+    "leg_deux_points": ("brut", r"\S\s*:\s*\S", "mots séparés par deux points"),
+    "leg_abreviations": ("brut", r"[ĪĀŪŌĒ]|[A-Z]\u0304|\d9\b|\b\w+9\b", "abréviations marquées (tildes, 9 = -us)"),
+    "leg_regina": ("legende", r"\bregin", "« REGINA »"),
+    "img_trone": ("description", r"\btrone|\bfaldistoire|\bsiege\b|\bassis", "roi assis / trône"),
+    "img_lions": ("description", r"\blion", "trône ou ornement à têtes de lions"),
+    "img_sceptre": ("description", r"\bsceptre", "sceptre"),
+    "img_fleur_de_lis": ("description", r"fleur(?:s)? de ly|fleurdelis|fleurdelys|semé de fleurs", "fleur de lis"),
+    "img_globe": ("description", r"\bglobe", "globe"),
+    "img_couronne": ("description", r"\bcouronn", "couronne"),
+    "img_laure": ("description", r"\blaur", "tête laurée"),
+    "img_buste": ("description", r"\bbuste|mi-corps|a mi corps", "buste / mi-corps"),
+    "img_profil": ("description", r"\bprofil", "de profil"),
+    "img_debout": ("description", r"\bdebout", "personnage debout"),
+    "img_main_de_justice": ("description", r"main de justice", "main de justice"),
+    "img_pierre_antique": ("description", r"\bintaille|pierre gravee|\bantique|\bcamee", "pierre gravée / intaille antique"),
+    "img_ecu": ("description", r"\becu\b|\becusson|\barmes\b|\bblason", "écu / armoiries"),
+    "img_barbe": ("description", r"\bbarb", "barbe"),
+}
+SEAL_RE = {k: (v[0], re.compile(v[1])) for k, v in SEAL_FEATURES.items()}
+
+
+def seals_population(con) -> list[dict]:
+    out = []
+    for sid, num, sov, person, typ, years, desc, legend, note in con.execute(
+            "SELECT id, num, sovereign_id, person, type, years, description, legend, note FROM seal_type"):
+        raw = (legend or "").strip()
+        leg = fold(raw.replace("(Sans légende.)", "")).strip()
+        leg = re.sub(r"\s+", " ", re.sub(r"[·:•⁝,;]|(?<=\w)\.(?=\s|$)", " ", leg)).strip()   # séparateurs → espace
+        fields = {"legende": leg, "brut": raw.replace("(Sans légende.)", ""), "description": fold(desc or "")}
+        feats = {k for k, (field, rx) in SEAL_RE.items() if rx.search(fields[field])}
+        t = fold(typ or "")
+        kind = ("bulle" if "bulle" in t else "majeste" if "majeste" in t else "secret" if "secret" in t or "signet" in t
+                else "reine" if "reine" in t else "absence_du_grand" if "absence" in t else "regence" if "regence" in t
+                else "pierre_gravee" if "pierre" in t or "anneau" in t else "autre")
+        feats.add(f"type:{kind}")
+        if "reine" in fold(person or "") or kind == "reine":
+            feats.add("personne:reine")
+        ys = [int(y) for y in re.findall(r"\d{3,4}", years or "")]
+        out.append({"id": sid, "issuer": sov or "?", "year": min(ys) if ys else None, "num": num, "person": person,
+                    "type": typ, "features": feats,
+                    "text": re.sub(r"\s+", " ", f"{leg} | {fold(desc or '')} | {fold(note or '')}")})
+    return out
+
+
 def populations(db: Path = DB) -> dict:
     key = str(db)
     if key in _cache:
@@ -72,14 +134,19 @@ def populations(db: Path = DB) -> dict:
         wtext[wid] = re.sub(r"\s+", " ", fold(" ".join(x for x in (analysis, support, material, notes) if x)))
     for w in wits:
         w["text"] = wtext.get(w["id"], "")
+    seals = seals_population(con)
     names = {sid: name for sid, name in con.execute("SELECT id, name FROM sovereign")}
     names.update({sid: f"{n} ({a}–{b}, hors table Karolin)" for sid, (n, a, b) in P.EXTERNAL_RULERS.items()})
     con.close()
-    _cache[key] = {"actes": acts, "temoins": wits, "titles": titles, "names": names}
+    _cache[key] = {"actes": acts, "temoins": wits, "sceaux": seals, "titles": titles, "names": names}
     return _cache[key]
 
 
 # ----------------------------------------------------------------------------- traits
+def label(name: str) -> str:
+    return SEAL_FEATURES[name][2] if name in SEAL_FEATURES else P.label(name)
+
+
 class TraitError(ValueError):
     pass
 
@@ -119,11 +186,12 @@ def _atom(term: str):
             return name in r["features"]
 
         def where(r, name=name):
-            if name in P.FEAT_RE:
-                m = P.FEAT_RE[name].search(r.get("text") or "")
+            rx = P.FEAT_RE.get(name) or (SEAL_RE[name][1] if name in SEAL_RE and SEAL_RE[name][0] != "brut" else None)
+            if rx is not None:
+                m = rx.search(r.get("text") or "")
                 return (m.start(), m.end()) if m else None
             return None
-        desc = P.label(name)
+        desc = label(name)
     if neg:
         return (lambda r, f=f: not f(r)), (lambda r: None), f"non ({desc})"
     return f, where, desc
@@ -157,7 +225,7 @@ def known_traits(population: str = "actes") -> dict:
     pops = populations()
     cnt = collections.Counter(f for r in pops[population] for f in r["features"])
     return {"population": population, "n": len(pops[population]),
-            "traits": [{"trait": f, "libelle": P.label(f), "actes": c} for f, c in cnt.most_common()],
+            "traits": [{"trait": f, "libelle": label(f), "enregistrements": c} for f, c in cnt.most_common()],
             "syntaxe": "nom de trait, `re:<regex>` sur le texte normalisé, `a & b & !c`, `a | b`"}
 
 
@@ -175,6 +243,9 @@ def wilson(k: int, n: int, z: float = 1.96) -> list[float] | None:
 def _ref(r: dict, pops: dict, population: str, where=None) -> dict:
     if population == "temoins":
         out = {"temoin": r["id"], "emetteur": r["issuer"], "annee": r.get("year")}
+    elif population == "sceaux":
+        out = {"sceau": r["id"], "douet_darcq_n": r.get("num"), "personne": r.get("person"), "type": r.get("type"),
+               "emetteur": r["issuer"], "annee": r.get("year")}
     else:
         t = pops["titles"].get(r.get("publication_id"), (None, None, None))
         out = {"acte": r["id"], "edition": r.get("publication_id"), "titre_edition": t[0], "numero": r.get("number"),
@@ -254,8 +325,8 @@ def test_hypothesis(si: str, alors: str = "", population: str = "actes", emetteu
     - `annees_sures` (par défaut) : n'utiliser que les années lues dans la clause de date ou données par l'éditeur
       à côté d'un mois, pas celles du titre courant.
     """
-    if population not in ("actes", "temoins"):
-        return {"erreur": "population : « actes » ou « temoins »"}
+    if population not in ("actes", "temoins", "sceaux"):
+        return {"erreur": "population : « actes », « temoins » ou « sceaux »"}
     try:
         pa, wa, da = compile_trait(si)
         pb, wb, db_ = compile_trait(alors) if alors else (None, None, None)
@@ -383,6 +454,12 @@ def limits(population: str, rows_all: list[dict], issuer: str) -> list[str]:
                 f"{unresolved} actes restent « nom latin@édition » (homonymes non départagés), {unnamed} sans nom lisible",
                 "actes carolingiens surtout datés par années de règne (non converties) : peu d'années sûres avant 900 ; "
                 "annees_sures=False ajoute les années du titre courant de Bouquet (« An. 840. »), non mesurées"]
+    elif population == "sceaux":
+        out += [f"types de sceaux du catalogue Douët d'Arcq (1863) présents dans la base : {len(rows_all)} types, pas "
+                "tous les sceaux royaux (lacune : Dalas 1991, Nielen 2011) ; effectifs faibles, tests peu puissants",
+                "traits lus par expressions régulières dans la légende transcrite et la description de l'éditeur ; "
+                "année = première année donnée pour le type (empreinte datée), pas la date de gravure de la matrice",
+                "émetteur = souverain de rattachement dans Karolin (une reine est rattachée au règne : trait personne:reine)"]
     else:
         out += ["témoins de la base Karolin (catalogue de diplômes conservés avec images), pas tous les actes",
                 "traits tirés des notices (support, matière, état du sceau) : une absence de mention n'est pas une absence"]
