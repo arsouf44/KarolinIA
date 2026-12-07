@@ -311,3 +311,57 @@ lancement de L2.
 
 Lecteur : `karolin.sources.deposit` accepte désormais les .docx et date chaque dépôt au jour réel. Le
 champ `ocr_langs` des overrides fixe, document par document, les langues de l'OCR.
+
+## D-025 — Priorité à la connaissance de la littérature et à l'inédit (2026-12-07)
+
+Consigne du commanditaire, 2026-12-07 : l'analyse visuelle n'est pas la mission principale. Le modèle
+servira, avec Claude, à une étude massive qui doit :
+- tout expliquer en profondeur (symboles, sceaux, légendes, monogrammes, intentions, sens cachés) ;
+- répondre aux questions non résolues ;
+- surtout produire des hypothèses nouvelles et des faits inédits, sans répéter ce qui a déjà été dit.
+
+En conséquence, l'HTR s'arrête au niveau mesuré : Kraken CATMuS, CER 3,1 % sur CATMuS. L'essai
+sur les souscriptions a été interrompu. Une couche « connaissance de la littérature » est construite
+(`karolin.knowledge`), avec quatre composants.
+
+1. **Passe sur toute la littérature** (`scan`, 230 218 pages lisibles). Elle relève :
+   - 1 723 passages de questions ouvertes, débats, anomalies signalées ou études à faire ;
+   - 1 210 lectures de légendes sigillaires, soit 1 050 formes distinctes ;
+   - 3 607 passages sur les monogrammes.
+
+   Chaque passage porte sa publication, sa page et ses souverains candidats, nommés en fr, de, en,
+   la et it. La précision des questions ouvertes est mesurée à 0,55 (IC 95 % 0,40–0,69) sur
+   40 passages d'un test tiré après réglage. Une calibration de 40 passages a servi au réglage
+   (`evaluation/knowledge/open_questions_gold.jsonl`). Ce registre sert à examiner des passages : ce
+   n'est pas une liste de vérités.
+2. **Contrôle de nouveauté** (`novelty`). Un énoncé est décomposé en souverains (toutes leurs
+   formes), notions (lexique multilingue), années et mots rares. On cherche ensuite, dans toute la
+   littérature, les passages qui réunissent ces éléments. Trois verdicts sont possibles, toujours
+   relatifs au corpus lu : `deja_formule_probable`, `partiellement_formule`,
+   `non_trouve_dans_le_corpus_lu`. On ne dit jamais « inédit » dans l'absolu.
+3. **Fouille de la mémoire exacte** (`patterns`), sur les 2 603 actes des éditions et les 2 443
+   témoins. Elle produit trois sortes de candidats :
+   - associations entre traits du formulaire ou du scellement, à l'intérieur de chaque émetteur
+     (test de Fisher, correction BH, q < 0,01) ;
+   - règles avec leurs exceptions nommées ;
+   - débuts ou abandons d'un usage au cours d'un règne (probabilité d'absence < 10⁻³).
+
+   Chaque candidat passe le contrôle de nouveauté, une première fois avec le souverain, puis comme
+   règle générale. Contrôle de validité : la fouille retrouve seule l'apparition de *Romanorum*
+   dans la titulature d'Otton II à partir de 981. Ce fait connu est bien classé
+   `deja_formule_probable`.
+
+   Premier résultat, déclaré tel quel : sur 130 candidats, 2 seulement ne sont pas trouvés dans le
+   corpus lu. Avec des traits grossiers (formules repérées dans un texte d'OCR), les données
+   redécouvrent surtout la diplomatique établie. L'inédit demandera des traits plus fins :
+   - légendes empreinte par empreinte ;
+   - structure des monogrammes ;
+   - mains et personnel de chancellerie ;
+   - textes alignés aux originaux ;
+   - liens entre sceaux, monnaies et liturgie.
+4. **Outils de l'étude** (API et MCP, 23 outils) : `novelty_check`, `open_questions`, `seal_legends`,
+   `monogram_passages`, `pattern_candidates`.
+
+Règle maintenue : un candidat n'est jamais présenté comme découverte. C'est une régularité mesurée
+sur des enregistrements nommés, à relire et à confronter aux explications ordinaires : biais de
+conservation, d'édition ou de catalogage, erreurs d'OCR.

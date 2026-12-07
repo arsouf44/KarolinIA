@@ -48,6 +48,38 @@ def answer_question(question: str) -> dict:
     return api.answer_question(question)
 
 
+@server.tool(description="CONTRÔLE DE NOUVEAUTÉ d'une hypothèse : cherche dans toute la littérature lue (≈ 237 000 pages, "
+                         "toutes langues) les passages réunissant les mêmes éléments (souverains, notions, années, mots rares). "
+                         "Verdicts : deja_formule_probable, partiellement_formule, non_trouve_dans_le_corpus_lu (jamais « inédit » absolu).")
+def novelty_check(claim: str, k: int = 10) -> dict:
+    return api.novelty_check(claim, k)
+
+
+@server.tool(description="Questions OUVERTES déclarées par les auteurs : non résolu, débat, anomalie signalée, étude à faire ; "
+                         "filtres thème (sceau, legende, monogramme, chancellerie, acte…), souverain (id), catégorie, mot. "
+                         "Précision mesurée 0,55 : passages à examiner.")
+def open_questions(topic: str = "", sovereign: str = "", category: str = "", query: str = "", limit: int = 50) -> dict:
+    return api.open_questions(topic, sovereign, category, query, limit)
+
+
+@server.tool(description="LÉGENDES SIGILLAIRES : catalogue Douët d'Arcq + toutes les lectures relevées dans la littérature "
+                         "(publication, page, nom latin lu, souverains nommés autour).")
+def seal_legends(sovereign: str = "", query: str = "", limit: int = 100) -> dict:
+    return api.seal_legends(sovereign, query, limit)
+
+
+@server.tool(description="MONOGRAMMES : passages de la littérature (par souverain ou mot) et mentions des notices Karolin.")
+def monogram_passages(sovereign: str = "", query: str = "", limit: int = 100) -> dict:
+    return api.monogram_passages(sovereign, query, limit)
+
+
+@server.tool(description="CANDIDATS À L'INÉDIT : régularités, règles et exceptions nommées, débuts/abandons d'usages mesurés "
+                         "dans les actes et les témoins, avec test statistique et verdict de nouveauté contre la littérature. "
+                         "Filtre verdict=non_trouve_dans_le_corpus_lu pour la frontière.")
+def pattern_candidates(kind: str = "", verdict: str = "", group: str = "", limit: int = 50) -> dict:
+    return api.pattern_candidates(kind, verdict, group, limit)
+
+
 @server.tool(description="Lecture HTR qualifiée (Kraken + CATMuS Medieval 1.6) d'une image locale : ligne déjà "
                          "découpée (line=true) ou page entière (segmentation automatique). Texte graphématique NON ÉDITÉ "
                          "(abréviations non résolues), confiance par ligne, CER mesuré sur le test CATMuS ; "

@@ -1,0 +1,290 @@
+{
+ "built_at": "2026-12-07T12:12:01Z",
+ "counts": {
+  "pages": 230218,
+  "open_questions": 1723,
+  "monogram_mentions": 3607,
+  "legend_mentions": 1210
+ },
+ "open_questions_by_topic": {
+  "acte": 1079,
+  "chancellerie": 371,
+  "formulaire": 345,
+  "sceau": 327,
+  "authenticite": 182,
+  "legende": 93,
+  "souscription": 83,
+  "recognition": 37,
+  "monogramme": 36,
+  "iconographie": 30,
+  "intaille": 10,
+  "chrisme": 9
+ },
+ "open_questions_by_category": {
+  "anomalie": 1179,
+  "question_ouverte": 396,
+  "debat": 97,
+  "etude_a_faire": 56
+ },
+ "by_sovereign": {
+  "charlemagne": {
+   "open_questions": 21,
+   "monogram_mentions": 137,
+   "legend_mentions": 36
+  },
+  "charles2": {
+   "open_questions": 29,
+   "monogram_mentions": 64,
+   "legend_mentions": 26
+  },
+  "louis6": {
+   "monogram_mentions": 69,
+   "legend_mentions": 7,
+   "open_questions": 7
+  },
+  "louis1": {
+   "monogram_mentions": 50,
+   "legend_mentions": 10,
+   "open_questions": 19
+  },
+  "louis7": {
+   "monogram_mentions": 36,
+   "legend_mentions": 19,
+   "open_questions": 6
+  },
+  "l1": {
+   "monogram_mentions": 43,
+   "legend_mentions": 8,
+   "open_questions": 6
+  },
+  "l5": {
+   "legend_mentions": 9,
+   "monogram_mentions": 29,
+   "open_questions": 7
+  },
+  "charles3": {
+   "monogram_mentions": 21,
+   "legend_mentions": 14,
+   "open_questions": 9
+  },
+  "l3": {
+   "monogram_mentions": 5,
+   "legend_mentions": 17,
+   "open_questions": 10
+  },
+  "clovis2": {
+   "monogram_mentions": 24,
+   "open_questions": 5
+  },
+  "louis5": {
+   "monogram_mentions": 19,
+   "open_questions": 2,
+   "legend_mentions": 1
+  },
+  "pepin": {
+   "monogram_mentions": 8,
+   "legend_mentions": 8,
+   "open_questions": 5
+  },
+  "l4": {
+   "monogram_mentions": 11,
+   "open_questions": 3,
+   "legend_mentions": 6
+  },
+  "charles-gros": {
+   "monogram_mentions": 7,
+   "legend_mentions": 12
+  },
+  "childeric1": {
+   "legend_mentions": 14,
+   "monogram_mentions": 4
+  },
+  "eudes": {
+   "monogram_mentions": 15,
+   "open_questions": 3
+  },
+  "lothaire": {
+   "monogram_mentions": 12,
+   "open_questions": 6
+  },
+  "hugues": {
+   "monogram_mentions": 9,
+   "legend_mentions": 6,
+   "open_questions": 2
+  },
+  "l2": {
+   "monogram_mentions": 12,
+   "open_questions": 2,
+   "legend_mentions": 3
+  },
+  "louis2": {
+   "monogram_mentions": 8,
+   "legend_mentions": 6
+  },
+  "otton2": {
+   "legend_mentions": 7,
+   "open_questions": 1,
+   "monogram_mentions": 5
+  },
+  "l6": {
+   "legend_mentions": 8,
+   "monogram_mentions": 3,
+   "open_questions": 1
+  },
+  "l10": {
+   "open_questions": 5,
+   "legend_mentions": 6
+  },
+  "philippe1": {
+   "monogram_mentions": 7,
+   "open_questions": 3
+  },
+  "clovis4": {
+   "legend_mentions": 6,
+   "monogram_mentions": 4
+  },
+  "clotaire2": {
+   "monogram_mentions": 7,
+   "open_questions": 2
+  },
+  "lothaire1": {
+   "open_questions": 3,
+   "legend_mentions": 6
+  },
+  "l8": {
+   "legend_mentions": 1,
+   "monogram_mentions": 6,
+   "open_questions": 2
+  },
+  "louis4": {
+   "monogram_mentions": 9
+  },
+  "louis-germ": {
+   "monogram_mentions": 3,
+   "open_questions": 4,
+   "legend_mentions": 1
+  },
+  "thierry3": {
+   "monogram_mentions": 4,
+   "open_questions": 1,
+   "legend_mentions": 2
+  },
+  "robert2": {
+   "monogram_mentions": 6,
+   "open_questions": 1
+  },
+  "conrad1": {
+   "open_questions": 1,
+   "legend_mentions": 5,
+   "monogram_mentions": 1
+  },
+  "childebert4": {
+   "monogram_mentions": 3,
+   "legend_mentions": 2,
+   "open_questions": 2
+  },
+  "raoul": {
+   "monogram_mentions": 1,
+   "open_questions": 5
+  },
+  "l11": {
+   "monogram_mentions": 1,
+   "legend_mentions": 2,
+   "open_questions": 2
+  },
+  "lothaire2": {
+   "open_questions": 2,
+   "legend_mentions": 2,
+   "monogram_mentions": 1
+  },
+  "louis-enfant": {
+   "legend_mentions": 4,
+   "monogram_mentions": 1
+  },
+  "dagobert1": {
+   "monogram_mentions": 1,
+   "legend_mentions": 1,
+   "open_questions": 2
+  },
+  "robert1": {
+   "monogram_mentions": 2,
+   "legend_mentions": 1,
+   "open_questions": 1
+  },
+  "henri1": {
+   "monogram_mentions": 3,
+   "open_questions": 1
+  },
+  "jeanne-navarre": {
+   "legend_mentions": 2,
+   "monogram_mentions": 2
+  },
+  "judith": {
+   "monogram_mentions": 4
+  },
+  "childebert1": {
+   "legend_mentions": 3
+  },
+  "zwentibold": {
+   "monogram_mentions": 2,
+   "legend_mentions": 1
+  },
+  "clotaire3": {
+   "open_questions": 2,
+   "monogram_mentions": 1
+  },
+  "carloman2": {
+   "open_questions": 3
+  },
+  "childeric2": {
+   "legend_mentions": 1,
+   "open_questions": 1
+  },
+  "bertrade-laon": {
+   "monogram_mentions": 1,
+   "open_questions": 1
+  },
+  "chilperic2": {
+   "legend_mentions": 1,
+   "open_questions": 1
+  },
+  "constance-arles": {
+   "monogram_mentions": 1
+  },
+  "anne-kiev": {
+   "monogram_mentions": 1
+  },
+  "isabelle-hainaut": {
+   "legend_mentions": 1
+  },
+  "bertrade-montfort": {
+   "open_questions": 1
+  },
+  "childeric3": {
+   "legend_mentions": 1
+  },
+  "l12": {
+   "legend_mentions": 1
+  },
+  "fastrade": {
+   "open_questions": 1
+  },
+  "offa": {
+   "open_questions": 1
+  },
+  "clotaire1": {
+   "monogram_mentions": 1
+  },
+  "louis3": {
+   "open_questions": 1
+  },
+  "louis-jeune": {
+   "open_questions": 1
+  },
+  "carloman-bav": {
+   "open_questions": 1
+  }
+ },
+ "distinct_legends": 1050,
+ "note": "rattachements aux souverains = candidats par formes de nom ; extraits hors dépôt (data/knowledge/)"
+}

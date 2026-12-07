@@ -417,6 +417,101 @@ def answer_question(question: str) -> dict:
     return answer(question)
 
 
+# --------------------------------------------------------------------------- connaissance de la littérature (étude)
+def novelty_check(claim: str, k: int = 10) -> dict:
+    """Une hypothèse a-t-elle déjà été formulée dans la littérature lue ? Passages les plus proches
+    (publication, page imprimée, éléments réunis) et verdict relatif au corpus lu."""
+    from karolin.knowledge.novelty import prior_statements
+    return prior_statements(claim, k=k, db=DB)
+
+
+def _lit_rows(sql: str, args: list) -> list[dict]:
+    c = _con()
+    c.row_factory = sqlite3.Row
+    try:
+        return [dict(r) for r in c.execute(sql, args).fetchall()]
+    except sqlite3.OperationalError as e:
+        return [{"erreur": f"{e} : lancer python -m karolin.knowledge.scan"}]
+
+
+def open_questions(topic: str = "", sovereign: str = "", category: str = "", query: str = "", limit: int = 50) -> dict:
+    """Passages où un auteur déclare une question non résolue, un débat, une anomalie ou une étude à faire.
+    Précision mesurée sur un échantillon tenu à l'écart : 55 % (IC 95 % 40–69 %) : passages à examiner."""
+    sql = ("SELECT q.publication_id, q.page, q.label, q.cue, q.categories, q.topics, q.sovereigns, q.snippet, "
+           "p.title, p.authors, p.year FROM lit_open_question q LEFT JOIN publication p ON p.id = q.publication_id WHERE 1=1")
+    args: list = []
+    for col, val in (("q.topics", topic), ("q.sovereigns", sovereign), ("q.categories", category)):
+        if val:
+            sql += f" AND {col} LIKE ?"
+            args.append(f'%"{val}"%')
+    if query:
+        sql += " AND q.snippet LIKE ?"
+        args.append(f"%{query}%")
+    sql += " ORDER BY (q.tier = 'coeur') DESC, length(q.sovereigns) DESC LIMIT ?"
+    args.append(int(limit))
+    rows = _lit_rows(sql, args)
+    return {"n": len(rows), "passages": rows,
+            "qualification": "relevé automatique par indices lexicaux ; précision mesurée 0,55 [0,40–0,69] (evaluation/knowledge)"}
+
+
+def seal_legends(sovereign: str = "", query: str = "", limit: int = 100) -> dict:
+    """Légendes sigillaires : catalogue Douët d'Arcq (mémoire exacte) + lectures relevées dans la littérature
+    (publication, page, nom latin lu, souverains nommés autour)."""
+    cat = _rows("SELECT id, sovereign_id, person, type, years, form_dim, legend, description, page FROM seal_type "
+                "WHERE (? = '' OR sovereign_id = ?) AND (? = '' OR legend LIKE ? OR description LIKE ?)",
+                [sovereign, sovereign, query, f"%{query}%", f"%{query}%"])
+    sql = ("SELECT m.legend, m.normalized, m.latin_names, m.context_sovereigns, m.publication_id, m.page, m.label, "
+           "p.title, p.authors, p.year FROM lit_legend_mention m LEFT JOIN publication p ON p.id = m.publication_id WHERE 1=1")
+    args: list = []
+    if sovereign:
+        sql += " AND m.context_sovereigns LIKE ?"
+        args.append(f'%"{sovereign}"%')
+    if query:
+        sql += " AND (m.legend LIKE ? OR m.normalized LIKE ?)"
+        args += [f"%{query}%", f"%{query.upper()}%"]
+    sql += " LIMIT ?"
+    args.append(int(limit))
+    return {"catalogue_douet_darcq": cat, "lectures_litterature": _lit_rows(sql, args),
+            "qualification": "lectures relevées automatiquement (OCR) ; rattachement au souverain = candidats nommés autour"}
+
+
+def monogram_passages(sovereign: str = "", query: str = "", limit: int = 100) -> dict:
+    """Passages de la littérature sur les monogrammes (+ mentions des notices Karolin)."""
+    sql = ("SELECT m.publication_id, m.page, m.label, m.sovereigns, m.latin_names, m.snippet, p.title, p.authors, p.year "
+           "FROM lit_monogram_mention m LEFT JOIN publication p ON p.id = m.publication_id WHERE 1=1")
+    args: list = []
+    if sovereign:
+        sql += " AND m.sovereigns LIKE ?"
+        args.append(f'%"{sovereign}"%')
+    if query:
+        sql += " AND m.snippet LIKE ?"
+        args.append(f"%{query}%")
+    sql += " LIMIT ?"
+    args.append(int(limit))
+    wit = _rows("SELECT id, sovereign_id, year, monogram, act_type FROM witness WHERE monogram IS NOT NULL "
+                "AND (? = '' OR sovereign_id = ?)", [sovereign, sovereign])
+    return {"litterature": _lit_rows(sql, args), "notices_karolin": wit}
+
+
+def pattern_candidates(kind: str = "", verdict: str = "", group: str = "", limit: int = 50) -> dict:
+    """Régularités et anomalies mesurées dans la mémoire exacte (karolin.knowledge.patterns), avec test,
+    exceptions nommées et verdict de nouveauté contre la littérature lue."""
+    rows = _lit_rows("SELECT json FROM pattern_candidate WHERE (? = '' OR kind = ?) AND (? = '' OR grp = ?) ORDER BY id",
+                     [kind, kind, group, group])
+    out = []
+    for r in rows:
+        if "erreur" in r:
+            return {"erreur": r["erreur"].replace("scan", "patterns")}
+        c = json.loads(r["json"])
+        if verdict and (c.get("nouveaute") or {}).get("verdict") != verdict:
+            continue
+        out.append(c)
+        if len(out) >= limit:
+            break
+    return {"n": len(out), "candidats": out,
+            "qualification": "candidats mesurés, pas des conclusions : relire les actes nommés, chercher les explications ordinaires"}
+
+
 def read_handwriting(image_path: str, line: bool = False) -> dict:
     """Lecture HTR qualifiée (Kraken + CATMuS Medieval) d'une image de ligne ou de page : texte
     graphématique non édité, confiance par ligne, erreur mesurée sur le test CATMuS. Répond
