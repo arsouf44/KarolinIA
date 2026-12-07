@@ -268,7 +268,11 @@ def main():
     jpg = read_pyramid(pyr, {it["image_id"] for it in items})
     its = [it for it in items if it["image_id"] in jpg]
     if MAX_ITEMS:
-        its = its[:MAX_ITEMS]
+        # le sous-ensemble fumée garde des paires détail ↔ recto, pour exercer aussi la perte d'instance
+        rectos = {it["witness"] for it in its if it["domain"] == "D"}
+        paired = {it["witness"] for it in its if it["domain"] in "SO" and it["witness"] in rectos}
+        first = [it for it in its if it["witness"] in paired][:MAX_ITEMS // 2]
+        its = first + [it for it in its if it["witness"] not in paired][:MAX_ITEMS - len(first)]
     P = PR.labels(its)
     log(event="data", items=len(items), with_image=len(its), hold_fold=HOLD, git_commit=man.get("git_commit"),
         pyramid_manifest=ready.get("manifest_sha256"), train=int((P["trainable"] & (P["folds"] != HOLD)).sum()),
@@ -341,7 +345,7 @@ def main():
     steps_ep = max(1, math.ceil(len(idx_train) / BATCH))
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=[1e-4, 1e-3], total_steps=EPOCHS * steps_ep)
     budget_s = BUDGET_H * 3600 - (time.time() - T0) - (60 if SMOKE else 600)    # réserve : évaluation + sauvegarde
-    t_train, hist, stopped = time.time(), [], None
+    t_train, hist, stopped, n_inst_steps = time.time(), [], None, 0
     for ep in range(EPOCHS):
         head.train()
         perm = rng.permutation(idx_train)
@@ -367,6 +371,7 @@ def main():
             pa = torch.tensor([pos[a] for a, c in bp], dtype=torch.long, device=DEV)
             pb = torch.tensor([pos[c] for a, c in bp], dtype=torch.long, device=DEV)
             l_inst = A.instance_infonce(e, pa, pb, cfg.tau) if len(bp) else e.new_zeros(())
+            n_inst_steps += bool(len(bp))
             loss = cfg.lam_sov * l_sov + cfg.lam_type * l_typ + cfg.lam_time * l_time + cfg.lam_inst * l_inst
             if not loss.requires_grad:                    # lot sans paire utilisable (ex. dernier lot d'un élément)
                 continue
@@ -387,6 +392,9 @@ def main():
         if stopped:
             log(event="stop", reason=stopped)
             break
+    log(event="inst_steps", steps_with_pairs=n_inst_steps, pairs_train=len(pairs))
+    if SMOKE and pairs and not n_inst_steps:
+        raise SystemExit("fumée : la perte d'instance n'a jamais été calculée")
     head.eval()
     with torch.no_grad():
         E_lora = A.l2n_np(head(torch.from_numpy(all_reps()).to(DEV)).cpu().numpy())
