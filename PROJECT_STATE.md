@@ -86,7 +86,7 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
   ou reines sans aucune donnée sigillaire dans le corpus lu.
 - HTR : Kraken CATMuS, CER 3,11 % (chartes 3,78 %) ; souscriptions en lettres allongées non lues ; TrOCR (4 modèles)
   comparé sur les mêmes lignes : CER 0,31–0,41, écarté.
-- L2 (TPU) : prêt, préflight PRÊT ; mesure de débit `karolin-l2-tpu` en file d'attente Kaggle depuis 08:16 UTC (toujours à
+- L2 (TPU) : prêt, préflight PRÊT (revérifié 18:35 sur le jeu v2) ; mesure de débit `karolin-l2-tpu` en file d'attente Kaggle depuis 08:16 UTC (toujours à
   17:15 ; API Kaggle limitée en débit à partir de 17:26, surveillance ralentie).
 - **Service de L2 sur machine de 15 Go** (`karolin.inference.int8`, `karolin.inference.reader`, outil MCP `ask_model`) :
   LoRA fusionné + int8 par ligne, PyTorch seul ; Qwen3-8B : 8,8 Go, mémoire max 9,9 Go, ~22 s par réponse sur 4 cœurs.
