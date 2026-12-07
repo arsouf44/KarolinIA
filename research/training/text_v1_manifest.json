@@ -1,15 +1,15 @@
 {
  "dataset": "karolin-text-v1",
- "built_at": "2026-12-07T11:46:39Z",
+ "built_at": "2026-12-07T13:02:06Z",
  "near_duplicate_groups": 187,
  "db": "/home/user/KarolinIA/knowledge/karolin.db",
- "db_sha256": "93076e7e8ce90ce8110886318bae2b71e2ddf69411b30d09b6cb484ccf116938",
+ "db_sha256": "51b6d2280a7eba7763f70abe71ebf4f69720aad02e2a1fe9f544c3933d64974b",
  "tokenizer": "Qwen/Qwen3-8B",
  "segment_max_words": 1400,
  "files": {
   "train": {
-   "sha256": "e1450dd82808d9d6014e2e6d5c80f39f2b77c4854721690c68b028f5a99062c0",
-   "bytes": 729081564
+   "sha256": "30853391d8b23c7a6ff333f9f593565e30490b79e6a769b0c032c95f497375fa",
+   "bytes": 738151907
   },
   "val": {
    "sha256": "00ee5b6f6dedf9d7d04dbfd56193b4202869dc49d97b602d809fbd8d216bd199",
@@ -71,25 +71,25 @@
    "weighted_words": 347921
   },
   "train/littérature (priorité 1)": {
-   "segments": 26544,
-   "words": 26515553,
-   "chars": 175021847,
-   "tokens": 66730448,
-   "weighted_words": 26515553
+   "segments": 27356,
+   "words": 27422137,
+   "chars": 180939481,
+   "tokens": 69238312,
+   "weighted_words": 27422137
   },
   "train/littérature (priorité 2)": {
-   "segments": 24205,
-   "words": 20622873,
-   "chars": 132147435,
-   "tokens": 51119801,
-   "weighted_words": 20622873
+   "segments": 24514,
+   "words": 20889811,
+   "chars": 133817137,
+   "tokens": 51868838,
+   "weighted_words": 20889811
   },
   "train/littérature (priorité 3)": {
-   "segments": 23576,
-   "words": 22702820,
-   "chars": 145514696,
-   "tokens": 55931778,
-   "weighted_words": 5675707
+   "segments": 23691,
+   "words": 22821051,
+   "chars": 146147785,
+   "tokens": 56167596,
+   "weighted_words": 5705267
   },
   "train/littérature (priorité 4)": {
    "segments": 29407,
@@ -128,7 +128,7 @@
   }
  },
  "publications_with_text_by_split": {
-  "train": 1559,
+  "train": 1567,
   "test": 30,
   "val": 25
  },
@@ -138,13 +138,13 @@
   "val∩test": 0
  },
  "exclusions": {
-  "pages vides ou quasi vides": 6259,
-  "pages en double (texte identique)": 5861,
-  "pages illisibles (lisibilité < 0,6)": 186
+  "pages vides ou quasi vides": 6444,
+  "pages en double (texte identique)": 5862,
+  "pages illisibles (lisibilité < 0,6)": 187
  },
  "relevance": {
   "pages_file": "data/training/relevance_pages.jsonl",
-  "pages_file_sha256": "863130bf733875e821c9346de4d93c2621131c5ef789c69cbe3e2f558a1a60dc",
+  "pages_file_sha256": "1bd9a1f28e4f0e8e0432cf3025c1e98d3d4f39eb6f800d71fd9d8d153c3e4b45",
   "weights": {
    "coeur": 1.0,
    "pertinent": 1.0,
