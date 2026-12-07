@@ -1,16 +1,16 @@
 {
- "pages": 237376,
+ "pages": 240479,
  "tiers_pages": {
-  "pertinent": 43267,
-  "peripherique": 57150,
+  "pertinent": 43878,
+  "peripherique": 57443,
   "hors_sujet": 81185,
-  "coeur": 55774
+  "coeur": 57973
  },
  "tiers_words": {
-  "pertinent": 22334446,
-  "peripherique": 23610704,
+  "pertinent": 22592450,
+  "peripherique": 23723574,
   "hors_sujet": 33295470,
-  "coeur": 28237147
+  "coeur": 29120563
  },
  "weights": {
   "coeur": 1.0,
@@ -17853,6 +17853,23 @@
     "pertinent": 59780
    }
   },
+  "pub:iavol:bub_gb_jsTkKAqCZoQC": {
+   "title": "Les vrais portraits des rois de France. Tirez de ce qui nous reste de leurs monumens, sceaux, medail",
+   "category": "ouvrage de référence",
+   "pages": 461,
+   "raw_relevant_share": 0.317,
+   "tiers": {
+    "peripherique": 293,
+    "pertinent": 112,
+    "coeur": 56
+   },
+   "relevant_share": 0.364,
+   "words_by_tier": {
+    "peripherique": 112870,
+    "pertinent": 51319,
+    "coeur": 26242
+   }
+  },
   "pub:oa:W1572300213": {
    "title": "L’exercice du pouvoir par Bérenger Ier, roi d’Italie (888-915) et empereur (915-924)",
    "category": "article",
@@ -23506,6 +23523,21 @@
     "pertinent": 382
    }
   },
+  "pub:iavol:11842750bsb": {
+   "title": "Geschichte der Siegel. [6]",
+   "category": "ouvrage de référence",
+   "pages": 401,
+   "raw_relevant_share": 0.948,
+   "tiers": {
+    "pertinent": 6,
+    "coeur": 395
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 275,
+    "coeur": 76975
+   }
+  },
   "pub:iavol:Bresslau": {
    "title": "Handbuch der Urkundenlehre für Deutschland und Italien. Zweiter Band. Zweite Abteilung",
    "category": "ouvrage de référence",
@@ -23671,6 +23703,36 @@
     "coeur": 147419
    }
   },
+  "pub:iavol:bub_gb_sx6GAAAAMAAJ": {
+   "title": "Siegelkunde",
+   "category": "ouvrage de référence",
+   "pages": 380,
+   "raw_relevant_share": 0.771,
+   "tiers": {
+    "coeur": 295,
+    "pertinent": 85
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 116263,
+    "pertinent": 29176
+   }
+  },
+  "pub:iavol:bub_gb_z7K2AAAAIAAJ": {
+   "title": "Sphragistik, Heraldik deutsche Münzgeschichte",
+   "category": "ouvrage de référence",
+   "pages": 146,
+   "raw_relevant_share": 0.589,
+   "tiers": {
+    "pertinent": 82,
+    "coeur": 64
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 43862,
+    "coeur": 50336
+   }
+  },
   "pub:iavol:capitulariaregum01bore": {
    "title": "Capitularia regum Francorum",
    "category": "édition de sources",
@@ -23761,6 +23823,21 @@
     "coeur": 352021
    }
   },
+  "pub:iavol:diesiegelderdeu00bgoog": {
+   "title": "Die Siegel der deutschen Kaiser, Könige und Gegenkönige: Könige und Gegenkönige",
+   "category": "ouvrage de référence",
+   "pages": 95,
+   "raw_relevant_share": 0.642,
+   "tiers": {
+    "pertinent": 42,
+    "coeur": 53
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 6186,
+    "coeur": 10689
+   }
+  },
   "pub:iavol:documentsrelatif01pico": {
    "title": "Documents Relatifs aus États Généraux et Assemblées réunis Sous Philippe le Bel",
    "category": "ouvrage",
@@ -23836,6 +23913,21 @@
     "coeur": 305544
    }
   },
+  "pub:iavol:inventairedessce01dema": {
+   "title": "Inventaire des sceaux de la Flandre, recueillis dans les dépôts d'archives, musées et collections",
+   "category": "ouvrage de référence",
+   "pages": 592,
+   "raw_relevant_share": 0.938,
+   "tiers": {
+    "pertinent": 15,
+    "coeur": 577
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 614,
+    "coeur": 306159
+   }
+  },
   "pub:iavol:inventairedessce01demauoft": {
    "title": "Inventaire des sceaux de la collection Clairambault à la Bibliothèque nationale",
    "category": "ouvrage",
@@ -23866,6 +23958,21 @@
     "coeur": 523458
    }
   },
+  "pub:iavol:inventairedessce02dema": {
+   "title": "Inventaire des sceaux de la Flandre, recueillis dans les dépôts d'archives, musées et collections",
+   "category": "ouvrage de référence",
+   "pages": 534,
+   "raw_relevant_share": 0.695,
+   "tiers": {
+    "pertinent": 169,
+    "coeur": 365
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 116234,
+    "coeur": 198188
+   }
+  },
   "pub:iavol:lecostumeaumoyen00dema": {
    "title": "Le Costume au Moyen âge d'après les sceaux ...",
    "category": "ouvrage de référence",
@@ -23894,6 +24001,21 @@
    "words_by_tier": {
     "pertinent": 190251,
     "coeur": 292192
+   }
+  },
+  "pub:iavol:manueldesigillog00roma": {
+   "title": "Manuel de sigillographie française",
+   "category": "ouvrage de référence",
+   "pages": 494,
+   "raw_relevant_share": 0.82,
+   "tiers": {
+    "pertinent": 100,
+    "coeur": 394
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 10338,
+    "coeur": 98564
    }
   },
   "pub:iavol:monumentagediplo03geseuoft": {
