@@ -543,6 +543,23 @@ def sovereign_atlas(sovereign: str) -> dict:
         return {"erreur": f"{e} : lancer python -m karolin.knowledge.scan"}
 
 
+def test_hypothesis(si: str, alors: str = "", population: str = "actes", emetteur: str = "", annee_min: int | None = None,
+                    annee_max: int | None = None, comparer_emetteur: str = "", coupure_annee: int | None = None,
+                    enonce: str = "", edition: str = "", annees_sures: bool = True, max_exceptions: int = 30) -> dict:
+    """Met une hypothèse à l'épreuve sur la mémoire exacte : fréquences, table 2×2 et test exact de Fisher,
+    exceptions NOMMÉES (acte, édition, page, extrait), répartition par émetteur et quart de siècle, comparaisons,
+    contrôle de nouveauté de l'énoncé et limites applicables. Ne formule rien : compte et nomme."""
+    from karolin.knowledge.hypotheses import test_hypothesis as th
+    return th(si, alors, population, emetteur, annee_min, annee_max, comparer_emetteur, coupure_annee, enonce,
+              max_exceptions, edition, annees_sures)
+
+
+def list_traits(population: str = "actes") -> dict:
+    """Traits disponibles pour test_hypothesis (avec leur fréquence) et syntaxe des traits composés."""
+    from karolin.knowledge.hypotheses import known_traits
+    return known_traits(population)
+
+
 def read_handwriting(image_path: str, line: bool = False) -> dict:
     """Lecture HTR qualifiée (Kraken + CATMuS Medieval) d'une image de ligne ou de page : texte
     graphématique non édité, confiance par ligne, erreur mesurée sur le test CATMuS. Répond

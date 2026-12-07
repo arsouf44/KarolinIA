@@ -95,6 +95,26 @@ def pattern_candidates(kind: str = "", verdict: str = "", group: str = "", limit
     return api.pattern_candidates(kind, verdict, group, limit)
 
 
+@server.tool(description="METTRE À L'ÉPREUVE UNE HYPOTHÈSE sur les actes des éditions (population=actes) ou les témoins "
+                         "Karolin (temoins). si = trait A, alors = trait B (facultatif). Trait : nom (list_traits), "
+                         "re:<regex> sur le texte latin normalisé, a & b & !c, ou a | b. Renvoie table 2×2, Fisher, "
+                         "exceptions NOMMÉES avec extrait, répartition par émetteur et quart de siècle, bornes datées ; "
+                         "comparer_emetteur ou coupure_annee pour comparer deux groupes ; enonce = l'hypothèse en une "
+                         "phrase, contrôlée contre la littérature lue. À appeler avant d'avancer toute hypothèse.")
+def test_hypothesis(si: str, alors: str = "", population: str = "actes", emetteur: str = "",
+                    annee_min: int | None = None, annee_max: int | None = None, comparer_emetteur: str = "",
+                    coupure_annee: int | None = None, enonce: str = "", edition: str = "",
+                    annees_sures: bool = True, max_exceptions: int = 30) -> dict:
+    return api.test_hypothesis(si, alors, population, emetteur, annee_min, annee_max, comparer_emetteur,
+                               coupure_annee, enonce, edition, annees_sures, max_exceptions)
+
+
+@server.tool(description="Traits disponibles pour test_hypothesis (formules, recognitions, notaires, sceaux, attaches…) "
+                         "avec leur fréquence, et syntaxe des traits composés.")
+def list_traits(population: str = "actes") -> dict:
+    return api.list_traits(population)
+
+
 @server.tool(description="Lecture HTR qualifiée (Kraken + CATMuS Medieval 1.6) d'une image locale : ligne déjà "
                          "découpée (line=true) ou page entière (segmentation automatique). Texte graphématique NON ÉDITÉ "
                          "(abréviations non résolues), confiance par ligne, CER mesuré sur le test CATMuS ; "

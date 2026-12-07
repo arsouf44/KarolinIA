@@ -74,13 +74,18 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
 
 ## Connaissance de la littérature pour l'étude (D-025, 2026-12-07)
 - Outils MCP/API pour la session d'étude : `novelty_check`, `open_questions`, `seal_legends`, `monogram_passages`,
-  `pattern_candidates`, `sovereign_atlas` (24 outils au total). Tables `lit_*`, `pattern_candidate` dans la base.
+  `pattern_candidates`, `sovereign_atlas`, `test_hypothesis`, `list_traits` (27 outils au total). Tables `lit_*`,
+  `pattern_candidate` dans la base.
+- `test_hypothesis` : toute hypothèse de l'étude se confronte aux 2 603 actes des éditions ou aux 2 443 témoins
+  (traits nommés ou `re:` sur le latin normalisé ; Fisher ; exceptions nommées ; comparaisons ; nouveauté).
 - Mesures : questions ouvertes précision 0,55 [0,40–0,69] (test tenu à l'écart) ; nouveauté : retrouve comme connu
-  le titre *Romanorum* d'Otton II (981) ; fouille v1 : 130 candidats, 2 non trouvés dans le corpus lu.
+  le titre *Romanorum* d'Otton II (981) ; fouille v2 : 237 candidats, 8 non trouvés dans le corpus lu (connus :
+  lacune du corpus allemand) ; années des actes 19/19 justes (tirage tenu à l'écart), émetteurs départagés 271/273.
 - Lacunes majeures : Dalas 1991 (sceaux des rois) et Nielen 2011 (sceaux des reines) non acquis ; 71 souverains
   ou reines sans aucune donnée sigillaire dans le corpus lu.
-- HTR : Kraken CATMuS, CER 3,11 % (chartes 3,78 %) ; souscriptions en lettres allongées non lues.
-- L2 (TPU) : prêt, préflight PRÊT ; mesure de débit `karolin-l2-tpu` en file d'attente Kaggle depuis 08:16 UTC.
+- HTR : Kraken CATMuS, CER 3,11 % (chartes 3,78 %) ; souscriptions en lettres allongées non lues ; TrOCR (4 modèles)
+  comparé sur les mêmes lignes : CER 0,31–0,41, écarté.
+- L2 (TPU) : prêt, préflight PRÊT ; mesure de débit `karolin-l2-tpu` en file d'attente Kaggle depuis 08:16 UTC (toujours à 14:13).
 
 ## Prochaines commandes
 1. Dès que `arsenegomez/karolin-l2-tpu` est terminé : lire `l2_tpu_results.json`, puis

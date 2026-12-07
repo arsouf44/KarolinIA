@@ -1,0 +1,655 @@
+{
+ "objet": "lecture de l'année de l'Incarnation dans la clause de date des actes des éditions (karolin.knowledge.patterns.year_and_source)",
+ "population": "1291 actes dont la clause de date contient « incarna… » ou « anno domini »",
+ "lecture_humaine": "année lue par Claude dans la clause (OCR) en s'aidant des années de règne et de l'indiction ; null = illisible ou non tranché",
+ "protocole": "trois tirages disjoints de 40 (graines 20261207, 777, 4242). Le 1er a servi à écrire les règles d'abstention ; le 2e a été mesuré une fois (19 justes sur 20 donnés, avant correction de la seule erreur, « millesimo ccntesimo nonagesimo ») puis a servi à corriger ; le 3e n'a servi qu'à mesurer, après toutes les corrections.",
+ "mesure_retenue": "3e tirage",
+ "echantillons": {
+  "developpement": {
+   "role": "règles écrites dessus",
+   "n": 40,
+   "annees_donnees": 21,
+   "justes": 21,
+   "precision": 1.0,
+   "precision_ic95": [
+    0.845,
+    1.0
+   ],
+   "couverture": 0.525,
+   "items": [
+    {
+     "acte": "act:222c9f1b26a3",
+     "annee_lue": 1002,
+     "lecture_humaine": 1002
+    },
+    {
+     "acte": "act:8dff270d3226",
+     "annee_lue": 1191,
+     "lecture_humaine": 1191
+    },
+    {
+     "acte": "act:67eb6ac57a09",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:cbc9290dd48a",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:f5b84165a2a8",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:6ad7b8c00566",
+     "annee_lue": 968,
+     "lecture_humaine": 968
+    },
+    {
+     "acte": "act:8d021ba1a505",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:0ec2bff67491",
+     "annee_lue": 1190,
+     "lecture_humaine": 1190
+    },
+    {
+     "acte": "act:5fa0952c3050",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:e483496657ac",
+     "annee_lue": 1190,
+     "lecture_humaine": 1190
+    },
+    {
+     "acte": "act:a92238b8b23e",
+     "annee_lue": 1043,
+     "lecture_humaine": 1043
+    },
+    {
+     "acte": "act:23818c432df4",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:01185894f115",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:cf1feac8840a",
+     "annee_lue": 1007,
+     "lecture_humaine": 1007
+    },
+    {
+     "acte": "act:d4b15d2ce26e",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:279ce41c479f",
+     "annee_lue": 1038,
+     "lecture_humaine": 1038
+    },
+    {
+     "acte": "act:6b05301a7a72",
+     "annee_lue": 1109,
+     "lecture_humaine": 1109
+    },
+    {
+     "acte": "act:191c48edbfe9",
+     "annee_lue": 1028,
+     "lecture_humaine": 1028
+    },
+    {
+     "acte": "act:79d093b0be2f",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:208d28dabd3c",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:2b5daf514541",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:c28115606dd9",
+     "annee_lue": 1032,
+     "lecture_humaine": 1032
+    },
+    {
+     "acte": "act:000bee7b251e",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:298dee0a0624",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:d9625707f896",
+     "annee_lue": 980,
+     "lecture_humaine": 980
+    },
+    {
+     "acte": "act:9732ebcf4ddf",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:b95a6ad4a327",
+     "annee_lue": 1092,
+     "lecture_humaine": 1092
+    },
+    {
+     "acte": "act:72c280ff168f",
+     "annee_lue": 996,
+     "lecture_humaine": 996
+    },
+    {
+     "acte": "act:a3ea27e156a3",
+     "annee_lue": 997,
+     "lecture_humaine": 997
+    },
+    {
+     "acte": "act:86c976cee547",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:e14eff233964",
+     "annee_lue": 983,
+     "lecture_humaine": 983
+    },
+    {
+     "acte": "act:c1415c51710c",
+     "annee_lue": 911,
+     "lecture_humaine": 911
+    },
+    {
+     "acte": "act:73a16e57ae86",
+     "annee_lue": 959,
+     "lecture_humaine": 959
+    },
+    {
+     "acte": "act:770be289f784",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:7a62bfbf90e9",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:eb9be911d4de",
+     "annee_lue": 946,
+     "lecture_humaine": 946
+    },
+    {
+     "acte": "act:315d9d523682",
+     "annee_lue": 1184,
+     "lecture_humaine": 1184
+    },
+    {
+     "acte": "act:c0dd44ca7bc4",
+     "annee_lue": 1190,
+     "lecture_humaine": 1190
+    },
+    {
+     "acte": "act:b0b47d39de4d",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:894762b6e01e",
+     "annee_lue": null,
+     "lecture_humaine": null
+    }
+   ]
+  },
+  "tenu_a_l_ecart_1": {
+   "role": "mesuré une fois puis utilisé pour corriger",
+   "n": 40,
+   "annees_donnees": 19,
+   "justes": 19,
+   "precision": 1.0,
+   "precision_ic95": [
+    0.832,
+    1
+   ],
+   "couverture": 0.475,
+   "items": [
+    {
+     "acte": "act:b6a145e7fad7",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:b1b1702fb9ac",
+     "annee_lue": 994,
+     "lecture_humaine": 994
+    },
+    {
+     "acte": "act:baaf19722869",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:811d1ab1ebb9",
+     "annee_lue": 980,
+     "lecture_humaine": 980
+    },
+    {
+     "acte": "act:4ce8ae4a3a66",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:dd83c14fdf59",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:2a5d927497fd",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:c02dcd667c14",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:dc0e39c1c651",
+     "annee_lue": 1182,
+     "lecture_humaine": 1182
+    },
+    {
+     "acte": "act:44bf0f35ae6b",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:176d2f96c721",
+     "annee_lue": 983,
+     "lecture_humaine": 983
+    },
+    {
+     "acte": "act:1722741ba5ab",
+     "annee_lue": 1206,
+     "lecture_humaine": 1206
+    },
+    {
+     "acte": "act:952d43f3a782",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:ef24d86946a1",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:5c3cbe6349f9",
+     "annee_lue": 1193,
+     "lecture_humaine": 1193
+    },
+    {
+     "acte": "act:7adb718c7ea3",
+     "annee_lue": 1190,
+     "lecture_humaine": 1190
+    },
+    {
+     "acte": "act:290fd18e34bf",
+     "annee_lue": 973,
+     "lecture_humaine": 973
+    },
+    {
+     "acte": "act:434ccc92395b",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:122416c08980",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:fb34d6d5a832",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:409c8cbdf4e1",
+     "annee_lue": 975,
+     "lecture_humaine": 975
+    },
+    {
+     "acte": "act:3c3288ac77be",
+     "annee_lue": 963,
+     "lecture_humaine": 963
+    },
+    {
+     "acte": "act:cd0979548d8f",
+     "annee_lue": 1026,
+     "lecture_humaine": 1026
+    },
+    {
+     "acte": "act:06129b02d7f6",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:e5f1a059cd88",
+     "annee_lue": null,
+     "lecture_humaine": 1192
+    },
+    {
+     "acte": "act:a5f2d6d7f443",
+     "annee_lue": 1035,
+     "lecture_humaine": 1035
+    },
+    {
+     "acte": "act:00a4a27ab3e6",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:ed013d0b33cc",
+     "annee_lue": 1000,
+     "lecture_humaine": 1000
+    },
+    {
+     "acte": "act:39f173bf5069",
+     "annee_lue": 891,
+     "lecture_humaine": 891
+    },
+    {
+     "acte": "act:f48d40f1b957",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:549154348b6a",
+     "annee_lue": 1028,
+     "lecture_humaine": 1028
+    },
+    {
+     "acte": "act:a3c1e1180496",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:37cad0caf577",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:993255bab120",
+     "annee_lue": 1262,
+     "lecture_humaine": 1262
+    },
+    {
+     "acte": "act:594b14d7423f",
+     "annee_lue": 1007,
+     "lecture_humaine": 1007
+    },
+    {
+     "acte": "act:c5984e92965a",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:e65cc1cfedcf",
+     "annee_lue": 1217,
+     "lecture_humaine": 1217
+    },
+    {
+     "acte": "act:7f02e3546a75",
+     "annee_lue": 1190,
+     "lecture_humaine": 1190
+    },
+    {
+     "acte": "act:41d55e06e066",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:a19245cb102a",
+     "annee_lue": null,
+     "lecture_humaine": null
+    }
+   ],
+   "mesure_avant_correction": {
+    "donnees": 20,
+    "justes": 19
+   }
+  },
+  "tenu_a_l_ecart_2": {
+   "role": "mesure seule",
+   "n": 40,
+   "annees_donnees": 19,
+   "justes": 19,
+   "precision": 1.0,
+   "precision_ic95": [
+    0.832,
+    1
+   ],
+   "couverture": 0.475,
+   "items": [
+    {
+     "acte": "act:067a7d497e6a",
+     "annee_lue": 992,
+     "lecture_humaine": 992
+    },
+    {
+     "acte": "act:e056042af69e",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:a09a773586ce",
+     "annee_lue": 1180,
+     "lecture_humaine": 1180
+    },
+    {
+     "acte": "act:5d8fe5a10c9a",
+     "annee_lue": 985,
+     "lecture_humaine": 985
+    },
+    {
+     "acte": "act:2607a5625f8b",
+     "annee_lue": 983,
+     "lecture_humaine": 983
+    },
+    {
+     "acte": "act:eb8051f6a184",
+     "annee_lue": 973,
+     "lecture_humaine": 973
+    },
+    {
+     "acte": "act:55d1edcc5eb0",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:50d2b9471688",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:7bafc78e8eda",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:200854e2ee02",
+     "annee_lue": 1000,
+     "lecture_humaine": 1000
+    },
+    {
+     "acte": "act:5f1a7181d570",
+     "annee_lue": 1219,
+     "lecture_humaine": 1219
+    },
+    {
+     "acte": "act:9f7961bd5e37",
+     "annee_lue": 998,
+     "lecture_humaine": 998
+    },
+    {
+     "acte": "act:0e25bee275c8",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:23844ec8571f",
+     "annee_lue": 1017,
+     "lecture_humaine": 1017
+    },
+    {
+     "acte": "act:88e284b0f249",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:7d69adf0109b",
+     "annee_lue": 999,
+     "lecture_humaine": 999
+    },
+    {
+     "acte": "act:f14d1e065b39",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:c841ac5d4f70",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:9e9efbf333f5",
+     "annee_lue": 1002,
+     "lecture_humaine": 1002
+    },
+    {
+     "acte": "act:abd0532a46a1",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:4787bd1fd2c9",
+     "annee_lue": 1007,
+     "lecture_humaine": 1007
+    },
+    {
+     "acte": "act:c00590fd8c22",
+     "annee_lue": 1026,
+     "lecture_humaine": 1026
+    },
+    {
+     "acte": "act:3f7974f1373e",
+     "annee_lue": 986,
+     "lecture_humaine": 986
+    },
+    {
+     "acte": "act:62bb7f49991a",
+     "annee_lue": 924,
+     "lecture_humaine": 924
+    },
+    {
+     "acte": "act:a3db61c6d688",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:1c0a26218bce",
+     "annee_lue": 947,
+     "lecture_humaine": 947
+    },
+    {
+     "acte": "act:78d7ebc7fdac",
+     "annee_lue": 1035,
+     "lecture_humaine": 1035
+    },
+    {
+     "acte": "act:8e6e8fcaf3c8",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:263cd54cea92",
+     "annee_lue": 996,
+     "lecture_humaine": 996
+    },
+    {
+     "acte": "act:2bfb4655926f",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:003d54f765ab",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:2b704a247e78",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:16ddcda04f56",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:bfd4d73b81bb",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:55d2dc919e9e",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:802bf614efaa",
+     "annee_lue": 976,
+     "lecture_humaine": 976
+    },
+    {
+     "acte": "act:148115746b67",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:22f9327bbca8",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:261061596633",
+     "annee_lue": null,
+     "lecture_humaine": null
+    },
+    {
+     "acte": "act:8cbc4f7216bd",
+     "annee_lue": null,
+     "lecture_humaine": null
+    }
+   ]
+  }
+ }
+}

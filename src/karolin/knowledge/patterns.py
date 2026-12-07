@@ -156,40 +156,111 @@ def roman_value(s: str) -> int | None:
     return total
 
 
-def year_of(dating: str, header: str) -> int | None:
-    f = fold(dating or "")
-    m = re.search(r"incarna\w+(?: domini| dominica\w*| christi)?[\s.,:]*((?:[mdclxvi][\s.°'\"`,]*){2,14})", f)
-    if m:
-        v = roman_value(m.group(1))
+WORD_SPLIT = re.compile("|".join(sorted(WORDNUM, key=len, reverse=True)))
+SKIP_BEFORE = {"domini", "dominice", "dominicae", "dominica", "christi", "verbi", "nostri", "iesu", "jesu", "ihesu",
+               "ab", "anno", "et", "incarnationis", "incarnatione", "incarnacionis", "d", "n", "i", "j", "c"}
+
+
+ROMAN_OK = re.compile(r"m{0,3}(?:cm|cd|d?c{0,4})(?:xc|xl|l?x{0,4})(?:ix|iv|v?i{0,5})")
+FOLLOW_OK = {"et", "in", "ab", "a", "de", "die", "per", "sub", "mense", "anno", "data", "datum", "actum", "regni", "regnante",
+             "indictione", "indict", "indictionis", "epacta", "concurrente", "imperii", "imperante", "nostri", "vero", "kal",
+             "idus", "nonas", "feliciter", "amen"}
+
+
+def numeral_run(text: str) -> int | None:
+    """Somme d'une suite de nombres en tête de `text` : chiffres romains (« m° c° lxx° »), mots (« millesimo centesimo
+    tricesimo septimo », « decimonono ») ou mélange (« millesimo xlii »). S'arrête au premier mot qui n'en est pas.
+    S'ABSTIENT (None) devant une lecture douteuse : chiffre romain mal formé (« dcccclll »), chiffre arabe collé
+    (« mccxx1x »), ou fragment court illisible juste après (« m[vji », « m° ce" »)."""
+    v, seen, romans, last_end, last_word = 0, False, [], 0, False
+    toks = list(re.finditer(r"[a-z]+", text))
+    for n, mt in enumerate(toks):
+        tok = mt.group(0)
+        nxt = toks[n + 1].group(0) if n + 1 < len(toks) else ""
+        if tok.endswith(("e", "um", "us")) and re.sub(r"(?:e|um|us)$", "o", tok) in WORDNUM:
+            tok = re.sub(r"(?:e|um|us)$", "o", tok)      # OCR et variantes (« nonagesime », « millesimum »)
+        if seen and last_word and v % 10:
+            if tok == "decimo" and v % 100 < 10:
+                v += 10                 # « septimo decimo » = 17
+                last_end = mt.end()
+            break                       # unités données : la suite est un quantième (« decimonono, tercio die »)
+        if seen and nxt in ("die", "diei", "mensis"):
+            break
+        if re.fullmatch(r"[mdclxvi]+", tok) and (seen or len(tok) > 1 or tok == "m"):   # « D. N. I. C. » = Domini nostri…
+            if seen and re.search(r"\d", text[last_end:mt.start()]):
+                return None
+            romans.append(tok)
+            v += roman_value(tok) or 0
+            seen, last_end, last_word = True, mt.end(), False
+            continue
+        parts = WORD_SPLIT.findall(tok)
+        if parts and "".join(parts) == tok:
+            v += sum(WORDNUM[w] for w in parts)
+            seen, last_end, last_word = True, mt.end(), True
+            continue
+        if not seen and tok in SKIP_BEFORE:
+            continue
+        if seen and (re.search(r"\d", text[last_end:mt.start()]) or (len(tok) <= 3 and tok not in FOLLOW_OK)
+                     or re.search(r"esim|esm|esin|ensim|simo$", tok)):   # mot-nombre abîmé (« ccntesimo »)
+            return None
+        break
+    if not seen:
+        return None
+    if romans and not (all(ROMAN_OK.fullmatch(r) for r in romans) and ROMAN_OK.fullmatch("".join(romans))):
+        return None
+    return v
+
+
+def year_and_source(dating: str, header: str) -> tuple[int | None, str | None]:
+    """Année estimée d'un acte et sa source : `incarnation` (clause de date, chiffres romains ou en toutes lettres),
+    `entete` (année de l'éditeur à côté d'un mois), `titre_courant` (« An. 840. » de Bouquet, moins sûr)."""
+    f = re.sub(r"(\w)-\s+(\w)", r"\1\2", fold(dating or ""))     # coupures de fin de ligne (« quadra- gesimo »)
+    for m in re.finditer(r"(?:incarna\w+|anno\s+domini\b)", f):
+        v = numeral_run(f[m.end():m.end() + 90])
         if v and 500 <= v <= 1400:
-            return v
-    m = re.search(r"incarna\w+(?: domini| dominica\w*)?\s+((?:\w+\s+){1,6})", f)
-    if m:
-        v = sum(WORDNUM.get(w, 0) for w in m.group(1).split())
-        if 500 <= v <= 1400:
-            return v
+            return v, "incarnation"
     months = (r"(?:janv|fevr|febr|mars|marz|avril|april|apr|mai|may|juin|juni|jun|juil|juli|jul|aout|aug|sept|"
               r"oct|okt|nov|dec|dez|kal|non|id)\w*")
     h = fold(header or "")
     m = re.search(rf"\b(5\d\d|6\d\d|7\d\d|8\d\d|9\d\d|1[0-3]\d\d)\b[\s,.()-]{{0,4}}(?:\d{{1,2}}(?:er|e)?\.?\s*)?{months}", h) or \
         re.search(rf"{months}[\s.]*(?:\d{{1,2}}[\s,]*)?(5\d\d|6\d\d|7\d\d|8\d\d|9\d\d|1[0-3]\d\d)\b", h)
-    return int(m.group(1)) if m else None
+    if m:
+        return int(m.group(1)), "entete"
+    # titre courant de Bouquet (Recueil des historiens des Gaules) : « An. 840. » ; la dernière occurrence est la plus proche
+    ms = re.findall(r"\ban\.\s*(5\d\d|6\d\d|7\d\d|8\d\d|9\d\d|1[0-3]\d\d)\b", h)
+    if ms:
+        return int(ms[-1]), "titre_courant"
+    return None, None
 
 
-RECOG_NOTARY = re.compile(r"([A-Za-zÆæŒœ]{3,})\W*(?:\w{0,3}\W+)?(?:notarius|cancellarius|capellanus|cappellanus|subdiaconus|"
+def year_of(dating: str, header: str) -> int | None:
+    return year_and_source(dating, header)[0]
+
+
+RECOG_NOTARY = re.compile(r"([A-Za-zÆæŒœ]{3,})\W*(?:(?:archi)?episcopus\W+|abbas\W+|presb[iy]ter\W+)?(?:\w{0,3}\W+)?(?:notarius|cancellarius|capellanus|cappellanus|subdiaconus|"
                           r"diaconus|ad\s*vicem|advicem|vice\b|recognov)", re.I)
 RECOG_SUPERIOR = re.compile(r"(?:ad\s*vicem|advicem|vice)\s+(?:domini\s+|domni\s+|\W+)*([A-Za-z]{3,})", re.I)
-NOT_NAMES = {"ego", "regis", "domni", "domini", "ad", "vicem", "notarius", "cancellarius", "data", "datum", "actum", "signum"}
+NOT_NAMES = {"ego", "regis", "domni", "domini", "ad", "vicem", "notarius", "cancellarius", "data", "datum", "actum", "signum",
+             "episcopus", "archiepiscopus", "abbas", "presbiter", "presbyter", "capellanus", "diaconus", "subdiaconus",
+             "archicapellanus", "archicancellarius", "cancellarii", "imperatoris", "summi", "sacri", "palatii", "nostri",
+             "recognovi", "recognovit", "subscripsi", "subscripsit", "relegi", "scripsi"}
+
+
+def canon_name(name: str | None) -> str | None:
+    """Forme canonique d'un nom latin pour le comptage : u/v/w et uu/vv confondus, h initial muet gardé
+    (« Hludowici » = « Hludovici », « Uuilligisi » = « Willigisi »)."""
+    if not name:
+        return None
+    return re.sub(r"[uvw]+", "v", name.lower()).replace("j", "i")
 
 
 def recognition_people(recog: str) -> tuple[str | None, str | None]:
-    """(notaire, supérieur) lus dans la recognition, formes repliées ; None si illisible."""
+    """(notaire, supérieur) lus dans la recognition, formes canoniques (`canon_name`) ; None si illisible."""
     r = fold(recog or "")
-    m = RECOG_NOTARY.search(r)
-    who = m.group(1).lower() if m and m.group(1).lower() not in NOT_NAMES else None
+    who = next((m.group(1).lower() for m in RECOG_NOTARY.finditer(r) if m.group(1).lower() not in NOT_NAMES), None)
     m2 = RECOG_SUPERIOR.search(r)
     sup = m2.group(1).lower() if m2 and m2.group(1).lower() not in NOT_NAMES else None
-    return who, sup
+    return canon_name(who), canon_name(sup)
 
 
 def issuer_of(con, pub_id: str, intit: str, text: str, pub_sov: dict) -> str:
@@ -226,8 +297,8 @@ def acts_population(con) -> list[dict]:
         pub_sov[p].append(s)
     out = []
     for r in con.execute("SELECT id, publication_id, number, page_start, label_start, intitulatio, dating, recognition, "
-                         "header, text, has_invocation, chars FROM edition_act"):
-        rid, pub, num, page, label, intit, dating, recog, header, text, inv, chars = r
+                         "header, text, has_invocation, chars, seq FROM edition_act"):
+        rid, pub, num, page, label, intit, dating, recog, header, text, inv, chars, seq = r
         blob = fold(" ".join(x for x in (intit, text, dating, recog) if x))
         blob = re.sub(r"\s+", " ", blob)
         feats = {k for k, rx in FEAT_RE.items() if rx.search(blob)}
@@ -240,10 +311,115 @@ def acts_population(con) -> list[dict]:
             feats.add("recog:3e_personne")
         elif recog and re.search(r"recognovi\b", fold(recog)):
             feats.add("recog:1re_personne")
+        year, ysrc = year_and_source(dating, header)
         out.append({"id": rid, "publication_id": pub, "number": num, "page": page, "label": label,
-                    "issuer": issuer_of(con, pub, intit, text, pub_sov), "year": year_of(dating, header),
-                    "chars": chars, "features": feats})
+                    "issuer": issuer_of(con, pub, intit, text, pub_sov), "year": year, "year_src": ysrc,
+                    "chars": chars, "seq": seq, "features": feats})
+    resolve_issuers(con, out, pub_sov)
     return out
+
+
+# Nom latin de la suscription → souverains possibles (prénom français de la table `sovereign`).
+LATIN_TO_FRENCH = {
+    "karolus": ("Charles", "Charlemagne"), "hludowicus": ("Louis",), "lotharius": ("Lothaire",), "pippinus": ("Pépin",),
+    "karlomannus": ("Carloman",), "odo": ("Eudes",), "rodulfus": ("Raoul", "Rodolphe"), "robertus": ("Robert",),
+    "hugo": ("Hugues",), "henricus": ("Henri",), "philippus": ("Philippe",), "iohannes": ("Jean",), "arnulfus": ("Arnulf",),
+    "zuentiboldus": ("Zwentibold",), "conradus": ("Conrad",), "otto": ("Otton",), "boso": ("Boson",),
+    "childericus": ("Childéric",), "childebertus": ("Childebert",), "dagobertus": ("Dagobert",), "chlotharius": ("Clotaire",),
+    "chlodoveus": ("Clovis",), "theudericus": ("Thierry",), "chilpericus": ("Chilpéric",),
+}
+# Souverains hors de la table Karolin dont les actes figurent dans les éditions découpées (MGH, Diplomata regum et
+# imperatorum Germaniae) : années de règne usuelles, pour départager les homonymes. Préfixe « ext: ».
+EXTERNAL_RULERS = {
+    "ext:otton1": ("Otton", 936, 973), "ext:otton3": ("Otton", 983, 1002), "ext:henri1-germ": ("Henri", 919, 936),
+    "ext:henri2-germ": ("Henri", 1002, 1024), "ext:conrad2": ("Conrad", 1024, 1039),
+}
+
+
+def set_brackets(acts: list[dict]) -> None:
+    """Acte sans année : fourchette donnée par les actes datés qui l'encadrent dans l'ordre de l'édition
+    (les recueils sont chronologiques). Fourchette retenue seulement si elle est ordonnée et courte (≤ 15 ans)."""
+    by_pub = collections.defaultdict(list)
+    for a in acts:
+        by_pub[a["publication_id"]].append(a)
+    for rows in by_pub.values():
+        rows.sort(key=lambda r: (r.get("seq") or 0))
+        prev = None
+        for r in rows:
+            if r.get("year"):
+                prev = r["year"]
+            elif prev is not None:
+                r["_prev"] = prev
+        nxt = None
+        for r in reversed(rows):
+            if r.get("year"):
+                nxt = r["year"]
+            elif nxt is not None and r.get("_prev") is not None:
+                lo, hi = r["_prev"], nxt
+                if lo <= hi and hi - lo <= 15:
+                    r["bracket"] = (lo, hi)
+        for r in rows:
+            r.pop("_prev", None)
+
+
+def resolve_issuers(con, acts: list[dict], pub_sov: dict | None = None, tol: int = 2, neighbours: bool = True) -> dict:
+    """Remplace un émetteur « nom latin@édition » par le souverain quand un seul convient : même prénom, règne
+    (± `tol` ans) contenant l'année estimée, ou seul candidat parmi les souverains rattachés à l'édition.
+    L'émetteur brut reste dans `issuer_brut` ; les candidats restants dans `issuer_candidats`."""
+    if pub_sov is None:
+        pub_sov = collections.defaultdict(list)
+        for p, s in con.execute("SELECT publication_id, sovereign_id FROM publication_sovereign"):
+            pub_sov[p].append(s)
+    rulers = []
+    seen = set()
+    for sid, name, reign in con.execute("SELECT id, name, reign FROM sovereign"):
+        ys = [int(y) for y in re.findall(r"\d{3,4}", reign or "")]
+        key = (name, tuple(ys))
+        if not ys or key in seen:
+            continue
+        seen.add(key)
+        rulers.append((sid, name, min(ys), max(ys)))
+    rulers += [(sid, n, a, b) for sid, (n, a, b) in EXTERNAL_RULERS.items()]
+    stats = collections.Counter()
+    if neighbours:
+        set_brackets(acts)
+    for a in acts:
+        iss = a["issuer"]
+        if "@" not in iss or iss.startswith("?"):
+            stats["inchange"] += 1
+            continue
+        latin, pub = iss.split("@", 1)
+        firsts = LATIN_TO_FRENCH.get(latin, ())
+        cands = [r for r in rulers if any(r[1] == f or r[1].startswith(f + " ") for f in firsts)]
+        y = a.get("year")
+        pick = None
+        how = "annee"
+        if not y and a.get("bracket"):
+            lo, hi = a["bracket"]
+            fit = [r for r in cands if r[2] - tol <= hi and lo <= r[3] + tol]
+            if len(fit) == 1:
+                pick, how = fit[0][0], "voisinage"
+            cands_left = fit
+        elif y:
+            fit = [r for r in cands if r[2] - tol <= y <= r[3] + tol]
+            if len(fit) == 1:
+                pick = fit[0][0]
+            cands_left = fit
+        else:
+            cands_left = cands
+        if pick is None:
+            inpub = [r for r in cands_left if r[0] in pub_sov.get(pub, [])]
+            if len(inpub) == 1:
+                pick = inpub[0][0]
+        a["issuer_brut"] = iss
+        if pick:
+            a["issuer"] = pick
+            a["issuer_par"] = how
+            stats["resolu_" + how] += 1
+        else:
+            a["issuer_candidats"] = [r[0] for r in cands_left][:8]
+            stats["ambigu" if cands_left else "sans_candidat"] += 1
+    return dict(stats)
 
 
 def witnesses_population(con) -> list[dict]:
