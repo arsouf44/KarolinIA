@@ -26,7 +26,7 @@ Chaque tâche a des critères d'acceptation ; « vérifiée » exige une preuve 
 | E2b | LoRA de la meilleure fondation (Kaggle) | E2a | gain mesuré vs E2a | **fait, mesuré** (v2, 1,08 h T4×2) : LoRA > gelé (sceau +11,5 pts, document +9,6, datation −10,3 ans) mais < adaptateur E2a (document −14,6 pts [−20,5 ; −7,5], détail→recto −19,5) ; ablation : adaptateur E2a conservé (§22). `evaluation/results/e2b_lora.json` |
 | E3 | Reconnaissance ouverte conforme | E2a | couverture empirique ≥ niveau visé | à faire |
 | E4 | Appariement local géométrique (sceaux/monogrammes) | E1 | preuve localisée sur paires connues | à faire |
-| E5 | HTR (CATMuS/CREMMA) évalué puis affiné | D8 | CER mesuré | fait (évalué, non affiné) : Kraken CATMuS Medieval 1.6, test CATMuS latin ≤ XIVe s. (855 lignes tenues à l'écart) CER 3,11 %, chartes 3,78 % ; souscriptions en lettres allongées non lues (essai arrêté, D-025) ; outil `read_handwriting` |
+| E5 | HTR (CATMuS/CREMMA) évalué puis affiné | D8 | CER mesuré | fait (évalué, non affiné) : Kraken CATMuS Medieval 1.6, test CATMuS latin ≤ XIVe s. (855 lignes tenues à l'écart) CER 3,11 %, chartes 3,78 % ; souscriptions en lettres allongées non lues (essai arrêté, D-025) ; outil `read_handwriting` ; TrOCR comparé (4 modèles, CER 0,31–0,41 sur les mêmes lignes) et écarté |
 | K1 | Vérificateur déterministe V1–V6 | D4 | tests adversariaux verts | vérifiée |
 | I1 | API + CLI | D4 | tests verts | vérifiée |
 | I2 | Serveur MCP | I1 | appel réel par client MCP | vérifiée |

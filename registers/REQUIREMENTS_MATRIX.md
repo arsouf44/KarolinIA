@@ -130,7 +130,7 @@ registre fixe l'écart, poste par poste.
 
 | Exigence | État | Lacunes |
 |---|---|---|
-| HTR (CATMuS, CREMMA) évalué | ✅ mesuré (non affiné) | Kraken CATMuS Medieval 1.6 : CER 3,11 % sur 855 lignes latines ≤ XIVe s. tenues à l'écart (chartes 3,78 %) ; souscriptions en lettres allongées non lues ; `read_handwriting` (API, MCP, CLI). Priorité abaissée (D-025). |
+| HTR (CATMuS, CREMMA) évalué | ✅ mesuré (non affiné) | Kraken CATMuS Medieval 1.6 : CER 3,11 % sur 855 lignes latines ≤ XIVe s. tenues à l'écart (chartes 3,78 %) ; souscriptions en lettres allongées non lues ; `read_handwriting` (API, MCP, CLI). TrOCR (4 modèles) comparé sur les mêmes lignes : CER 0,31–0,41, écarté. Priorité abaissée (D-025). |
 | Transcription, expansion, traduction, annotation juridique | ❌ | Rien. |
 
 ### §15. Diplomatique

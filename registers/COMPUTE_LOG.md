@@ -19,7 +19,7 @@ Toute consommation de quota est consignée ici (date, noyau, accélérateur, dur
 | 2026-12-07 | Kaggle `arsenegomez/karolin-l2-tpu` v1 | TPU v5e-8 | estimé 0,75 h (délai max 4 050 s) | Première mesure TPU : Qwen3-8B + LoRA (7 projections) réparti 2×4, corpus v1 pondéré, 40 pas chronométrés | soumis après préflight PRÊT (quota TPU restant 20 h) ; résultat en attente |
 
 | 2026-12-07 | Claude Code (conteneur) | CPU | ~40 min | HTR : Kraken CATMuS Medieval 1.6 sur CATMuS latin ≤ XIVe s. (dev 345 + test 855 lignes) | test : CER 3,11 % (chartes 3,78 %) ; `evaluation/results/htr_catmus.json` |
-| 2026-12-07 | Kaggle `arsenegomez/karolin-htr-trocr-eval` v1 | CPU (aucun quota) | en cours | Comparaison TrOCR (4 moteurs) sur CATMuS | soumis ; priorité abaissée (D-025) |
+| 2026-12-07 | Kaggle `arsenegomez/karolin-htr-trocr-eval` v1 | CPU (aucun quota) | ~2 h 03 | Comparaison TrOCR (4 moteurs) sur CATMuS | terminé : CER test 0,31–0,41 contre Kraken 0,030 sur les mêmes 458 lignes ; TrOCR écarté (`evaluation/results/htr_catmus.json`) |
 | 2026-12-07 | Claude Code (conteneur) | CPU | ~10 min | OCR du dépôt du commanditaire (Crystal clear EN, 22 feuillets) | lisibilité 0,994 ; D-024 |
 | 2026-12-07 | Claude Code (conteneur) | CPU | 3 × ~4 min | Passe sur toute la littérature (`karolin.knowledge.scan`), atlas, fouille, antériorités | D-025 ; tables `lit_*`, `pattern_candidate` |
 | 2026-12-07 | Kaggle `arsenegomez/karolin-semantic-index-s0` et `-s1` v1 | CPU (aucun quota) | en cours (≤ 10,5 h chacun) | Index sémantique multilingue (e5-base) du corpus v1, deux fragments | soumis après test fumée local |
