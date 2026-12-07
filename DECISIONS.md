@@ -413,3 +413,18 @@ Résultat : 0 erreur à l'audit, et 500 jetons au plus, pour une fenêtre de 512
   - Une citation ne sort que si elle se trouve mot pour mot dans le passage désigné, avec la référence et la page exactes.
   - Sinon le système s'abstient.
 - `l2_train` réduit seul le lot en cas de saturation mémoire : génération, puis micro-lots d'entraînement. Le repli est testé par une saturation simulée et consigné dans `adaptation`. Un défaut de mémoire ne fait donc plus perdre une session TPU obtenue après des heures de file d'attente.
+
+## D-027 — L2 lancé sans mesure de débit préalable (2026-12-07, 18:37)
+
+**Situation :** le noyau de mesure `karolin-l2-tpu` est resté 10 h 21 en file d'attente TPU Kaggle, de 08:16 à 18:37. Il n'a jamais tourné et n'a consommé aucun quota.
+
+**Décision :** sur ordre du commanditaire (« relance le TPU, fait fonctionner, entraîne »), ce noyau a été supprimé pour libérer la file d'attente, et `karolin-l2-train` v1 a été soumis directement.
+
+**Pourquoi l'ordre initial n'est plus nécessaire :** il était « mesurer, puis lancer ». Le risque qu'il couvrait est désormais couvert dans L2 lui-même (D-026) :
+- le repli mémoire automatique réduit le lot de génération puis les micro-lots d'entraînement, et consigne chaque réduction dans `adaptation` ;
+- le débit est journalisé tous les 10 pas (`tok_per_s`) ;
+- le budget est plafonné à 3 h par `KAROLIN_BUDGET_H`.
+
+**Garde-fous maintenus :**
+- préflight PRÊT : test fumée du commit soumis, jeux prêts, modèle disponible, quota de 20 h ;
+- aucune autre session TPU en parallèle.
