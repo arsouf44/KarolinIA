@@ -1,0 +1,11 @@
+{
+  "estimated_hours": 3.0,
+  "smoke": {
+    "command": "python kaggle/htr_trocr/package.py && KAROLIN_SMOKE=1 python kaggle/htr_trocr/htr_trocr.py (CPU local : trocr-medieval-base, 2 lignes dev + 2 lignes test, CATMuS local)",
+    "passed_commit": "80d7866e96e327ebbc23f759f2a82af82a556ae75e19732eee24d334e70771f5",
+    "date": "2026-12-07"
+  },
+  "inputs_ready": [],
+  "internet_justification": "noyau CPU (aucun quota d'accélérateur) : téléchargement public de CATMuS/medieval (révision e11965909ba8, CC BY 4.0) et des modèles TrOCR publics (MIT) depuis Hugging Face ; rien n'est envoyé",
+  "budget_note": "4 moteurs × (dev ≤ 20 lignes par cote, test ≤ 30) ; arrêt propre à 10,5 h"
+}
