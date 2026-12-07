@@ -1,0 +1,99 @@
+{
+ "sft": {
+  "dossier": "data/training/grounded_sft",
+  "comptes": {
+   "eval/absent": 1090,
+   "eval/autre_temoin": 25,
+   "eval/lecture": 1350,
+   "eval/premisse": 223,
+   "train/absent": 9735,
+   "train/autre_temoin": 1980,
+   "train/lecture": 12255,
+   "train/premisse": 1993
+  },
+  "erreurs": {
+   "reponse_trop_longue_pour_l_evaluation": {
+    "n": 1563,
+    "exemples": [
+     {
+      "id": "gsft:1-AP-2220-1342:autre",
+      "detail": "54 > 48"
+     },
+     {
+      "id": "gsft:AASM-CHA-1-1-6:autre",
+      "detail": "52 > 48"
+     },
+     {
+      "id": "gsft:ACA-AUTOGRAFOS-I-7-EE:autre",
+      "detail": "58 > 48"
+     },
+     {
+      "id": "gsft:ACA-AUTOGRAFOS-I-7-EE:premisse",
+      "detail": "52 > 48"
+     },
+     {
+      "id": "gsft:ACA-AUTOGRAFOS-I-7-F-1409:autre",
+      "detail": "59 > 48"
+     }
+    ]
+   }
+  },
+  "n_erreurs": 1563,
+  "longueur_jetons": {
+   "train": {
+    "p50": 217,
+    "p95": 270,
+    "max": 368
+   },
+   "eval": {
+    "p50": 211,
+    "p95": 266,
+    "max": 327
+   }
+  },
+  "fenetre": 512,
+  "budget_generation": 48
+ },
+ "corpus": {
+  "dossier": "data/training/text_v1",
+  "segments": {
+   "train": 107646,
+   "val": 1366,
+   "test": 4579
+  },
+  "erreurs": {
+   "publication_dans_plusieurs_partitions": 0,
+   "doublon_exact_entre_partitions": {},
+   "segment_vide": {}
+  },
+  "n_erreurs": 0,
+  "mesures": {
+   "doublon_exact_dans_la_partition": {},
+   "segments_de_moins_de_30_mots": {
+    "train": 240,
+    "val": 1,
+    "test": 20
+   },
+   "segments_lisibilite_inferieure_a_0_75": {
+    "train": 94,
+    "test": 4
+   },
+   "cesures_de_fin_de_ligne": {
+    "train": 1202247,
+    "val": 10486,
+    "test": 54243
+   },
+   "espaces_multiples": {
+    "train": 36268139,
+    "val": 420560,
+    "test": 2087073
+   },
+   "gain_de_caracteres_par_clean_text_echantillon": {
+    "train": 0.0183,
+    "val": 0.055,
+    "test": 0.1024
+   }
+  },
+  "exemples_publications_partagees": {}
+ }
+}

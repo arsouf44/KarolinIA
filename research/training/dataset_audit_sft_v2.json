@@ -1,0 +1,37 @@
+{
+ "sft": {
+  "dossier": "data/training/grounded_sft_v2",
+  "comptes": {
+   "eval/absent": 1090,
+   "eval/absent_litt": 120,
+   "eval/autre_temoin": 25,
+   "eval/citation_litt": 120,
+   "eval/extrait_litt": 120,
+   "eval/lecture": 1350,
+   "eval/premisse": 223,
+   "train/absent": 9735,
+   "train/absent_litt": 2400,
+   "train/autre_temoin": 1980,
+   "train/citation_litt": 2400,
+   "train/extrait_litt": 2400,
+   "train/lecture": 12255,
+   "train/premisse": 1993
+  },
+  "erreurs": {},
+  "n_erreurs": 0,
+  "longueur_jetons": {
+   "train": {
+    "p50": 227,
+    "p95": 488,
+    "max": 500
+   },
+   "eval": {
+    "p50": 217,
+    "p95": 482,
+    "max": 500
+   }
+  },
+  "fenetre": 512,
+  "budget_generation": 120
+ }
+}

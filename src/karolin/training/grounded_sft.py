@@ -26,6 +26,7 @@ import collections
 import hashlib
 import json
 import random
+import re
 import sqlite3
 from pathlib import Path
 
@@ -58,7 +59,145 @@ def prompt(evidence: str, question: str) -> str:
     return f"{SYSTEM}\n\nPreuve :\n{evidence}\n\nQuestion : {question}\nRéponse :"
 
 
-def build(seed: int = 1364) -> dict:
+# ------------------------------------------------------------------ v2 : lecture fidèle de la littérature
+LIT_SOURCES = ("lit_seal_passage", "lit_monogram_mention", "lit_legend_mention", "lit_open_question")
+TERMS = ["sceau", "contre-sceau", "monogramme", "légende", "bulle", "chancelier", "chancellerie", "notaire",
+         "recognition", "signum", "souscription", "sigillum", "Siegel", "Monogramm", "Kanzler", "matrice",
+         "empreinte", "cire", "diplôme", "charte", "écu", "fleur de lis", "trône", "couronne", "sceptre"]
+LIT_ABSENT_TERM = "Les passages fournis n'en parlent pas."
+LIT_ABSENT_TEXT = "Aucun des passages fournis ne contient ce texte."
+Q_CITE = {"train": ["Dans quel passage fourni lit-on : « {t} » ?", "Quel passage contient le texte « {t} » ? Donne sa référence.",
+                    "D'où vient la citation « {t} » ?"],
+          "eval": ["Retrouve la source exacte de ce texte : « {t} »."]}
+Q_TERM = {"train": ["Que disent les passages fournis à propos de « {t} » ?", "Cite ce que les passages disent de « {t} ».",
+                    "Quelle phrase des passages parle de « {t} » ?"],
+          "eval": ["Qu'apprend-on, dans ces passages, sur « {t} » ?"]}
+MAX_WORDS_PASSAGE, MAX_WORDS_SENTENCE, MIN_LEGIBLE = 70, 35, 0.85
+
+
+def _clean(t: str) -> str:
+    from karolin.training.audit import clean_text
+    return re.sub(r"\s+", " ", clean_text(re.sub(r"\s+", " ", t or ""))).strip()
+
+
+def _lit_pool(con) -> dict:
+    """Passages situés (publication, page imprimée) autour des mentions de sceaux, légendes, monogrammes et
+    questions ouvertes ; partition par publication identique à celle du corpus de CPT (pas de fuite)."""
+    from karolin.training.text_corpus import legible, split_of
+    pubs = {r[0]: r[1:] for r in con.execute("SELECT id, authors, title, year FROM publication")}
+    pool, seen = {"train": [], "eval": []}, set()
+    for t in LIT_SOURCES:
+        for pid, page, label, snip in con.execute(
+                f"SELECT publication_id, page, label, snippet FROM {t} WHERE doublon_de IS NULL AND label IS NOT NULL"):
+            label = str(label).strip()
+            if not re.fullmatch(r"[0-9ivxlcdmIVXLCDM]+[a-z]?", label) or (pid, page) in seen or pid not in pubs:
+                continue
+            seen.add((pid, page))
+            row = con.execute("SELECT text FROM literature_page WHERE publication_id=? AND page=?", (pid, page)).fetchone()
+            page_text = _clean(row[0]) if row else ""
+            core = _clean(snip.strip("…").strip())
+            key = core[:40]
+            i = page_text.find(key) if key else -1
+            if i >= 0:                                   # fenêtre autour de la mention, coupée aux mots
+                lo, hi = max(0, i - 250), min(len(page_text), i + len(core) + 250)
+                words = page_text[lo:hi].split(" ")[1:-1] if lo > 0 else page_text[lo:hi].split(" ")[:-1]
+            else:
+                words = core.split(" ")
+            words = words[:MAX_WORDS_PASSAGE]
+            if len(words) < 25 or legible(" ".join(words)) < MIN_LEGIBLE:     # OCR trop bruité : écarté
+                continue
+            a, ti, y = pubs[pid]
+            ti = (ti or "").strip()
+            ti = ti if len(ti) <= 70 else ti[:69].rstrip() + "…"
+            ref = re.sub(r"\s+", " ", f"{(a or 'Anonyme').split(';')[0].strip()}, {ti} ({y or 's. d.'})")
+            split = "train" if split_of(pid) == "train" else "eval"
+            pool[split].append({"pid": pid, "ref": ref, "page": label, "text": " ".join(words)})
+    return pool
+
+
+def _sentences(text: str) -> list[str]:
+    return [x for x in re.split(r"(?<=[.!?;])\s+", text) if x]
+
+
+def literature_examples(con, rnd: random.Random, n_each: dict, tok=None, max_tokens: int = 500) -> dict:
+    """Trois formes sans bruit d'étiquette : la réponse est une sous-chaîne exacte de la preuve, ou une
+    abstention quand la cible est absente de tous les passages (vérifié sur la preuve montrée)."""
+    pool = _lit_pool(con)
+    out = {"train": [], "eval": []}
+    for split, items in pool.items():
+        want = {k: n_each[split] for k in ("citation_litt", "extrait_litt", "absent_litt")}
+        tries = 0
+        while any(v > 0 for v in want.values()) and tries < 200 * sum(n_each.values()):
+            tries += 1
+            k_n = rnd.choice((2, 2, 3))
+            ps = []
+            for p in rnd.sample(items, min(len(items), 8)):
+                if p["pid"] not in {q["pid"] for q in ps}:
+                    ps.append(p)
+                if len(ps) == k_n:
+                    break
+            if len(ps) < 2:
+                continue
+            ev = "\n".join(f"[{i}] {p['ref']}, p. {p['page']}\n{p['text']}" for i, p in enumerate(ps, 1))
+            low = [p["text"].lower() for p in ps]
+            kind = rnd.choice([k for k, v in want.items() if v > 0])
+            ex = None
+            if kind == "citation_litt":
+                i = rnd.randrange(len(ps))
+                w = ps[i]["text"].split(" ")
+                if len(w) < 14:
+                    continue
+                j = rnd.randrange(0, len(w) - 10)
+                frag = " ".join(w[j:j + rnd.randint(8, 12)])
+                if sum(t.count(frag.lower()) for t in low) != 1 or "«" in frag or "»" in frag:
+                    continue
+                q = rnd.choice(Q_CITE[split]).format(t=frag)
+                ex = {"kind": kind, "target": frag, "answer": f"[{i + 1}] {ps[i]['ref']}, p. {ps[i]['page']}"}
+            elif kind == "extrait_litt":
+                terms = [t for t in TERMS if sum(x.count(t.lower()) for x in low) == 1]
+                if not terms:
+                    continue
+                term = rnd.choice(terms)
+                i = next(n for n, x in enumerate(low) if term.lower() in x)
+                sent = next((x for x in _sentences(ps[i]["text"]) if term.lower() in x.lower()), None)
+                if not sent or not (6 <= len(sent.split()) <= MAX_WORDS_SENTENCE) or "«" in sent or "»" in sent \
+                        or sent not in ps[i]["text"]:
+                    continue
+                q = rnd.choice(Q_TERM[split]).format(t=term)
+                ex = {"kind": kind, "target": term, "answer": f"« {sent} » ([{i + 1}] {ps[i]['ref']}, p. {ps[i]['page']})"}
+            else:
+                if rnd.random() < 0.5:
+                    terms = [t for t in TERMS if all(t.lower() not in x for x in low)]
+                    if not terms:
+                        continue
+                    term = rnd.choice(terms)
+                    q = rnd.choice(Q_TERM[split]).format(t=term)
+                    ex = {"kind": kind, "target": term, "answer": LIT_ABSENT_TERM}
+                else:
+                    other = rnd.choice(items)
+                    w = other["text"].split(" ")
+                    if other["pid"] in {p["pid"] for p in ps} or len(w) < 14:
+                        continue
+                    j = rnd.randrange(0, len(w) - 10)
+                    frag = " ".join(w[j:j + 10])
+                    if any(frag.lower() in x for x in low) or "«" in frag or "»" in frag:
+                        continue
+                    q = rnd.choice(Q_CITE[split]).format(t=frag)
+                    ex = {"kind": kind, "target": frag, "answer": LIT_ABSENT_TEXT}
+            pr = prompt(ev, q)
+            if tok is not None and len(tok(pr)["input_ids"]) + len(tok(" " + ex["answer"])["input_ids"]) + 1 > max_tokens:
+                continue
+            want[kind] -= 1
+            out[split].append({"id": f"glit:{split}:{len(out[split])}", "split": split, "field": None,
+                               "publications": sorted({p["pid"] for p in ps}), "prompt": pr, **ex})
+    return out
+
+
+def build(seed: int = 1364, out: Path | None = None, literature: bool = False, n_lit: dict | None = None,
+          tokenizer: str | None = None) -> dict:
+    """v1 : notices seules (OUT). v2 (`literature=True`) : mêmes exemples de notices (même graine, même ordre)
+    + lecture fidèle de la littérature, contrôlée à la construction (longueur) puis par `karolin.training.audit`."""
+    OUT = out or globals()["OUT"]
     con = sqlite3.connect(DB)
     con.row_factory = sqlite3.Row
     sov = {r["id"]: r["name"] for r in con.execute("SELECT id, name FROM sovereign")}
@@ -107,19 +246,46 @@ def build(seed: int = 1364) -> dict:
                                                          f"le support « {w['support'].strip()} », pas le papyrus."},
                                               ensure_ascii=False) + "\n")
                 cnt[(split, "premisse")] += 1
+        if literature:
+            tok = None
+            if tokenizer:
+                from transformers import AutoTokenizer
+                tok = AutoTokenizer.from_pretrained(tokenizer)
+            lit = literature_examples(con, random.Random(seed + 1), n_lit or {"train": 2400, "eval": 120}, tok)
+            for split, rows in lit.items():
+                for ex in rows:
+                    files[split].write(json.dumps(ex, ensure_ascii=False) + "\n")
+                    cnt[(split, ex["kind"])] += 1
     finally:
         for f in files.values():
             f.close()
-    man = {"dataset": "karolin-grounded-sft-v1", "db_sha256": hashlib.sha256(DB.read_bytes()).hexdigest(),
+    name = "karolin-grounded-sft-v2" if literature else "karolin-grounded-sft-v1"
+    man = {"dataset": name, "db_sha256": hashlib.sha256(DB.read_bytes()).hexdigest(),
            "files": {s: hashlib.sha256((OUT / f"{s}.jsonl").read_bytes()).hexdigest() for s in ("train", "eval")},
            "counts": {f"{a}/{b}": n for (a, b), n in sorted(cnt.items())},
            "held_out_rule": "témoins dont l'empreinte tombe dans les 10 % des sondes (karolin.training.probes.bucket)",
            "test_wordings": "formulations B2 réservées à eval ; train : gabarits des sondes + paraphrases de développement",
            "system_instruction": SYSTEM}
+    if literature:
+        man["litterature"] = {"formes": ["citation_litt", "extrait_litt", "absent_litt"],
+                              "sources": list(LIT_SOURCES), "partition": "par publication (text_corpus.split_of) : "
+                              "eval = publications val + test du corpus de CPT", "termes": TERMS,
+                              "regle": "réponse = sous-chaîne exacte de la preuve montrée, ou abstention si la cible est "
+                                       "absente de tous les passages"}
     (OUT / "MANIFEST.json").write_text(json.dumps(man, ensure_ascii=False, indent=1))
-    (ROOT / "research" / "training" / "grounded_sft_manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1))
+    mname = "grounded_sft_v2_manifest.json" if literature else "grounded_sft_manifest.json"
+    (ROOT / "research" / "training" / mname).write_text(json.dumps(man, ensure_ascii=False, indent=1))
     return man
 
 
 if __name__ == "__main__":
-    print(json.dumps(build(), ensure_ascii=False, indent=1))
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--v2", action="store_true", help="ajoute la lecture fidèle de la littérature (karolin-grounded-sft-v2)")
+    ap.add_argument("--tokenizer", default="Qwen/Qwen3-8B")
+    a = ap.parse_args()
+    if a.v2:
+        print(json.dumps(build(out=ROOT / "data" / "training" / "grounded_sft_v2", literature=True, tokenizer=a.tokenizer),
+                         ensure_ascii=False, indent=1))
+    else:
+        print(json.dumps(build(), ensure_ascii=False, indent=1))

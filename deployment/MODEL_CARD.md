@@ -11,7 +11,7 @@ KAROLIN UNIVERSALIS n'est pas un réseau unique. C'est un instrument composé de
 - une **mémoire exacte**, reliée aux sources : `knowledge/karolin.db` (SQLite + FTS5, régénérable) ;
 - des **composants appris** (vision, texte) ;
 - un **vérificateur déterministe** V1–V6, qui forme la barrière de sortie ;
-- des **outils** : API, CLI, serveur MCP de 28 outils, pour Claude.
+- des **outils** : API, CLI, serveur MCP de 29 outils, pour Claude.
 
 **Principe :** les poids d'un modèle ne sont jamais la source d'un fait. Toute affirmation présentée comme validée cite une source de la mémoire et passe le vérificateur. Voir `ARCHITECTURE.md`, D-022.
 
@@ -24,7 +24,7 @@ Domaine : actes royaux, sceaux, monogrammes, paléographie et chancelleries, des
 | **E2a KAROLIN-Adapter** (vision) | DINOv3 ViT-H+/16, `vit_huge_plus_patch16_dinov3.lvd1689m` (timm), gelée | projection multitâche (souverain, type, date, instance) sur plongements CLS+moyenne | **validé** (CV groupée par témoin, 5 plis) | sceau → souverain top-1 0,42 → 0,54 ; souverain du document 0,34 → 0,53 ; datation MAE 34,6 → 20,8 ans ; détail → recto R@10 0,17 → 0,48 (IC bootstrap disjoints) | `models/karolin_adapter_v0.pt` (17,9 Mo, non versionné ; SHA-256 au manifeste) |
 | E2b LoRA vision | même base | LoRA sur les derniers blocs | mesuré, **non retenu** | meilleur que la base gelée, moins bon qu'E2a (document −14,6 pts, détail → recto R@1 −19,5) | `models/e2b_lora_v2/` (non versionné) |
 | **L1** texte | Qwen3-8B (Kaggle Models `qwen-lm/qwen-3/transformers/8b/1`), NF4 | QLoRA r = 32 sur 7 projections, CPT (0,96 M jetons) + SFT | **mesuré**, mesure de référence | sondes tenues à l'écart : exactitude 9,6 % → 48,2 % (réponse la plus fréquente : 32,8 %), invention 100 % → 9,3 % ; perplexité 9,65 → 7,92 | jeu Kaggle privé `arsenegomez/karolin-l1-adapter-v1` ; non branché dans l'inférence |
-| **L2** texte | Qwen3-8B (mêmes poids, KerasHub/JAX) | LoRA r = 32 réparti sur TPU v5e-8 : CPT pondéré (corpus v1) + lecture fidèle (25 963 exemples) | **prêt, non entraîné** (préflight PRÊT ; mesure de débit TPU en file d'attente Kaggle) | — | `kaggle/l2_train` ; voir § 5 pour le service |
+| **L2** texte | Qwen3-8B (mêmes poids, KerasHub/JAX) | LoRA r = 32 réparti sur TPU v5e-8 : CPT pondéré (corpus v1 nettoyé au chargement) + lecture fidèle v2 (33 163 exemples : notices + citation de la littérature, audités sans erreur, D-026) | **prêt, non entraîné** (préflight PRÊT ; mesure de débit TPU en file d'attente Kaggle) | — | `kaggle/l2_train` ; voir § 5 pour le service |
 | Filtre des questions ouvertes | `intfloat/multilingual-e5-base` (gelé) | régression logistique (C = 30, seuil 0,6) | validé | précision 0,55 [0,40–0,69] (relevé brut) → 0,74 [0,54–0,88], rappel 0,77, sur 40 extraits de test | `src/karolin/knowledge/oq_filter.py` ; `evaluation/knowledge/open_questions_filter.json` |
 | Index sémantique de la littérature | `intfloat/multilingual-e5-base` | aucune (index) | en calcul (2 noyaux CPU Kaggle) | — | `karolin.knowledge.semantic` |
 
@@ -77,6 +77,8 @@ Contrôle sur Qwen3-0.6B + LoRA de test : 23/24 réponses gloutonnes identiques 
 - un refus justifié ;
 - une correction de prémisse conforme.
 
+`read_literature` (outil `ask_model_literature`) fait de même pour la littérature : passages retrouvés par BM25, mis en forme comme à l'entraînement ; ne sort qu'une citation retrouvée mot pour mot dans le passage désigné, avec sa référence et sa page imprimée.
+
 Sur le 8B de base non entraîné, 8 sorties sur 8 ont été rejetées, dont 2 inventions. La mesure avec L2 se fera après l'entraînement (`kaggle/l2_reload`, puis `python -m karolin.inference.reader --eval 64`).
 
 ## 6. Usage prévu et usage exclu
@@ -124,7 +126,7 @@ Sur le 8B de base non entraîné, 8 sorties sur 8 ont été rejetées, dont 2 in
 git clone … && cd KarolinIA && export PYTHONPATH=src
 python3 -m karolin.kb.build                       # mémoire exacte (déterministe)
 python3 -m pytest -q tests                        # 119 tests
-PYTHONPATH=src python integration/mcp_server.py   # 28 outils MCP
+PYTHONPATH=src python integration/mcp_server.py   # 29 outils MCP
 KAROLIN_L2_DIR=<dossier l2_int8> python -m karolin.inference.reader "Où l'acte K-1-7-2 a-t-il été donné ?"
 ```
 

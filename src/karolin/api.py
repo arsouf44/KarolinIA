@@ -424,6 +424,13 @@ def ask_model(question: str, model_dir: str | None = None) -> dict:
     return read(question, model_dir)
 
 
+def ask_model_literature(question: str, query: str = "", model_dir: str | None = None) -> dict:
+    """Le modèle L2 lit les passages de la littérature retrouvés pour `query` (ou la question) ; seule sort une
+    citation retrouvée mot pour mot dans le passage désigné, avec référence et page imprimée."""
+    from karolin.inference.reader import read_literature
+    return read_literature(question, query, model_dir)
+
+
 # --------------------------------------------------------------------------- connaissance de la littérature (étude)
 def novelty_check(claim: str, k: int = 10) -> dict:
     """Une hypothèse a-t-elle déjà été formulée dans la littérature lue ? Passages les plus proches

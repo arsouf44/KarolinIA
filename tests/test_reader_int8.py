@@ -97,3 +97,25 @@ def test_build_load_tiny_qwen3(tmp_path):
     rel = ((a - b).norm(dim=-1) / a.norm(dim=-1)).max().item()
     assert rel < 0.05, rel
     assert json.loads((tmp_path / "q" / "QUANT_MANIFEST.json").read_text())["lie_aux_plongements"] is False
+
+
+# ------------------------------------------------------------------ barrière littérature
+from karolin.inference.reader import gate_literature  # noqa: E402
+
+PS = [{"ref": "Giry, Manuel de diplomatique (1894)", "page": "712", "text": "Le monogramme du roi est tracé par le chancelier."},
+      {"ref": "Prou, Recueil des actes de Philippe Ier (1908)", "page": "281", "text": "La souscription est d'une autre main."}]
+
+
+@pytest.mark.parametrize("raw,decision", [
+    ("« Le monogramme du roi est tracé par le chancelier. » ([1] Giry, Manuel de diplomatique (1894), p. 712)",
+     "citation_verifiee"),
+    ("« Le monogramme du roi est tracé par le notaire. » ([1] Giry, Manuel de diplomatique (1894), p. 712)", "rejete"),
+    ("« Le monogramme du roi est tracé par le chancelier. » ([1] Giry, Manuel de diplomatique (1894), p. 713)", "rejete"),
+    ("« La souscription est d'une autre main. » ([3] Prou, Recueil des actes de Philippe Ier (1908), p. 281)", "rejete"),
+    ("[2] Prou, Recueil des actes de Philippe Ier (1908), p. 281", "renvoi_verifie"),
+    ("[2] Prou, Recueil des actes de Philippe Ier (1909), p. 281", "rejete"),
+    ("Les passages fournis n'en parlent pas.", "abstention"),
+    ("Selon Giry, le chancelier traçait toujours le monogramme.", "rejete"),
+])
+def test_gate_literature(raw, decision):
+    assert gate_literature(raw, PS)["decision"] == decision

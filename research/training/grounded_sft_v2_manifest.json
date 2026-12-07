@@ -1,0 +1,69 @@
+{
+ "dataset": "karolin-grounded-sft-v2",
+ "db_sha256": "6993202d169ccb3b5a4bea34809dfb0efb40da0c2b046b80056e3cc3a5f8fc23",
+ "files": {
+  "train": "fd9bc265de1a56a8ec9cc55672e31eef45365bd14d6e7213c23794241a0bed18",
+  "eval": "076f90660f50a275b954be8b062e0891461b11d56406981f6f7458259d20af39"
+ },
+ "counts": {
+  "eval/absent": 1090,
+  "eval/absent_litt": 120,
+  "eval/autre_temoin": 25,
+  "eval/citation_litt": 120,
+  "eval/extrait_litt": 120,
+  "eval/lecture": 1350,
+  "eval/premisse": 223,
+  "train/absent": 9735,
+  "train/absent_litt": 2400,
+  "train/autre_temoin": 1980,
+  "train/citation_litt": 2400,
+  "train/extrait_litt": 2400,
+  "train/lecture": 12255,
+  "train/premisse": 1993
+ },
+ "held_out_rule": "témoins dont l'empreinte tombe dans les 10 % des sondes (karolin.training.probes.bucket)",
+ "test_wordings": "formulations B2 réservées à eval ; train : gabarits des sondes + paraphrases de développement",
+ "system_instruction": "Réponds uniquement à partir de la preuve. Si la preuve ne contient pas la réponse, dis-le. N'ajoute aucun fait qui n'y figure pas.",
+ "litterature": {
+  "formes": [
+   "citation_litt",
+   "extrait_litt",
+   "absent_litt"
+  ],
+  "sources": [
+   "lit_seal_passage",
+   "lit_monogram_mention",
+   "lit_legend_mention",
+   "lit_open_question"
+  ],
+  "partition": "par publication (text_corpus.split_of) : eval = publications val + test du corpus de CPT",
+  "termes": [
+   "sceau",
+   "contre-sceau",
+   "monogramme",
+   "légende",
+   "bulle",
+   "chancelier",
+   "chancellerie",
+   "notaire",
+   "recognition",
+   "signum",
+   "souscription",
+   "sigillum",
+   "Siegel",
+   "Monogramm",
+   "Kanzler",
+   "matrice",
+   "empreinte",
+   "cire",
+   "diplôme",
+   "charte",
+   "écu",
+   "fleur de lis",
+   "trône",
+   "couronne",
+   "sceptre"
+  ],
+  "regle": "réponse = sous-chaîne exacte de la preuve montrée, ou abstention si la cible est absente de tous les passages"
+ }
+}

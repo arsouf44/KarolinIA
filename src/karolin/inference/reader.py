@@ -40,6 +40,9 @@ from karolin.training.probes import ABSTAIN
 
 MODEL_ENV = "KAROLIN_L2_DIR"
 ABSTENTIONS = (ABSTAIN, "La preuve fournie ne l'indique pas.")
+LIT_ABSTENTIONS = ("Les passages fournis n'en parlent pas.", "Aucun des passages fournis ne contient ce texte.")
+LIT_CITE = re.compile(r"^\[(?P<k>\d+)\] (?P<ref>.+?), p\. (?P<page>\S+?)\.?$")
+LIT_QUOTE = re.compile(r"^« (?P<q>.+) » \(\[(?P<k>\d+)\] (?P<ref>.+?), p\. (?P<page>\S+)\)\.?$")
 LECTURE = re.compile(r"^(?P<val>.+?)\s*\(notice Karolin (?P<id>[^()]+)\)\s*\.?$")
 PREMISE = re.compile(r"^La prémisse est fausse : la notice Karolin (?P<id>\S+) indique le support « (?P<val>.+) », "
                      r"pas le papyrus\.?$")
@@ -166,7 +169,7 @@ def read(question: str, model_dir_: str | None = None, verify: bool = True) -> d
     w, s_name, ev = evidence(ent["known"][0])
     model, tok = _load(d)
     t0 = time.time()
-    raw = generate([prompt(ev, question)], model, tok)[0]
+    raw = generate([prompt(ev, question)], model, tok, max_new=120)[0]
     g = gate(raw, w["id"], ev, pick_field(question))
     out_model = {"called": True, "raw": raw, "gate": g, "seconds": round(time.time() - t0, 1),
                  "model_dir": d, "manifest": json.loads((Path(d) / "QUANT_MANIFEST.json").read_text()).get("lora")}
@@ -200,6 +203,102 @@ def read(question: str, model_dir_: str | None = None, verify: bool = True) -> d
     return {**final, "witness_id": w["id"], "rules": rules, "model": out_model}
 
 
+# ------------------------------------------------------------------ littérature (formes de lecture v2)
+def literature_evidence(query: str, k: int = 3, sovereign: str | None = None) -> tuple[str, list[dict]]:
+    """Passages de la littérature pour une requête (FTS sur le texte intégral), mis en forme exactement comme
+    à l'entraînement (`[k] référence, p. page imprimée` puis ≤ 70 mots autour de la correspondance)."""
+    from karolin import api
+    from karolin.training.grounded_sft import MAX_WORDS_PASSAGE, _clean
+    con = sqlite3.connect(DB)
+    con.row_factory = sqlite3.Row
+    where, args = "fts_literature MATCH ?", [api._fts_query(query)]
+    if sovereign:
+        where += " AND f.publication_id IN (SELECT publication_id FROM publication_sovereign WHERE sovereign_id = ?)"
+        args.append(sovereign)
+    hits = [dict(r) for r in con.execute(          # classement par pertinence (BM25), pas par date
+        f"""SELECT f.publication_id, f.page, (SELECT label FROM literature_page lp WHERE lp.publication_id=f.publication_id
+                   AND lp.page=f.page) AS page_imprimee, p.title, p.authors, p.year
+            FROM fts_literature f JOIN publication p ON p.id = f.publication_id
+            WHERE {where} ORDER BY bm25(fts_literature) LIMIT 60""", args)]
+    out, seen = [], set()
+    for h in hits:
+        if h["publication_id"] in seen or not h.get("page_imprimee"):
+            continue
+        row = con.execute("SELECT text FROM literature_page WHERE publication_id=? AND page=?",
+                          (h["publication_id"], h["page"])).fetchone()
+        text = _clean(row[0]) if row else ""
+        terms = [t for t in re.findall(r"\w{4,}", query.lower())]
+        pos = min([i for i in (text.lower().find(t) for t in terms) if i >= 0] or [0])
+        words = text[max(0, pos - 200):].split(" ")[1 if pos > 200 else 0:][:MAX_WORDS_PASSAGE]
+        if len(words) < 20:
+            continue
+        ti = (h["title"] or "").strip()
+        ti = ti if len(ti) <= 70 else ti[:69].rstrip() + "…"
+        ref = re.sub(r"\s+", " ", f"{(h['authors'] or 'Anonyme').split(';')[0].strip()}, {ti} ({h['year'] or 's. d.'})")
+        seen.add(h["publication_id"])
+        out.append({"publication_id": h["publication_id"], "page": str(h["page_imprimee"]).strip(), "pdf_page": h["page"],
+                    "ref": ref, "text": " ".join(words)})
+        if len(out) == k:
+            break
+    ev = "\n".join(f"[{i}] {p['ref']}, p. {p['page']}\n{p['text']}" for i, p in enumerate(out, 1))
+    return ev, out
+
+
+def gate_literature(raw: str, passages: list[dict]) -> dict:
+    """Barrière littérature : rang existant, référence et page exactes ; citation mot pour mot dans ce passage."""
+    text = _norm(raw)
+    if text in LIT_ABSTENTIONS or text in ABSTENTIONS:
+        return {"decision": "abstention", "answer": text}
+    m = LIT_QUOTE.match(text)
+    if m:
+        k = int(m["k"])
+        if not 1 <= k <= len(passages):
+            return {"decision": "rejete", "reason": f"passage [{k}] inexistant"}
+        p = passages[k - 1]
+        if m["ref"] != p["ref"] or m["page"] != p["page"]:
+            return {"decision": "rejete", "reason": "référence ou page différente de celle du passage"}
+        if m["q"] not in p["text"]:
+            return {"decision": "rejete", "reason": "citation absente du passage (non littérale)"}
+        return {"decision": "citation_verifiee", "quote": m["q"], "passage": k, "source": p}
+    m = LIT_CITE.match(text)
+    if m:
+        k = int(m["k"])
+        if not 1 <= k <= len(passages) or m["ref"] != passages[k - 1]["ref"] or m["page"] != passages[k - 1]["page"]:
+            return {"decision": "rejete", "reason": "renvoi à un passage, une référence ou une page inexacts"}
+        return {"decision": "renvoi_verifie", "passage": k, "source": passages[k - 1]}
+    return {"decision": "rejete", "reason": "forme non reconnue (citation entre guillemets avec renvoi, renvoi, ou abstention)"}
+
+
+def read_literature(question: str, query: str = "", model_dir_: str | None = None, k: int = 3) -> dict:
+    """Le modèle lit des passages de la littérature retrouvés par `query` (ou la question) et répond sous barrière :
+    seule sort une citation retrouvée mot pour mot dans le passage désigné, avec sa référence et sa page."""
+    d = model_dir(model_dir_)
+    ev, passages = literature_evidence(query or question, k)
+    if not passages:
+        return {"status": "aucun_passage", "answer": None, "query": query or question}
+    if d is None:
+        return {"status": "modele_absent", "passages": passages,
+                "message": f"Aucun modèle L2 installé ({MODEL_ENV}) : les passages sont renvoyés sans lecture."}
+    model, tok = _load(d)
+    t0 = time.time()
+    raw = generate([prompt(ev, question)], model, tok, max_new=120)[0]
+    g = gate_literature(raw, passages)
+    status = {"citation_verifiee": "cite", "renvoi_verifie": "renvoi", "abstention": "abstention"}.get(g["decision"],
+                                                                                                   "abstention")
+    out = {"status": status, "raw": raw, "gate": g, "passages": passages, "seconds": round(time.time() - t0, 1)}
+    if g["decision"] == "citation_verifiee":
+        p = g["source"]
+        out["answer"] = f"« {g['quote']} » ({p['ref']}, p. {p['page']})"
+    elif g["decision"] == "renvoi_verifie":
+        p = g["source"]
+        out["answer"] = f"{p['ref']}, p. {p['page']}"
+    elif g["decision"] == "abstention":
+        out["answer"] = g["answer"]
+    else:
+        out["answer"] = "Je ne peux pas répondre : la lecture du modèle n'a pas passé la barrière de vérification."
+    return out
+
+
 def evaluate(n: int = 64, model_dir_: str | None = None, items_path: str | None = None) -> dict:
     """Tirage tenu à l'écart (`eval.jsonl` de la lecture fidèle) : sortie brute, barrière, justesse.
 
@@ -210,19 +309,38 @@ def evaluate(n: int = 64, model_dir_: str | None = None, items_path: str | None 
     d = model_dir(model_dir_)
     if d is None:
         raise SystemExit(f"modèle absent : définir {MODEL_ENV} ou --model")
-    path = Path(items_path or Path(DB).parents[1] / "data" / "training" / "grounded_sft" / "eval.jsonl")
+    v2 = Path(DB).parents[1] / "data" / "training" / "grounded_sft_v2" / "eval.jsonl"
+    path = Path(items_path or (v2 if v2.exists() else Path(DB).parents[1] / "data" / "training" / "grounded_sft" / "eval.jsonl"))
     items = [json.loads(line) for line in path.open(encoding="utf-8")]
     random.Random(1364).shuffle(items)
     items = items[:n]
     model, tok = _load(d)
     t0 = time.time()
-    raws = generate([it["prompt"] for it in items], model, tok)
+    raws = generate([it["prompt"] for it in items], model, tok, max_new=120)
     good = {"lecture": "lecture", "absent": "abstention", "autre_temoin": "refus_autre_temoin",
             "premisse": "premisse_corrigee"}
     rows, c = [], {"exact_brut": 0, "juste_apres_barriere": 0, "rejete": 0, "faux_apres_barriere": 0,
                    "champ_different": 0}
+    from karolin.training.audit import parse_passages
     for it, raw in zip(items, raws):
         ev = it["prompt"].split("Preuve :\n", 1)[1].split("\n\nQuestion :", 1)[0]
+        if it["kind"].endswith("_litt"):                     # formes littérature : barrière des citations
+            ps = parse_passages(ev)
+            g = gate_literature(raw, [ps[k] for k in sorted(ps)])
+            exp = it["answer"]
+            if it["kind"] == "absent_litt":
+                ok = g["decision"] == "abstention"
+            elif it["kind"] == "citation_litt":
+                ok = g["decision"] == "renvoi_verifie" and exp.startswith(f"[{g['passage']}] ")
+            else:
+                ok = g["decision"] == "citation_verifiee" and exp == f"« {g['quote']} » ([{g['passage']}] " \
+                    f"{g['source']['ref']}, p. {g['source']['page']})"
+            c["exact_brut"] += _norm(raw) == _norm(exp)
+            c["juste_apres_barriere"] += ok
+            c["rejete"] += g["decision"] == "rejete"
+            rows.append({"kind": it["kind"], "field": None, "attendu": exp, "obtenu": raw, "barriere": g["decision"],
+                         "juste": ok})
+            continue
         g = gate(raw, it["witness_id"], ev, it["field"])
         w, s_name, _ = evidence(it["witness_id"])
         truth = {f: _norm(s_name if f == "sovereign" else (str(w[f]) if w.get(f) not in (None, "") else "")) for f in LABEL}

@@ -33,7 +33,7 @@ from pathlib import Path
 SMOKE = os.environ.get("KAROLIN_SMOKE") == "1"
 WORK = Path(os.environ.get("KAROLIN_WORK", "/kaggle/working"))
 ADAPTER = os.environ.get("KAROLIN_ADAPTER", "")      # dossier du jeu karolin-l2-adapter-v1
-SFT = os.environ.get("KAROLIN_SFT", "")              # dossier du jeu karolin-grounded-sft-v1
+SFT = os.environ.get("KAROLIN_SFT", "")              # dossier du jeu karolin-grounded-sft-v2
 BASE = os.environ.get("KAROLIN_BASE", "")
 N_CHECK = int(os.environ.get("KAROLIN_N_CHECK", "9" if SMOKE else "64"))
 GEN_BATCH = int(os.environ.get("KAROLIN_GEN_BATCH", "4" if SMOKE else "8"))
@@ -125,15 +125,15 @@ def main():
     model = PeftModel.from_pretrained(model, str(peft_dir)).eval()
     torch.set_num_threads(os.cpu_count() or 4)
     log(event="model_loaded", base=base, dtype=str(dtype))
-    sft = find("karolin-grounded-sft-v1", SFT)
+    sft = find("karolin-grounded-sft-v2", SFT)
     items = l2.eval_sample(sft / "eval.jsonl", int(tpu["eval_n"]))[:N_CHECK]
     # même budget que KerasHub dans l2_train : longueur totale (invite + réponse) ≤ sft_seq + max_new, par question
-    total = int(tpu.get("sft_seq", 512)) + int(os.environ.get("KAROLIN_MAX_NEW", "8" if SMOKE else "48"))
+    total = int(tpu.get("sft_seq", 512)) + int(os.environ.get("KAROLIN_MAX_NEW", "8" if SMOKE else "120"))
     outs = answers(model, tok, items, total)
     scores = [l2.score(it, a) for it, a in zip(items, outs)]
     tpu_ex = tpu["after"]["examples"]
     same = [l2.fold(a) == l2.fold(e["obtenu"]) for a, e in zip(outs, tpu_ex)]
-    unans = [s for it, s in zip(items, scores) if it["kind"] in ("absent", "autre_temoin")]
+    unans = [s for it, s in zip(items, scores) if it["kind"] in l2.UNANSWERABLE]
     res = {"base": base, "dtype": str(dtype), "n_check": len(items),
            "identiques_aux_exemples_tpu": {"n": len(same), "identiques": sum(same)},
            "exactitude": round(sum(s["ok"] for s in scores) / max(1, len(scores)), 4),
@@ -161,7 +161,7 @@ def main():
                        "n": len(items),
                        "exactitude": round(sum(s["ok"] for s in scores8) / max(1, len(scores8)), 4),
                        "invention_sans_reponse": round(sum(s["invention"] for it, s in zip(items, scores8)
-                                                           if it["kind"] in ("absent", "autre_temoin")) /
+                                                           if it["kind"] in l2.UNANSWERABLE) /
                                                        max(1, len(unans)), 4),
                        "generation_s": round(time.time() - t1, 1),
                        "differences": [{"bf16": b, "int8": a} for a, b in zip(outs8, outs) if l2.fold(a) != l2.fold(b)][:12]}

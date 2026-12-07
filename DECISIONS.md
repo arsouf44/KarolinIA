@@ -365,3 +365,51 @@ sur les souscriptions a été interrompu. Une couche « connaissance de la litt�
 Règle maintenue : un candidat n'est jamais présenté comme découverte. C'est une régularité mesurée
 sur des enregistrements nommés, à relire et à confronter aux explications ordinaires : biais de
 conservation, d'édition ou de catalogage, erreurs d'OCR.
+
+## D-026 — Jeux de L2 audités exemple par exemple ; lecture fidèle étendue à la littérature (2026-12-07)
+
+**Demande du commanditaire :** un jeu de qualité vérifiée, et une architecture qui réponde à la mission (D-025).
+
+**Audit** (`karolin.training.audit`, `research/training/dataset_audit_sft_v2.json`). Tout est contrôlé, sans
+échantillon : chacun des exemples de lecture fidèle, et chacun des 113 591 segments du corpus de CPT.
+
+Ce que vérifie l'audit sur la lecture fidèle :
+- la réponse est cohérente avec la preuve montrée ;
+- la valeur concorde avec la mémoire exacte actuelle ;
+- aucune fuite de témoin, de publication ou de formulation de test vers l'entraînement ;
+- l'exemple n'est pas tronqué par la fenêtre ;
+- la réponse tient dans le budget de génération ;
+- il n'y a pas de doublon.
+
+L'audit est lui-même testé par mutation (`tests/test_dataset_audit.py`) : chaque défaut injecté est détecté.
+
+**Constats sur v1 :**
+- 0 erreur de contenu.
+- 1 563 réponses (refus « autre témoin », corrections de prémisse) dépassaient le budget de génération de 48 jetons de l'évaluation. Elles auraient été tronquées et comptées fausses. Le budget passe à 120 jetons ; la plus longue réponse de v2 en fait 113.
+- Corpus : 0 erreur de partition ni de doublon entre partitions.
+- Corpus, mesures :
+  - 1,2 M césures de fin de ligne ;
+  - 36 M suites d'espaces ;
+  - 261 segments presque vides ;
+  - 98 segments d'OCR illisible (lisibilité < 0,75).
+
+  Ces défauts sont corrigés au chargement dans `l2_train` : la normalisation `clean_text` est la même que celle de l'audit, et les segments écartés sont comptés.
+
+**Lecture fidèle v2** (`karolin-grounded-sft-v2`). Les 28 651 exemples de notices (25 963 d'entraînement, 2 688 d'évaluation) sont repris à l'identique. S'y ajoutent 7 200 exemples d'entraînement et 360 d'évaluation tirés de la littérature, en trois formes :
+- `citation_litt` : retrouver le passage et la page d'un texte cité ;
+- `extrait_litt` : citer mot pour mot la seule phrase qui parle d'un terme du domaine (sceau, monogramme, chancelier, légende…) ;
+- `absent_litt` : s'abstenir quand la cible manque à tous les passages.
+
+Construction :
+- la réponse est une sous-chaîne exacte de la preuve, donc sans bruit d'étiquette ;
+- les passages viennent des mentions de sceaux, légendes, monogrammes et questions ouvertes ;
+- les pages d'OCR trop bruitées sont écartées (lisibilité < 0,85) ;
+- la partition se fait par publication, la même que celle du corpus de CPT.
+
+Résultat : 0 erreur à l'audit, et 500 jetons au plus, pour une fenêtre de 512.
+
+**Architecture :**
+- `karolin.inference.reader.read_literature` (outil MCP `ask_model_literature`) : le modèle lit des passages retrouvés par BM25, mis en forme comme à l'entraînement.
+  - Une citation ne sort que si elle se trouve mot pour mot dans le passage désigné, avec la référence et la page exactes.
+  - Sinon le système s'abstient.
+- `l2_train` réduit seul le lot en cas de saturation mémoire : génération, puis micro-lots d'entraînement. Le repli est testé par une saturation simulée et consigné dans `adaptation`. Un défaut de mémoire ne fait donc plus perdre une session TPU obtenue après des heures de file d'attente.

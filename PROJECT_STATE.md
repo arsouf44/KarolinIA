@@ -92,6 +92,9 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
   LoRA fusionné + int8 par ligne, PyTorch seul ; Qwen3-8B : 8,8 Go, mémoire max 9,9 Go, ~22 s par réponse sur 4 cœurs.
   Le noyau `kaggle/l2_reload` produit `l2_int8/` après l'entraînement ; le placer et définir `KAROLIN_L2_DIR`.
   Barrière : une valeur ne sort que si elle est mot pour mot dans la preuve montrée, puis V1–V6.
+- **Jeux de L2 v2 (D-026)** : `karolin.training.audit` contrôle chaque exemple (0 erreur sur v2) ; lecture fidèle
+  étendue à la littérature (`data/training/grounded_sft_v2`, jeu privé `karolin-grounded-sft-v2`) ; corpus de CPT
+  nettoyé au chargement ; repli automatique en cas de saturation mémoire du TPU ; outil `ask_model_literature`.
 
 ## Prochaines commandes
 1. Dès que `arsenegomez/karolin-l2-tpu` est terminé : lire `l2_tpu_results.json`, puis

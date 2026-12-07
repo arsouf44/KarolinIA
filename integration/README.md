@@ -17,7 +17,7 @@ Configuration Claude Code — fichier `.mcp.json` à la racine d'un projet :
 }
 ```
 
-Outils exposés (28), par usage :
+Outils exposés (29), par usage :
 
 - **Étude de la littérature et inédit (D-025)** : `open_questions` (questions, débats, anomalies déclarés par
   les auteurs ; filtre appris, précision 0,74), `novelty_check` (une idée a-t-elle déjà été formulée dans le
@@ -29,7 +29,8 @@ Outils exposés (28), par usage :
 - **Littérature** : `search_literature`, `search_literature_fulltext`.
 - **Réponse vérifiée et dossiers** : `answer_question`, `verify_proposition`, `build_dossier`, `get_dossier`,
   `list_dossiers`, `coverage_report`.
-- **Modèle de langue L2** : `ask_model` (le modèle lit la notice de la mémoire exacte ; seule sort une valeur
+- **Modèle de langue L2** : `ask_model_literature` (le modèle lit des passages de la littérature retrouvés par
+  BM25 ; ne sort qu'une citation mot pour mot avec référence et page imprimée), `ask_model` (le modèle lit la notice de la mémoire exacte ; seule sort une valeur
   retrouvée mot pour mot dans la preuve puis validée par V1–V6 ; `modele_absent` tant que `KAROLIN_L2_DIR` ne
   désigne pas le dossier int8 produit après l'entraînement).
 - **Images et écriture** : `similar_images`, `read_handwriting` (Kraken CATMuS, CER 3,1 % ; `available:false`

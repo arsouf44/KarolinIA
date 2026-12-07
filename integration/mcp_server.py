@@ -58,6 +58,14 @@ def ask_model(question: str) -> dict:
     return api.ask_model(question)
 
 
+@server.tool(description="Question sur la LITTÉRATURE lue par le modèle L2 : passages retrouvés dans le texte intégral (requête "
+                         "`query`, sinon la question), mis en forme comme à l'entraînement ; ne sort qu'une citation retrouvée "
+                         "mot pour mot dans le passage désigné, avec référence et page imprimée (statut cite), un renvoi "
+                         "vérifié (renvoi) ou une abstention. Sans modèle installé : modele_absent (passages renvoyés).")
+def ask_model_literature(question: str, query: str = "") -> dict:
+    return api.ask_model_literature(question, query)
+
+
 @server.tool(description="CONTRÔLE DE NOUVEAUTÉ d'une hypothèse : cherche dans toute la littérature lue (≈ 237 000 pages, "
                          "toutes langues) les passages réunissant les mêmes éléments (souverains, notions, années, mots rares). "
                          "Verdicts : deja_formule_probable, partiellement_formule, non_trouve_dans_le_corpus_lu (jamais « inédit » absolu).")
