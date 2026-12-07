@@ -39,10 +39,12 @@ GOOD = [
 ]
 
 
+@pytest.mark.requires_real_db
 def test_clean_set_has_no_error(tmp_path):
     assert write(tmp_path, GOOD)["n_erreurs"] == 0
 
 
+@pytest.mark.requires_real_db
 @pytest.mark.parametrize("bad,code", [
     (lit("citation_litt", "[2] Prou, Recueil des actes de Philippe Ier (1908), p. 282", "souscription du chancelier est"),
      "citation_incoherente"),                                  # page fausse
@@ -59,6 +61,7 @@ def test_each_defect_is_caught(tmp_path, bad, code):
     assert code in res["erreurs"], res["erreurs"]
 
 
+@pytest.mark.requires_real_db
 def test_duplicate_and_publication_leak(tmp_path):
     res = write(tmp_path, GOOD + [dict(GOOD[0], id="glit:train:98")],
                 [dict(GOOD[2], id="glit:eval:0", split="eval", pubs=["pub:b", "pub:c"], publications=["pub:b", "pub:c"])])
@@ -92,6 +95,7 @@ def _notice_ex(w, s_name, kind, answer, keep=None, field="place", i=0):
             "answer": answer, "prompt": prompt(ev, f"Où le témoin {w['id']} a-t-il été établi ?")}
 
 
+@pytest.mark.requires_real_db
 def test_notice_forms_clean_and_mutated(tmp_path):
     from karolin.training.grounded_sft import LABEL
     w, s_name = _real_witness()

@@ -1,0 +1,22 @@
+name: tests-cpu
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: "Dépendances légères (versions figées)"
+        run: pip install -r requirements/lock-ci.txt
+      - name: "Tests sans mémoire réelle ni dépendances lourdes (sauts propres)"
+        env:
+          PYTHONPATH: src
+          KAROLIN_TEST_NO_DB: "1"
+        run: python -m pytest -q tests -o tmp_path_retention_policy=none -rs

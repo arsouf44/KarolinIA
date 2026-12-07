@@ -1,6 +1,8 @@
 """Tests du moteur explicatif (R1) : découpage de clause, souscripteur, grammaire, regroupement, tests."""
 import re
 
+import pytest
+
 from karolin.engine import dossier as D
 
 SPEC = {"clause": {"before": 260, "boundary": r"[.:;!?]\s", "max_words": 18}}
@@ -43,6 +45,7 @@ def test_group_acts_merges_reprints_not_distinct_acts():
 
 
 def test_cooccurrence_undecidable_on_small_samples():
+    pytest.importorskip("scipy")                # test exact de Fisher (extra « knowledge »)
     acts = {f"A{i}": {"act": f"A{i}", "facets": ["death", "royal_order"] if i == 0 else []} for i in range(50)}
     r = D.t_cooccurrence(acts, ["death"], "death", "royal_order")
     assert r["verdict"].startswith("indécidable")

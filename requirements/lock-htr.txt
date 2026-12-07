@@ -1,0 +1,12 @@
+# Interpréteur séparé du lecteur HTR (karolin.htr.read, variable KAROLIN_HTR_PYTHON) : Kraken et sa pile
+# PyTorch, isolés de l'environnement principal (versions de torch différentes). Mesure E5 du 2026-12-07.
+kraken==7.3
+torch==2.14.0
+lightning==2.6.6
+pytorch-lightning==2.6.6
+coremltools==9.0
+numpy==2.4.6
+pillow==13.0.0
+scikit-image==0.26.0
+shapely==2.1.2
+jsonschema==4.26.0

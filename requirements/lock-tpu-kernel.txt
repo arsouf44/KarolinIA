@@ -1,0 +1,16 @@
+# Environnement du test fumée CPU du noyau L2 (kaggle/l2_train, KerasHub/JAX sur 8 appareils simulés),
+# venv local du 2026-12-07. Sur Kaggle, le noyau garde la pile JAX/Keras de l'image TPU et n'installe
+# que keras-hub==0.34.0 si l'image en fournit une version antérieure (voir l2_train.ensure_keras_hub).
+jax==0.12.1
+jaxlib==0.12.1
+keras==3.16.0
+keras-hub==0.34.0
+tensorflow==2.21.0
+tensorflow-text==2.21.1
+ml_dtypes==0.7.0
+numpy==2.5.5
+h5py==3.14.0
+safetensors==0.8.0
+tokenizers==0.23.3
+regex==2026.12.6
+protobuf==7.36.2

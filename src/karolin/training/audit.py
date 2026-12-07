@@ -53,7 +53,8 @@ def clean_text(t: str) -> str:
 
 
 def split_prompt(prompt: str) -> tuple[str, str]:
-    ev = prompt.split("Preuve :\n", 1)[1].split("\n\nQuestion :", 1)[0]
+    """(preuve, question) ; preuve vide pour une invite « livre fermé » (v3)."""
+    ev = prompt.split("Preuve :\n", 1)[1].split("\n\nQuestion :", 1)[0] if "Preuve :\n" in prompt else ""
     q = prompt.split("\n\nQuestion : ", 1)[1].rsplit("\nRéponse :", 1)[0]
     return ev, q
 
@@ -86,7 +87,182 @@ def parse_passages(ev: str) -> dict:
     return out
 
 
-def audit_sft(d: Path, seq: int, max_new: int, tokenizer=None) -> dict:
+V3_KINDS = {"sceau_type", "sceaux_souverain", "temoin_par_coeur", "temoins_souverain", "legende_litterature",
+            "monogramme_litterature", "chancellerie", "date_incarnation", "implication", "plan_outils"}
+EVAL_RULES = {"exact", "contains", "abstain", "json"}
+
+
+class V3Context:
+    """Recalcul indépendant depuis la mémoire exacte, et accumulateurs des contrôles de fuite (v3)."""
+
+    def __init__(self, con):
+        from karolin.training.sft_v3 import ABSTENTIONS_V3, SEAL_STATUS, fold, tool_signatures
+        self.con, self.fold, self.abst, self.seal_status = con, fold, ABSTENTIONS_V3, SEAL_STATUS
+        self.sigs = tool_signatures()
+        self.sov_ids = {r[0] for r in con.execute("SELECT id FROM sovereign")}
+        self.templates = collections.defaultdict(lambda: {"train": set(), "eval": set()})
+        self.statements = {"train": set(), "eval": set()}
+        self.groups = {"train": set(), "eval": set()}
+        self.date_pubs = {"train": set(), "eval_publication": set()}
+        self.date_acts = {"train": set(), "eval_acte": set()}
+        self.plans = {"train": set(), "eval": set()}
+
+    def contract(self, ex, err):
+        rule, ans, f = ex.get("eval_rule"), ex["answer"], self.fold
+        if rule not in EVAL_RULES or not isinstance(ex.get("unanswerable"), bool):
+            err("contrat_eval_absent", ex, f"{rule!r} / {ex.get('unanswerable')!r}")
+            return
+        if rule == "contains" and (not ex.get("eval_key") or f(ex["eval_key"]) not in f(ans)):
+            err("contrat_contains_incoherent", ex, ex.get("eval_key"))
+        if rule == "abstain" and (not any(a in f(ans) for a in self.abst) or not ex["unanswerable"]):
+            err("contrat_abstain_incoherent", ex, ans)
+        if rule != "abstain" and ex["unanswerable"]:
+            err("contrat_unanswerable_incoherent", ex, rule)
+        if rule == "json":
+            try:
+                json.loads(ans)
+            except ValueError:
+                err("contrat_json_illisible", ex, ans)
+
+
+def check_v3(ex: dict, split: str, ev: str, err, cx: V3Context) -> None:
+    """Contrôles propres aux formes v3 : la réponse se redérive de la mémoire exacte ou de la preuve montrée."""
+    con, f, kind, ans, fact = cx.con, cx.fold, ex["kind"], ex["answer"], ex.get("fact") or {}
+    cx.templates[kind][split].add(ex.get("template"))
+    if kind == "sceau_type":
+        if fact.get("field") not in {"legend", "form_dim", "description", "conservation", "years", "type", "note"}:
+            err("sceau_type_incoherent", ex, fact)
+            return
+        r = con.execute(f"SELECT num, {fact['field']} AS v FROM seal_type WHERE id=?", (fact["id"],)).fetchone()
+        if r is None or (r["v"] or "").strip() != fact["value"] or fact["value"] not in ans or f"Douët d'Arcq, n° {r['num']}" not in ans:
+            err("sceau_type_incoherent", ex, fact)
+    elif kind == "sceaux_souverain":
+        ids = [r[0] for r in con.execute("SELECT id FROM seal_type WHERE sovereign_id=? ORDER BY CAST(num AS INTEGER)",
+                                         (fact["sovereign_id"],))]
+        nums = {r[0] for r in con.execute("SELECT num FROM seal_type WHERE sovereign_id=?", (fact["sovereign_id"],))}
+        cited = set(re.findall(r"n° (\d+)", ans))
+        if ids != fact["types"] or (not ids) != (ex["eval_rule"] == "abstain") or not cited <= {str(n) for n in nums}:
+            err("sceaux_souverain_incoherent", ex, fact)
+    elif kind == "temoin_par_coeur":
+        w = con.execute("SELECT * FROM witness WHERE id=?", (fact["id"],)).fetchone()
+        if w is None:
+            err("temoin_inconnu", ex, fact["id"])
+            return
+        if fact["field"] == "sovereign":
+            r = con.execute("SELECT name FROM sovereign WHERE id=?", (w["sovereign_id"],)).fetchone()
+            truth = r[0] if r else ""
+        else:
+            truth = str(w[fact["field"]]).strip() if w[fact["field"]] else ""
+        shown = cx.seal_status.get(truth, truth) if fact["field"] == "seal_status" else truth
+        ok = truth == fact["value"] and (ans.startswith(f"{shown} (notice Karolin {fact['id']})") if truth else
+                                          ex["eval_rule"] == "abstain" and fact["id"] in ans)
+        if not ok:
+            err("temoin_par_coeur_incoherent", ex, fact)
+    elif kind == "temoins_souverain":
+        if fact.get("field") == "best_seal_witness":
+            r = con.execute("SELECT best_seal_witness FROM sovereign WHERE id=?", (fact["id"],)).fetchone()
+            if not r or r[0] != fact["value"] or not ans.startswith(fact["value"]):
+                err("temoins_souverain_incoherent", ex, fact)
+        else:
+            col = "seal_status IN ('conserve','fragment')" if fact["aspect"] == "sceau" else "monogram IS NOT NULL AND monogram != ''"
+            ids = [r[0] for r in con.execute(f"SELECT id FROM witness WHERE sovereign_id=? AND {col} ORDER BY id", (fact["sovereign_id"],))]
+            listed = re.findall(r"(?:^|; |: )([A-Za-z0-9][\w.-]*-[\w.-]+) \(", ans)
+            if ids != fact["ids"] or not set(listed) <= set(ids) or (not ids) != (ex["eval_rule"] == "abstain") \
+                    or (ids and not ans.startswith(f"{len(ids)} témoin")):
+                err("temoins_souverain_incoherent", ex, fact)
+    elif kind == "legende_litterature":
+        for rd in fact.get("readings", []):
+            snips = [r[0] or "" for r in con.execute(
+                "SELECT snippet FROM lit_legend_mention WHERE doublon_de IS NULL AND publication_id=? AND page=?",
+                (rd["publication_id"], rd["page"]))]
+            if not any(rd["reading"] in sn for sn in snips) or f"« {rd['reading']} »" not in ans:
+                err("legende_litterature_incoherente", ex, rd)
+        if (not fact.get("readings")) != (ex["eval_rule"] == "abstain"):
+            err("legende_litterature_incoherente", ex, "abstention / lectures")
+    elif kind == "monogramme_litterature":
+        name = con.execute("SELECT name FROM sovereign WHERE id=?", (fact["sovereign_id"],)).fetchone()[0]
+        for rf in fact.get("refs", []):
+            if fact.get("table") == "lit_monogram_mention":
+                ok = any(fact["sovereign_id"] in json.loads(r[0] or "[]") and f(name) in f(r[1] or "") for r in con.execute(
+                    "SELECT sovereigns, snippet FROM lit_monogram_mention WHERE doublon_de IS NULL AND publication_id=? AND page=?",
+                    (rf["publication_id"], rf["page"])))
+            else:                                   # texte intégral : « monogramme de <nom> » mot pour mot, sans autre numéro
+                r = con.execute("SELECT text FROM literature_page WHERE publication_id=? AND page=?",
+                                (rf["publication_id"], rf["page"])).fetchone()
+                t = re.sub(r"\s+", " ", r[0]) if r else ""
+                ok = any(re.search(re.escape(ph) + r"(?![\w])(?!\s+[IVX]+\b)", t, re.I)
+                         for ph in (f"monogramme de {name}", f"monogramme du roi {name}"))
+            if not ok:
+                err("monogramme_litterature_incoherent", ex, rf)
+        if (not fact.get("refs")) != (ex["eval_rule"] == "abstain"):
+            err("monogramme_litterature_incoherent", ex, "abstention / références")
+    elif kind == "chancellerie":
+        for pp in fact.get("people", []):
+            if len(pp["acts"]) < fact["min_acts"] or pp["form"] not in ans:
+                err("chancellerie_incoherente", ex, pp["form"])
+            for aid in pp["acts"]:
+                r = con.execute("SELECT recognition FROM edition_act WHERE id=?", (aid,)).fetchone()
+                if not r or not re.search(r"(?<![A-Za-z])" + re.escape(pp["form"]) + r"(?![A-Za-z])", r[0] or ""):
+                    err("chancellerie_incoherente", ex, f"{pp['form']} absent de la recognition de {aid}")
+                    break
+    elif kind == "date_incarnation":
+        from karolin.knowledge.patterns import year_and_source
+        from karolin.training.sft_v3 import INCARN
+        r = con.execute("SELECT dating, header FROM edition_act WHERE id=?", (ex["act_id"],)).fetchone()
+        if r is None or re.sub(r"\s+", " ", r[0] or "").strip() not in ev:
+            err("date_preuve_incoherente", ex, ex["act_id"])
+            return
+        y, src = year_and_source(r[0], r[1])
+        if ex["eval_rule"] == "abstain":
+            if INCARN.search(f(r[0])):
+                err("date_abstention_incoherente", ex, ex["act_id"])
+        elif src != "incarnation" or ans != str(y):
+            err("date_incoherente", ex, f"{ans} ≠ {y} ({src})")
+        if split == "train":
+            cx.date_pubs["train"].update(ex["publications"])
+            cx.date_acts["train"].add(ex["act_id"])
+        elif ex.get("holdout") == "publication":
+            cx.date_pubs["eval_publication"].update(ex["publications"])
+        else:
+            cx.date_acts["eval_acte"].add(ex["act_id"])
+    elif kind == "implication":
+        if not (ans == "IMPLIQUE" and ex["eval_rule"] == "exact") and not (
+                ans.startswith("N'IMPLIQUE PAS : ") and ex["eval_rule"] == "contains" and ex.get("perturbation")):
+            err("implication_incoherente", ex, ans)
+        if f"« {ex['statement']} »" not in ex["prompt"]:
+            err("implication_incoherente", ex, "énoncé absent de l'invite")
+        cx.statements[split].add(f(ex["statement"]))
+        cx.groups[split].add(ex["group"])
+    elif kind == "plan_outils":
+        try:
+            plan = json.loads(ans)
+        except ValueError:
+            return
+        for step in plan:
+            t, args = step.get("outil"), step.get("arguments", {})
+            if t not in cx.sigs or not set(args) <= set(cx.sigs[t]):
+                err("plan_outil_inconnu", ex, step)
+            for k in ("sovereign", "emetteur"):
+                if k in args and args[k] not in cx.sov_ids:
+                    err("plan_souverain_inconnu", ex, args[k])
+        cx.plans[split].add((fact.get("sovereign_id"), fact.get("plan")))
+
+
+def v3_leaks(cx: V3Context, errors) -> None:
+    for kind, t in cx.templates.items():
+        both = t["train"] & t["eval"]
+        if both:
+            errors["formulation_d_evaluation_en_entrainement"].append({"kind": kind, "ex": sorted(both)[:5]})
+    for code, a, b in (("fuite_enonce_implication", cx.statements["train"], cx.statements["eval"]),
+                       ("fuite_groupe_implication", cx.groups["train"], cx.groups["eval"]),
+                       ("fuite_publication_date", cx.date_pubs["train"], cx.date_pubs["eval_publication"]),
+                       ("fuite_acte_date", cx.date_acts["train"], cx.date_acts["eval_acte"]),
+                       ("fuite_plan_outils", cx.plans["train"], cx.plans["eval"])):
+        if a & b:
+            errors[code].append({"n": len(a & b), "ex": [str(x) for x in sorted(a & b, key=str)[:5]]})
+
+
+def audit_sft(d: Path, seq: int, max_new: int, tokenizer=None, v3: bool = False) -> dict:
     from karolin.evaluation.grounded_eval import PARAPHRASES_TEST
     con = sqlite3.connect(DB)
     con.row_factory = sqlite3.Row
@@ -97,6 +273,7 @@ def audit_sft(d: Path, seq: int, max_new: int, tokenizer=None) -> dict:
     pubs = {"train": set(), "eval": set()}
     wits = {"train": set(), "eval": set()}
     lengths = {"train": [], "eval": []}
+    cx = V3Context(con) if v3 else None
 
     def err(code, ex, detail=""):
         errors[code].append({"id": ex.get("id"), "detail": str(detail)[:200]})
@@ -111,6 +288,8 @@ def audit_sft(d: Path, seq: int, max_new: int, tokenizer=None) -> dict:
                 err("doublon_exact", ex, seen[key])
             seen[key] = ex["id"]
             ev, q = split_prompt(ex["prompt"])
+            if cx is not None:
+                cx.contract(ex, err)
             if tokenizer is not None:
                 n_p = len(tokenizer(ex["prompt"])["input_ids"])
                 n_a = len(tokenizer(" " + ans)["input_ids"]) + 1
@@ -153,6 +332,11 @@ def audit_sft(d: Path, seq: int, max_new: int, tokenizer=None) -> dict:
                     m = PREMISE.match(ans)
                     if not m or m["id"] != wid or m["val"] != vals.get("support") or "papyrus" in m["val"].lower():
                         err("premisse_incoherente", ex, ans)
+            elif kind in V3_KINDS:
+                if cx is None:
+                    err("forme_v3_sans_audit_v3", ex, kind)
+                else:
+                    check_v3(ex, split, ev, err, cx)
             else:                                           # formes littérature
                 pubs[split].update(ex.get("publications", []))
                 ps = parse_passages(ev)
@@ -179,6 +363,8 @@ def audit_sft(d: Path, seq: int, max_new: int, tokenizer=None) -> dict:
                         err("abstention_litt_incoherente", ex, f"« {target} » présent dans [{hits[0][0]}]")
                 else:
                     err("forme_inconnue", ex, kind)
+    if cx is not None:
+        v3_leaks(cx, errors)
     leak_w = wits["train"] & wits["eval"]
     leak_p = pubs["train"] & pubs["eval"]
     if leak_w:
@@ -249,12 +435,13 @@ def main(argv=None) -> None:
     ap.add_argument("--max-new", type=int, default=48)
     ap.add_argument("--tokenizer", default="Qwen/Qwen3-8B")
     ap.add_argument("--out", default="")
+    ap.add_argument("--v3", action="store_true", help="contrat d'évaluation et formes v3 (karolin.training.sft_v3)")
     a = ap.parse_args(argv)
     tok = None
     if a.tokenizer:
         from transformers import AutoTokenizer
         tok = AutoTokenizer.from_pretrained(a.tokenizer)
-    res = {"sft": audit_sft(Path(a.sft), a.seq, a.max_new, tok)}
+    res = {"sft": audit_sft(Path(a.sft), a.seq, a.max_new, tok, v3=a.v3)}
     if a.corpus:
         res["corpus"] = audit_corpus(Path(a.corpus))
     if a.out:

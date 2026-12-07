@@ -1,0 +1,24 @@
+.git
+.github
+**/__pycache__
+*.pyc
+.pytest_cache
+# données lourdes ou régénérables, jamais dans l'image
+data/cache/
+data/raw_images/
+data/literature/
+data/training/
+data/acts/
+data/kaggle_inputs/
+data/htr/
+data/knowledge/
+models/
+knowledge/*.db
+knowledge/*.db-*
+experiments/**/outputs/
+kaggle/**/output/
+# secrets
+*.env
+secrets*
+.kaggle/
+kaggle.json

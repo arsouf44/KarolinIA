@@ -1,0 +1,31 @@
+# Versions figées de l'environnement CPU où la suite de tests et les mesures CPU ont été exécutées
+# (conteneur Claude Code, Python 3.13.18, 2026-12-07). Installation :
+#   pip install -r requirements/lock-cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# Les plages souples restent dans pyproject.toml ; ce fichier fixe la reproduction exacte.
+numpy==2.5.3
+pillow==13.0.0.post1
+# extra « llm » (L2 : export LoRA → PEFT, int8, lecteur)
+torch==2.15.0+cpu
+transformers==5.26.0
+tokenizers==0.23.3
+peft==0.22.0
+safetensors==0.8.0
+h5py==3.16.0
+accelerate==1.16.0
+huggingface_hub==2.6.0
+# extra « knowledge » (tests exacts, filtre appris, rapprochements)
+scipy==1.18.1
+scikit-learn==1.9.1
+rapidfuzz==3.14.7
+# extra « vision »
+timm==1.0.31
+scikit-image==0.26.0
+# extra « mcp »
+mcp==2.3.0
+# lecture de jeux Parquet (CATMuS)
+pyarrow==26.0.1
+# calcul sur Kaggle (CLI de soumission, préflight)
+kaggle==2.2.5
+kagglesdk==0.1.39
+# tests
+pytest==9.1.1

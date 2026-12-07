@@ -1,0 +1,57 @@
+{
+ "sft": {
+  "dossier": "data/training/grounded_sft_v3",
+  "comptes": {
+   "eval/absent": 162,
+   "eval/absent_litt": 120,
+   "eval/autre_temoin": 4,
+   "eval/chancellerie": 31,
+   "eval/citation_litt": 120,
+   "eval/date_incarnation": 96,
+   "eval/extrait_litt": 120,
+   "eval/implication": 668,
+   "eval/lecture": 201,
+   "eval/legende_litterature": 15,
+   "eval/monogramme_litterature": 15,
+   "eval/plan_outils": 186,
+   "eval/premisse": 33,
+   "eval/sceau_type": 567,
+   "eval/sceaux_souverain": 132,
+   "eval/temoin_par_coeur": 1200,
+   "eval/temoins_souverain": 153,
+   "train/absent": 2274,
+   "train/absent_litt": 2400,
+   "train/autre_temoin": 463,
+   "train/chancellerie": 41,
+   "train/citation_litt": 2400,
+   "train/date_incarnation": 813,
+   "train/extrait_litt": 2400,
+   "train/implication": 5586,
+   "train/lecture": 2863,
+   "train/legende_litterature": 30,
+   "train/monogramme_litterature": 30,
+   "train/plan_outils": 926,
+   "train/premisse": 466,
+   "train/sceau_type": 1505,
+   "train/sceaux_souverain": 330,
+   "train/temoin_par_coeur": 37640,
+   "train/temoins_souverain": 306
+  },
+  "erreurs": {},
+  "n_erreurs": 0,
+  "longueur_jetons": {
+   "train": {
+    "p50": 97,
+    "p95": 471,
+    "max": 490
+   },
+   "eval": {
+    "p50": 123,
+    "p95": 469,
+    "max": 490
+   }
+  },
+  "fenetre": 512,
+  "budget_generation": 120
+ }
+}

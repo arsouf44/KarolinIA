@@ -1,9 +1,11 @@
 """Conversion LoRA KerasHub → PEFT : la mise à jour PEFT (B·A) égale celle de Keras (A @ B, échelle 1), remise
 dans la disposition transformers, pour chaque projection de Qwen3."""
-import h5py
-import numpy as np
+import pytest
 
-from karolin.training.l2_export import OFFSET, lora_index, read_lora, to_peft
+np = pytest.importorskip("numpy")
+h5py = pytest.importorskip("h5py")              # dépendance optionnelle (extra « llm ») : saut propre si absente
+
+from karolin.training.l2_export import OFFSET, lora_index, read_lora, to_peft  # noqa: E402
 
 CFG = {"num_hidden_layers": 2, "num_attention_heads": 4, "num_key_value_heads": 2, "head_dim": 3,
        "hidden_size": 8, "intermediate_size": 10}

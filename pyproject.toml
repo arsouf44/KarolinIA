@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Intelligence scientifique spécialisée : actes royaux, sceaux, monogrammes et chancelleries (époque mérovingienne – 1364)"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "pillow>=10"]
+# Versions figées pour la reproduction exacte : requirements/lock-cpu.txt (voir requirements/README.md)
 
 [project.optional-dependencies]
 vision = ["torch>=2.2", "timm>=1.0.20", "transformers>=4.50", "scikit-learn>=1.4", "scikit-image>=0.22"]

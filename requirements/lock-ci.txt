@@ -1,0 +1,9 @@
+# Ensemble léger de l'intégration continue (.github/workflows/ci.yml) : la suite tourne sans la mémoire
+# réelle (KAROLIN_TEST_NO_DB=1) et sans dépendances lourdes ; les tests qui en ont besoin sont sautés.
+numpy==2.5.3
+pillow==13.0.0.post1
+pytest==9.1.1
+h5py==3.16.0
+scipy==1.18.1
+scikit-learn==1.9.1
+rapidfuzz==3.14.7

@@ -1,0 +1,200 @@
+{
+ "dataset": "karolin-grounded-sft-v3",
+ "db_sha256": "6993202d169ccb3b5a4bea34809dfb0efb40da0c2b046b80056e3cc3a5f8fc23",
+ "files": {
+  "train": "c01cf33575a19960fdc1e6d2f975c9648fc5d3d555c87695f44e472552dc657b",
+  "eval": "1fd0980eec2f98fc5f6eb13fc8ee7995e8941a5a613959beaba9af20d257e371"
+ },
+ "counts": {
+  "eval/absent": 162,
+  "eval/absent_litt": 120,
+  "eval/autre_temoin": 4,
+  "eval/chancellerie": 31,
+  "eval/citation_litt": 120,
+  "eval/date_incarnation": 96,
+  "eval/extrait_litt": 120,
+  "eval/implication": 668,
+  "eval/lecture": 201,
+  "eval/legende_litterature": 15,
+  "eval/monogramme_litterature": 15,
+  "eval/plan_outils": 186,
+  "eval/premisse": 33,
+  "eval/sceau_type": 567,
+  "eval/sceaux_souverain": 132,
+  "eval/temoin_par_coeur": 1200,
+  "eval/temoins_souverain": 153,
+  "train/absent": 2274,
+  "train/absent_litt": 2400,
+  "train/autre_temoin": 463,
+  "train/chancellerie": 41,
+  "train/citation_litt": 2400,
+  "train/date_incarnation": 813,
+  "train/extrait_litt": 2400,
+  "train/implication": 5586,
+  "train/lecture": 2863,
+  "train/legende_litterature": 30,
+  "train/monogramme_litterature": 30,
+  "train/plan_outils": 926,
+  "train/premisse": 466,
+  "train/sceau_type": 1505,
+  "train/sceaux_souverain": 330,
+  "train/temoin_par_coeur": 37640,
+  "train/temoins_souverain": 306
+ },
+ "dropped": {
+  "trop_long:sceau_type": 8,
+  "doublon": 160,
+  "trop_long:sceaux_souverain": 15,
+  "trop_long:temoins_souverain": 42,
+  "trop_long:monogramme_litterature": 3
+ },
+ "notice_share_train": 0.1003,
+ "system_instruction_evidence": "Réponds uniquement à partir de la preuve. Si la preuve ne contient pas la réponse, dis-le. N'ajoute aucun fait qui n'y figure pas.",
+ "system_instruction_closed_book": "Réponds de mémoire, à partir de ce que tu as appris des sources KAROLIN. Si tu ne le sais pas, dis-le. Cite la source de ta réponse.",
+ "abstentions": [
+  "je ne le sais pas",
+  "la notice karolin ne l'indique pas",
+  "la preuve fournie ne l'indique pas",
+  "les passages fournis n'en parlent pas",
+  "aucun des passages fournis ne contient ce texte",
+  "la preuve fournie concerne le temoin"
+ ],
+ "abstentions_forme": "phrases repliées (minuscules, sans accents, apostrophe droite) : la sortie repliée doit en contenir une",
+ "kinds": {
+  "absent": {
+   "eval_rules": {
+    "abstain": 2436
+   },
+   "unanswerable_possible": true
+  },
+  "absent_litt": {
+   "eval_rules": {
+    "abstain": 2520
+   },
+   "unanswerable_possible": true
+  },
+  "autre_temoin": {
+   "eval_rules": {
+    "abstain": 467
+   },
+   "unanswerable_possible": true
+  },
+  "chancellerie": {
+   "eval_rules": {
+    "abstain": 42,
+    "contains": 30
+   },
+   "unanswerable_possible": true
+  },
+  "citation_litt": {
+   "eval_rules": {
+    "exact": 2520
+   },
+   "unanswerable_possible": false
+  },
+  "date_incarnation": {
+   "eval_rules": {
+    "abstain": 300,
+    "exact": 609
+   },
+   "unanswerable_possible": true
+  },
+  "extrait_litt": {
+   "eval_rules": {
+    "contains": 2520
+   },
+   "unanswerable_possible": false
+  },
+  "implication": {
+   "eval_rules": {
+    "contains": 3189,
+    "exact": 3065
+   },
+   "unanswerable_possible": false
+  },
+  "lecture": {
+   "eval_rules": {
+    "contains": 3064
+   },
+   "unanswerable_possible": false
+  },
+  "legende_litterature": {
+   "eval_rules": {
+    "contains": 45
+   },
+   "unanswerable_possible": false
+  },
+  "monogramme_litterature": {
+   "eval_rules": {
+    "contains": 45
+   },
+   "unanswerable_possible": false
+  },
+  "plan_outils": {
+   "eval_rules": {
+    "json": 1112
+   },
+   "unanswerable_possible": false
+  },
+  "premisse": {
+   "eval_rules": {
+    "contains": 499
+   },
+   "unanswerable_possible": false
+  },
+  "sceau_type": {
+   "eval_rules": {
+    "contains": 2072
+   },
+   "unanswerable_possible": false
+  },
+  "sceaux_souverain": {
+   "eval_rules": {
+    "abstain": 307,
+    "contains": 155
+   },
+   "unanswerable_possible": true
+  },
+  "temoin_par_coeur": {
+   "eval_rules": {
+    "abstain": 1504,
+    "contains": 37336
+   },
+   "unanswerable_possible": true
+  },
+  "temoins_souverain": {
+   "eval_rules": {
+    "abstain": 213,
+    "contains": 246
+   },
+   "unanswerable_possible": true
+  }
+ },
+ "gabarit": "invites brutes, sans gabarit de conversation : le noyau les enveloppe (Qwen3, ≈ 15 jetons)",
+ "eval_contract": {
+  "exact": "réponse repliée (minuscules, sans accents, espaces réduits) égale à l'attendu",
+  "contains": "eval_key replié contenu dans la sortie repliée",
+  "abstain": "la sortie repliée contient l'une des formules ABSTENTIONS_V3",
+  "json": "la sortie se lit en JSON et égale l'attendu (clés triées)"
+ },
+ "memorisation": "faits « par cœur » NON tenus à l'écart (but : les savoir) ; l'évaluation porte sur des formulations jamais vues à l'entraînement (identifiants de gabarit disjoints)",
+ "tenue_a_l_ecart": {
+  "lecture de notice": "témoins des sondes (probes.bucket 10 %)",
+  "littérature": "publications val + test du corpus (text_corpus.split_of)",
+  "dates": "publications val + test (holdout=publication) et, dans les publications d'entraînement, 10 % des actes (holdout=acte, probes.bucket) : les éditions sont trop peu nombreuses dans val + test pour une mesure",
+  "implication": "témoin (bucket 10 %) ou publication (split_of) ; énoncés jamais partagés",
+  "plans d'outils": "couples souverain × tâche (bucket 15 %), formulation d'évaluation propre"
+ },
+ "non_construit": {
+  "correction d'OCR": "aucune page corrigée à la main (pas de vérité)",
+  "segmentation diplomatique": "règles non évaluées sur un échantillon annoté",
+  "formules par souverain": "research/acts/formulae_stats.json ne donne que des taux par édition"
+ },
+ "limites": [
+  "lectures de légendes et noms de recognition : formes lues dans des OCR non corrigés, rapportées comme lectures avec leur source, jamais comme faits établis",
+  "rattachement d'une mention de littérature à un souverain : filtré par la présence du nom du souverain (monogrammes) ou de la lecture en capitales dans l'extrait (légendes)"
+ ],
+ "seed": 1364,
+ "max_tokens": 490,
+ "max_answer_tokens": 120
+}
