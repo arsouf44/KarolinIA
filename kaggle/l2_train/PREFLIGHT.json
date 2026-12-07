@@ -1,0 +1,11 @@
+{
+  "estimated_hours": 3.5,
+  "smoke": {
+    "command": "KAROLIN_SMOKE=1 KAROLIN_MESH=1,2 KAROLIN_BASE=<instantané HF de Qwen3-0.6B> KAROLIN_DATA=data/training/text_v1 KAROLIN_SFT=data/training/grounded_sft XLA_FLAGS=--xla_force_host_platform_device_count=2 python kaggle/l2_train/l2_train.py (CPU : mesure avant, CPT pondéré, SFT lecture fidèle, mesure après, LoRA enregistrée ; lot de génération complété au multiple de l'axe « batch » exercé avec KAROLIN_MESH=2,1 jusqu'à la mesure avant)",
+    "passed_commit": "31575c2f7f0a9da3d6b711ce7431e617c79eb943afa9d5abf2548d59115f06fc",
+    "date": "2026-12-07"
+  },
+  "inputs_ready": [],
+  "internet_justification": "installation de keras-hub 0.34.0 seulement si l'image TPU de Kaggle en fournit une version antérieure (Qwen3) ; modèle de base, corpus v1 et supervision montés en entrée (Kaggle Models qwen-lm/qwen-3/transformers/8b/1, jeux privés karolin-text-v1 et karolin-grounded-sft-v1)",
+  "budget_note": "KAROLIN_BUDGET_H = 3,0 h : mesure avant (400 questions), CPT 55 % et SFT 25 % du temps restant, puis mesure après et sauvegarde ; lancement seulement après la mesure de débit karolin-l2-tpu (consigne du commanditaire, 2026-12-07) ; délai maximal Kaggle = 1,5 × estimation"
+}
