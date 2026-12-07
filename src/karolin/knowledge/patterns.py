@@ -402,11 +402,11 @@ def run(novelty_top: int = 40) -> dict:
         for c in cands[:novelty_top]:
             claim = novelty_claim(c)
             c["requete_nouveaute"] = claim
-            r = prior_statements(claim, k=3)
+            r = prior_statements(claim, k=3, semantic=False)
             g = c.get("group", "")
             who = SOV_NAME.get(g, "")
             if who and claim.startswith(who) and r["verdict"] != "deja_formule_probable":
-                general = prior_statements(claim[len(who):].strip(), k=3)
+                general = prior_statements(claim[len(who):].strip(), k=3, semantic=False)
                 if general["verdict"] == "deja_formule_probable":
                     r = dict(general, verdict="regle_generale_connue")
             c["nouveaute"] = {"verdict": r["verdict"], "couverture": r["meilleure_couverture"],

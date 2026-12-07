@@ -152,7 +152,7 @@ def _sentences(text: str) -> list[str]:
     return [s for s in re.split(r"(?<=[.!?;])\s+(?=[A-ZÀ-Ý«\"“(0-9])", text) if s]
 
 
-def prior_statements(claim: str, k: int = 10, max_pages: int = 200, db: Path | str = DB) -> dict:
+def prior_statements(claim: str, k: int = 10, max_pages: int = 200, db: Path | str = DB, semantic: bool = True) -> dict:
     groups = decompose(claim)
     if not groups:
         return {"claim": claim, "verdict": "enonce_vide", "elements": []}
@@ -217,8 +217,16 @@ def prior_statements(claim: str, k: int = 10, max_pages: int = 200, db: Path | s
     best = top[0]["coverage"] if top else 0.0
     verdict = ("deja_formule_probable" if best >= 0.999 else
                "partiellement_formule" if best >= 0.6 else "non_trouve_dans_le_corpus_lu")
+    sem = None
+    if semantic:
+        try:
+            from karolin.knowledge.semantic import semantic_neighbors
+            sem = semantic_neighbors(claim, k=min(k, 10))
+        except Exception as e:  # index absent ou modèle indisponible : déclaré, jamais simulé
+            sem = {"available": False, "reason": f"{type(e).__name__}: {e}"[:200]}
     return {
         "claim": claim,
+        "voisins_semantiques": sem,
         "elements": [{"kind": g["kind"], "key": g["key"]} for g in groups],
         "verdict": verdict,
         "meilleure_couverture": best,
@@ -226,8 +234,9 @@ def prior_statements(claim: str, k: int = 10, max_pages: int = 200, db: Path | s
         "pages_reunissant_souverains_notions_annees": hard_pages,
         "requete": tried[-1] if tried else None,
         "passages": top,
-        "avertissement": ("verdict relatif au corpus lu (recherche lexicale, OCR imparfait, littérature non acquise "
-                          "possible) : « non trouvé » n'est pas une preuve d'inédit ; lire les passages proches"),
+        "avertissement": ("verdict lexical relatif au corpus lu (OCR imparfait, littérature non acquise possible) ; les "
+                          "voisins sémantiques (toutes langues, paraphrases) sont à lire aussi : « non trouvé » n'est pas "
+                          "une preuve d'inédit"),
     }
 
 

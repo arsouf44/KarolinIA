@@ -1,0 +1,12 @@
+{
+ "date": "2026-12-07",
+ "but": "choisir le modèle de plongement multilingue de l'index sémantique (contrôle de nouveauté par le sens)",
+ "sonde": "4 énoncés de sigillographie/diplomatique, chacun avec 2 paraphrases positives (allemand, anglais) parmi 17 passages dont 9 négatifs du même domaine ; rang moyen des positifs (idéal 1,5)",
+ "resultats": {
+  "intfloat/multilingual-e5-small": {"rangs": [1, 4, 3, 1, 7, 1, 1, 2], "moyenne": 2.5},
+  "intfloat/multilingual-e5-base": {"rangs": [2, 3, 3, 1, 2, 1, 1, 2], "moyenne": 1.875},
+  "BAAI/bge-m3": {"rangs": [2, 1, 2, 1, 2, 1, 2, 1], "moyenne": 1.5}
+ },
+ "decision": "multilingual-e5-base sur noyau Kaggle CPU (aucun quota d'accélérateur ; bge-m3 demanderait ~20 h CPU ou ~0,7 h du quota GPU restant). À refaire avec bge-m3 quand le quota GPU le permettra.",
+ "limite": "sonde minuscule (8 positifs) : indicative seulement"
+}

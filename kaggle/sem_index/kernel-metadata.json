@@ -1,0 +1,15 @@
+{
+  "id": "arsenegomez/karolin-sem-index",
+  "title": "KAROLIN semantic index",
+  "code_file": "sem_index.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["arsenegomez/karolin-text-v1"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
