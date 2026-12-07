@@ -1,0 +1,21 @@
+{
+ "dataset": "karolin-grounded-sft-v1",
+ "db_sha256": "47e3bdcd2bcfe2be25f8fc0c23c5a553f01aeb65f1e6fb9f753c8266b6fb848d",
+ "files": {
+  "train": "4995eaf9157c8536debf3be5c44b0da8efc07ad352662a0e7d9a2849d9d20dd7",
+  "eval": "3c59de59a6c8f236e5d785960001bf30162dca7b4099a55527082824bb2afed9"
+ },
+ "counts": {
+  "eval/absent": 1090,
+  "eval/autre_temoin": 25,
+  "eval/lecture": 1350,
+  "eval/premisse": 223,
+  "train/absent": 9735,
+  "train/autre_temoin": 1980,
+  "train/lecture": 12255,
+  "train/premisse": 1993
+ },
+ "held_out_rule": "témoins dont l'empreinte tombe dans les 10 % des sondes (karolin.training.probes.bucket)",
+ "test_wordings": "formulations B2 réservées à eval ; train : gabarits des sondes + paraphrases de développement",
+ "system_instruction": "Réponds uniquement à partir de la preuve. Si la preuve ne contient pas la réponse, dis-le. N'ajoute aucun fait qui n'y figure pas."
+}

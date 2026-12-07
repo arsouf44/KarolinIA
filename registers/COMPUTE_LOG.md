@@ -13,6 +13,10 @@ Toute consommation de quota est consignée ici (date, noyau, accélérateur, dur
 | 2026-12-07 | Kaggle `arsenegomez/karolin-e2b-lora` v1 | GPU T4 | 0,22 h (13 min) | E2b : LoRA DINOv3-H+ (pli 0 tenu à l'écart) | ERROR après l'adaptateur E2a, au premier pas LoRA : cible d'InfoNCE créée sur CPU (`adapter.instance_infonce`). Défaut du code, invisible au test CPU. Corrigé (commit 523ed37), test sur l'appareil meta (`tests/test_vision_device.py`), test fumée refait avec la perte d'instance exercée |
 | 2026-12-07 | Claude Code (conteneur) | CPU | 2 × ~1 min | Tests fumée E2b (vit_small, 120 images avec paires détail-recto) | perte d'instance calculée (6 pas) ; chaîne complète jusqu'à la sauvegarde |
 | 2026-12-07 | Kaggle `arsenegomez/karolin-e2b-lora` v2 | GPU T4 | estimé 1,3 h (délai max 7 020 s) | E2b relancé sur le code corrigé | soumis après préflight PRÊT (quota restant 2,53 h) ; résultat en attente |
+| 2026-12-07 | Kaggle `arsenegomez/karolin-l1-reload-test` v1 | CPU (aucun quota) | < 1 min | Rechargement de L1 dans un conteneur propre | ERROR au chargement de PEFT : torchao 0.10 de l'image CPU refusé par PEFT. Contrôles SHA-256 des 5 fichiers et tirage des sondes reproduits avant l'erreur |
+| 2026-12-07 | Kaggle `arsenegomez/karolin-l1-reload-test` v2 | CPU (aucun quota) | en cours | Idem, torchao déclaré absent | résultat en attente |
+| 2026-12-07 | Claude Code (conteneur) | CPU, 8 appareils simulés | 4 × ~1 min | Tests fumée L2-TPU (Qwen3-0.6B, maillage 2×4) | deux saturations mémoire. Cause : facteurs LoRA répliqués, d'où une correction A·B entière par appareil. Corrigé en les répartissant comme leur poids. Perte 4,71 → 3,71 sur 4 pas |
+| 2026-12-07 | Kaggle `arsenegomez/karolin-l2-tpu` v1 | TPU v5e-8 | estimé 0,75 h (délai max 4 050 s) | Première mesure TPU : Qwen3-8B + LoRA (7 projections) réparti 2×4, corpus v1 pondéré, 40 pas chronométrés | soumis après préflight PRÊT (quota TPU restant 20 h) ; résultat en attente |
 
 Quota réel (API `GetAcceleratorQuotaStatistics`, 2026-12-06 19:40 UTC, avant L1) : GPU 6 h/semaine (0,8 h
 consommées par E1), TPU 20 h/semaine (0 h), renouvellement 2026-12-12. Le 2026-12-07 avant E2b v2 :
