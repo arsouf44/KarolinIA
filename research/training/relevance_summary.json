@@ -1,16 +1,16 @@
 {
- "pages": 224891,
+ "pages": 237376,
  "tiers_pages": {
-  "pertinent": 41925,
-  "peripherique": 54605,
-  "hors_sujet": 74662,
-  "coeur": 53699
+  "pertinent": 43267,
+  "peripherique": 57150,
+  "hors_sujet": 81185,
+  "coeur": 55774
  },
  "tiers_words": {
-  "pertinent": 21742262,
-  "peripherique": 22478376,
-  "hors_sujet": 29397948,
-  "coeur": 27383845
+  "pertinent": 22334446,
+  "peripherique": 23610704,
+  "hors_sujet": 33295470,
+  "coeur": 28237147
  },
  "weights": {
   "coeur": 1.0,
@@ -9310,6 +9310,21 @@
     "hors_sujet": 378
    }
   },
+  "pub:iavol:11170123": {
+   "title": "Grundzüge der praktischen Philosophie: Dictate aus den Vorlesungen",
+   "category": "ouvrage",
+   "pages": 99,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 98,
+    "peripherique": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 23094,
+    "peripherique": 254
+   }
+  },
   "pub:iavol:1980censusofp802unse": {
    "title": "1980 Census of Population and Housing .  Preliminary Reports.  Alabama — vol. PHC80-P-2",
    "category": "volume",
@@ -9438,6 +9453,21 @@
    "relevant_share": 0.0,
    "words_by_tier": {
     "hors_sujet": 1038
+   }
+  },
+  "pub:iavol:lesceremonieseto00unse": {
+   "title": "Les ceremonies et ordre tenu au sacre et couronnement de la Royne Marie de Medicis : Royne de France",
+   "category": "ouvrage",
+   "pages": 14,
+   "raw_relevant_share": 0.071,
+   "tiers": {
+    "hors_sujet": 11,
+    "peripherique": 3
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 1767,
+    "peripherique": 623
    }
   },
   "pub:iavol:linzer-lbb-0025-1-0151-0152": {
@@ -9617,6 +9647,123 @@
     "hors_sujet": 2470
    }
   },
+  "pub:oa:W1468813659": {
+   "title": "Frédéric Nepveu (1777-1862) : personnalité d’un architecte dans l’ombre du château de Versailles",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 4702
+   }
+  },
+  "pub:oa:W1484114237": {
+   "title": "Corpus informatisés de français médiéval : contraintes sur leur constitution et spécificités de leur",
+   "category": "article",
+   "pages": 21,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 21
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 10865
+   }
+  },
+  "pub:oa:W1506590581": {
+   "title": "Michel BRAND’HONNEUR, Manoirs et châteaux dans le comté de Rennes. Habitat à motte et société cheval",
+   "category": "article",
+   "pages": 5,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 5
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 2503
+   }
+  },
+  "pub:oa:W1510588024": {
+   "title": "Los relieves del Potnios Hippon de Lorca (Murcia)",
+   "category": "article",
+   "pages": 11,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 11
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 3018
+   }
+  },
+  "pub:oa:W1511671956": {
+   "title": "La pauvreté et la citoyenneté dans les suppliques du xive siècle",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "peripherique": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "peripherique": 9528
+   }
+  },
+  "pub:oa:W1533020458": {
+   "title": "Robert Darnton - Le Diable dans le bénitier. L’art de la calomnie en France, 1650-1800",
+   "category": "article",
+   "pages": 5,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 5
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 2027
+   }
+  },
+  "pub:oa:W1534588740": {
+   "title": "Didier Lett, Hommes et Femmes au Moyen Âge. Histoire du genre. XIIe-XVe siècle",
+   "category": "review",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 1826
+   }
+  },
+  "pub:oa:W1544040440": {
+   "title": "Introduction : usages du droit dans l’historiographie du xixe siècle",
+   "category": "article",
+   "pages": 18,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 18
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 9178
+   }
+  },
+  "pub:oa:W1552472371": {
+   "title": "Fissures et paradoxes dans la théologie politique d’Élie Merlat (1634-1705)",
+   "category": "article",
+   "pages": 18,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 18
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 6655
+   }
+  },
   "pub:oa:W1562551543": {
    "title": "Paläographie und Ideologie : die deutsche Schriftwissenschaft im Faktur-Antiqua-Streit von 1871-1945",
    "category": "article",
@@ -9628,6 +9775,58 @@
    "relevant_share": 0.0,
    "words_by_tier": {
     "hors_sujet": 8083
+   }
+  },
+  "pub:oa:W1571386812": {
+   "title": "Des religieux en quête de grâce : les suppliques adressées à la Pénitencerie apostolique par des cle",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 5926
+   }
+  },
+  "pub:oa:W1573544676": {
+   "title": "La nécropole mérovingienne de Metzervisse (Moselle)",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 44863
+   }
+  },
+  "pub:oa:W1600533202": {
+   "title": "Introduction : la hiérarchie des normes, fétiche ou nécessité ?",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 2312
+   }
+  },
+  "pub:oa:W1623072288": {
+   "title": "Text Chunking Using Transformation-Based Learning",
+   "category": "book-chapter",
+   "pages": 13,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 13
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 6559
    }
   },
   "pub:oa:W164962455": {
@@ -9643,6 +9842,168 @@
     "hors_sujet": 11589
    }
   },
+  "pub:oa:W1658231457": {
+   "title": "Une année d’exception pour l’archéogéographie",
+   "category": "article",
+   "pages": 26,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 26
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 8377
+   }
+  },
+  "pub:oa:W1673879319": {
+   "title": "Des femmes écrivent l’histoire. Auteurs féminins et masculins des premiers livres d’histoire pour la",
+   "category": "article",
+   "pages": 28,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 28
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 11015
+   }
+  },
+  "pub:oa:W176213065": {
+   "title": "Edition, Project, Database, Archive, Thematic Research Collection: What's in a Name?",
+   "category": "article",
+   "pages": 12,
+   "raw_relevant_share": 0.083,
+   "tiers": {
+    "hors_sujet": 11,
+    "peripherique": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 7602,
+    "peripherique": 734
+   }
+  },
+  "pub:oa:W1778622639": {
+   "title": "Propter Deformitatem: Towards a Concept of Disability in Medieval Canon Law",
+   "category": "article",
+   "pages": 32,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 30,
+    "peripherique": 2
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 10471,
+    "peripherique": 665
+   }
+  },
+  "pub:oa:W1790407394": {
+   "title": "Suppliques. Lois et cas dans la normativité de l’époque moderne - Introduction",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 3953
+   }
+  },
+  "pub:oa:W1843650355": {
+   "title": "Named Entity Recognition for Digitised Historical Texts",
+   "category": "conference-paper",
+   "pages": 4,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 4
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 3260
+   }
+  },
+  "pub:oa:W1853893320": {
+   "title": "Alfred Ehrensperger, Der Gottesdienst in Stadt und Landschaft Basel im 16. und 17. Jahrhundert, 2010",
+   "category": "book-review",
+   "pages": 2,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 2
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 585
+   }
+  },
+  "pub:oa:W1882313489": {
+   "title": "Michel Lauwers, Naissance du cimetière. Lieux sacrés et terre des morts dans l'Occident médiéval",
+   "category": "article",
+   "pages": 4,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 4
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 1468
+   }
+  },
+  "pub:oa:W189144451": {
+   "title": "From Syntax to Semantics. First Steps Towards Tectogrammatical Annotation of Latin",
+   "category": "conference-paper",
+   "pages": 10,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 10
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 4831
+   }
+  },
+  "pub:oa:W1910168416": {
+   "title": "La fortune du De Vrinis de Maurus de Salerne et ses volgarizzamenti inédits",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 10360
+   }
+  },
+  "pub:oa:W1925785890": {
+   "title": "La part de l’indigène et du vernaculaire dans les textes des arpenteurs romains",
+   "category": "article",
+   "pages": 24,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 23,
+    "peripherique": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 11794,
+    "peripherique": 549
+   }
+  },
+  "pub:oa:W1951735439": {
+   "title": "Productivité et condition humaine",
+   "category": "article",
+   "pages": 16,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 16
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 8604
+   }
+  },
   "pub:oa:W1956757555": {
    "title": "Jean-François Cottier, Daniel-Odon Hurel, Benoît-Michel Tock (Ed.), Les personnes d’autorité en mili",
    "category": "dépôt KAROLINDataset",
@@ -9654,6 +10015,60 @@
    "relevant_share": 0.0,
    "words_by_tier": {
     "hors_sujet": 2314
+   }
+  },
+  "pub:oa:W1964196878": {
+   "title": "Vingt mille léproseries au Moyen Âge ? Tradition française d’un poncif historiographique",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 3634
+   }
+  },
+  "pub:oa:W1975164786": {
+   "title": "Puissance maternelle et pouvoir politique. La régence des reines mères",
+   "category": "article",
+   "pages": 16,
+   "raw_relevant_share": 0.062,
+   "tiers": {
+    "hors_sujet": 15,
+    "peripherique": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 7975,
+    "peripherique": 676
+   }
+  },
+  "pub:oa:W1982852116": {
+   "title": "Instituer la toute-puissance ? Les rapports d’autorité dans la France d’Ancien Régime",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 6196
+   }
+  },
+  "pub:oa:W1985130358": {
+   "title": "Guerres de religion et bouleversements politiques. Le royaume de France vu par les ambassadeurs véni",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 7688
    }
   },
   "pub:oa:W2003809403": {
@@ -9669,6 +10084,250 @@
     "peripherique": 1501
    }
   },
+  "pub:oa:W2012495891": {
+   "title": "Contagion morale et transmission des maladies : histoire d’un chiasme (xiiie-xixe siècle)",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 7511
+   }
+  },
+  "pub:oa:W2021995495": {
+   "title": "1348, Marseille s’unifie, son assemblée s’affirme",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "peripherique": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "peripherique": 5984
+   }
+  },
+  "pub:oa:W2026458949": {
+   "title": "Les théories du vœu dans le droit canon et la première scolastique",
+   "category": "article",
+   "pages": 9,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 8,
+    "peripherique": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 4017,
+    "peripherique": 536
+   }
+  },
+  "pub:oa:W2028547197": {
+   "title": "Représenter une reine de France. Marie de Médicis et le cycle de Rubens au palais du Luxembourg",
+   "category": "article",
+   "pages": 15,
+   "raw_relevant_share": 0.067,
+   "tiers": {
+    "hors_sujet": 15
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 8257
+   }
+  },
+  "pub:oa:W2028701196": {
+   "title": "Collaborative authorship in the twelfth century: A stylometric study of Hildegard of Bingen and Guib",
+   "category": "article",
+   "pages": 26,
+   "raw_relevant_share": 0.038,
+   "tiers": {
+    "hors_sujet": 25,
+    "peripherique": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 11803,
+    "peripherique": 202
+   }
+  },
+  "pub:oa:W2037026470": {
+   "title": "La glose comme outil de désambiguïsation référentielle des noms propres purs",
+   "category": "article",
+   "pages": 20,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 20
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 7669
+   }
+  },
+  "pub:oa:W2037853495": {
+   "title": "Phylomemetic Patterns in Science Evolution—The Rise and Fall of Scientific Fields",
+   "category": "article",
+   "pages": 11,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 11
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 7700
+   }
+  },
+  "pub:oa:W2039406599": {
+   "title": "Le vœu monastique et l'émergence de la notion de puissance absolue du pape (vers 1270)",
+   "category": "article",
+   "pages": 11,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 10,
+    "peripherique": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 5286,
+    "peripherique": 667
+   }
+  },
+  "pub:oa:W2055112479": {
+   "title": "Formation et transformations des territoires paroissiaux",
+   "category": "article",
+   "pages": 6,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 6
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 2596
+   }
+  },
+  "pub:oa:W2058704306": {
+   "title": "L'enfant peut-il faire vœu ? John Peckham et Thomas d'Aquin adversaires de Gérard d'Abbeville (vers ",
+   "category": "article",
+   "pages": 11,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 11
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 5928
+   }
+  },
+  "pub:oa:W2058783197": {
+   "title": "La contagion des péchés (xie-xiiie siècle). Aux origines canoniques du biopouvoir",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 5519
+   }
+  },
+  "pub:oa:W2059104347": {
+   "title": "WRITING MATERIALS AND BOOKS AMONG THE ANCIENT ROMANS",
+   "category": "article",
+   "pages": 10,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 10
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 4365
+   }
+  },
+  "pub:oa:W2064192638": {
+   "title": "La mémoire et l’écrit : l’abbaye de Cluny et ses archives (Xe-XVIIIe siècle)",
+   "category": "article",
+   "pages": 5,
+   "raw_relevant_share": 0.2,
+   "tiers": {
+    "peripherique": 5
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "peripherique": 1795
+   }
+  },
+  "pub:oa:W2068064057": {
+   "title": "Frequency of word-use predicts rates of lexical evolution throughout Indo-European history",
+   "category": "article",
+   "pages": 9,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 9
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 3032
+   }
+  },
+  "pub:oa:W2085933511": {
+   "title": "Les femmes dans la vie religieuse au Moyen Âge. Un bref bilan bibliographique",
+   "category": "article",
+   "pages": 14,
+   "raw_relevant_share": 0.071,
+   "tiers": {
+    "hors_sujet": 13,
+    "peripherique": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 5773,
+    "peripherique": 630
+   }
+  },
+  "pub:oa:W2095063508": {
+   "title": "Les Ordres religieux du Moyen Age : des organisations fermées ? Le cas de Cluny",
+   "category": "article",
+   "pages": 21,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 21
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 11496
+   }
+  },
+  "pub:oa:W2097834118": {
+   "title": "Jean Corbechon, un traducteur encyclopédiste au XIVe siècle",
+   "category": "article",
+   "pages": 22,
+   "raw_relevant_share": 0.091,
+   "tiers": {
+    "hors_sujet": 21,
+    "peripherique": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 11736,
+    "peripherique": 498
+   }
+  },
+  "pub:oa:W2136973160": {
+   "title": "La hiérarchie des normes dans l’ordre juridique, social et institutionnel de l’Ancien Régime",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 20784
+   }
+  },
   "pub:oa:W2156642966": {
    "title": "John Hebdon à Moscou (1677-1678): Histoire d’une crise diplomatique",
    "category": "article",
@@ -9680,6 +10339,19 @@
    "relevant_share": 0.0,
    "words_by_tier": {
     "peripherique": 4904
+   }
+  },
+  "pub:oa:W2171313960": {
+   "title": "A Survey of Text Similarity Approaches",
+   "category": "article",
+   "pages": 6,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 6
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 4685
    }
   },
   "pub:oa:W2175802248": {
@@ -9706,6 +10378,99 @@
    "relevant_share": 0.0,
    "words_by_tier": {
     "hors_sujet": 16435
+   }
+  },
+  "pub:oa:W2199365498": {
+   "title": "Bolívar et le bolivarisme dans le discours d’Hugo Chávez (1999-2006)",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 3512
+   }
+  },
+  "pub:oa:W2236265177": {
+   "title": "Nation and Self-Narration: A View from Québec/Quebec",
+   "category": "article",
+   "pages": 22,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 22
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 8788
+   }
+  },
+  "pub:oa:W2268281261": {
+   "title": "L’art épistolaire de l’âge classique comme champ d’application du savoir rhétorique",
+   "category": "article",
+   "pages": 71,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "peripherique": 1,
+    "hors_sujet": 70
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "peripherique": 130,
+    "hors_sujet": 44796
+   }
+  },
+  "pub:oa:W2332359303": {
+   "title": "Entre droit privé et droit international : la succession d'Espagne aux XVIIe et XVIIIe siècles",
+   "category": "article",
+   "pages": 41,
+   "raw_relevant_share": 0.049,
+   "tiers": {
+    "hors_sujet": 41
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 16426
+   }
+  },
+  "pub:oa:W2398591267": {
+   "title": "Definition, Dictionaries and Tagger for Extended Named Entity Hierarchy",
+   "category": "conference-paper",
+   "pages": 4,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 4
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 2864
+   }
+  },
+  "pub:oa:W2515814575": {
+   "title": "Nomen Omen. Enhancing the Latin Morphological Analyser Lemlat with an Onomasticon",
+   "category": "conference-paper",
+   "pages": 5,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 5
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 3331
+   }
+  },
+  "pub:oa:W2539413890": {
+   "title": "Étienne Vaucheret, Brantôme mémorialiste et conteur",
+   "category": "article",
+   "pages": 3,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 3
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 461
    }
   },
   "pub:oa:W2564564062": {
@@ -9736,6 +10501,19 @@
     "hors_sujet": 6908
    }
   },
+  "pub:oa:W2599279565": {
+   "title": "Négocier avec acharnement. Catherine de Médicis à la veille des guerres civiles",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 9120
+   }
+  },
   "pub:oa:W2603693572": {
    "title": "Justinus-håndskriftet i Det Kongelige Bibliotek GkS 450 2º : På sporet af dets scriptorium",
    "category": "article",
@@ -9751,6 +10529,97 @@
     "peripherique": 396
    }
   },
+  "pub:oa:W2623587235": {
+   "title": "La réputation pour questionner l’autorité informationnelle : vers une \"autorité réputationnelle\" ?",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 3609
+   }
+  },
+  "pub:oa:W267623920": {
+   "title": "Le massif forestier, objet pertinent pour la recherche archéologique. L’exemple du massif forestier ",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 5783
+   }
+  },
+  "pub:oa:W2734794649": {
+   "title": "Autorités et réseaux d'influence dans la critique littéraire de la seconde moitié du XIXe siècle",
+   "category": "article",
+   "pages": 26,
+   "raw_relevant_share": 0.038,
+   "tiers": {
+    "hors_sujet": 26
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 5226
+   }
+  },
+  "pub:oa:W2750696233": {
+   "title": "“L’équilibre européen et la Succession d’Espagne. L’épisode révélateur des négociations de Nicolas M",
+   "category": "conference-paper",
+   "pages": 15,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 15
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 7439
+   }
+  },
+  "pub:oa:W2753377467": {
+   "title": "5. Interpréter les faits. Dialogue entre histoire et droit",
+   "category": "article",
+   "pages": 22,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 22
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 7869
+   }
+  },
+  "pub:oa:W2758573621": {
+   "title": "La société pisane vue à travers les testaments. Adaptations, mutations et permanences face aux crise",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 8086
+   }
+  },
+  "pub:oa:W2761483493": {
+   "title": "Le vécu de la grossesse aux XVIIIe et XIXe siècles en France",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 6560
+   }
+  },
   "pub:oa:W2787723825": {
    "title": "Le poids de trois siécles de normativisme linguistique",
    "category": "article",
@@ -9762,6 +10631,32 @@
    "relevant_share": 0.0,
    "words_by_tier": {
     "hors_sujet": 6069
+   }
+  },
+  "pub:oa:W2802109423": {
+   "title": "Les humanistes français, le roi et le tyran. Débats autour du tyrannicide au sein du milieu humanist",
+   "category": "article",
+   "pages": 18,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 18
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 9482
+   }
+  },
+  "pub:oa:W2886468949": {
+   "title": "Vulnerability in Health Trajectories: Life Course Perspectives",
+   "category": "article",
+   "pages": 14,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 14
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 6541
    }
   },
   "pub:oa:W2887098398": {
@@ -9777,6 +10672,60 @@
     "hors_sujet": 7833
    }
   },
+  "pub:oa:W2894606385": {
+   "title": "Integration and Identities: The Effects of Time, Migrant Networks, and Political Crises on Germans i",
+   "category": "article",
+   "pages": 49,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 49
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 12788
+   }
+  },
+  "pub:oa:W2896648309": {
+   "title": "Nahema Hanafi, Le Frisson et le baume. Expériences féminines du corps au Siècle des Lumières",
+   "category": "article",
+   "pages": 4,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 4
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 1468
+   }
+  },
+  "pub:oa:W2901210620": {
+   "title": "L’histoire de la pensée juridique : historiographie, actualité et enjeux",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 2718
+   }
+  },
+  "pub:oa:W2920491412": {
+   "title": "Modena 1182, the origins of a new paradigm of ownership. The interface between historical contingenc",
+   "category": "article",
+   "pages": 15,
+   "raw_relevant_share": 0.067,
+   "tiers": {
+    "hors_sujet": 14,
+    "peripherique": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 8960,
+    "peripherique": 706
+   }
+  },
   "pub:oa:W2949488354": {
    "title": "L’universalité de la sylloge épigraphique de Gaetano Marini (1742-1815) : le statut philologique des",
    "category": "article",
@@ -9788,6 +10737,21 @@
    "relevant_share": 0.0,
    "words_by_tier": {
     "hors_sujet": 6036
+   }
+  },
+  "pub:oa:W2991260307": {
+   "title": "Why Molière most likely did write his plays",
+   "category": "article",
+   "pages": 15,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "peripherique": 1,
+    "hors_sujet": 14
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "peripherique": 1127,
+    "hors_sujet": 9583
    }
   },
   "pub:oa:W3013054636": {
@@ -9814,6 +10778,19 @@
    "relevant_share": 0.0,
    "words_by_tier": {
     "hors_sujet": 577
+   }
+  },
+  "pub:oa:W3137782593": {
+   "title": "Est-il temps de déconstruire les mythes de l’histoire du droit français ?",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 9288
    }
   },
   "pub:oa:W3161002592": {
@@ -9883,6 +10860,19 @@
     "hors_sujet": 1499
    }
   },
+  "pub:oa:W4229931495": {
+   "title": "OMNIA – Outils et Méthodes Numériques pour l’Interrogation et l’Analyse des textes médiolatins",
+   "category": "article",
+   "pages": 4,
+   "raw_relevant_share": 0.25,
+   "tiers": {
+    "peripherique": 4
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "peripherique": 969
+   }
+  },
   "pub:oa:W4232855962": {
    "title": "Diplômes de l’École soutenus à la section pendant l’année 2012‑2013",
    "category": "dépôt KAROLINDataset",
@@ -9948,6 +10938,19 @@
    "relevant_share": 0.0,
    "words_by_tier": {
     "hors_sujet": 8039
+   }
+  },
+  "pub:oa:W4388225483": {
+   "title": "Rezension von: Fuhrmann, Horst, Einladung ins Mittelalter",
+   "category": "book-review",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 499
    }
   },
   "pub:oa:W4388493200": {
@@ -10017,6 +11020,47 @@
     "hors_sujet": 6342
    }
   },
+  "pub:oa:W635824509": {
+   "title": "Libri di lettere : le raccolte epistolari del Cinquecento tra inquietudini religiose e \"buon volgare",
+   "category": "book",
+   "pages": 3,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 3
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 909
+   }
+  },
+  "pub:oa:W63809316": {
+   "title": "Le corps du sultan ottoman",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "hors_sujet": 1
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "hors_sujet": 6550
+   }
+  },
+  "pub:oa:W910603368": {
+   "title": "Manifeste des Digital Humanities",
+   "category": "article",
+   "pages": 7,
+   "raw_relevant_share": 0.0,
+   "tiers": {
+    "peripherique": 2,
+    "hors_sujet": 5
+   },
+   "relevant_share": 0.0,
+   "words_by_tier": {
+    "peripherique": 290,
+    "hors_sujet": 1146
+   }
+  },
   "pub:seed:archivescombined-palynological-genomic-and-lipid-analysis-of": {
    "title": "ArcHives—combined palynological, genomic and lipid analysis of medieval wax seals",
    "category": "liste du commanditaire",
@@ -10030,6 +11074,23 @@
    "words_by_tier": {
     "peripherique": 4071,
     "hors_sujet": 3136
+   }
+  },
+  "pub:iavol:bub_gb_aUgTAAAAYAAJ": {
+   "title": "Friedrich Lübkers Reallexikon des klassischen Altertums für Gymnasien",
+   "category": "ouvrage",
+   "pages": 1361,
+   "raw_relevant_share": 0.006,
+   "tiers": {
+    "hors_sujet": 1334,
+    "peripherique": 25,
+    "pertinent": 2
+   },
+   "relevant_share": 0.001,
+   "words_by_tier": {
+    "hors_sujet": 1252551,
+    "peripherique": 23481,
+    "pertinent": 1945
    }
   },
   "pub:iavol:sim_revue-dhistoire-moderne-et-contemporaine_1901-1902_3": {
@@ -10085,6 +11146,59 @@
     "pertinent": 275
    }
   },
+  "pub:iavol:11614736bsb": {
+   "title": "Die Schöpfung des Menschen und seiner Ideale: Ein Versuch zur Versöhnung zwischen Religion und Wisse",
+   "category": "ouvrage",
+   "pages": 511,
+   "raw_relevant_share": 0.01,
+   "tiers": {
+    "hors_sujet": 499,
+    "peripherique": 10,
+    "pertinent": 2
+   },
+   "relevant_share": 0.004,
+   "words_by_tier": {
+    "hors_sujet": 157148,
+    "peripherique": 3205,
+    "pertinent": 623
+   }
+  },
+  "pub:iavol:lesofficiersroya00dupo": {
+   "title": "Les officiers royaux des bailliages et sénéchaussées et les institutions monarchiques locales en Fra",
+   "category": "ouvrage",
+   "pages": 1094,
+   "raw_relevant_share": 0.016,
+   "tiers": {
+    "hors_sujet": 1052,
+    "peripherique": 38,
+    "coeur": 2,
+    "pertinent": 2
+   },
+   "relevant_share": 0.004,
+   "words_by_tier": {
+    "hors_sujet": 464250,
+    "peripherique": 17792,
+    "coeur": 1066,
+    "pertinent": 645
+   }
+  },
+  "pub:oa:W1517972391": {
+   "title": "Attitudes to old age and ageing in medieval society",
+   "category": "dissertation",
+   "pages": 257,
+   "raw_relevant_share": 0.019,
+   "tiers": {
+    "hors_sujet": 250,
+    "peripherique": 6,
+    "pertinent": 1
+   },
+   "relevant_share": 0.004,
+   "words_by_tier": {
+    "hors_sujet": 89402,
+    "peripherique": 2040,
+    "pertinent": 345
+   }
+  },
   "pub:oa:W4412578832": {
    "title": "Socio-Economic Inequalities during the Conjuncture of the Fourteenth Century: Sources and Methods, D",
    "category": "book",
@@ -10100,6 +11214,23 @@
     "hors_sujet": 193804,
     "peripherique": 8439,
     "pertinent": 752
+   }
+  },
+  "pub:iavol:essaidesmantiq00bruoft": {
+   "title": "Essai de Sémantique : (science des significations)",
+   "category": "ouvrage",
+   "pages": 382,
+   "raw_relevant_share": 0.016,
+   "tiers": {
+    "hors_sujet": 365,
+    "peripherique": 15,
+    "pertinent": 2
+   },
+   "relevant_share": 0.005,
+   "words_by_tier": {
+    "hors_sujet": 73831,
+    "peripherique": 3462,
+    "pertinent": 465
    }
   },
   "pub:iavol:revue-des-etudes-anciennes_1927_29": {
@@ -10380,6 +11511,23 @@
     "peripherique": 1077,
     "pertinent": 534,
     "coeur": 147
+   }
+  },
+  "pub:iavol:11622844": {
+   "title": "Die Geschichtsphilosophie Hegel's und der Hegelianer bis auf Marx und Hartmann: ein kritischer Versu",
+   "category": "ouvrage",
+   "pages": 167,
+   "raw_relevant_share": 0.018,
+   "tiers": {
+    "hors_sujet": 161,
+    "pertinent": 2,
+    "peripherique": 4
+   },
+   "relevant_share": 0.012,
+   "words_by_tier": {
+    "hors_sujet": 44316,
+    "pertinent": 578,
+    "peripherique": 1220
    }
   },
   "pub:iavol:bulletin-hispanique_1932_34": {
@@ -10922,6 +12070,23 @@
     "coeur": 292
    }
   },
+  "pub:oa:W43340316": {
+   "title": "Carlos II de Navarra: El círculo familiar",
+   "category": "article",
+   "pages": 40,
+   "raw_relevant_share": 0.025,
+   "tiers": {
+    "hors_sujet": 37,
+    "peripherique": 2,
+    "pertinent": 1
+   },
+   "relevant_share": 0.025,
+   "words_by_tier": {
+    "hors_sujet": 20295,
+    "peripherique": 622,
+    "pertinent": 365
+   }
+  },
   "pub:iavol:romania_1953_74_4": {
    "title": "Romania  1953: Vol 74 Iss 4  — vol. 74",
    "category": "volume",
@@ -11081,6 +12246,23 @@
     "peripherique": 8887
    }
   },
+  "pub:oa:W2012599095": {
+   "title": "The random subgraph model for the analysis of an ecclesiastical network in Merovingian Gaul",
+   "category": "article",
+   "pages": 30,
+   "raw_relevant_share": 0.1,
+   "tiers": {
+    "peripherique": 6,
+    "hors_sujet": 23,
+    "pertinent": 1
+   },
+   "relevant_share": 0.033,
+   "words_by_tier": {
+    "peripherique": 2283,
+    "hors_sujet": 7713,
+    "pertinent": 467
+   }
+  },
   "pub:oa:W4392636074": {
    "title": "Sous un « soleil de blasons ». L’héraldique au service de l’écriture de l’histoire de la Grèce franq",
    "category": "dépôt KAROLINDataset",
@@ -11189,6 +12371,21 @@
     "peripherique": 21879,
     "pertinent": 8096,
     "coeur": 1393
+   }
+  },
+  "pub:oa:W2004451785": {
+   "title": "Mots et politique, avant et autour de 1980 Entretien",
+   "category": "article",
+   "pages": 27,
+   "raw_relevant_share": 0.037,
+   "tiers": {
+    "hors_sujet": 26,
+    "pertinent": 1
+   },
+   "relevant_share": 0.037,
+   "words_by_tier": {
+    "hors_sujet": 11685,
+    "pertinent": 91
    }
   },
   "pub:iavol:revuedestudesj49soci": {
@@ -11392,6 +12589,23 @@
     "coeur": 3515
    }
   },
+  "pub:oa:W1488126228": {
+   "title": "Le Rouleau comme support des comptes manoriaux au prieuré cathédral de Norwich (mi-XIIIe – mi-XIVe s",
+   "category": "article",
+   "pages": 23,
+   "raw_relevant_share": 0.13,
+   "tiers": {
+    "hors_sujet": 11,
+    "peripherique": 11,
+    "pertinent": 1
+   },
+   "relevant_share": 0.043,
+   "words_by_tier": {
+    "hors_sujet": 4130,
+    "peripherique": 3333,
+    "pertinent": 201
+   }
+  },
   "pub:iavol:comptesrendusseanacadbelleslett1909": {
    "title": "Académie des inscriptions et belles-lettres. Comptes rendus des séances de l'année 1909 — vol. 1909",
    "category": "volume",
@@ -11500,6 +12714,25 @@
     "peripherique": 8744,
     "coeur": 3973,
     "pertinent": 3072
+   }
+  },
+  "pub:iavol:rappoltsteinisc00albrgoog": {
+   "title": "Rappoltsteinisches urkundenbuch, 759-1500. Quellen zur geschichte der ehemaligen herrschaft Rappolts",
+   "category": "ouvrage",
+   "pages": 744,
+   "raw_relevant_share": 0.094,
+   "tiers": {
+    "peripherique": 68,
+    "hors_sujet": 641,
+    "coeur": 2,
+    "pertinent": 33
+   },
+   "relevant_share": 0.047,
+   "words_by_tier": {
+    "peripherique": 35792,
+    "hors_sujet": 383034,
+    "coeur": 494,
+    "pertinent": 16681
    }
   },
   "pub:iavol:romania_1946-1947_69_4": {
@@ -11632,6 +12865,23 @@
    "words_by_tier": {
     "peripherique": 9169,
     "pertinent": 579
+   }
+  },
+  "pub:oa:W47090154": {
+   "title": "Jean Miélot, “Les VII Sacremens de l’Eglise”",
+   "category": "article",
+   "pages": 20,
+   "raw_relevant_share": 0.05,
+   "tiers": {
+    "hors_sujet": 14,
+    "peripherique": 5,
+    "pertinent": 1
+   },
+   "relevant_share": 0.05,
+   "words_by_tier": {
+    "hors_sujet": 4773,
+    "peripherique": 2104,
+    "pertinent": 357
    }
   },
   "pub:iavol:comptesrendusde02unkngoog": {
@@ -11782,6 +13032,23 @@
     "coeur": 4502
    }
   },
+  "pub:oa:W2039257061": {
+   "title": "Le vocabulaire économique et technique des polyptyques",
+   "category": "article",
+   "pages": 18,
+   "raw_relevant_share": 0.111,
+   "tiers": {
+    "hors_sujet": 12,
+    "pertinent": 1,
+    "peripherique": 5
+   },
+   "relevant_share": 0.056,
+   "words_by_tier": {
+    "hors_sujet": 4617,
+    "pertinent": 332,
+    "peripherique": 1662
+   }
+  },
   "pub:oa:W247557200": {
    "title": "Un emploi pour un diplôme",
    "category": "article",
@@ -11907,6 +13174,42 @@
     "peripherique": 13607,
     "pertinent": 9197,
     "coeur": 414
+   }
+  },
+  "pub:oa:W2489012668": {
+   "title": "Text Mining in Archaeology: Extracting Information from Archaeological Reports",
+   "category": "book-chapter",
+   "pages": 16,
+   "raw_relevant_share": 0.125,
+   "tiers": {
+    "hors_sujet": 12,
+    "peripherique": 3,
+    "pertinent": 1
+   },
+   "relevant_share": 0.062,
+   "words_by_tier": {
+    "hors_sujet": 6166,
+    "peripherique": 1468,
+    "pertinent": 533
+   }
+  },
+  "pub:iavol:dictionnaireuniv14pelt": {
+   "title": "Dictionnaire universel et complet des conciles : tant généraux que particuliers, des principaux syno",
+   "category": "ouvrage",
+   "pages": 730,
+   "raw_relevant_share": 0.119,
+   "tiers": {
+    "hors_sujet": 422,
+    "pertinent": 45,
+    "peripherique": 262,
+    "coeur": 1
+   },
+   "relevant_share": 0.063,
+   "words_by_tier": {
+    "hors_sujet": 430332,
+    "pertinent": 45278,
+    "peripherique": 267838,
+    "coeur": 1071
    }
   },
   "pub:iavol:mlangesdarch15ecoluoft": {
@@ -12533,6 +13836,25 @@
     "coeur": 4291
    }
   },
+  "pub:oa:W3213971470": {
+   "title": "Noisy medieval data, from digitized manuscript to stylometric analysis: Evaluating Paul Meyer’s hagi",
+   "category": "article",
+   "pages": 35,
+   "raw_relevant_share": 0.114,
+   "tiers": {
+    "coeur": 1,
+    "hors_sujet": 29,
+    "pertinent": 2,
+    "peripherique": 3
+   },
+   "relevant_share": 0.086,
+   "words_by_tier": {
+    "coeur": 173,
+    "hors_sujet": 8211,
+    "pertinent": 642,
+    "peripherique": 877
+   }
+  },
   "pub:f9965069fd00": {
    "title": "Documents sur les Marranes d'Espagne et de Portugal sous Philippe IV (suite)",
    "category": "et",
@@ -12715,6 +14037,23 @@
     "peripherique": 27340,
     "pertinent": 21834,
     "coeur": 6114
+   }
+  },
+  "pub:oa:W2557699560": {
+   "title": "Les mariages clandestins : impasse disciplinaire, scandale ou moteur de la réflexion doctrinale ?",
+   "category": "article",
+   "pages": 21,
+   "raw_relevant_share": 0.095,
+   "tiers": {
+    "coeur": 1,
+    "pertinent": 1,
+    "hors_sujet": 19
+   },
+   "relevant_share": 0.095,
+   "words_by_tier": {
+    "coeur": 125,
+    "pertinent": 385,
+    "hors_sujet": 9205
    }
   },
   "pub:iavol:romania26pariuoft": {
@@ -13043,6 +14382,51 @@
     "pertinent": 264
    }
   },
+  "pub:oa:W1936968439": {
+   "title": "Helium, uranium and thorium analyses of ancient and modern gold objects: estimates of their time of ",
+   "category": "article",
+   "pages": 9,
+   "raw_relevant_share": 0.222,
+   "tiers": {
+    "peripherique": 8,
+    "coeur": 1
+   },
+   "relevant_share": 0.111,
+   "words_by_tier": {
+    "peripherique": 3277,
+    "coeur": 428
+   }
+  },
+  "pub:oa:W2552307687": {
+   "title": "Challenges and Solutions for Latin Named Entity Recognition",
+   "category": "conference-paper",
+   "pages": 9,
+   "raw_relevant_share": 0.111,
+   "tiers": {
+    "pertinent": 1,
+    "hors_sujet": 8
+   },
+   "relevant_share": 0.111,
+   "words_by_tier": {
+    "pertinent": 566,
+    "hors_sujet": 4469
+   }
+  },
+  "pub:oa:W2956955368": {
+   "title": "L’administration de la vicomté de Limoges sous gestion bretonne (1275-1375)",
+   "category": "article",
+   "pages": 27,
+   "raw_relevant_share": 0.222,
+   "tiers": {
+    "peripherique": 24,
+    "pertinent": 3
+   },
+   "relevant_share": 0.111,
+   "words_by_tier": {
+    "peripherique": 11766,
+    "pertinent": 1534
+   }
+  },
   "pub:oa:W2335018588": {
    "title": "Les espaces de la ville. Pratiques, écrits et identité à Erfurt à la fin du Moyen Age.",
    "category": "dépôt KAROLINDataset",
@@ -13117,6 +14501,25 @@
     "hors_sujet": 227069,
     "peripherique": 12031,
     "coeur": 19454
+   }
+  },
+  "pub:iavol:lesmiraclesdenot00albe": {
+   "title": "Les miracles de Notre-Dame de Roc-Amadour au xiie siècle; texte et traduction d'après les manuscrits",
+   "category": "ouvrage",
+   "pages": 372,
+   "raw_relevant_share": 0.134,
+   "tiers": {
+    "hors_sujet": 194,
+    "peripherique": 135,
+    "pertinent": 38,
+    "coeur": 5
+   },
+   "relevant_share": 0.116,
+   "words_by_tier": {
+    "hors_sujet": 53426,
+    "peripherique": 45409,
+    "pertinent": 13240,
+    "coeur": 1533
    }
   },
   "pub:iavol:mmoiresdelacad28brux": {
@@ -13233,6 +14636,40 @@
     "coeur": 7989
    }
   },
+  "pub:oa:W2021317783": {
+   "title": "Les moines et le droit: Enquête sur la culture juridique dans les abbayes du diocèse d’Angers à la f",
+   "category": "article",
+   "pages": 17,
+   "raw_relevant_share": 0.118,
+   "tiers": {
+    "peripherique": 1,
+    "pertinent": 2,
+    "hors_sujet": 14
+   },
+   "relevant_share": 0.118,
+   "words_by_tier": {
+    "peripherique": 147,
+    "pertinent": 930,
+    "hors_sujet": 7674
+   }
+  },
+  "pub:oa:W4300067265": {
+   "title": "Les dangers du voyage au Moyen Âge: Problèmes et solutions",
+   "category": "article",
+   "pages": 17,
+   "raw_relevant_share": 0.176,
+   "tiers": {
+    "hors_sujet": 14,
+    "peripherique": 1,
+    "pertinent": 2
+   },
+   "relevant_share": 0.118,
+   "words_by_tier": {
+    "hors_sujet": 5412,
+    "peripherique": 417,
+    "pertinent": 526
+   }
+  },
   "pub:iavol:annalesdumidi2930univuoft": {
    "title": "Annales du Midi — vol. 29-30",
    "category": "volume",
@@ -13347,6 +14784,25 @@
     "peripherique": 17589
    }
   },
+  "pub:iavol:lecomptedesrecet00char": {
+   "title": "Le compte des recettes et dépenses du roi de Navarre en France et en Normandie [microform] : de 1367",
+   "category": "ouvrage",
+   "pages": 340,
+   "raw_relevant_share": 0.15,
+   "tiers": {
+    "hors_sujet": 180,
+    "pertinent": 39,
+    "peripherique": 117,
+    "coeur": 4
+   },
+   "relevant_share": 0.126,
+   "words_by_tier": {
+    "hors_sujet": 148662,
+    "pertinent": 32228,
+    "peripherique": 98061,
+    "coeur": 3122
+   }
+  },
   "pub:fd5f70750690": {
    "title": "La question du Roussillon sous Louis XI",
    "category": "et",
@@ -13453,9 +14909,123 @@
     "peripherique": 2741
    }
   },
+  "pub:oa:W3080192523": {
+   "title": "Michael Knoche, Die Idee der Bibliothek und ihre Zukunft, Göttingen: Wallstein, 2018. ISBN 978-3-835",
+   "category": "book-review",
+   "pages": 43,
+   "raw_relevant_share": 0.116,
+   "tiers": {
+    "hors_sujet": 31,
+    "peripherique": 6,
+    "pertinent": 4,
+    "coeur": 2
+   },
+   "relevant_share": 0.14,
+   "words_by_tier": {
+    "hors_sujet": 13773,
+    "peripherique": 2977,
+    "pertinent": 1790,
+    "coeur": 1105
+   }
+  },
+  "pub:oa:W3080199295": {
+   "title": "Christian Kuchler, Andreas Sommer (Hg.), Wirksamer Geschichtsunterricht (Unterrichtsqualität: Perspe",
+   "category": "book-review",
+   "pages": 43,
+   "raw_relevant_share": 0.116,
+   "tiers": {
+    "hors_sujet": 31,
+    "peripherique": 6,
+    "pertinent": 4,
+    "coeur": 2
+   },
+   "relevant_share": 0.14,
+   "words_by_tier": {
+    "hors_sujet": 13773,
+    "peripherique": 2977,
+    "pertinent": 1790,
+    "coeur": 1105
+   }
+  },
+  "pub:oa:W3080359573": {
+   "title": "Chris Wickham, Das Mittelalter: Europa von 500 bis 1500, übers. v. Susanne Held, Stuttgart: Klett-Co",
+   "category": "book-review",
+   "pages": 43,
+   "raw_relevant_share": 0.116,
+   "tiers": {
+    "hors_sujet": 31,
+    "peripherique": 6,
+    "pertinent": 4,
+    "coeur": 2
+   },
+   "relevant_share": 0.14,
+   "words_by_tier": {
+    "hors_sujet": 13773,
+    "peripherique": 2977,
+    "pertinent": 1790,
+    "coeur": 1105
+   }
+  },
+  "pub:oa:W3080414056": {
+   "title": "Zeitschrift für Museum und Bildung 82/83 (2017): \"Kulturelle Vielfalt\". Münster: LIT, 2018. ISBN 978",
+   "category": "book-review",
+   "pages": 43,
+   "raw_relevant_share": 0.116,
+   "tiers": {
+    "hors_sujet": 31,
+    "peripherique": 6,
+    "pertinent": 4,
+    "coeur": 2
+   },
+   "relevant_share": 0.14,
+   "words_by_tier": {
+    "hors_sujet": 13773,
+    "peripherique": 2977,
+    "pertinent": 1790,
+    "coeur": 1105
+   }
+  },
+  "pub:oa:W3080448184": {
+   "title": "Bernd Wiese, Geschichte der Geographie in der Frühen Neuzeit: Werke aus Bibliotheken von Jesuitenkol",
+   "category": "book-review",
+   "pages": 43,
+   "raw_relevant_share": 0.116,
+   "tiers": {
+    "hors_sujet": 31,
+    "peripherique": 6,
+    "pertinent": 4,
+    "coeur": 2
+   },
+   "relevant_share": 0.14,
+   "words_by_tier": {
+    "hors_sujet": 13773,
+    "peripherique": 2977,
+    "pertinent": 1790,
+    "coeur": 1105
+   }
+  },
   "pub:oa:W3080560605": {
    "title": "Briefe und Urkunden, Teilband 1: Die Überlieferung aus der Walachei, earbeitet von Albert Weber u. A",
    "category": "dépôt KAROLINDataset",
+   "pages": 43,
+   "raw_relevant_share": 0.116,
+   "tiers": {
+    "hors_sujet": 31,
+    "peripherique": 6,
+    "pertinent": 4,
+    "coeur": 2
+   },
+   "relevant_share": 0.14,
+   "words_by_tier": {
+    "hors_sujet": 13773,
+    "peripherique": 2977,
+    "pertinent": 1790,
+    "coeur": 1105
+   }
+  },
+  "pub:oa:W3081404344": {
+   "title": "Roman Deutinger (Hg.), Lex Baioariorum: das Recht der Bayern (Editio Bavarica 3), Regensburg: Pustet",
+   "category": "book-review",
    "pages": 43,
    "raw_relevant_share": 0.116,
    "tiers": {
@@ -13534,6 +15104,23 @@
     "pertinent": 14726,
     "peripherique": 24162,
     "hors_sujet": 131054
+   }
+  },
+  "pub:oa:W1980556339": {
+   "title": "Les pratiques de l’écrit dans les sociétés médiévales (vie-xiiie siècle)",
+   "category": "article",
+   "pages": 7,
+   "raw_relevant_share": 0.143,
+   "tiers": {
+    "hors_sujet": 5,
+    "pertinent": 1,
+    "peripherique": 1
+   },
+   "relevant_share": 0.143,
+   "words_by_tier": {
+    "hors_sujet": 2141,
+    "pertinent": 338,
+    "peripherique": 573
    }
   },
   "pub:oa:W4317929113": {
@@ -13661,6 +15248,23 @@
     "pertinent": 5918
    }
   },
+  "pub:oa:W1593849082": {
+   "title": "Historical Writing, Historical Thinking and Historical Consciousness in the Middle Ages",
+   "category": "article",
+   "pages": 19,
+   "raw_relevant_share": 0.158,
+   "tiers": {
+    "hors_sujet": 12,
+    "peripherique": 4,
+    "pertinent": 3
+   },
+   "relevant_share": 0.158,
+   "words_by_tier": {
+    "hors_sujet": 6766,
+    "peripherique": 2021,
+    "pertinent": 1584
+   }
+  },
   "pub:iavol:gri_33125008197267": {
    "title": "Annales du Midi — vol. v.6 (1894)",
    "category": "volume",
@@ -13767,6 +15371,21 @@
     "hors_sujet": 970
    }
   },
+  "pub:oa:W1524827504": {
+   "title": "Territoires paroissiaux et construction de l’espace vernaculaire",
+   "category": "article",
+   "pages": 12,
+   "raw_relevant_share": 0.25,
+   "tiers": {
+    "peripherique": 10,
+    "pertinent": 2
+   },
+   "relevant_share": 0.167,
+   "words_by_tier": {
+    "peripherique": 4784,
+    "pertinent": 1265
+   }
+  },
   "pub:oa:W2081311178": {
    "title": "Nochmals zur Lokalisierung des sog. Capitulare de villis.",
    "category": "article",
@@ -13780,6 +15399,25 @@
    "words_by_tier": {
     "peripherique": 9236,
     "pertinent": 2060
+   }
+  },
+  "pub:oa:W2396200542": {
+   "title": "Robust multilingual Named Entity Recognition with shallow semi-supervised features",
+   "category": "article",
+   "pages": 30,
+   "raw_relevant_share": 0.167,
+   "tiers": {
+    "coeur": 4,
+    "hors_sujet": 22,
+    "peripherique": 3,
+    "pertinent": 1
+   },
+   "relevant_share": 0.167,
+   "words_by_tier": {
+    "coeur": 1622,
+    "hors_sujet": 11349,
+    "peripherique": 1622,
+    "pertinent": 411
    }
   },
   "pub:oa:W2561570850": {
@@ -13797,6 +15435,23 @@
     "hors_sujet": 4239,
     "pertinent": 370,
     "coeur": 515
+   }
+  },
+  "pub:oa:W2793058421": {
+   "title": "Ensemble Named Entity Recognition (NER): Evaluating NER Tools in the Identification of Place Names i",
+   "category": "article",
+   "pages": 12,
+   "raw_relevant_share": 0.25,
+   "tiers": {
+    "coeur": 1,
+    "peripherique": 10,
+    "pertinent": 1
+   },
+   "relevant_share": 0.167,
+   "words_by_tier": {
+    "coeur": 501,
+    "peripherique": 7979,
+    "pertinent": 1153
    }
   },
   "pub:iavol:romania_1950_71_2": {
@@ -13943,6 +15598,23 @@
     "pertinent": 26365
    }
   },
+  "pub:oa:W1964463470": {
+   "title": "Le système des objets dans le testament de Blanche de Navarre",
+   "category": "article",
+   "pages": 17,
+   "raw_relevant_share": 0.176,
+   "tiers": {
+    "hors_sujet": 10,
+    "peripherique": 4,
+    "pertinent": 3
+   },
+   "relevant_share": 0.176,
+   "words_by_tier": {
+    "hors_sujet": 5492,
+    "peripherique": 2457,
+    "pertinent": 2034
+   }
+  },
   "pub:oa:W2069871225": {
    "title": "« Qui se ressemble s'assemble… » : le recrutement des jeunes diplômés dans les professions de cadre ",
    "category": "article",
@@ -13956,6 +15628,40 @@
    "words_by_tier": {
     "peripherique": 8297,
     "pertinent": 2277
+   }
+  },
+  "pub:oa:W2573492843": {
+   "title": "Generalisation in named entity recognition: A quantitative analysis",
+   "category": "article",
+   "pages": 51,
+   "raw_relevant_share": 0.255,
+   "tiers": {
+    "pertinent": 8,
+    "peripherique": 42,
+    "coeur": 1
+   },
+   "relevant_share": 0.176,
+   "words_by_tier": {
+    "pertinent": 1913,
+    "peripherique": 14059,
+    "coeur": 269
+   }
+  },
+  "pub:iavol:10551152bsb": {
+   "title": "Die germanischen Ansiedlungen und Landtheilungen in den Provinzen des Römischen Westreiches: in ihre",
+   "category": "ouvrage",
+   "pages": 641,
+   "raw_relevant_share": 0.209,
+   "tiers": {
+    "peripherique": 526,
+    "pertinent": 94,
+    "coeur": 21
+   },
+   "relevant_share": 0.179,
+   "words_by_tier": {
+    "peripherique": 137290,
+    "pertinent": 25238,
+    "coeur": 5548
    }
   },
   "pub:iavol:romania_1938-10_64_256": {
@@ -13973,6 +15679,42 @@
     "peripherique": 48218,
     "coeur": 8953,
     "pertinent": 1898
+   }
+  },
+  "pub:oa:W2153848201": {
+   "title": "Named Entity Recognition in Tweets: An Experimental Study",
+   "category": "article",
+   "pages": 11,
+   "raw_relevant_share": 0.182,
+   "tiers": {
+    "pertinent": 2,
+    "peripherique": 1,
+    "hors_sujet": 8
+   },
+   "relevant_share": 0.182,
+   "words_by_tier": {
+    "pertinent": 1067,
+    "peripherique": 637,
+    "hors_sujet": 5173
+   }
+  },
+  "pub:oa:W2193641145": {
+   "title": "Clustering of Novels Represented as Social Networks",
+   "category": "article",
+   "pages": 33,
+   "raw_relevant_share": 0.182,
+   "tiers": {
+    "coeur": 3,
+    "hors_sujet": 22,
+    "pertinent": 3,
+    "peripherique": 5
+   },
+   "relevant_share": 0.182,
+   "words_by_tier": {
+    "coeur": 195,
+    "hors_sujet": 8482,
+    "pertinent": 875,
+    "peripherique": 2056
    }
   },
   "pub:iavol:revue-dhistoire-de-leglise-de-france_1945_31": {
@@ -14062,6 +15804,40 @@
     "coeur": 34416
    }
   },
+  "pub:oa:W2061775881": {
+   "title": "Implantation et expansion d’un réseau de prieurés à l’époque féodale : l’exemple des prieurés de l’a",
+   "category": "article",
+   "pages": 21,
+   "raw_relevant_share": 0.238,
+   "tiers": {
+    "peripherique": 17,
+    "pertinent": 4
+   },
+   "relevant_share": 0.19,
+   "words_by_tier": {
+    "peripherique": 7294,
+    "pertinent": 2143
+   }
+  },
+  "pub:oa:W2599805910": {
+   "title": "A Simple Set of Rules for Characters and Place Recognition in French Novels",
+   "category": "article",
+   "pages": 21,
+   "raw_relevant_share": 0.19,
+   "tiers": {
+    "coeur": 1,
+    "pertinent": 3,
+    "peripherique": 7,
+    "hors_sujet": 10
+   },
+   "relevant_share": 0.19,
+   "words_by_tier": {
+    "coeur": 539,
+    "pertinent": 2391,
+    "peripherique": 5817,
+    "hors_sujet": 5389
+   }
+  },
   "pub:oa:W4296421490": {
    "title": "Origines de l’appel judiciaire et naissance de la souveraineté royale au XIIIe siècle",
    "category": "dépôt KAROLINDataset",
@@ -14094,6 +15870,23 @@
     "peripherique": 27939,
     "coeur": 26541,
     "pertinent": 30624
+   }
+  },
+  "pub:oa:W2049445455": {
+   "title": "Regards sur la profession médicale en France médiévale(XIIe – XVe)",
+   "category": "article",
+   "pages": 26,
+   "raw_relevant_share": 0.154,
+   "tiers": {
+    "coeur": 2,
+    "pertinent": 3,
+    "hors_sujet": 21
+   },
+   "relevant_share": 0.192,
+   "words_by_tier": {
+    "coeur": 689,
+    "pertinent": 1150,
+    "hors_sujet": 12724
    }
   },
   "pub:iavol:bibliothquedel81sociuoft": {
@@ -14226,6 +16019,21 @@
     "pertinent": 362
    }
   },
+  "pub:oa:W2004749544": {
+   "title": "Le manuscrit 1 de la Bibliothèque municipale de Semur-en-Auxois, provenant de l’abbaye de Saint-Jean",
+   "category": "article",
+   "pages": 5,
+   "raw_relevant_share": 0.4,
+   "tiers": {
+    "peripherique": 4,
+    "pertinent": 1
+   },
+   "relevant_share": 0.2,
+   "words_by_tier": {
+    "peripherique": 1450,
+    "pertinent": 320
+   }
+  },
   "pub:seed:la-fabricacion-de-los-sellos-de-cera-gomada-en-la-edad-media": {
    "title": "La fabricación de los sellos de cera gomada en la Edad Media: estudio de una receta técnica del sigl",
    "category": "liste du commanditaire",
@@ -14311,6 +16119,21 @@
     "peripherique": 99038,
     "pertinent": 17924,
     "coeur": 9729
+   }
+  },
+  "pub:oa:W2786721458": {
+   "title": "Pour des éditions numériques critiques. L’exemple des textes français",
+   "category": "article",
+   "pages": 19,
+   "raw_relevant_share": 0.263,
+   "tiers": {
+    "peripherique": 15,
+    "pertinent": 4
+   },
+   "relevant_share": 0.211,
+   "words_by_tier": {
+    "peripherique": 5975,
+    "pertinent": 1880
    }
   },
   "pub:oa:W7147015700": {
@@ -14581,6 +16404,23 @@
     "coeur": 20009
    }
   },
+  "pub:oa:W1544342456": {
+   "title": "Le domaine royal : entre territoires et réseaux",
+   "category": "article",
+   "pages": 21,
+   "raw_relevant_share": 0.286,
+   "tiers": {
+    "peripherique": 16,
+    "pertinent": 2,
+    "coeur": 3
+   },
+   "relevant_share": 0.238,
+   "words_by_tier": {
+    "peripherique": 7413,
+    "pertinent": 606,
+    "coeur": 88
+   }
+  },
   "pub:iavol:bibliothquedel20sociuoft": {
    "title": "Bibliothèque de l'École des chartes — vol. 20",
    "category": "volume",
@@ -14711,6 +16551,21 @@
     "peripherique": 2371
    }
   },
+  "pub:oa:W4230735980": {
+   "title": "OMNIA : outils et méthodes numériques pour l’interrogation et l’analyse des textes médiolatins (3)",
+   "category": "article",
+   "pages": 4,
+   "raw_relevant_share": 0.25,
+   "tiers": {
+    "peripherique": 3,
+    "pertinent": 1
+   },
+   "relevant_share": 0.25,
+   "words_by_tier": {
+    "peripherique": 686,
+    "pertinent": 349
+   }
+  },
   "pub:27ea50d011f7": {
    "title": "Ordonnances des roys de France de la troisième race Ordonnances rendues depuis le commencement du rè",
    "category": "ed",
@@ -14828,6 +16683,23 @@
     "peripherique": 182756,
     "coeur": 29835,
     "pertinent": 32907
+   }
+  },
+  "pub:iavol:procsdestempli01tempuoft": {
+   "title": "Procès des templiers, publié par M. Michelet",
+   "category": "ouvrage",
+   "pages": 710,
+   "raw_relevant_share": 0.273,
+   "tiers": {
+    "peripherique": 521,
+    "pertinent": 152,
+    "coeur": 37
+   },
+   "relevant_share": 0.266,
+   "words_by_tier": {
+    "peripherique": 166417,
+    "pertinent": 47883,
+    "coeur": 10804
    }
   },
   "pub:oa:W4404818534": {
@@ -15204,6 +17076,23 @@
     "pertinent": 52205
    }
   },
+  "pub:oa:W2564172003": {
+   "title": "Comment lisait-on une lettre au Moyen Âge ? Le témoignage du Roman du Mont Saint-Michel",
+   "category": "article",
+   "pages": 13,
+   "raw_relevant_share": 0.462,
+   "tiers": {
+    "peripherique": 9,
+    "coeur": 2,
+    "pertinent": 2
+   },
+   "relevant_share": 0.308,
+   "words_by_tier": {
+    "peripherique": 3659,
+    "coeur": 1004,
+    "pertinent": 1325
+   }
+  },
   "pub:oa:W651094231": {
    "title": "De l'état de l'instruction des laïques à l'époque mérovingienne",
    "category": "article",
@@ -15457,6 +17346,23 @@
     "peripherique": 251291
    }
   },
+  "pub:iavol:documentshistori03cham": {
+   "title": "Documents historiques inédits tirés des collections manuscrites de la Bibliothèque royal et des Arch",
+   "category": "ouvrage",
+   "pages": 704,
+   "raw_relevant_share": 0.321,
+   "tiers": {
+    "peripherique": 474,
+    "pertinent": 135,
+    "coeur": 95
+   },
+   "relevant_share": 0.327,
+   "words_by_tier": {
+    "peripherique": 160037,
+    "pertinent": 47041,
+    "coeur": 31587
+   }
+  },
   "pub:iavol:bulletindelacom18unkngoog": {
    "title": "Bulletin de la Commission royale d'histoire — vol. 72 1903",
    "category": "volume",
@@ -15626,6 +17532,23 @@
    "words_by_tier": {
     "peripherique": 196,
     "coeur": 254
+   }
+  },
+  "pub:oa:W1979387114": {
+   "title": "Compte rendu du colloque Epistulae Antiquae V, l’épistolaire antique et ses prolongements européens,",
+   "category": "article",
+   "pages": 6,
+   "raw_relevant_share": 0.167,
+   "tiers": {
+    "hors_sujet": 3,
+    "pertinent": 2,
+    "peripherique": 1
+   },
+   "relevant_share": 0.333,
+   "words_by_tier": {
+    "hors_sujet": 999,
+    "pertinent": 675,
+    "peripherique": 557
    }
   },
   "pub:oa:W1985168896": {
@@ -15879,6 +17802,23 @@
     "pertinent": 48565
    }
   },
+  "pub:oa:W2079037200": {
+   "title": "Usages de la Bible et institution du sens dans l’Occident médiéval",
+   "category": "article",
+   "pages": 14,
+   "raw_relevant_share": 0.214,
+   "tiers": {
+    "peripherique": 9,
+    "pertinent": 3,
+    "coeur": 2
+   },
+   "relevant_share": 0.357,
+   "words_by_tier": {
+    "peripherique": 2213,
+    "pertinent": 844,
+    "coeur": 397
+   }
+  },
   "pub:oa:W2602725251": {
    "title": "Das Goslarer Pfalzstift St. Simon und Judas und das deutsche Königtum in staufischer Zeit",
    "category": "book-chapter",
@@ -15992,6 +17932,21 @@
    "words_by_tier": {
     "peripherique": 7455,
     "pertinent": 4994
+   }
+  },
+  "pub:oa:W3216677874": {
+   "title": "Histoire de l’art et anthropologie, 3. Exégèse textuelle, exégèse visuelle. Autour du processus de l",
+   "category": "article",
+   "pages": 16,
+   "raw_relevant_share": 0.438,
+   "tiers": {
+    "peripherique": 10,
+    "pertinent": 6
+   },
+   "relevant_share": 0.375,
+   "words_by_tier": {
+    "peripherique": 4740,
+    "pertinent": 3791
    }
   },
   "pub:iavol:bibliothquedel01sociuoft": {
@@ -16734,6 +18689,57 @@
     "peripherique": 42814
    }
   },
+  "pub:oa:W2575327185": {
+   "title": "Old Content and Modern Tools – Searching Named Entities in a Finnish OCRed Historical Newspaper Coll",
+   "category": "article",
+   "pages": 20,
+   "raw_relevant_share": 0.45,
+   "tiers": {
+    "peripherique": 10,
+    "pertinent": 8,
+    "coeur": 2
+   },
+   "relevant_share": 0.5,
+   "words_by_tier": {
+    "peripherique": 6441,
+    "pertinent": 4605,
+    "coeur": 1153
+   }
+  },
+  "pub:oa:W3012495686": {
+   "title": "A Web Application for Watermark Recognition",
+   "category": "article",
+   "pages": 14,
+   "raw_relevant_share": 0.429,
+   "tiers": {
+    "coeur": 3,
+    "peripherique": 7,
+    "pertinent": 4
+   },
+   "relevant_share": 0.5,
+   "words_by_tier": {
+    "coeur": 919,
+    "peripherique": 3502,
+    "pertinent": 1417
+   }
+  },
+  "pub:oa:W2786511892": {
+   "title": "Stratégies seigneuriales anglo-flamandes après 1066. L’honor de Chocques et la famille de Béthune",
+   "category": "article",
+   "pages": 31,
+   "raw_relevant_share": 0.419,
+   "tiers": {
+    "peripherique": 15,
+    "coeur": 4,
+    "pertinent": 12
+   },
+   "relevant_share": 0.516,
+   "words_by_tier": {
+    "peripherique": 8046,
+    "coeur": 2491,
+    "pertinent": 7327
+   }
+  },
   "pub:ae1f312fd58e": {
    "title": "Ordonnances des roys de France de la troisième race : recueillies par ordre chronologique. Avec des",
    "category": "ed",
@@ -16938,6 +18944,21 @@
     "peripherique": 1420
    }
   },
+  "pub:oa:W2160805010": {
+   "title": "Training text chunkers on a silver standard corpus: can silver replace gold?",
+   "category": "article",
+   "pages": 7,
+   "raw_relevant_share": 0.429,
+   "tiers": {
+    "peripherique": 3,
+    "pertinent": 4
+   },
+   "relevant_share": 0.571,
+   "words_by_tier": {
+    "peripherique": 1797,
+    "pertinent": 3498
+   }
+  },
   "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1840_20": {
    "title": "Recueil des historiens des Gaules et de la France  1840: Vol 20",
    "category": "édition de sources",
@@ -16957,7 +18978,7 @@
   },
   "pub:oa:W2963170028": {
    "title": "El ejercicio histórico como ejercicio del poder: el Cabinet des chartes y la sociogénesis de la arch",
-   "category": "dépôt KAROLINDataset",
+   "category": "article",
    "pages": 41,
    "raw_relevant_share": 0.488,
    "tiers": {
@@ -17038,6 +19059,23 @@
     "peripherique": 2613
    }
   },
+  "pub:oa:W2140485652": {
+   "title": "Optical Character Recognition by Open source OCR Tool Tesseract: A Case Study",
+   "category": "article",
+   "pages": 7,
+   "raw_relevant_share": 0.429,
+   "tiers": {
+    "coeur": 3,
+    "pertinent": 2,
+    "peripherique": 2
+   },
+   "relevant_share": 0.714,
+   "words_by_tier": {
+    "coeur": 2149,
+    "pertinent": 818,
+    "peripherique": 1361
+   }
+  },
   "pub:7b222cf4d63e": {
    "title": "De Charlemagne et du fromage de Brie",
    "category": "et",
@@ -17068,6 +19106,23 @@
     "peripherique": 460,
     "pertinent": 817,
     "coeur": 479
+   }
+  },
+  "pub:oa:W202361227": {
+   "title": "Training and Evaluating a German Named Entity Recognizer with Semantic Generalization.",
+   "category": "article",
+   "pages": 5,
+   "raw_relevant_share": 0.4,
+   "tiers": {
+    "pertinent": 3,
+    "peripherique": 1,
+    "coeur": 1
+   },
+   "relevant_share": 0.8,
+   "words_by_tier": {
+    "pertinent": 1900,
+    "peripherique": 764,
+    "coeur": 291
    }
   },
   "pub:01b7688c1a60": {
@@ -20970,6 +23025,21 @@
     "coeur": 359
    }
   },
+  "pub:depot:186ed1c498c3a34d": {
+   "title": "Crystal clear, rhetoric of power in the Carolingian world: the example of royal seals in rock crysta",
+   "category": "manuscrit révisé (version anglaise)",
+   "pages": 22,
+   "raw_relevant_share": 0.909,
+   "tiers": {
+    "coeur": 21,
+    "pertinent": 1
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 8091,
+    "pertinent": 407
+   }
+  },
   "pub:depot:2367f773247c7c1f": {
    "title": "Crystal clear. Rhétorique du pouvoir dans le monde carolingien : l'exemple des sceaux en cristal de ",
    "category": "chapitre",
@@ -20983,6 +23053,19 @@
    "words_by_tier": {
     "pertinent": 911,
     "coeur": 4494
+   }
+  },
+  "pub:depot:4a53a68cf056efbc": {
+   "title": "Extrait pour Arsène (intaille antique du sceau d'Henri de France, 1141 ; intailles des contre-sceaux",
+   "category": "extrait (dépôt)",
+   "pages": 1,
+   "raw_relevant_share": 1.0,
+   "tiers": {
+    "coeur": 1
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 182
    }
   },
   "pub:depot:9c228e4b8f325461": {
@@ -21438,6 +23521,21 @@
     "pertinent": 21242
    }
   },
+  "pub:iavol:IA41535705_0074": {
+   "title": "Die Summa cancellariae des Johan von Neumarkt: Eine Handschriftenuntersuchung über die Formularbüche",
+   "category": "ouvrage",
+   "pages": 34,
+   "raw_relevant_share": 0.765,
+   "tiers": {
+    "pertinent": 9,
+    "coeur": 25
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 906,
+    "coeur": 7418
+   }
+  },
   "pub:iavol:b30454578_0001": {
    "title": "Nouveau traité de diplomatique, où l'on examine les fondemens de cet art; on établit des règles sur ",
    "category": "ouvrage de référence",
@@ -21451,6 +23549,21 @@
    "words_by_tier": {
     "pertinent": 211713,
     "coeur": 166963
+   }
+  },
+  "pub:iavol:bibliographieg00steiuoft": {
+   "title": "Bibliographie générale des cartulaires français, ou relatifs à l'histoire de France",
+   "category": "ouvrage",
+   "pages": 658,
+   "raw_relevant_share": 0.802,
+   "tiers": {
+    "pertinent": 178,
+    "coeur": 480
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 57911,
+    "coeur": 171721
    }
   },
   "pub:iavol:bibliothquedel6170sociuoft": {
@@ -21511,6 +23624,21 @@
    "words_by_tier": {
     "pertinent": 8093,
     "coeur": 172060
+   }
+  },
+  "pub:iavol:bub_gb_4OdSAAAAcAAJ": {
+   "title": "Acta imperii selecta : Urkunden deutscher Könige und Kaiser mit einem Anhange von Reichssachen / 1",
+   "category": "ouvrage",
+   "pages": 545,
+   "raw_relevant_share": 0.901,
+   "tiers": {
+    "pertinent": 104,
+    "coeur": 441
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 49125,
+    "coeur": 224084
    }
   },
   "pub:iavol:bub_gb_BODQAAAAMAAJ": {
@@ -21631,6 +23759,21 @@
    "words_by_tier": {
     "pertinent": 386399,
     "coeur": 352021
+   }
+  },
+  "pub:iavol:documentsrelatif01pico": {
+   "title": "Documents Relatifs aus États Généraux et Assemblées réunis Sous Philippe le Bel",
+   "category": "ouvrage",
+   "pages": 934,
+   "raw_relevant_share": 0.896,
+   "tiers": {
+    "pertinent": 245,
+    "coeur": 689
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 99348,
+    "coeur": 248697
    }
   },
   "pub:iavol:gri_33125008690477": {
@@ -22334,6 +24477,21 @@
     "coeur": 3076
    }
   },
+  "pub:oa:W153468608": {
+   "title": "Saint-Germain d’Auxerre et ses dépendances (ve-xiiie siècle). Un monastère bénédictin dans la sociét",
+   "category": "article",
+   "pages": 4,
+   "raw_relevant_share": 0.75,
+   "tiers": {
+    "pertinent": 1,
+    "coeur": 3
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 177,
+    "coeur": 930
+   }
+  },
   "pub:oa:W1543418800": {
    "title": "L’histoire médiévale et la « nouvelle érudition »: L’exemple de la diplomatique",
    "category": "dépôt KAROLINDataset",
@@ -22504,6 +24662,21 @@
     "pertinent": 2647
    }
   },
+  "pub:oa:W1614126759": {
+   "title": "Écrire le procès : le compte rendu judiciaire entre viiie et xie siècle",
+   "category": "article",
+   "pages": 17,
+   "raw_relevant_share": 0.824,
+   "tiers": {
+    "pertinent": 5,
+    "coeur": 12
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 2402,
+    "coeur": 7399
+   }
+  },
   "pub:oa:W1673313308": {
    "title": "L’écrit monastique dans l’espace ligérien.Acteurs, productions et échanges (xe-xiiie siècle)",
    "category": "article",
@@ -22594,6 +24767,19 @@
     "coeur": 3578
    }
   },
+  "pub:oa:W1902354686": {
+   "title": "Le nom et les armes : la matrilinéarité dans la parenté aristocratique du second Moyen Âge",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 1.0,
+   "tiers": {
+    "coeur": 1
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 9742
+   }
+  },
   "pub:oa:W1929793687": {
    "title": "À propos de la révolution de l’écrit (xe-xiiie siècle). Considérations inactuelles",
    "category": "article",
@@ -22607,6 +24793,36 @@
    "words_by_tier": {
     "pertinent": 2863,
     "coeur": 6228
+   }
+  },
+  "pub:oa:W1975045562": {
+   "title": "Autour du De virtutibus et vitiis d’Alcuin",
+   "category": "article",
+   "pages": 21,
+   "raw_relevant_share": 0.524,
+   "tiers": {
+    "pertinent": 16,
+    "coeur": 5
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 7923,
+    "coeur": 2429
+   }
+  },
+  "pub:oa:W1977629331": {
+   "title": "L’eau, l’écrit et la société. Étude statistique sur les champs sémantiques dans les bases de données",
+   "category": "article",
+   "pages": 11,
+   "raw_relevant_share": 0.545,
+   "tiers": {
+    "pertinent": 7,
+    "coeur": 4
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 3130,
+    "coeur": 2489
    }
   },
   "pub:oa:W1979935544": {
@@ -22650,6 +24866,21 @@
    "words_by_tier": {
     "pertinent": 4823,
     "coeur": 5462
+   }
+  },
+  "pub:oa:W1991424935": {
+   "title": "Le manuscrit 1 de Semur-en-Auxois",
+   "category": "article",
+   "pages": 13,
+   "raw_relevant_share": 0.538,
+   "tiers": {
+    "pertinent": 7,
+    "coeur": 6
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 2854,
+    "coeur": 1818
    }
   },
   "pub:oa:W1993881830": {
@@ -22706,6 +24937,19 @@
    "relevant_share": 1.0,
    "words_by_tier": {
     "coeur": 1998
+   }
+  },
+  "pub:oa:W2013901698": {
+   "title": "Infantes, Infantaticum. Remarques introductives",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 1.0,
+   "tiers": {
+    "pertinent": 1
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 3310
    }
   },
   "pub:oa:W2014604075": {
@@ -22820,6 +25064,21 @@
     "pertinent": 1227
    }
   },
+  "pub:oa:W2033771392": {
+   "title": "Count Hugh of Troyes and the Territorial Principality in Early Twelfth-Century Western Europe",
+   "category": "article",
+   "pages": 38,
+   "raw_relevant_share": 0.763,
+   "tiers": {
+    "pertinent": 14,
+    "coeur": 24
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 4667,
+    "coeur": 9468
+   }
+  },
   "pub:oa:W2036355239": {
    "title": "Autorität und Authentizität: Zum Verhältnis von Text und Siegel-Bild am Beispiel des Rechtsgutachten",
    "category": "dépôt KAROLINDataset",
@@ -22846,6 +25105,19 @@
    "words_by_tier": {
     "pertinent": 2286,
     "coeur": 5272
+   }
+  },
+  "pub:oa:W2042378868": {
+   "title": "L’entreprise archivistique de Jean de Cirey, abbé de Cîteaux (1476-1501). Le dossier documentaire de",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 1.0,
+   "tiers": {
+    "coeur": 1
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 1655
    }
   },
   "pub:oa:W2047808130": {
@@ -22934,6 +25206,21 @@
     "pertinent": 3105
    }
   },
+  "pub:oa:W2084588107": {
+   "title": "Les documents diplomatiques français : outil pour la recherche ?",
+   "category": "article",
+   "pages": 12,
+   "raw_relevant_share": 0.5,
+   "tiers": {
+    "pertinent": 10,
+    "coeur": 2
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 4694,
+    "coeur": 961
+   }
+  },
   "pub:oa:W2084953213": {
    "title": "Parvitas regni, villae dominicatae et vassalorum. Note sur un faux diplôme de Lothaire ii au profit ",
    "category": "article",
@@ -22977,6 +25264,19 @@
     "pertinent": 2138
    }
   },
+  "pub:oa:W2116203495": {
+   "title": "L’universalisme romain à travers les registres de lettres de la papauté avignonnaise",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 1.0,
+   "tiers": {
+    "pertinent": 1
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 12177
+   }
+  },
   "pub:oa:W2134123826": {
    "title": "M. Rem, De taal van de klerken uit de Hollandse grafelijke kanselarij (1300-1340). Naar een lokalise",
    "category": "book-review",
@@ -23018,6 +25318,21 @@
    "words_by_tier": {
     "coeur": 6151,
     "pertinent": 1107
+   }
+  },
+  "pub:oa:W2204699847": {
+   "title": "Du codex au volumen : les actes dans les cartulaires de l’abbaye Saint-Vincent du Mans au xiie siècl",
+   "category": "article",
+   "pages": 20,
+   "raw_relevant_share": 0.95,
+   "tiers": {
+    "coeur": 19,
+    "pertinent": 1
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 6762,
+    "pertinent": 52
    }
   },
   "pub:oa:W2224066688": {
@@ -23065,6 +25380,21 @@
     "pertinent": 1895
    }
   },
+  "pub:oa:W2253318568": {
+   "title": "Cross-Channel Marriage and Royal Succession in the Age of Charles the Simple and Athelstan (c. 916-9",
+   "category": "article",
+   "pages": 19,
+   "raw_relevant_share": 0.895,
+   "tiers": {
+    "coeur": 17,
+    "pertinent": 2
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 10150,
+    "pertinent": 766
+   }
+  },
   "pub:oa:W2271792866": {
    "title": "The Empire that was always Decaying: The Carolingians (800-888)",
    "category": "article",
@@ -23108,6 +25438,19 @@
     "coeur": 4839
    }
   },
+  "pub:oa:W2286973218": {
+   "title": "Écrire pour le pape du XIe au XIVe siècle. Formes et problèmes",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 1.0,
+   "tiers": {
+    "pertinent": 1
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 16780
+   }
+  },
   "pub:oa:W2294383783": {
    "title": "Les sceaux et la représentation du pouvoir. Quelques questions sur les images sigillaires",
    "category": "dépôt KAROLINDataset",
@@ -23119,6 +25462,19 @@
    "relevant_share": 1.0,
    "words_by_tier": {
     "coeur": 3208
+   }
+  },
+  "pub:oa:W2298870881": {
+   "title": "« L’imagination doit être reine » : les archives médiévales aujourd’hui. Entretien avec Olivier Guyo",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 1.0,
+   "tiers": {
+    "coeur": 1
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 4476
    }
   },
   "pub:oa:W2312304715": {
@@ -23285,6 +25641,21 @@
    "words_by_tier": {
     "pertinent": 13096,
     "coeur": 20250
+   }
+  },
+  "pub:oa:W2322442436": {
+   "title": "Studies in English Official Historical Documents",
+   "category": "book-review",
+   "pages": 4,
+   "raw_relevant_share": 0.75,
+   "tiers": {
+    "pertinent": 1,
+    "coeur": 3
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 178,
+    "coeur": 1422
    }
   },
   "pub:oa:W2325644431": {
@@ -23654,6 +26025,49 @@
     "pertinent": 2296
    }
   },
+  "pub:oa:W2562394564": {
+   "title": "Le cartulaire de l’abbaye Saint-Étienne de Caen (XIIe siècle) : essai d’archéologie documentaire",
+   "category": "article",
+   "pages": 22,
+   "raw_relevant_share": 1.0,
+   "tiers": {
+    "coeur": 22
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 10141
+   }
+  },
+  "pub:oa:W2563562753": {
+   "title": "La production éditoriale à Jumièges vers le milieu du Xe siècle",
+   "category": "article",
+   "pages": 23,
+   "raw_relevant_share": 0.565,
+   "tiers": {
+    "pertinent": 15,
+    "coeur": 8
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 7767,
+    "coeur": 4442
+   }
+  },
+  "pub:oa:W2563709942": {
+   "title": "Les notices de conflit dans la Normandie ducale (milieu du XIe-milieu du XIIe siècle environ)",
+   "category": "article",
+   "pages": 24,
+   "raw_relevant_share": 0.875,
+   "tiers": {
+    "pertinent": 11,
+    "coeur": 13
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 4885,
+    "coeur": 7384
+   }
+  },
   "pub:oa:W2564242077": {
    "title": "Matilda, countess of the Perche (1171-1210): the expression of authority in name, style and seal",
    "category": "dépôt KAROLINDataset",
@@ -23710,6 +26124,21 @@
    "words_by_tier": {
     "coeur": 6707,
     "pertinent": 661
+   }
+  },
+  "pub:oa:W2565069654": {
+   "title": "Le cartulaire de l’abbaye de la Trinité de Caen (fin XIIe-début XIIIe siècle)",
+   "category": "article",
+   "pages": 19,
+   "raw_relevant_share": 0.842,
+   "tiers": {
+    "coeur": 14,
+    "pertinent": 5
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 7049,
+    "pertinent": 2027
    }
   },
   "pub:oa:W2565884603": {
@@ -23919,6 +26348,19 @@
     "coeur": 19176
    }
   },
+  "pub:oa:W2785892129": {
+   "title": "La recherche en plein texte dans les sources manuscrites médiévales : enjeux et perspectives du proj",
+   "category": "article",
+   "pages": 1,
+   "raw_relevant_share": 1.0,
+   "tiers": {
+    "coeur": 1
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 7837
+   }
+  },
   "pub:oa:W2787517261": {
    "title": "Recueil des Chartes de l'Abbaye de Stavelot-Malmedy",
    "category": "article",
@@ -23990,6 +26432,36 @@
    "words_by_tier": {
     "coeur": 1234,
     "pertinent": 9572
+   }
+  },
+  "pub:oa:W284474549": {
+   "title": "Entre mémoire carolingienne et réforme « grégorienne »: Stratégies discursives, identité monastique ",
+   "category": "article",
+   "pages": 32,
+   "raw_relevant_share": 0.875,
+   "tiers": {
+    "coeur": 28,
+    "pertinent": 4
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 13877,
+    "pertinent": 2240
+   }
+  },
+  "pub:oa:W2857028992": {
+   "title": "A Survey on Recent Advances in Named Entity Recognition from Deep Learning models",
+   "category": "preprint",
+   "pages": 14,
+   "raw_relevant_share": 0.5,
+   "tiers": {
+    "coeur": 5,
+    "pertinent": 9
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 2333,
+    "pertinent": 5317
    }
   },
   "pub:oa:W2896841549": {
@@ -24181,6 +26653,19 @@
     "pertinent": 81944
    }
   },
+  "pub:oa:W2942879580": {
+   "title": "Josef Riedmann (éd.), Die Innsbrucker Briefsammlung. Eine neue Quelle zur Geschichte Kaiser Friedric",
+   "category": "article",
+   "pages": 5,
+   "raw_relevant_share": 1.0,
+   "tiers": {
+    "coeur": 5
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 1467
+   }
+  },
   "pub:oa:W2946028899": {
    "title": "À propos de l’article de M. Arnoux, « Disparition ou conservation des sources… ». Le scribe, le droi",
    "category": "article",
@@ -24334,6 +26819,21 @@
    "words_by_tier": {
     "pertinent": 5923,
     "coeur": 4343
+   }
+  },
+  "pub:oa:W2991717876": {
+   "title": "ICDAR 2019 Competition on Image Retrieval for Historical Handwritten Documents",
+   "category": "conference-paper",
+   "pages": 5,
+   "raw_relevant_share": 0.8,
+   "tiers": {
+    "pertinent": 4,
+    "coeur": 1
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "pertinent": 2721,
+    "coeur": 879
    }
   },
   "pub:oa:W3006967591": {
@@ -24601,6 +27101,21 @@
    "relevant_share": 1.0,
    "words_by_tier": {
     "coeur": 2137
+   }
+  },
+  "pub:oa:W3183010682": {
+   "title": "Handling Heavily Abbreviated Manuscripts: HTR Engines vs Text Normalisation Approaches",
+   "category": "conference-paper",
+   "pages": 11,
+   "raw_relevant_share": 0.545,
+   "tiers": {
+    "coeur": 1,
+    "pertinent": 10
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 338,
+    "pertinent": 3942
    }
   },
   "pub:oa:W3183768700": {
@@ -25365,6 +27880,21 @@
     "coeur": 2899
    }
   },
+  "pub:oa:W4296833432": {
+   "title": "CBMA. Chartae Burgundiae Medii Aevi. VI. Les chartes bourguignonnes sous PhiloLogic: Dijon, Maison d",
+   "category": "article",
+   "pages": 11,
+   "raw_relevant_share": 0.909,
+   "tiers": {
+    "coeur": 8,
+    "pertinent": 3
+   },
+   "relevant_share": 1.0,
+   "words_by_tier": {
+    "coeur": 2773,
+    "pertinent": 940
+   }
+  },
   "pub:oa:W4298077984": {
    "title": "Le Temps des notaires (Italie, France, à partir du XIIe siècle)",
    "category": "dépôt KAROLINDataset",
@@ -25595,7 +28125,7 @@
   },
   "pub:oa:W4382174856": {
    "title": "« Pierre Bureau, « Les Matrices de sceau en ivoire de morse. Histoire symbolique d’un objet d’except",
-   "category": "dépôt KAROLINDataset",
+   "category": "article",
    "pages": 6,
    "raw_relevant_share": 1.0,
    "tiers": {
@@ -26724,7 +29254,7 @@
   },
   "pub:oa:W804344229": {
    "title": "L’écrit diplomatique à Saint-Victor de Marseille et en Provence (ca. 950-ca. 1120)",
-   "category": "dépôt KAROLINDataset",
+   "category": "article",
    "pages": 10,
    "raw_relevant_share": 1.0,
    "tiers": {

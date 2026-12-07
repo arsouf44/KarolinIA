@@ -1,46 +1,46 @@
 {
  "dataset": "karolin-text-v1",
- "built_at": "2026-12-07T07:34:35Z",
+ "built_at": "2026-12-07T11:32:18Z",
  "near_duplicate_groups": 187,
  "db": "/home/user/KarolinIA/knowledge/karolin.db",
- "db_sha256": "47e3bdcd2bcfe2be25f8fc0c23c5a553f01aeb65f1e6fb9f753c8266b6fb848d",
+ "db_sha256": "93076e7e8ce90ce8110886318bae2b71e2ddf69411b30d09b6cb484ccf116938",
  "tokenizer": "Qwen/Qwen3-8B",
  "segment_max_words": 1400,
  "files": {
   "train": {
-   "sha256": "c4f2438b261200969f75d84bcb403643157dec72df8f8fdd6fd7f8dc56827863",
-   "bytes": 681739154
+   "sha256": "70d88aa4e0ab3bc4efc0024784acb3992d99d400f144db2a56265df11ad038ec",
+   "bytes": 729079855
   },
   "val": {
-   "sha256": "93afae4a1fad9975d831be4744291306f1d4be4df1da9076c4a2c42d300e014c",
-   "bytes": 9184796
+   "sha256": "00ee5b6f6dedf9d7d04dbfd56193b4202869dc49d97b602d809fbd8d216bd199",
+   "bytes": 9376542
   },
   "test": {
-   "sha256": "d320cad5035bff892f31766fc94fd0361b9e3163d1e4d24897863b852104e79a",
-   "bytes": 31012187
+   "sha256": "040c7742a7a55c62bb2dac08ad1a851e2d85ad58af543f37951f1587e658317c",
+   "bytes": 31115145
   }
  },
  "by_split_kind": {
   "test/littérature (priorité 1)": {
-   "segments": 1629,
-   "words": 1564453,
-   "chars": 10560456,
-   "tokens": 4249520,
-   "weighted_words": 1564453
+   "segments": 1635,
+   "words": 1567945,
+   "chars": 10583912,
+   "tokens": 4256584,
+   "weighted_words": 1567945
   },
   "test/littérature (priorité 2)": {
-   "segments": 2000,
-   "words": 1735295,
-   "chars": 11510702,
-   "tokens": 4634308,
-   "weighted_words": 1735295
+   "segments": 2011,
+   "words": 1744019,
+   "chars": 11567696,
+   "tokens": 4650315,
+   "weighted_words": 1744019
   },
   "test/littérature (priorité 3)": {
-   "segments": 700,
-   "words": 693732,
-   "chars": 4723674,
-   "tokens": 1967022,
-   "weighted_words": 173429
+   "segments": 702,
+   "words": 695589,
+   "chars": 4735336,
+   "tokens": 1969825,
+   "weighted_words": 173894
   },
   "test/littérature (priorité 4)": {
    "segments": 232,
@@ -71,31 +71,31 @@
    "weighted_words": 347921
   },
   "train/littérature (priorité 1)": {
-   "segments": 25687,
-   "words": 25647918,
-   "chars": 168891863,
-   "tokens": 64363673,
-   "weighted_words": 25647918
+   "segments": 26543,
+   "words": 26515351,
+   "chars": 175020610,
+   "tokens": 66730070,
+   "weighted_words": 26515351
   },
   "train/littérature (priorité 2)": {
-   "segments": 23410,
-   "words": 20026942,
-   "chars": 128072398,
-   "tokens": 49508124,
-   "weighted_words": 20026942
+   "segments": 24205,
+   "words": 20622873,
+   "chars": 132147435,
+   "tokens": 51119801,
+   "weighted_words": 20622873
   },
   "train/littérature (priorité 3)": {
-   "segments": 22360,
-   "words": 21549666,
-   "chars": 137698911,
-   "tokens": 52886374,
-   "weighted_words": 5387422
+   "segments": 23576,
+   "words": 22702820,
+   "chars": 145514696,
+   "tokens": 55931778,
+   "weighted_words": 5675707
   },
   "train/littérature (priorité 4)": {
-   "segments": 25862,
-   "words": 28751759,
-   "chars": 182610031,
-   "tokens": 68918631,
+   "segments": 29407,
+   "words": 32637478,
+   "chars": 207989714,
+   "tokens": 79039730,
    "weighted_words": 0
   },
   "val/littérature (priorité 1)": {
@@ -120,17 +120,17 @@
    "weighted_words": 21511
   },
   "val/littérature (priorité 4)": {
-   "segments": 433,
-   "words": 474837,
-   "chars": 2815890,
-   "tokens": 901013,
+   "segments": 442,
+   "words": 503533,
+   "chars": 2995964,
+   "tokens": 950381,
    "weighted_words": 0
   }
  },
  "publications_with_text_by_split": {
-  "train": 1400,
-  "test": 27,
-  "val": 23
+  "train": 1558,
+  "test": 31,
+  "val": 25
  },
  "publication_leakage_between_splits": {
   "train∩val": 0,
@@ -138,13 +138,13 @@
   "val∩test": 0
  },
  "exclusions": {
-  "pages vides ou quasi vides": 5996,
-  "pages en double (texte identique)": 5603,
-  "pages illisibles (lisibilité < 0,6)": 184
+  "pages vides ou quasi vides": 6259,
+  "pages en double (texte identique)": 5861,
+  "pages illisibles (lisibilité < 0,6)": 186
  },
  "relevance": {
   "pages_file": "data/training/relevance_pages.jsonl",
-  "pages_file_sha256": "fd238403218a8ad7c22560f595af656977e139a25e64b2ac0bb25726bf7dff39",
+  "pages_file_sha256": "863130bf733875e821c9346de4d93c2621131c5ef789c69cbe3e2f558a1a60dc",
   "weights": {
    "coeur": 1.0,
    "pertinent": 1.0,
