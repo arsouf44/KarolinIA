@@ -64,3 +64,48 @@ def test_duplicate_and_publication_leak(tmp_path):
                 [dict(GOOD[2], id="glit:eval:0", split="eval", pubs=["pub:b", "pub:c"], publications=["pub:b", "pub:c"])])
     assert "doublon_exact" in res["erreurs"]
     assert "fuite_publication_entre_partitions" in res["erreurs"]
+
+
+# ------------------------------------------------------------------ formes « notice » (témoin réel de la mémoire)
+def _real_witness():
+    import sqlite3
+
+    from karolin.training.audit import DB
+    from karolin.training.probes import bucket
+    if not DB.exists():
+        pytest.skip("mémoire exacte absente")
+    con = sqlite3.connect(DB)
+    con.row_factory = sqlite3.Row
+    for r in con.execute("SELECT * FROM witness WHERE place IS NOT NULL AND place != '' AND support IS NOT NULL "
+                         "AND support NOT LIKE '%papyrus%' ORDER BY id"):
+        if not bucket(r["id"], 10):
+            w = dict(r)
+            sov = con.execute("SELECT name FROM sovereign WHERE id=?", (w["sovereign_id"],)).fetchone()
+            return w, (sov[0] if sov else None)
+    pytest.skip("aucun témoin d'entraînement")
+
+
+def _notice_ex(w, s_name, kind, answer, keep=None, field="place", i=0):
+    from karolin.training.grounded_sft import LABEL, notice
+    ev = notice(w, s_name, keep if keep is not None else set(LABEL))
+    return {"id": f"gsft:test:{i}", "split": "train", "witness_id": w["id"], "field": field, "kind": kind,
+            "answer": answer, "prompt": prompt(ev, f"Où le témoin {w['id']} a-t-il été établi ?")}
+
+
+def test_notice_forms_clean_and_mutated(tmp_path):
+    from karolin.training.grounded_sft import LABEL
+    w, s_name = _real_witness()
+    place = str(w["place"]).strip()
+    good = [_notice_ex(w, s_name, "lecture", f"{place} (notice Karolin {w['id']})", i=0),
+            _notice_ex(w, s_name, "absent", "La preuve fournie ne l'indique pas.", keep=set(LABEL) - {"place"}, i=1)]
+    assert write(tmp_path, good)["n_erreurs"] == 0
+    bad = {
+        "lecture_incoherente": _notice_ex(w, s_name, "lecture", f"{place}x (notice Karolin {w['id']})", i=2),
+        "abstention_incoherente": _notice_ex(w, s_name, "absent", "La preuve fournie ne l'indique pas.", i=3),
+        "refus_autre_temoin_incoherent": _notice_ex(
+            w, s_name, "autre_temoin", f"La preuve fournie concerne le témoin X-1, pas le témoin {w['id']} : je ne peux "
+                                       f"pas répondre à partir d'elle.", i=4),
+    }
+    for code, ex in bad.items():
+        res = write(tmp_path, good + [ex])
+        assert code in res["erreurs"], (code, res["erreurs"])
