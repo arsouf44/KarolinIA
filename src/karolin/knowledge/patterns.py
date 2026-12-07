@@ -114,6 +114,12 @@ def novelty_claim(c: dict) -> str:
     def q(f):
         if f in QUERY_WORDS:
             return QUERY_WORDS[f]
+        if f.startswith("notaire:"):
+            return f"{f[8:]} notarius"
+        if f.startswith("superieur:"):
+            return f"vicem {f[10:]}"
+        if f.startswith("recog:"):
+            return "recognovit" if "3e" in f else "recognovi"
         if f.startswith("type:"):
             return {"diplome": "diplôme", "charte": "charte", "charte_m": "charte", "mandement": "mandement",
                     "patente": "lettres patentes", "ls": "lettre signée", "diplome_mono": "diplôme monogramme"}.get(f[5:], f[5:])
@@ -170,6 +176,22 @@ def year_of(dating: str, header: str) -> int | None:
     return int(m.group(1)) if m else None
 
 
+RECOG_NOTARY = re.compile(r"([A-Za-zÆæŒœ]{3,})\W*(?:\w{0,3}\W+)?(?:notarius|cancellarius|capellanus|cappellanus|subdiaconus|"
+                          r"diaconus|ad\s*vicem|advicem|vice\b|recognov)", re.I)
+RECOG_SUPERIOR = re.compile(r"(?:ad\s*vicem|advicem|vice)\s+(?:domini\s+|domni\s+|\W+)*([A-Za-z]{3,})", re.I)
+NOT_NAMES = {"ego", "regis", "domni", "domini", "ad", "vicem", "notarius", "cancellarius", "data", "datum", "actum", "signum"}
+
+
+def recognition_people(recog: str) -> tuple[str | None, str | None]:
+    """(notaire, supérieur) lus dans la recognition, formes repliées ; None si illisible."""
+    r = fold(recog or "")
+    m = RECOG_NOTARY.search(r)
+    who = m.group(1).lower() if m and m.group(1).lower() not in NOT_NAMES else None
+    m2 = RECOG_SUPERIOR.search(r)
+    sup = m2.group(1).lower() if m2 and m2.group(1).lower() not in NOT_NAMES else None
+    return who, sup
+
+
 def issuer_of(con, pub_id: str, intit: str, text: str, pub_sov: dict) -> str:
     sovs = pub_sov.get(pub_id, [])
     if len(sovs) == 1:
@@ -209,6 +231,15 @@ def acts_population(con) -> list[dict]:
         blob = fold(" ".join(x for x in (intit, text, dating, recog) if x))
         blob = re.sub(r"\s+", " ", blob)
         feats = {k for k, rx in FEAT_RE.items() if rx.search(blob)}
+        who, sup = recognition_people(recog)
+        if who:
+            feats.add(f"notaire:{who}")
+        if sup:
+            feats.add(f"superieur:{sup}")
+        if recog and re.search(r"recognovit", fold(recog)):
+            feats.add("recog:3e_personne")
+        elif recog and re.search(r"recognovi\b", fold(recog)):
+            feats.add("recog:1re_personne")
         out.append({"id": rid, "publication_id": pub, "number": num, "page": page, "label": label,
                     "issuer": issuer_of(con, pub, intit, text, pub_sov), "year": year_of(dating, header),
                     "chars": chars, "features": feats})
@@ -283,6 +314,14 @@ def drop_year_outliers(pop: list[dict], reigns: dict) -> None:
 def label(feat: str) -> str:
     if feat in FORMULA_FEATURES:
         return FORMULA_FEATURES[feat][1]
+    if feat.startswith("notaire:"):
+        return f"le notaire « {feat[8:].capitalize()} » (recognition)"
+    if feat.startswith("superieur:"):
+        return f"« ad vicem {feat[10:].capitalize()} » (recognition)"
+    if feat == "recog:3e_personne":
+        return "« recognovit » (3e personne)"
+    if feat == "recog:1re_personne":
+        return "« recognovi » (1re personne)"
     return feat.replace(":", " : ").replace("_", " ")
 
 
