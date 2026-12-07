@@ -130,7 +130,7 @@ registre fixe l'écart, poste par poste.
 
 | Exigence | État | Lacunes |
 |---|---|---|
-| HTR (CATMuS, CREMMA) évalué | ❌ | E5 non commencé. Il faut un jeu de lignes aligné image ↔ transcription fiable. |
+| HTR (CATMuS, CREMMA) évalué | ✅ mesuré (non affiné) | Kraken CATMuS Medieval 1.6 : CER 3,11 % sur 855 lignes latines ≤ XIVe s. tenues à l'écart (chartes 3,78 %) ; souscriptions en lettres allongées non lues ; `read_handwriting` (API, MCP, CLI). Priorité abaissée (D-025). |
 | Transcription, expansion, traduction, annotation juridique | ❌ | Rien. |
 
 ### §15. Diplomatique
@@ -211,3 +211,12 @@ registre fixe l'écart, poste par poste.
 5. **§20** : noyau de mesure TPU (CPU-testé avant soumission).
 6. **§22** : banc d'évaluation des compétences, avec les tâches réellement mesurables.
 7. **§25** : publication HF + test de rechargement depuis un clone propre.
+
+### Connaissance de la littérature pour l'étude et l'inédit (D-025, 2026-12-07)
+| Exigence (cahier §11, §16-17, conclusion) | État | Preuve / limite |
+|---|---|---|
+| Identifier les questions non résolues, débats, anomalies signalées | 🧪 | `lit_open_question` (1 723 passages), précision 0,55 [0,40–0,69] sur test tenu à l'écart ; rappel non mesuré |
+| Ne pas confondre la répétition de travaux anciens avec une contribution nouvelle | 🧪 | `novelty_check` : verdict relatif au corpus lu ; recherche lexicale (paraphrase sans mot commun non vue) ; index sémantique à faire |
+| Chercher de nouvelles relations (régularités, exceptions) | 🧪 | `pattern_candidates` : 130 candidats testés (Fisher+BH, règles, débuts/abandons) ; la plupart déjà décrits dans la littérature (vérifié) ; traits grossiers |
+| Connaître chaque sceau royal, sa légende, ses observations | 🧪 | `sovereign_atlas` : 34 souverains avec types Douët, 40 avec légendes relevées, 63 avec passages ; 71 sans rien → Dalas 1991 et Nielen 2011 manquent |
+| Connaître les monogrammes | 🧪 | 3 607 passages ; traits (losange, croix, trait d'achèvement…) repérés par mots ; aucune typologie visuelle |
