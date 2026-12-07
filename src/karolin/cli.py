@@ -38,6 +38,7 @@ def main(argv=None):
     ea = sp.add_parser("acts"); ea.add_argument("query", nargs="?"); ea.add_argument("--publication"); ea.add_argument("--linked", action="store_true"); ea.add_argument("--all", action="store_true")
     eg = sp.add_parser("act"); eg.add_argument("act_id")
     aq = sp.add_parser("ask"); aq.add_argument("question", nargs="+")
+    hr = sp.add_parser("htr"); hr.add_argument("image"); hr.add_argument("--line", action="store_true")
     se = sp.add_parser("seals"); se.add_argument("--sovereign"); se.add_argument("--query")
     c = sp.add_parser("chronology"); c.add_argument("--sovereign"); c.add_argument("--query"); c.add_argument("--originals", action="store_true")
     st = sp.add_parser("stats"); st.add_argument("--group-by", default="sovereign_id"); st.add_argument("--field", default="seal_status")
@@ -62,6 +63,8 @@ def main(argv=None):
         _print(api.get_edition_act(a.act_id))
     elif a.cmd == "ask":
         _print(api.answer_question(" ".join(a.question)))
+    elif a.cmd == "htr":
+        _print(api.read_handwriting(a.image, a.line))
     elif a.cmd == "seals":
         _print(api.seal_types(a.sovereign, a.query))
     elif a.cmd == "chronology":

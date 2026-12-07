@@ -318,7 +318,8 @@ def coverage() -> dict:
         "literature_publications_with_text": q("SELECT count(DISTINCT publication_id) FROM literature_page"),
         "literature_pages": q("SELECT count(*) FROM literature_page"),
         "dossiers": [d["id"] for d in list_dossiers()["dossiers"]],
-        "gaps": ["texte des actes : seulement par les éditions acquises (OCR des éditions anciennes) ; pas d'HTR des originaux",
+        "gaps": ["texte des actes : par les éditions acquises (OCR des éditions anciennes) ; HTR (Kraken CATMuS) évalué sur "
+                 "CATMuS seulement, pas encore appliqué ni mesuré sur les photographies des originaux du corpus",
                  "littérature : textes acquis pour une partie des notices localisées (voir literature_* et access_status)",
                  "observations visuelles localisées : non encore produites hors recadrages catalogués"],
     }
@@ -414,3 +415,11 @@ def answer_question(question: str) -> dict:
     abstention motivée. Aucune affirmation ne vient des poids d'un modèle (karolin.inference.grounded)."""
     from karolin.inference.grounded import answer
     return answer(question)
+
+
+def read_handwriting(image_path: str, line: bool = False) -> dict:
+    """Lecture HTR qualifiée (Kraken + CATMuS Medieval) d'une image de ligne ou de page : texte
+    graphématique non édité, confiance par ligne, erreur mesurée sur le test CATMuS. Répond
+    `available: false` (avec la raison) si Kraken n'est pas installé : jamais de lecture simulée."""
+    from karolin.htr.read import read_image
+    return read_image(image_path, line)

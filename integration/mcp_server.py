@@ -48,6 +48,14 @@ def answer_question(question: str) -> dict:
     return api.answer_question(question)
 
 
+@server.tool(description="Lecture HTR qualifiée (Kraken + CATMuS Medieval 1.6) d'une image locale : ligne déjà "
+                         "découpée (line=true) ou page entière (segmentation automatique). Texte graphématique NON ÉDITÉ "
+                         "(abréviations non résolues), confiance par ligne, CER mesuré sur le test CATMuS ; "
+                         "available=false si le moteur n'est pas installé.")
+def read_handwriting(image_path: str, line: bool = False) -> dict:
+    return api.read_handwriting(image_path, line)
+
+
 @server.tool(description="Dossier intégral d'un témoin (ex. K-1-7-1) : notice, acte juridique, images et repères, "
                          "régions, propositions éditoriales, types de sceaux du souverain, liens externes.")
 def get_act_dossier(witness_id: str) -> dict:
