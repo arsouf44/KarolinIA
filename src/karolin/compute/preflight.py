@@ -151,6 +151,8 @@ def push(kdir: Path) -> int:
     cmd = ["kaggle", "kernels", "push", "-p", str(kdir)]
     if meta.get("enable_gpu"):
         cmd += ["--accelerator", meta.get("accelerator", "NvidiaTeslaT4")]
+    elif meta.get("enable_tpu"):
+        cmd += ["--accelerator", meta.get("accelerator", "TpuV5E8")]
     if timeout_s:
         cmd += ["-t", str(timeout_s)]
     print("soumission :", " ".join(cmd))
