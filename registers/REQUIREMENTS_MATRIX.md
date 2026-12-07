@@ -192,7 +192,7 @@ registre fixe l'écart, poste par poste.
 | Exigence | État | Lacunes |
 |---|---|---|
 | Code, configurations, reproduction | ✅ | dépôt public. Dépendances non verrouillées (pas de lockfile). |
-| Poids publiés + SHA-256 + rechargement depuis un environnement propre | ❌ | Rien n'est publié sur HF. Le test de rechargement depuis un environnement propre n'est pas fait. |
+| Poids publiés + SHA-256 + rechargement depuis un environnement propre | 🧪 | Adaptateur L1 publié en jeu Kaggle **privé** (`karolin-l1-adapter-v1`, SHA-256 au manifeste) ; rechargé dans un conteneur Kaggle neuf : empreintes conformes, tirage reproduit, mais comportement seulement en partie reproduit sur la base bf16 (abstention 71,4 % contre 90,7 %) → servir sur la base NF4 (`evaluation/results/l1_reload.json`). Rien n'est publié sur HF. |
 | Journaux d'entraînement réels, courbes | 🧪 | E2a seulement. |
 | Carte du modèle, registre des lacunes | 🧪 | Ce registre tient lieu de registre des lacunes. Carte du modèle absente. |
 

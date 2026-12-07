@@ -1,0 +1,107 @@
+{
+ "smoke": false,
+ "base": "/kaggle/input/models/qwen-lm/qwen-3/transformers/8b/1",
+ "dtype": "bfloat16",
+ "device": "cpu",
+ "adapter_manifest": {
+  "dataset": "karolin-l1-adapter-v1",
+  "git_commit": "85cc9bd091aadaf5448edaae7e1c87faf2e6d980ab4003f3172ae6ee28652bf1",
+  "source": "sortie du noyau arsenegomez/karolin-l1-text-qlora v1 (2026-12-07)",
+  "files": {
+   "README.md": "2ab52e7080e022423c26c1accb5156c8dc736feacf17d936ba5f4827493274d6",
+   "adapter_config.json": "9e844348361b2022fec166eb94691beb7052bae35c04b9aeb25d777095e486a8",
+   "adapter_model.safetensors": "c75f8a93467835fa3b25c531a87535a8c33d173c20e790cfe5e9586851ad3586",
+   "l1_results.json": "9b0d9ee2e7a4c38e57aa755064eb76c231fe12157e7fb7dd2b02940f76f679a0",
+   "l1_text.py": "0cb5384dd685ec64494bf09c13c3cad17d3a1e756c86964184cab37b72fe95d1"
+  }
+ },
+ "lora_params": 87293952,
+ "recorded_examples": {
+  "n": 10,
+  "identical": 6,
+  "pairs": [
+   {
+    "q": "Sur quel support le témoin BNF-FR-10238-112 est-il écrit ?",
+    "gpu_nf4": "Parchemin",
+    "cpu_bf16": "Parchemin",
+    "identical": true
+   },
+   {
+    "q": "Que dit la notice Karolin du sceau du témoin K-1-9 ?",
+    "gpu_nf4": "conserve",
+    "cpu_bf16": "La notice Karolin ne l'indique pas.",
+    "identical": false
+   },
+   {
+    "q": "Sous quelle forme (tradition) le témoin K-23C-15-13 est-il conservé ?",
+    "gpu_nf4": "Original",
+    "cpu_bf16": "Original",
+    "identical": true
+   },
+   {
+    "q": "Au nom de quel souverain le témoin K-19-2-5 a-t-il été établi ?",
+    "gpu_nf4": "Charles II",
+    "cpu_bf16": "Charles II",
+    "identical": true
+   },
+   {
+    "q": "Que dit la notice Karolin du monogramme du témoin K-36-B-17bis ?",
+    "gpu_nf4": "La notice Karolin ne l'indique pas.",
+    "cpu_bf16": "La notice Karolin ne l'indique pas.",
+    "identical": true
+   },
+   {
+    "q": "Sous quelle forme (tradition) le témoin BNF-LAT8837-79 est-il conservé ?",
+    "gpu_nf4": "Original",
+    "cpu_bf16": "Original",
+    "identical": true
+   },
+   {
+    "q": "Quelle est la date du témoin J-423-1323 selon la notice Karolin ?",
+    "gpu_nf4": "1323",
+    "cpu_bf16": "1er août 1323",
+    "identical": false
+   },
+   {
+    "q": "Quelle est la date du témoin BNF-FR-25710-110 selon la notice Karolin ?",
+    "gpu_nf4": "14 janvier 1423",
+    "cpu_bf16": "14 janvier 1465",
+    "identical": false
+   },
+   {
+    "q": "Sur quel support le témoin K-25C-8 est-il écrit ?",
+    "gpu_nf4": "La notice Karolin ne l'indique pas.",
+    "cpu_bf16": "Parchemin",
+    "identical": false
+   },
+   {
+    "q": "Que dit la notice Karolin du monogramme du témoin LANRW-W701-KU6 ?",
+    "gpu_nf4": "La notice Karolin ne l'indique pas.",
+    "cpu_bf16": "La notice Karolin ne l'indique pas.",
+    "identical": true
+   }
+  ]
+ },
+ "first_n": {
+  "n": 48,
+  "answerable": 34,
+  "exact": 14,
+  "unanswerable": 14,
+  "abstained": 10,
+  "exact_rate": 0.4118,
+  "abstention_rate": 0.7143
+ },
+ "gpu_run_held_out": {
+  "n": 450,
+  "exact_rate": 0.4819,
+  "abstention_rate": 0.9068
+ },
+ "generation_seconds": 1793.2,
+ "elapsed_s": 1833.3,
+ "reading": [
+  "Conteneur Kaggle CPU neuf (noyau arsenegomez/karolin-l1-reload-test v2), sans internet ni quota d'accélérateur.",
+  "Artefacts complets et vérifiables : 5 empreintes SHA-256 conformes au manifeste ; tirage des sondes reproduit à l'identique ; 87 293 952 paramètres LoRA chargés (identique à l'entraînement).",
+  "Comportement partiellement reproduit : 6/10 réponses identiques aux sorties GPU consignées ; sur 48 sondes, exactitude 14/34 = 41,2 % [IC95 26–58 %] (GPU : 48,2 % sur 450), abstention 10/14 = 71,4 % [45–88 %] (GPU : 90,7 %).",
+  "Cause probable : l'adaptateur a été entraîné sur la base quantifiée NF4 (GPU) et il est appliqué ici à la base bf16 (CPU). Conséquence pour le déploiement : servir L1 sur la base NF4 de son entraînement, ou réentraîner sur la base de service. Dans tous les cas, L1 reste derrière la barrière de D-022."
+ ]
+}
