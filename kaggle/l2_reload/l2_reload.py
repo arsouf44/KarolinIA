@@ -13,6 +13,9 @@ But : montrer que le modèle entraîné sur TPU (KerasHub/JAX) est OPÉRATIONNEL
   5. Comparaison : (a) réponses identiques, à la normalisation près, aux exemples consignés par le noyau TPU ;
      (b) exactitude et taux d'invention sur les N premières questions du tirage. Le TPU calcule en bf16 avec
      KerasHub, ici transformers en bf16 sur CPU : un écart de quelques réponses est attendu et déclaré.
+  6. (KAROLIN_INT8=1, défaut) Version de service pour machine de 15 Go : LoRA fusionné et poids int8
+     (`int8.py`, PyTorch seul), écrite dans WORK/l2_int8 ; mêmes questions, réponses comparées à celles de
+     transformers bf16 + PEFT. C'est ce dossier que `karolin.inference.reader` charge (KAROLIN_L2_DIR).
 
 KAROLIN_SMOKE=1 : test local (Qwen3-0.6B, LoRA du test fumée de l2_train).
 """
@@ -34,6 +37,7 @@ SFT = os.environ.get("KAROLIN_SFT", "")              # dossier du jeu karolin-gr
 BASE = os.environ.get("KAROLIN_BASE", "")
 N_CHECK = int(os.environ.get("KAROLIN_N_CHECK", "9" if SMOKE else "64"))
 GEN_BATCH = int(os.environ.get("KAROLIN_GEN_BATCH", "4" if SMOKE else "8"))
+INT8 = os.environ.get("KAROLIN_INT8", "1") == "1"
 T0 = time.time()
 
 
@@ -73,6 +77,25 @@ def load_module(path: Path, name: str):
     return mod
 
 
+def answers(model, tok, items, total):
+    """Décodage glouton, première ligne ; chaque question garde sa limite totale (invite + réponse), comme KerasHub."""
+    import torch
+    outs = []
+    for i in range(0, len(items), GEN_BATCH):
+        chunk = [it["prompt"] for it in items[i:i + GEN_BATCH]]
+        lens = [len(tok(c)["input_ids"]) for c in chunk]
+        enc = tok(chunk, return_tensors="pt", padding=True)
+        with torch.inference_mode():
+            gen = model.generate(**enc, max_new_tokens=max(1, max(total - n for n in lens)), do_sample=False,
+                                 pad_token_id=tok.pad_token_id, stop_strings=["\n"], tokenizer=tok)
+        new = gen[:, enc["input_ids"].shape[1]:]
+        for row, n in zip(new, lens):
+            text = tok.decode(row[:max(0, total - n)], skip_special_tokens=True)
+            outs.append(text.split("\n")[0].strip())
+        log(event="progress", done=len(outs), of=len(items))
+    return outs
+
+
 def main():
     import torch
     from peft import PeftModel
@@ -106,19 +129,7 @@ def main():
     items = l2.eval_sample(sft / "eval.jsonl", int(tpu["eval_n"]))[:N_CHECK]
     # même budget que KerasHub dans l2_train : longueur totale (invite + réponse) ≤ sft_seq + max_new, par question
     total = int(tpu.get("sft_seq", 512)) + int(os.environ.get("KAROLIN_MAX_NEW", "8" if SMOKE else "48"))
-    outs = []
-    for i in range(0, len(items), GEN_BATCH):
-        chunk = [it["prompt"] for it in items[i:i + GEN_BATCH]]
-        lens = [len(tok(c)["input_ids"]) for c in chunk]
-        enc = tok(chunk, return_tensors="pt", padding=True)
-        with torch.inference_mode():
-            gen = model.generate(**enc, max_new_tokens=max(1, max(total - n for n in lens)), do_sample=False,
-                                 pad_token_id=tok.pad_token_id, stop_strings=["\n"], tokenizer=tok)
-        new = gen[:, enc["input_ids"].shape[1]:]
-        for row, n in zip(new, lens):          # chaque question garde sa propre limite, comme dans KerasHub
-            text = tok.decode(row[:max(0, total - n)], skip_special_tokens=True)
-            outs.append(text.split("\n")[0].strip())
-        log(event="progress", done=len(outs), of=len(items))
+    outs = answers(model, tok, items, total)
     scores = [l2.score(it, a) for it, a in zip(items, outs)]
     tpu_ex = tpu["after"]["examples"]
     same = [l2.fold(a) == l2.fold(e["obtenu"]) for a, e in zip(outs, tpu_ex)]
@@ -133,6 +144,28 @@ def main():
                         for k, (it, a) in enumerate(zip(items, outs)) if k < 16],
            "conversion": {"rangs_peft": conv["rangs_peft"], "source_sha256": conv["source_sha256"]},
            "elapsed_s": round(time.time() - T0, 1)}
+    if INT8:
+        import gc
+        del model
+        gc.collect()
+        q8 = load_module(ad / "int8.py", "karolin_int8")
+        t1 = time.time()
+        man8 = q8.build(base, str(WORK / "l2_int8"), str(ad / man["lora_file"]))
+        log(event="int8_built", octets=man8["octets"], comptes=man8["comptes"], s=round(time.time() - t1, 1))
+        m8, tok8 = q8.load(str(WORK / "l2_int8"))
+        t1 = time.time()
+        outs8 = answers(m8, tok8, items, total)
+        scores8 = [l2.score(it, a) for it, a in zip(items, outs8)]
+        res["int8"] = {"dossier": "l2_int8", "octets": man8["octets"], "lora_sha256": man8["lora"]["sha256"],
+                       "identiques_a_bf16_peft": sum(l2.fold(a) == l2.fold(b) for a, b in zip(outs8, outs)),
+                       "n": len(items),
+                       "exactitude": round(sum(s["ok"] for s in scores8) / max(1, len(scores8)), 4),
+                       "invention_sans_reponse": round(sum(s["invention"] for it, s in zip(items, scores8)
+                                                           if it["kind"] in ("absent", "autre_temoin")) /
+                                                       max(1, len(unans)), 4),
+                       "generation_s": round(time.time() - t1, 1),
+                       "differences": [{"bf16": b, "int8": a} for a, b in zip(outs8, outs) if l2.fold(a) != l2.fold(b)][:12]}
+        res["elapsed_s"] = round(time.time() - T0, 1)
     (WORK / "l2_reload_results.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     log(event="done", **{k: v for k, v in res.items() if k not in ("exemples",)})
 

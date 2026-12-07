@@ -417,6 +417,13 @@ def answer_question(question: str) -> dict:
     return answer(question)
 
 
+def ask_model(question: str, model_dir: str | None = None) -> dict:
+    """Réponse du modèle de langue L2 lisant la notice de la mémoire exacte, sous barrière déterministe
+    (karolin.inference.reader) ; renvoie aussi la réponse des règles. Sans modèle installé : `modele_absent`."""
+    from karolin.inference.reader import read
+    return read(question, model_dir)
+
+
 # --------------------------------------------------------------------------- connaissance de la littérature (étude)
 def novelty_check(claim: str, k: int = 10) -> dict:
     """Une hypothèse a-t-elle déjà été formulée dans la littérature lue ? Passages les plus proches

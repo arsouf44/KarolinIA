@@ -48,6 +48,16 @@ def answer_question(question: str) -> dict:
     return api.answer_question(question)
 
 
+@server.tool(description="Question sur un témoin lue par le MODÈLE DE LANGUE L2 (Qwen3-8B entraîné à la lecture fidèle, "
+                         "int8 sur CPU) : le modèle lit la notice tirée de la mémoire exacte ; sa réponse ne sort que si la "
+                         "barrière la retrouve mot pour mot dans la notice et que le vérificateur V1–V6 l'accepte, sinon "
+                         "abstention motivée (sortie brute consignée). Les règles d'answer_question restent la réponse de "
+                         "référence ; le modèle sert aux formulations qu'elles ne reconnaissent pas (statut "
+                         "repondu_par_le_modele, champ lu déclaré). Sans modèle installé (KAROLIN_L2_DIR) : modele_absent.")
+def ask_model(question: str) -> dict:
+    return api.ask_model(question)
+
+
 @server.tool(description="CONTRÔLE DE NOUVEAUTÉ d'une hypothèse : cherche dans toute la littérature lue (≈ 237 000 pages, "
                          "toutes langues) les passages réunissant les mêmes éléments (souverains, notions, années, mots rares). "
                          "Verdicts : deja_formule_probable, partiellement_formule, non_trouve_dans_le_corpus_lu (jamais « inédit » absolu).")
