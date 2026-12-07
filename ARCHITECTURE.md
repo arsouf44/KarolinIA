@@ -78,6 +78,30 @@ g améliore T1–T5 par rapport à la représentation gelée. Si ce n'est pas le
 - **HTR / latin** : modèles CATMuS/CREMMA (Kraken) évalués puis affinés ; LLM adapté (QLoRA) au
   latin diplomatique sur éditions légalement entraînables.
 
+### 3.4 Composant linguistique L1 (🧪 mesuré, 2026-12-07)
+Qwen3-8B en 4 bits (NF4) + LoRA r = 32 sur toutes les projections (87 M paramètres entraînables).
+Deux phases sur un seul T4 :
+- CPT sur le corpus v0 dans l'ordre de priorité (0,96 M jetons, ≈ 3 % du corpus) ;
+- SFT sur les sondes d'entraînement (réponse seule ; abstention « La notice Karolin ne l'indique
+  pas. » quand le champ est vide).
+
+Mesures (`evaluation/results/l1_text_qlora.json`), sur des témoins jamais vus en SFT :
+
+| Mesure | Avant | Après | Réponse la plus fréquente du champ |
+|---|---|---|---|
+| Perplexité (validation) | 9,65 | 7,92 | — |
+| Exactitude | 9,6 % | 48,2 % | 32,8 % |
+| Abstention | 0 % | 90,7 % | 77,1 % |
+| Invention | 100 % | 9,3 % | — |
+
+Le gain de savoir se lit contre la réponse la plus fréquente : +15 points, surtout sur le souverain
+et la cote. Les dates ne sont pas restituées (2/57).
+
+Ce composant ne remplace pas la mémoire exacte (P1). Il apprend la langue du domaine et
+l'abstention. Il n'est pas encore branché dans l'inférence unifiée. Au débit mesuré (161 jetons/s),
+une passe complète du CPT demanderait ≈ 290 h de T4 ; la suite passe par le corpus v1 pondéré
+(D-021) et par le TPU.
+
 ## 4. Interfaces
 - **API Python** `src/karolin/api.py` (fonctions pures, JSON) ✅
 - **CLI** `python -m karolin.cli …` ✅

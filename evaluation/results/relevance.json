@@ -1,0 +1,263 @@
+{
+ "task": "pertinence de la littérature par page (continuation §6, §10)",
+ "module": "karolin.training.relevance",
+ "method": "score lexical déterministe par 1 000 mots (termes du domaine, formules d'actes, souverains ; pénalités hors période), lissé sur ±2 pages ; plancher par publication mesuré (part de pages pertinentes au score brut)",
+ "labels": "R pertinent au domaine (diplomatique, sceaux, paléographie, actes royaux ≤ 1364), P périphérique (médiéval connexe, actes hors période), H hors sujet ; étiquetage par l'agent, à l'aveugle (scores non affichés), non validé par un spécialiste",
+ "protocol": {
+  "calibration": "48 pages : seuils et poids des termes fixés",
+  "dev": "40 pages : mesurées puis utilisées pour concevoir le lissage et le plancher (n'est donc plus une mesure indépendante)",
+  "test": "40 pages tirées après la conception (graine 20261207), jamais vues ; seule mesure indépendante"
+ },
+ "results": {
+  "calibration": {
+   "pages": 48,
+   "relevant_precision": 0.9,
+   "relevant_recall": 1.0,
+   "R_in_hors_sujet": 0,
+   "H_kept_with_weight": "6/16",
+   "confusion": {
+    "R": {
+     "coeur": 12,
+     "pertinent": 6,
+     "peripherique": 0,
+     "hors_sujet": 0
+    },
+    "P": {
+     "coeur": 0,
+     "pertinent": 2,
+     "peripherique": 10,
+     "hors_sujet": 2
+    },
+    "H": {
+     "coeur": 0,
+     "pertinent": 0,
+     "peripherique": 6,
+     "hors_sujet": 10
+    }
+   }
+  },
+  "dev": {
+   "pages": 40,
+   "relevant_precision": 0.667,
+   "relevant_recall": 0.857,
+   "R_in_hors_sujet": 0,
+   "H_kept_with_weight": "5/13",
+   "confusion": {
+    "R": {
+     "coeur": 11,
+     "pertinent": 1,
+     "peripherique": 2,
+     "hors_sujet": 0
+    },
+    "P": {
+     "coeur": 1,
+     "pertinent": 4,
+     "peripherique": 7,
+     "hors_sujet": 1
+    },
+    "H": {
+     "coeur": 0,
+     "pertinent": 1,
+     "peripherique": 4,
+     "hors_sujet": 8
+    }
+   }
+  },
+  "test": {
+   "pages": 40,
+   "relevant_precision": 0.429,
+   "relevant_recall": 1.0,
+   "R_in_hors_sujet": 0,
+   "H_kept_with_weight": "7/23",
+   "confusion": {
+    "R": {
+     "coeur": 6,
+     "pertinent": 0,
+     "peripherique": 0,
+     "hors_sujet": 0
+    },
+    "P": {
+     "coeur": 3,
+     "pertinent": 4,
+     "peripherique": 4,
+     "hors_sujet": 0
+    },
+    "H": {
+     "coeur": 0,
+     "pertinent": 1,
+     "peripherique": 6,
+     "hors_sujet": 16
+    }
+   }
+  }
+ },
+ "corpus_effect": {
+  "pages": 224891,
+  "tiers_pages": {
+   "pertinent": 41925,
+   "peripherique": 54605,
+   "hors_sujet": 74662,
+   "coeur": 53699
+  },
+  "tiers_words": {
+   "pertinent": 21742262,
+   "peripherique": 22478376,
+   "hors_sujet": 29397948,
+   "coeur": 27383845
+  },
+  "weights": {
+   "coeur": 1.0,
+   "pertinent": 1.0,
+   "peripherique": 0.25,
+   "hors_sujet": 0.0
+  },
+  "words_total": 101002431,
+  "weighted_words": 54745701,
+  "weighted_share": 0.542
+ },
+ "reading": "Sur le test, aucune page pertinente n'est écartée ni affaiblie (6/6 au palier cœur) ; 16 des 23 pages hors sujet reçoivent un poids nul, 6 un poids de 0,25, une un poids plein. Le défaut mesuré est l'inverse : 7 des 11 pages périphériques reçoivent un poids plein (précision des paliers pertinents 0,43). Le filtre retire donc surtout le hors-sujet ; il baisse peu le périphérique. Petits effectifs (6 pages R au test) : ordre de grandeur, pas une estimation fine.",
+ "by_collection": {
+  "acta regum": {
+   "pages": 969,
+   "coeur_ou_pertinent": 969,
+   "hors_sujet": 0,
+   "share_relevant": 1.0,
+   "share_hors_sujet": 0.0
+  },
+  "annales du midi": {
+   "pages": 12469,
+   "coeur_ou_pertinent": 1460,
+   "hors_sujet": 9105,
+   "share_relevant": 0.117,
+   "share_hors_sujet": 0.73
+  },
+  "bibliothèque de l'école des chartes": {
+   "pages": 40650,
+   "coeur_ou_pertinent": 13180,
+   "hors_sujet": 1801,
+   "share_relevant": 0.324,
+   "share_hors_sujet": 0.044
+  },
+  "catalogue des actes": {
+   "pages": 2738,
+   "coeur_ou_pertinent": 2375,
+   "hors_sujet": 5,
+   "share_relevant": 0.867,
+   "share_hors_sujet": 0.002
+  },
+  "collection de sceaux": {
+   "pages": 3018,
+   "coeur_ou_pertinent": 3018,
+   "hors_sujet": 0,
+   "share_relevant": 1.0,
+   "share_hors_sujet": 0.0
+  },
+  "echos d'orient": {
+   "pages": 1192,
+   "coeur_ou_pertinent": 33,
+   "hors_sujet": 1069,
+   "share_relevant": 0.028,
+   "share_hors_sujet": 0.897
+  },
+  "handbuch der urkundenlehre": {
+   "pages": 1434,
+   "coeur_ou_pertinent": 1434,
+   "hors_sujet": 0,
+   "share_relevant": 1.0,
+   "share_hors_sujet": 0.0
+  },
+  "historiens des gaules": {
+   "pages": 23923,
+   "coeur_ou_pertinent": 21809,
+   "hors_sujet": 1,
+   "share_relevant": 0.912,
+   "share_hors_sujet": 0.0
+  },
+  "manuel de diplomatique": {
+   "pages": 2911,
+   "coeur_ou_pertinent": 2911,
+   "hors_sujet": 0,
+   "share_relevant": 1.0,
+   "share_hors_sujet": 0.0
+  },
+  "monumenta germaniae": {
+   "pages": 3492,
+   "coeur_ou_pertinent": 3492,
+   "hors_sujet": 0,
+   "share_relevant": 1.0,
+   "share_hors_sujet": 0.0
+  },
+  "nouveau trait": {
+   "pages": 5121,
+   "coeur_ou_pertinent": 5121,
+   "hors_sujet": 0,
+   "share_relevant": 1.0,
+   "share_hors_sujet": 0.0
+  },
+  "recueil des actes": {
+   "pages": 2381,
+   "coeur_ou_pertinent": 2381,
+   "hors_sujet": 0,
+   "share_relevant": 1.0,
+   "share_hors_sujet": 0.0
+  },
+  "revue des etudes anciennes": {
+   "pages": 2098,
+   "coeur_ou_pertinent": 20,
+   "hors_sujet": 2012,
+   "share_relevant": 0.01,
+   "share_hors_sujet": 0.959
+  },
+  "romania": {
+   "pages": 10939,
+   "coeur_ou_pertinent": 796,
+   "hors_sujet": 8810,
+   "share_relevant": 0.073,
+   "share_hors_sujet": 0.805
+  },
+  "éléments de paléographie": {
+   "pages": 2566,
+   "coeur_ou_pertinent": 2566,
+   "hors_sujet": 0,
+   "share_relevant": 1.0,
+   "share_hors_sujet": 0.0
+  }
+ },
+ "corpus_v1_train": {
+  "fiche souverain (priorité 0)": {
+   "tokens": 18249,
+   "words": 7664,
+   "weighted_words": 7664
+  },
+  "fiche type de sceau (priorité 0)": {
+   "tokens": 16123,
+   "words": 7191,
+   "weighted_words": 7191
+  },
+  "fiche témoin (priorité 0)": {
+   "tokens": 788201,
+   "words": 347921,
+   "weighted_words": 347921
+  },
+  "littérature (priorité 1)": {
+   "tokens": 64363673,
+   "words": 25647918,
+   "weighted_words": 25647918
+  },
+  "littérature (priorité 2)": {
+   "tokens": 49508124,
+   "words": 20026942,
+   "weighted_words": 20026942
+  },
+  "littérature (priorité 3)": {
+   "tokens": 52886374,
+   "words": 21549666,
+   "weighted_words": 5387422
+  },
+  "littérature (priorité 4)": {
+   "tokens": 68918631,
+   "words": 28751759,
+   "weighted_words": 0
+  }
+ }
+}

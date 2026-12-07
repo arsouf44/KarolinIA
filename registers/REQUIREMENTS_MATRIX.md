@@ -51,17 +51,17 @@ registre fixe l'écart, poste par poste.
 
 | Exigence | Implémentation | État réel | Preuves | Lacunes |
 |---|---|---|---|---|
-| Un modèle et non un jeu de données ni un RAG | mémoire exacte + vérificateur + moteur de dossiers + adaptateur visuel ; LLM L1 prévu | 🧪 | `ARCHITECTURE.md` ; E2a mesuré | Aucun composant linguistique entraîné. Le système reste majoritairement de la recherche structurée sur mémoire. |
-| Connaître chaque acte « par cœur » (§2.1) | fiches témoins (2 443) + littérature paginée + **actes d'édition** | 🧪 | `witness` 2 443, `literature_page` 224 891, `edition_act` 2 603 | Textes latins extraits acte par acte (D-020), OCR non corrigé ; rattachés aux témoins Karolin pour 49 seulement. Pas de mémorisation paramétrique mesurée (L1 en file). |
+| Un modèle et non un jeu de données ni un RAG | mémoire exacte + vérificateur + moteur de dossiers + adaptateur visuel + **adaptateur linguistique L1** | 🧪 | `ARCHITECTURE.md` ; E2a mesuré ; L1 mesuré (`l1_text_qlora.json`) | L1 n'est qu'une mesure de référence (CPT ≈ 3 % du corpus) et n'est pas encore branché dans l'inférence unifiée. Le système reste surtout de la recherche structurée sur mémoire. |
+| Connaître chaque acte « par cœur » (§2.1) | fiches témoins (2 443) + littérature paginée + **actes d'édition** | 🧪 | `witness` 2 443, `literature_page` 224 891, `edition_act` 2 603 | Textes latins extraits acte par acte (D-020), OCR non corrigé ; rattachés aux témoins Karolin pour 49 seulement. Mémorisation paramétrique mesurée par L1 : faible (dates 2/57 ; +15 points sur la réponse la plus fréquente de chaque champ). |
 | Distinguer fait, interprétation et hypothèse | 10 catégories épistémiques du vérificateur | ✅ | `tests/test_verifier*.py` | La catégorie est saisie par le producteur de la proposition ; elle n'est pas inférée ni contrôlée automatiquement. |
 
 ### §4–6. Ressources, dimensionnement, recherche en IA
 
 | Exigence | Implémentation | État réel | Preuves | Lacunes |
 |---|---|---|---|---|
-| Quotas réels vérifiés avant tout lancement | `karolin.compute.preflight quota` (API Kaggle) | ✅ | COMPUTE_LOG : GPU 6 h, 0,8 h consommées ; TPU 20 h, 0 h | — |
+| Quotas réels vérifiés avant tout lancement | `karolin.compute.preflight quota` (API Kaggle) | ✅ | COMPUTE_LOG : GPU 6 h/semaine, 3,47 h consommées au 2026-12-07 (E1, L1, E2b v1) ; TPU 20 h, 0 h | — |
 | Contrôle avant lancement (modèle et jeu prêts) | `preflight check` + PREFLIGHT.json | ✅ | `kaggle/l1_text/PREFLIGHT.json`, `kaggle/e2b_lora/PREFLIGHT.json` | — |
-| Benchmarks de débit avant de répartir les heures (§20) | E1 a mesuré des débits GPU | 🧪 | `experiments/e1_output/` | **TPU jamais mesuré.** Pas de mesure de débit pour l'entraînement texte (L1 en file). |
+| Benchmarks de débit avant de répartir les heures (§20) | E1 (vision) et L1 (texte) ont mesuré des débits GPU | 🧪 | `experiments/e1_output/` ; COMPUTE_LOG (L1 : 161 jetons/s sur un T4) | **TPU jamais mesuré.** À 161 jetons/s, une passe sur 168 M jetons demanderait ≈ 290 h de T4. |
 | Comparer des familles d'approches (§6, §21.1) | E1 : 3 fondations visuelles, kNN, sonde, HOG | 🧪 vision / ❌ texte | `e1_baselines.json` | Aucune comparaison de stratégies d'entraînement texte (CPT, SFT, distillation, contrastif). |
 
 ### §7. Architecture multimodale (8 espaces)
@@ -69,7 +69,7 @@ registre fixe l'écart, poste par poste.
 | Espace | Implémentation | État | Lacunes |
 |---|---|---|---|
 | 7.1 Perceptif | plongements DINOv2-L, DINOv3-H+, SigLIP2 ; adaptateur E2a ; pyramide d0 1024/2048 | 🧪 | Plongements globaux seulement. Ni régions, ni tuiles UHD, ni caractéristiques locales. |
-| 7.2 Linguistique | corpus v0 de 168 M jetons ; noyau L1 | ⏳ | Rien d'entraîné. |
+| 7.2 Linguistique | corpus v0 de 168 M jetons ; corpus v1 pondéré ; adaptateur L1 | 🧪 | L1 mesuré : perplexité −18 %, invention 100 % → 9,3 %, dates non restituées ; CPT sur ≈ 3 % du corpus. |
 | 7.3 Documentaire | mémoire exacte SQLite + FTS5 | ✅ | Pas de segmentation des actes en parties du discours diplomatique. |
 | 7.4 Relationnel | tables acte–témoin–image–sceau–publication–souverain | 🧪 | `proposition_dependency` vide (0 ligne). Pas de graphe des personnes (chanceliers, notaires). |
 | 7.5 Temporel | `chronology()`, années des témoins | 🧪 | Pas de modèle des règnes ni de datation fine. |
@@ -106,7 +106,7 @@ registre fixe l'écart, poste par poste.
 | Remonter bibliographies et citants | `karolin.sources.citations` | 🧪 | 4 189 références, 416 identifiées, 23 textes | Arrêté au budget de requêtes ; reprise possible. Pas de graphe des citants. |
 | Pour chaque publication : thèses, méthode, preuves, contradictions | — | ❌ | — | Seuls existent la notice et le texte paginé. Pas d'extraction d'arguments. |
 | Registre de couverture (localisé, acquis, lu, analysé, admis, utilisé) | `coverage()` + registres | 🧪 | `research/bibliography/` | « Analysé » et « utilisé à l'entraînement » ne sont pas comptés par publication. |
-| Pertinence plutôt que volume | priorités 0–3 (provenance) | ❌ | 65,5 % des jetons v0 en « priorité 3 » | **Audit de pertinence à faire** : score de pertinence par page et pondération du corpus v1. |
+| Pertinence plutôt que volume | `karolin.training.relevance` (D-021) : palier et poids par page ; corpus v1 ordonné par palier | 🧪 | `evaluation/results/relevance.json` : sur le test jamais vu, 6/6 pages pertinentes gardées, 16/23 pages hors sujet à poids nul ; 54 % des mots pondérés | Le périphérique reste souvent à poids plein (précision 0,43). Étiquettes de l'agent, petits effectifs. Le noyau L1 actuel n'utilise pas encore le poids. |
 | Quasi-doublons et indépendance | `karolin.training.near_dups` | ✅ | 701 paires, 187 groupes | — |
 
 ### §11–12. Sigillographie et reconstitution
@@ -162,7 +162,7 @@ registre fixe l'écart, poste par poste.
 
 | Exigence | Implémentation | État | Preuves | Lacunes |
 |---|---|---|---|---|
-| L1 : LLM Qwen3-8B QLoRA, CPT + SFT, avant/après | `kaggle/l1_text` | ⏳ | PREFLIGHT PRÊT ; tests CPU ; QUEUED | Aucun résultat. Un seul T4 : CPT sur quelques M de jetons sur 168 M. |
+| L1 : LLM Qwen3-8B QLoRA, CPT + SFT, avant/après | `kaggle/l1_text` | 🧪 | `evaluation/results/l1_text_qlora.json` : val 9,65 → 7,92 ; sondes tenues à l'écart 9,6 % → 48,2 % (majorité 32,8 %) ; abstention 90,7 % (majorité 77,1 %) | CPT sur 0,96 M jetons sur 168 M. Dates 2/57. Adaptateur hors dépôt (SHA-256 dans ARTIFACTS_MANIFEST), non publié. |
 | E2b : LoRA vision | `kaggle/e2b_lora` | ⏳ | PREFLIGHT PRÊT ; QUEUED | Aucun résultat. |
 | E2a : adaptateur multitâche | `karolin.vision.adapter` | ✅ | `models/karolin_adapter_v0.pt` (sha256 a7e2e27b…), CV groupée | Non publié sur HF. |
 | Stratégie TPU v5e-8 | — | ❌ | — | Ni noyau JAX/XLA ni mesure de débit. |
@@ -203,8 +203,10 @@ registre fixe l'écart, poste par poste.
    séparé de l'apparat ; numéro d'acte, date, cote ; alignement sur les témoins par les cotes.
    → **fait en version 2 (D-020)** : 2 603 actes, segmentation et numéros contrôlés, alignement
    fort + probable, formulaire segmenté. Reste : correction d'OCR, variantes, alignement plus large.
-3. **§10** : score de pertinence par page ; corpus v1 pondéré.
-4. **L1 / E2b** : récupérer les résultats réels dès qu'ils sortent de la file.
+3. **§10** : score de pertinence par page ; corpus v1 pondéré. → **fait (D-021)**. Reste :
+   l'échantillonnage pondéré dans le prochain noyau texte.
+4. **L1 / E2b** : récupérer les résultats réels dès qu'ils sortent de la file. → **L1 mesuré** ;
+   E2b v1 en erreur (défaut corrigé), v2 en file.
 5. **§20** : noyau de mesure TPU (CPU-testé avant soumission).
 6. **§22** : banc d'évaluation des compétences, avec les tâches réellement mesurables.
 7. **§25** : publication HF + test de rechargement depuis un clone propre.

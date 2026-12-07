@@ -25,3 +25,6 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 data/kaggle_inputs/
+
+# poids et adaptateurs (publiés à part avec empreintes SHA-256, jamais dans le dépôt public)
+models/*/

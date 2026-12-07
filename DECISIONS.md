@@ -179,3 +179,40 @@ Tous les liens probables proposés ont été lus. Les 5 faux ou douteux ont fix�
 qui les écartent. Il n'y a pas d'échantillon tenu à l'écart pour les liens : leur précision n'est pas
 mesurée indépendamment. La segmentation est mesurée : 34/40 aux deux bornes sur l'échantillon C, tenu
 à l'écart de la version évaluée.
+
+## D-021 — Pertinence par page ; corpus v1 pondéré ; priorité par palier (2026-12-07)
+Les volumes entiers d'Internet Archive (priorité 3 du corpus v0) mêlaient des éditions de diplômes
+(Bouquet, MGH, Giry, *Nouveau traité*) et des articles hors du domaine (philologie romane, histoire
+moderne, antiquité). En v0, une page de *Romania* pesait autant qu'une page de Sickel, et Bouquet
+passait après tout article OpenAlex.
+
+`karolin.training.relevance` donne à chaque page un score lexical déterministe, publié avec ses
+indices. Ce score n'est pas un classifieur appris : il est relisible et ne demande aucun calcul.
+- **Score** : termes du domaine, formules d'actes, souverains, par 1 000 mots ; pénalités pour les
+  marqueurs modernes et ceux de la fin du Moyen Âge.
+- **Lissage** sur ±2 pages.
+- **Plancher par publication, mesuré** : une publication pertinente pour au moins la moitié de ses
+  pages garde toutes ses pages au palier `pertinent`. C'est le cas des calendriers et des tables d'un
+  manuel de diplomatique.
+- **Poids** : cœur et pertinent 1 ; périphérique 0,25 ; hors sujet 0.
+
+Protocole :
+- seuils fixés sur 48 pages (calibration) ;
+- lissage et plancher conçus après lecture des erreurs sur 40 autres pages (dev, qui n'est plus une
+  mesure indépendante) ;
+- mesure finale sur 40 pages tirées ensuite, jamais vues (test).
+
+Résultats sur le test :
+- aucune page pertinente n'est perdue (6/6) ;
+- 16 des 23 pages hors sujet sont à poids nul ;
+- 7 des 11 pages périphériques gardent un poids plein (précision 0,43).
+
+Le filtre retire donc le hors-sujet mais baisse peu le périphérique. Les effectifs sont petits.
+L'étiquetage est celui de l'agent, non validé par un spécialiste.
+
+Corpus v1 (`text_corpus --relevance`) :
+- un segment ne mêle jamais deux paliers et porte `relevance` et `weight` ;
+- priorité : 0 fiches, 1 cœur, 2 pertinent, 3 périphérique, 4 hors sujet ;
+- le corpus v0 reste figé, car c'est la référence de L1.
+
+Le noyau L1 actuel n'utilise pas encore `weight`. Le prochain noyau échantillonnera selon ce poids.

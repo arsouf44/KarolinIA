@@ -9,8 +9,18 @@ Toute consommation de quota est consignée ici (date, noyau, accélérateur, dur
 | 2026-12-06 | Kaggle `arsenegomez/karolin-d0-images` v2 | CPU | — (CPU) | D0 : pyramide d'images avec correction EXIF, contrôle MD5/taille | COMPLETE ; READY.json ready=true : 4 142 photographies, 0 erreur, 172 corrections EXIF, manifeste bf2f3419… |
 | 2026-12-06 | Claude Code (conteneur) | CPU | ~1 h | E2a : KAROLIN-Adapter v0 sur plongements dinov3Hp (CV groupée 5 plis) | `evaluation/results/e2a_adapter_dinov3Hp.json` |
 | 2026-12-06 | Claude Code (conteneur) | CPU | 4 × ~4 min | Tests fumée L1 (Qwen3-0.6B, CPU) sur chaque version du code | chaîne complète validée (avant/après, CPT, SFT, adaptateur) ; aucun accélérateur |
-| 2026-12-06 | Kaggle `arsenegomez/karolin-l1-text-qlora` v1 | GPU T4 (un seul) | estimé 2,7 h (budget 2,5 h, délai max 4,05 h) | L1 : Qwen3-8B QLoRA, CPT + SFT, mesure avant/après | soumis après préflight PRÊT (quota restant 5,2 h) ; QUEUED à 20:46 UTC, aucun résultat |
-| 2026-12-06 | Kaggle `arsenegomez/karolin-e2b-lora` v1 | GPU T4 | estimé 1,3 h | E2b : LoRA DINOv3-H+ (pli 0 tenu à l'écart), gelé vs adaptateur vs LoRA | soumis à 19:53 UTC après préflight PRÊT ; QUEUED à 20:46, aucun résultat |
+| 2026-12-06/07 | Kaggle `arsenegomez/karolin-l1-text-qlora` v1 | GPU T4 (un seul) | 2,44 h (8 790 s ; budget 2,5 h) | L1 : Qwen3-8B QLoRA, CPT + SFT, mesure avant/après | COMPLETE. CPT 117 pas, 958 464 jetons (1 786 segments sur 60 950, ≈ 3 % du corpus v0) à 161 jetons/s ; SFT 185 pas ; aucun gradient non fini. Résultats : `evaluation/results/l1_text_qlora.json` ; adaptateur LoRA (349 Mo) hors dépôt, empreinte dans ARTIFACTS_MANIFEST |
+| 2026-12-07 | Kaggle `arsenegomez/karolin-e2b-lora` v1 | GPU T4 | 0,22 h (13 min) | E2b : LoRA DINOv3-H+ (pli 0 tenu à l'écart) | ERROR après l'adaptateur E2a, au premier pas LoRA : cible d'InfoNCE créée sur CPU (`adapter.instance_infonce`). Défaut du code, invisible au test CPU. Corrigé (commit 523ed37), test sur l'appareil meta (`tests/test_vision_device.py`), test fumée refait avec la perte d'instance exercée |
+| 2026-12-07 | Claude Code (conteneur) | CPU | 2 × ~1 min | Tests fumée E2b (vit_small, 120 images avec paires détail-recto) | perte d'instance calculée (6 pas) ; chaîne complète jusqu'à la sauvegarde |
+| 2026-12-07 | Kaggle `arsenegomez/karolin-e2b-lora` v2 | GPU T4 | estimé 1,3 h (délai max 7 020 s) | E2b relancé sur le code corrigé | soumis après préflight PRÊT (quota restant 2,53 h) ; résultat en attente |
 
 Quota réel (API `GetAcceleratorQuotaStatistics`, 2026-12-06 19:40 UTC, avant L1) : GPU 6 h/semaine (0,8 h
-consommées par E1), TPU 20 h/semaine (0 h), renouvellement 2026-12-12.
+consommées par E1), TPU 20 h/semaine (0 h), renouvellement 2026-12-12. Le 2026-12-07 avant E2b v2 :
+GPU 3,47 h consommées, 2,53 h restantes ; TPU 0 h consommée.
+
+Débit mesuré de L1 (Qwen3-8B 4 bits, LoRA r = 32, séquences de 1 024, un T4) : 161 jetons/s en CPT,
+140 en SFT. À ce débit, une passe sur la partition d'entraînement du corpus v0 (1,68 × 10⁸ jetons
+Qwen3, manifeste `research/training/text_v0_manifest.json`) demanderait environ 290 h de T4, soit
+près de 50 semaines de quota GPU à 6 h par semaine. Le CPT intégral ne passe donc ni par ce modèle
+ni par ce matériel. Pistes : TPU (20 h/semaine), modèle plus petit pour le CPT, et corpus pondéré
+par pertinence (v1), où le cœur du domaine passe d'abord.

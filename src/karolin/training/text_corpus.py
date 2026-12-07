@@ -56,12 +56,21 @@ def legible(t: str) -> float:
     return len(re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿŒœ0-9.,;:'’«»()\-]", s)) / len(s)
 
 
+RELEVANCE_PRIORITY = {"coeur": 1, "pertinent": 2, "peripherique": 3, "hors_sujet": 4}
+
+
 def priority(rec: dict) -> int:
-    """Ordre de consommation quand le budget de calcul ne permet pas tout le corpus (cahier §21.1) :
-    0 fiches (mémoire exacte) ; 1 bibliographie Karolin, dépôts et liste du commanditaire ;
-    2 publications découvertes (OpenAlex) ; 3 volumes entiers d'Internet Archive."""
+    """Ordre de consommation quand le budget de calcul ne permet pas tout le corpus (cahier §21.1).
+
+    Avec les paliers de pertinence (corpus v1, karolin.training.relevance) : 0 fiches (mémoire exacte) ;
+    1 pages `coeur` ; 2 `pertinent` ; 3 `peripherique` ; 4 `hors_sujet` (poids nul). Une édition de
+    diplômes contenue dans un volume d'Internet Archive passe ainsi avant un article périphérique.
+    Sans paliers (corpus v0, gelé) : 0 fiches ; 1 bibliographie Karolin, dépôts et liste du
+    commanditaire ; 2 publications découvertes (OpenAlex) ; 3 volumes entiers d'Internet Archive."""
     if rec["kind"] != "littérature":
         return 0
+    if rec.get("relevance"):
+        return RELEVANCE_PRIORITY[rec["relevance"]]
     pid = rec["ref"]["publication_id"]
     if pid.startswith("pub:iavol:"):
         return 3
@@ -89,7 +98,21 @@ def header(pub: sqlite3.Row) -> str:
     return " — ".join(str(b).strip() for b in bits if b and str(b).strip())
 
 
-def literature_segments(con: sqlite3.Connection, excl: collections.Counter, seen: set[str], dup_group: dict | None = None):
+def load_relevance(path: Path) -> dict:
+    """(publication, page) → palier, depuis data/training/relevance_pages.jsonl."""
+    rel = {}
+    with path.open(encoding="utf-8") as f:
+        for line in f:
+            r = json.loads(line)
+            rel[(r["publication_id"], r["page"])] = r["tier"]
+    return rel
+
+
+def literature_segments(con: sqlite3.Connection, excl: collections.Counter, seen: set[str], dup_group: dict | None = None,
+                        relevance: dict | None = None):
+    """Segments de littérature. Avec ``relevance``, un segment ne mêle jamais deux paliers : il est coupé
+    au changement de palier et porte ``relevance`` et ``weight`` (poids d'échantillonnage)."""
+    from karolin.training.relevance import TIER_WEIGHT
     dup_group = dup_group or {}
     pubs = con.execute("""SELECT p.* FROM publication p
                           WHERE EXISTS (SELECT 1 FROM literature_page l WHERE l.publication_id = p.id)""").fetchall()
@@ -103,15 +126,19 @@ def literature_segments(con: sqlite3.Connection, excl: collections.Counter, seen
         rows = con.execute("SELECT page, label, text, source FROM literature_page WHERE publication_id=? ORDER BY page",
                            (pub["id"],)).fetchall()
         head = header(pub)
-        buf, words, first = [], 0, None
+        buf, words, first, cur_tier = [], 0, None, None
         def flush():
             nonlocal buf, words, first
             if buf:
                 last = buf[-1][0]
                 text = f"{head}\n" + "\n".join(t for _, t in buf)
-                yield {"id": f"lit:{pub['id']}:{first}-{last}", "kind": "littérature", "split": split_of(dup_group.get(pub["id"], pub["id"])),
+                rec = {"id": f"lit:{pub['id']}:{first}-{last}", "kind": "littérature", "split": split_of(dup_group.get(pub["id"], pub["id"])),
                        "ref": {"publication_id": pub["id"], "pages": [first, last], "source": rows[0]["source"]},
                        "rights_E": E, "text": text}
+                if relevance is not None:
+                    rec["relevance"] = cur_tier
+                    rec["weight"] = TIER_WEIGHT[cur_tier]
+                yield rec
             buf, words, first = [], 0, None
         for r in rows:
             t = (r["text"] or "").strip()
@@ -128,8 +155,15 @@ def literature_segments(con: sqlite3.Connection, excl: collections.Counter, seen
             seen.add(h)
             mark = f"[p. {r['label']}]" if r["label"] else f"[f. {r['page']}]"
             w = len(t.split())
-            if words and words + w > SEG_WORDS:
+            tier = None
+            if relevance is not None:
+                tier = relevance.get((pub["id"], r["page"]))
+                if tier is None:
+                    excl["pages sans palier de pertinence (KB plus récente que le calcul)"] += 1
+                    tier = "peripherique"
+            if words and (words + w > SEG_WORDS or tier != cur_tier):
                 yield from flush()
+            cur_tier = tier
             if first is None:
                 first = r["page"]
             buf.append((r["page"], f"{mark}\n{t}"))
@@ -201,9 +235,12 @@ def sovereign_cards(con: sqlite3.Connection):
                "rights_E": CARD_RIGHTS["sovereign"], "text": "\n".join(l for l in lines if l)}
 
 
-def build(db: Path, out: Path, tokenizer: str | None, near_dups: Path | None = None) -> dict:
+def build(db: Path, out: Path, tokenizer: str | None, near_dups: Path | None = None,
+          relevance_path: Path | None = None) -> dict:
     from karolin.training.near_dups import load_groups
+    from karolin.training.relevance import TIER_WEIGHT
     dup_group = load_groups(near_dups) if near_dups else {}
+    relevance = load_relevance(relevance_path) if relevance_path else None
     con = sqlite3.connect(db)
     con.row_factory = sqlite3.Row
     out.mkdir(parents=True, exist_ok=True)
@@ -217,7 +254,7 @@ def build(db: Path, out: Path, tokenizer: str | None, near_dups: Path | None = N
     files = {s: (out / f"{s}.jsonl").open("w", encoding="utf-8") for s in ("train", "val", "test")}
     pubs_by_split = collections.defaultdict(set)
     try:
-        for gen in (literature_segments(con, excl, seen, dup_group), witness_cards(con), seal_cards(con), sovereign_cards(con)):
+        for gen in (literature_segments(con, excl, seen, dup_group, relevance), witness_cards(con), seal_cards(con), sovereign_cards(con)):
             for rec in gen:
                 n_tok = len(tok(rec["text"], add_special_tokens=False)["input_ids"]) if tok else None
                 rec["n_words"] = len(rec["text"].split())
@@ -231,6 +268,7 @@ def build(db: Path, out: Path, tokenizer: str | None, near_dups: Path | None = N
                 stats[k]["chars"] += len(rec["text"])
                 if n_tok is not None:
                     stats[k]["tokens"] += n_tok
+                stats[k]["weighted_words"] += round(rec.get("weight", 1.0) * rec["n_words"])
                 if rec["kind"] == "littérature":
                     pubs_by_split[rec["split"]].add(rec["ref"]["publication_id"])
     finally:
@@ -249,6 +287,11 @@ def build(db: Path, out: Path, tokenizer: str | None, near_dups: Path | None = N
         "publications_with_text_by_split": {s: len(v) for s, v in pubs_by_split.items()},
         "publication_leakage_between_splits": leak,
         "exclusions": dict(excl),
+        "relevance": ({"pages_file": str(relevance_path),
+                       "pages_file_sha256": hashlib.sha256(relevance_path.read_bytes()).hexdigest(),
+                       "weights": TIER_WEIGHT,
+                       "priority": "0 fiches, 1 coeur, 2 pertinent, 3 peripherique, 4 hors_sujet (poids 0)"}
+                      if relevance_path else None),
         "rule": "aucun texte sans droit E = oui ; fiches : champs vides jamais complétés",
     }
     (out / "MANIFEST.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
@@ -264,9 +307,10 @@ def main(argv=None) -> None:
     ap.add_argument("--out", default=str(ROOT / "data" / "training" / "text_v0"))
     ap.add_argument("--tokenizer", default=None, help="identifiant Hugging Face du tokeniseur de comptage")
     ap.add_argument("--near-dups", default=None, help="paires de quasi-doublons (karolin.training.near_dups) : un groupe = une partition")
+    ap.add_argument("--relevance", default=None, help="paliers de pertinence par page (karolin.training.relevance) : corpus v1")
     a = ap.parse_args(argv)
-    print(json.dumps(build(Path(a.db), Path(a.out), a.tokenizer, Path(a.near_dups) if a.near_dups else None),
-                     ensure_ascii=False, indent=1))
+    print(json.dumps(build(Path(a.db), Path(a.out), a.tokenizer, Path(a.near_dups) if a.near_dups else None,
+                           Path(a.relevance) if a.relevance else None), ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

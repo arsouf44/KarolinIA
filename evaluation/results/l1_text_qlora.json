@@ -1,0 +1,197 @@
+{
+ "run": "arsenegomez/karolin-l1-text-qlora v1 (Kaggle, un T4)",
+ "date": "2026-12-07",
+ "raw_results_sha256": "9b0d9ee2e7a4c38e57aa755064eb76c231fe12157e7fb7dd2b02940f76f679a0",
+ "model": {
+  "base": "Qwen3-8B (4 bits, NF4)",
+  "lora": {
+   "targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ],
+   "r": 32,
+   "trainable": 87293952,
+   "total": 4805145600
+  },
+  "seq": 1024,
+  "adapter_sha256": {
+   "l1_adapter/adapter_model.safetensors": "c75f8a93467835fa3b25c531a87535a8c33d173c20e790cfe5e9586851ad3586",
+   "l1_adapter_cpt/adapter_model.safetensors": "e1f451b3bc99f270342095f603c93cfe277d786bfcb96196aea3fbea7c907949"
+  }
+ },
+ "data": {
+  "dataset": "karolin-text-v0",
+  "db_sha256": "34ff5706d07e298d0f289a41049825220d454dfe5e668179866eeeb9098e74ff",
+  "tokenizer": "Qwen/Qwen3-8B",
+  "files": {
+   "train": {
+    "sha256": "5b4ca58910982a5ee4fb387a0b178c16ef6a508db422d37a289e11db31f164b8",
+    "bytes": 481474506
+   },
+   "val": {
+    "sha256": "e1107556f2c4d859b18c8b1d7a68958491ff26da2b67cee5193be78036b12ad1",
+    "bytes": 1647869
+   },
+   "test": {
+    "sha256": "629971f375dc120aa8499e6822c162a8f1dfdea92536f1f991da8dbaa1aa5976",
+    "bytes": 11137396
+   }
+  }
+ },
+ "compute": {
+  "cpt": {
+   "steps": 117,
+   "micro_batches": 936,
+   "tokens": 958464,
+   "seconds": 5937.8,
+   "segments_consumed": 1786,
+   "last_segment": "lit:pub:4b8e8a614505:355-357",
+   "steps_non_finite_grad": 0,
+   "seq": 1024
+  },
+  "sft": {
+   "steps": 185,
+   "micro_batches": 370,
+   "tokens": 234358,
+   "seconds": 1668.6,
+   "segments_consumed": 0,
+   "last_segment": null,
+   "steps_non_finite_grad": 0
+  },
+  "elapsed_s": 8789.7
+ },
+ "metrics": {
+  "val_perplexity": {
+   "before": 9.648,
+   "after": 7.924
+  },
+  "held_out_probes": {
+   "exact_rate": {
+    "before": 0.0964,
+    "after": 0.4819,
+    "majority_baseline": 0.3283
+   },
+   "abstention_rate": {
+    "before": 0.0,
+    "after": 0.9068,
+    "majority_baseline": 0.7712
+   },
+   "invention_rate": {
+    "before": 1.0,
+    "after": 0.0932,
+    "majority_baseline": null
+   },
+   "false_abstention_rate": {
+    "before": 0.0,
+    "after": 0.0813,
+    "majority_baseline": null
+   }
+  },
+  "seen_probes": {
+   "exact_rate": {
+    "before": 0.0932,
+    "after": 0.5508,
+    "majority_baseline": 0.339
+   },
+   "abstention_rate": {
+    "before": 0.0,
+    "after": 0.9688,
+    "majority_baseline": 0.7188
+   },
+   "invention_rate": {
+    "before": 1.0,
+    "after": 0.0312,
+    "majority_baseline": null
+   },
+   "false_abstention_rate": {
+    "before": 0.0,
+    "after": 0.0763,
+    "majority_baseline": null
+   }
+  },
+  "held_out_by_field": {
+   "act_type_label": {
+    "n": 37,
+    "after_ok": 22,
+    "majority_ok": 15
+   },
+   "beneficiary": {
+    "n": 44,
+    "after_ok": 44,
+    "majority_ok": 44
+   },
+   "date_text": {
+    "n": 57,
+    "after_ok": 2,
+    "majority_ok": 0
+   },
+   "monogram": {
+    "n": 47,
+    "after_ok": 47,
+    "majority_ok": 47
+   },
+   "place": {
+    "n": 48,
+    "after_ok": 15,
+    "majority_ok": 8
+   },
+   "seal_status": {
+    "n": 38,
+    "after_ok": 16,
+    "majority_ok": 15
+   },
+   "shelfmark": {
+    "n": 35,
+    "after_ok": 22,
+    "majority_ok": 0
+   },
+   "sovereign": {
+    "n": 50,
+    "after_ok": 24,
+    "majority_ok": 5
+   },
+   "support": {
+    "n": 49,
+    "after_ok": 33,
+    "majority_ok": 24
+   },
+   "tradition": {
+    "n": 45,
+    "after_ok": 42,
+    "majority_ok": 42
+   }
+  }
+ },
+ "majority_baseline": {
+  "method": "réponse la plus fréquente du champ dans probes_train (même normalisation et même règle d'exactitude que l1_text.probe_eval)",
+  "answers": {
+   "monogram": "La notice Karolin ne l'indique pas.",
+   "act_type_label": "Diplôme royal (précepte)",
+   "support": "Parchemin",
+   "shelfmark": "—",
+   "date_text": "1190, du 25 mars à juillet",
+   "seal_status": "disparu",
+   "sovereign": "Philippe II",
+   "tradition": "Original",
+   "beneficiary": "La notice Karolin ne l'indique pas.",
+   "place": "Paris"
+  }
+ },
+ "gain_over_majority_held_out": {
+  "exact_rate": 0.1536,
+  "abstention_rate": 0.1356
+ },
+ "reading": [
+  "Perplexité de validation : 9,65 → 7,92 (−18 %) sur 200 segments tenus à l'écart.",
+  "Sondes tenues à l'écart (450, témoins jamais vus en SFT) : exactitude 9,6 % → 48,2 % ; abstention sur les questions sans réponse 0 % → 90,7 % ; invention 100 % → 9,3 % ; fausse abstention 8,1 %.",
+  "Contre la réponse la plus fréquente de chaque champ (32,8 % d'exactitude, 77,1 % d'abstention), le gain réel est de +15,4 points d'exactitude et +13,6 points d'abstention. Le modèle de base n'avait pas appris le format ; une part du gain avant/après est du format, pas du savoir.",
+  "Gains de savoir : souverain 24/50 (majorité 5), cote 22/35 (0 ; en partie déductible de l'identifiant du témoin), lieu 15/48 (8), type d'acte 22/37 (15), support 33/49 (24). Aucun gain au-delà de la majorité pour tradition, monogramme, bénéficiaire.",
+  "Échec : date 2/57. Le modèle ne restitue pas les dates des notices.",
+  "Le CPT n'a consommé que 958 464 jetons, environ 3 % du corpus v0, à 161 jetons/s sur un T4 : c'est une mesure de référence, pas le modèle final."
+ ]
+}
