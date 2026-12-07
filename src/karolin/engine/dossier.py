@@ -56,6 +56,11 @@ EDITION_TITLE = re.compile(r"recueil des actes|monumenta|diplomata|\bacta\b|laye
 
 
 # ---------------------------------------------------------------- normalisation
+def _q(t: str) -> str:
+    """Citation insérée dans un énoncé « … » : ses propres guillemets deviennent “ ” (même forme normalisée)."""
+    return (t or "").replace("«", "“").replace("»", "”")
+
+
 def fold(s: str) -> str:
     """Forme de comparaison tolérante à l'OCR : minuscules, sans diacritiques, j→i, v→u, lettres seules."""
     s = unicodedata.normalize("NFKD", s or "")
@@ -596,10 +601,10 @@ def build(spec: dict, db: str, out_dir: Path) -> dict:
                 ev = {"stance": "soutient", "ref_type": o["source"], "ref_id": o.get("witness_id") or o.get("record_id"),
                       "quote": o["quote"], "independence_group": a["act"]}
                 kind = "information_editoriale"
-            p = {"id": f"{tag}:{a['act']}:{len(props) + len(rejected) + 1}", "kind": kind,
-                 "statement": f"{'Passage' if spec.get('mode') == 'window' else 'Formule'} {a['act']} portant "
-                              f"{', '.join(f for f in a['facets'] if f in focus)} "
-                              f"({'édition' if o['edition'] else ('fiche ' + o['source'] if o['source'] != 'publication' else 'étude')})",
+            p = {"id": f"{tag}:{a['act']}:{len(props) + len(rejected) + 1}", "kind": kind, "predicate": "cite",
+                 "statement": f"{'Passage' if spec.get('mode') == 'window' else 'Formule'} {a['act']} : « {_q(o['quote'])} »",
+                 "facets": [f for f in a["facets"] if f in focus],
+                 "source_kind": "édition" if o["edition"] else ("fiche " + o["source"] if o["source"] != "publication" else "étude"),
                  "evidence": [ev]}
             v = vf.verify(p).to_dict()
             (props if v["passed_all_checks"] else rejected).append({"proposition": p, "verdict": v, "act": a["act"],
@@ -607,8 +612,8 @@ def build(spec: dict, db: str, out_dir: Path) -> dict:
     # historiographie (citations vérifiées)
     hist = []
     for h in historiography(corpus, spec, spec.get("historiography", {}).get("limit", 60)):
-        p = {"id": f"{tag}:H:{len(hist) + 1}", "kind": "interpretation_historiographique",
-             "statement": f"Passage de {h['authors'] or '?'} ({h['year'] or 's.d.'}) sur la question",
+        p = {"id": f"{tag}:H:{len(hist) + 1}", "kind": "interpretation_historiographique", "predicate": "cite",
+             "statement": f"Passage de la publication : « {_q(h['quote'])} »",
              "evidence": [{"stance": "soutient", "ref_type": "publication", "ref_id": h["publication_id"],
                            "page": h["page"], "quote": h["quote"]}]}
         v = vf.verify(p).to_dict()
@@ -619,8 +624,8 @@ def build(spec: dict, db: str, out_dir: Path) -> dict:
     for o in savantes:
         if not set(focus) & set(o["facets"]):
             continue
-        p = {"id": f"{tag}:S:{len(sav) + 1}", "kind": "interpretation_historiographique",
-             "statement": "Formule citée dans une étude", "evidence": [{"stance": "soutient", "ref_type": "publication",
+        p = {"id": f"{tag}:S:{len(sav) + 1}", "kind": "interpretation_historiographique", "predicate": "cite",
+             "statement": f"Formule citée dans une étude : « {_q(o['quote'])} »", "evidence": [{"stance": "soutient", "ref_type": "publication",
              "ref_id": o["publication_id"], "page": o["page"], "quote": o["quote"]}]}
         if vf.verify(p).to_dict()["passed_all_checks"]:
             pub = corpus.pubs.get(o["publication_id"], {})

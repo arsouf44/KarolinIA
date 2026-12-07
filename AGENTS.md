@@ -62,8 +62,19 @@ Lire ensuite, dans l'ordre : `OBJECTIF.md` (objectif mis au clair et chemin), `P
 | `evaluation/` | protocoles, partitions, résultats |
 | `knowledge/` | mémoire scientifique (base reconstruite par script) |
 | `integration/` | serveur MCP et CLI pour Claude |
-| `models/` | configurations, cartes de modèle, petits poids livrés |
+| `models/` | configurations, cartes de modèle, petits poids livrés (poids hors dépôt, empreintes au manifeste) |
+| `training/` | entraînements (les noyaux réels sont dans `kaggle/`, les jeux dans `data/training/`, hors dépôt) |
+| `deployment/` | carte du modèle (`MODEL_CARD.md`), artefacts et récupération (`ARTIFACTS.md`), secrets (`SECRETS.md`) |
+| `research/ai/` | recherche en IA : comparaison écrite des architectures candidates (`ARCHITECTURES_CANDIDATES.md`) |
+| `research/history/` | méthodologie historique effectivement appliquée (statuts épistémiques, contexte des formules, dossiers) |
+| `research/bibliography/` | bibliographie et couverture documentaire |
+| `benchmarks/cases/` | format des cas d'évaluation et renvoi aux jeux de vérité existants (`evaluation/`) |
+| `data/annotations/` | inventaire des annotations scientifiques réelles et de leur emplacement |
+| `knowledge/ontology/` | ontologie dérivée du schéma réel de la mémoire (`ontology.json`) |
 | `tests/` | tests automatisés |
+
+Les nombres d'outils MCP et de tests cités dans la documentation sont générés : `python -m karolin.docs_sync`
+(vérification : `--check`, et `tests/test_docs_sync.py`). Ne pas les écrire à la main.
 
 ## Méthode de travail
 - À chaque étape significative : mettre à jour `PROJECT_STATE.md`, `registers/TASKS.md`,

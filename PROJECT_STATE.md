@@ -10,7 +10,7 @@ l'inédit, jamais répéter ce qui est dit. L'analyse visuelle est secondaire.
 ```
 source ~/.config/karolin/secrets.env && export PYTHONPATH=src
 python3 -m karolin.kb.build                       # reconstruit knowledge/karolin.db (~2,3 Go, ~55 s)
-python3 -m pytest -q tests                        # 67 tests (répertoires temporaires non conservés)
+python3 -m pytest -q tests                        # tests (nombre : bloc généré sous ce cadre)
 python3 -m karolin.acts.extract && python3 -m karolin.acts.align   # actes des éditions (~1 min) puis reconstruire la base
 python3 -m karolin.training.relevance             # paliers de pertinence par page (~10 min) ; --eval : mesure
 python3 -m karolin.training.text_corpus --out data/training/text_v1 --near-dups research/training/near_duplicates.jsonl \
@@ -24,12 +24,13 @@ python3 -m karolin.knowledge.anteriority          # antériorités : première a
 python3 -m karolin.knowledge.novelty "énoncé"     # déjà formulé ? passages les plus proches
 python3 -m karolin.sources.deposit <fichier|dossier>   # dépôt du commanditaire (PDF, .docx), toujours en entraînement
 ```
+Suite : <!-- auto:tests -->140 tests<!-- /auto:tests --> ; serveur MCP : <!-- auto:outils -->29 outils<!-- /auto:outils --> (nombres générés : `python -m karolin.docs_sync`).
 Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare : lecture seule stricte.
 
 ## État réel (vérifié)
 - Mémoire exacte : 2 443 témoins, 96 types de sceaux, 139 souverains, 13 206 propositions éditoriales,
-  5 239 notices de publications ; **littérature en texte : 1 867 publications,
-  224 891 pages** (dont éditions de sources et ouvrages de référence : 55 volumes, 43 666 pages —
+  5 239 notices de publications ; **littérature en texte : 2 045 publications,
+  240 479 pages** (requête sur la base du 2026-12-07 soir) (dont éditions de sources et ouvrages de référence : 55 volumes, 43 666 pages —
   Sickel *Acta*, Böhmer-Mühlbacher, *Capitularia*, Bouquet *RHF* t. 1–24, MGH DD Germ. t. 1–4,
   Teulet, Delisle, Soehnée, Prou, Douët d'Arcq, Wailly, Giry, Bresslau, Mabillon, *Nouveau traité*…) (IA volumes entiers 229, articles des premiers volumes Persée 1 075, OpenAlex ~163,
   KAROLINDataset 264, dépôts du commanditaire 9 dont Nielen : *rois chevelus*, *Le corpus…*,
@@ -43,9 +44,13 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
     dates 2/57. CPT ≈ 3 % du corpus : mesure de référence. Adaptateurs dans `models/l1_text_qlora_v1/`
     (non versionnés, SHA-256 dans ARTIFACTS_MANIFEST), non publiés, non branchés dans l'inférence.
   - E2b (LoRA vision sur DINOv3-H+) : v1 en ERREUR (défaut du code, cible InfoNCE sur CPU, 0,22 h) ;
-    corrigé et testé (`tests/test_vision_device.py`, fumée avec perte d'instance) ; **v2 soumise** le
-    2026-12-07 (préflight PRÊT, quota GPU restant 2,53 h jusqu'au 2026-12-12).
-  - Vérificateur V1–V6, API, CLI, serveur MCP : vérifiés.
+    corrigé et testé (`tests/test_vision_device.py`, fumée avec perte d'instance) ; v2 exécutée (1,08 h) :
+    LoRA > gelé mais < adaptateur E2a → **écarté**, E2a conservé (`evaluation/results/e2b_lora.json`).
+  - **Vérificateur V1–V8** (faille de l'audit du 2026-12-07 corrigée : une citation quelconque ne valide plus un
+    énoncé) : V6 exigeant, V7 liaison énoncé–preuve, V8 type contrôlé. Banc de perturbations
+    (`python -m karolin.evaluation.perturbation_bench`) : 0 variante fausse validée sur 12 182 (5 tirages), 0 faux rejet
+    sur 3 552 énoncés vrais ; l'ancien V1–V2 en aurait accepté ≈ 90 %. Limite : énoncés vrais proches de leur citation
+    (paraphrases libres : contrôle appris C3 à venir). API, CLI, serveur MCP : vérifiés.
   - **Inférence vérifiée (D-022)** `karolin.inference.grounded` : outil MCP `answer_question`, CLI
     `karolin ask "…"`. Banc `python -m karolin.evaluation.grounded_eval` : 0 affirmation fausse sur
     9 911 questions (test B2 jamais utilisé pour régler : 4 220/4 220 correctes ; 422 témoins inventés
@@ -74,7 +79,7 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
 
 ## Connaissance de la littérature pour l'étude (D-025, 2026-12-07)
 - Outils MCP/API pour la session d'étude : `novelty_check`, `open_questions`, `seal_legends`, `monogram_passages`,
-  `pattern_candidates`, `sovereign_atlas`, `test_hypothesis`, `list_traits` (27 outils au total). Tables `lit_*`,
+  `pattern_candidates`, `sovereign_atlas`, `test_hypothesis`, `list_traits` (<!-- auto:outils -->29 outils<!-- /auto:outils --> au total). Tables `lit_*`,
   `pattern_candidate` dans la base.
 - `test_hypothesis` : toute hypothèse de l'étude se confronte aux 2 668 actes des éditions, aux 2 443 témoins ou aux 96 types de sceaux
   (traits nommés ou `re:` sur le latin normalisé ; Fisher ; exceptions nommées ; comparaisons ; nouveauté).
@@ -114,5 +119,5 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
   faible ; HTR mesuré sur CATMuS (Kraken, CER 3,1 %) mais souscriptions en lettres allongées non lues ; moteur explicatif R1 en phase pilote
   (contrôle de contexte mesuré sur échantillons annotés par l'agent, non validé par un spécialiste).
 - Audit complet exigence par exigence : `registers/REQUIREMENTS_MATRIX.md` ; carte du modèle : `deployment/MODEL_CARD.md`.
-- Aucun poids publié sur Hugging Face (vérifié par API). L1 mesuré ; E2b v2 en attente.
+- Aucun poids publié sur Hugging Face (vérifié par API). L1 mesuré ; E2b v2 mesuré puis écarté (E2a conservé).
 - HAL : 136 textes mis à l'écart (robots.txt) ; option CORE écrite mais non exécutée (décision du commanditaire).

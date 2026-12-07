@@ -1,0 +1,176 @@
+{
+ "tirages": [
+  {
+   "n_enonces_vrais": 716,
+   "n_variantes_fausses": 2444,
+   "faux_valides": 0,
+   "faux_valides_par_variante": {},
+   "variantes_par_type": {
+    "souverain": 472,
+    "date": 500,
+    "lieu": 472,
+    "negation": 500,
+    "citation_sans_rapport": 500
+   },
+   "variantes_dont_la_preuve_existe (ancien V1–V2 : acceptées)": {
+    "date": 500,
+    "lieu": 472,
+    "negation": 500,
+    "citation_sans_rapport": 500,
+    "souverain": 222
+   },
+   "faux_rejets": 0,
+   "taux_faux_rejet": 0.0,
+   "faux_rejets_par_famille": {
+    "A_notice": "0/250",
+    "B_litterature": "0/250",
+    "B_litterature/attribue": "0/216"
+   },
+   "motifs_faux_rejet": {},
+   "exemples_faux_valides": [],
+   "exemples_faux_rejets": [],
+   "pages_ecartees_car_seulement_modales": 0,
+   "graine": 1364,
+   "limite": "les énoncés vrais de B sont proches de leur citation. Le banc prouve que la faille (« une citation quelconque valide n'importe quel énoncé ») est fermée et mesure le coût en faux rejets ; il ne mesure pas l'implication sur des paraphrases libres, tâche du contrôle appris (C3)."
+  },
+  {
+   "n_enonces_vrais": 707,
+   "n_variantes_fausses": 2446,
+   "faux_valides": 0,
+   "faux_valides_par_variante": {},
+   "variantes_par_type": {
+    "souverain": 473,
+    "date": 500,
+    "lieu": 473,
+    "negation": 500,
+    "citation_sans_rapport": 500
+   },
+   "variantes_dont_la_preuve_existe (ancien V1–V2 : acceptées)": {
+    "date": 500,
+    "lieu": 473,
+    "negation": 500,
+    "citation_sans_rapport": 500,
+    "souverain": 223
+   },
+   "faux_rejets": 0,
+   "taux_faux_rejet": 0.0,
+   "faux_rejets_par_famille": {
+    "A_notice": "0/250",
+    "B_litterature": "0/250",
+    "B_litterature/attribue": "0/207"
+   },
+   "motifs_faux_rejet": {},
+   "exemples_faux_valides": [],
+   "exemples_faux_rejets": [],
+   "pages_ecartees_car_seulement_modales": 0,
+   "graine": 7,
+   "limite": "les énoncés vrais de B sont proches de leur citation. Le banc prouve que la faille (« une citation quelconque valide n'importe quel énoncé ») est fermée et mesure le coût en faux rejets ; il ne mesure pas l'implication sur des paraphrases libres, tâche du contrôle appris (C3)."
+  },
+  {
+   "n_enonces_vrais": 712,
+   "n_variantes_fausses": 2422,
+   "faux_valides": 0,
+   "faux_valides_par_variante": {},
+   "variantes_par_type": {
+    "souverain": 461,
+    "date": 500,
+    "lieu": 461,
+    "negation": 500,
+    "citation_sans_rapport": 500
+   },
+   "variantes_dont_la_preuve_existe (ancien V1–V2 : acceptées)": {
+    "date": 500,
+    "lieu": 461,
+    "negation": 500,
+    "citation_sans_rapport": 500,
+    "souverain": 211
+   },
+   "faux_rejets": 0,
+   "taux_faux_rejet": 0.0,
+   "faux_rejets_par_famille": {
+    "A_notice": "0/250",
+    "B_litterature": "0/250",
+    "B_litterature/attribue": "0/212"
+   },
+   "motifs_faux_rejet": {},
+   "exemples_faux_valides": [],
+   "exemples_faux_rejets": [],
+   "pages_ecartees_car_seulement_modales": 0,
+   "graine": 2026,
+   "limite": "les énoncés vrais de B sont proches de leur citation. Le banc prouve que la faille (« une citation quelconque valide n'importe quel énoncé ») est fermée et mesure le coût en faux rejets ; il ne mesure pas l'implication sur des paraphrases libres, tâche du contrôle appris (C3)."
+  },
+  {
+   "n_enonces_vrais": 712,
+   "n_variantes_fausses": 2444,
+   "faux_valides": 0,
+   "faux_valides_par_variante": {},
+   "variantes_par_type": {
+    "souverain": 472,
+    "date": 500,
+    "lieu": 472,
+    "negation": 500,
+    "citation_sans_rapport": 500
+   },
+   "variantes_dont_la_preuve_existe (ancien V1–V2 : acceptées)": {
+    "date": 500,
+    "lieu": 472,
+    "negation": 500,
+    "citation_sans_rapport": 500,
+    "souverain": 222
+   },
+   "faux_rejets": 0,
+   "taux_faux_rejet": 0.0,
+   "faux_rejets_par_famille": {
+    "A_notice": "0/250",
+    "B_litterature": "0/250",
+    "B_litterature/attribue": "0/212"
+   },
+   "motifs_faux_rejet": {},
+   "exemples_faux_valides": [],
+   "exemples_faux_rejets": [],
+   "pages_ecartees_car_seulement_modales": 1,
+   "graine": 99,
+   "limite": "les énoncés vrais de B sont proches de leur citation. Le banc prouve que la faille (« une citation quelconque valide n'importe quel énoncé ») est fermée et mesure le coût en faux rejets ; il ne mesure pas l'implication sur des paraphrases libres, tâche du contrôle appris (C3)."
+  },
+  {
+   "n_enonces_vrais": 705,
+   "n_variantes_fausses": 2426,
+   "faux_valides": 0,
+   "faux_valides_par_variante": {},
+   "variantes_par_type": {
+    "souverain": 463,
+    "date": 500,
+    "lieu": 463,
+    "negation": 500,
+    "citation_sans_rapport": 500
+   },
+   "variantes_dont_la_preuve_existe (ancien V1–V2 : acceptées)": {
+    "date": 500,
+    "lieu": 463,
+    "negation": 500,
+    "citation_sans_rapport": 500,
+    "souverain": 213
+   },
+   "faux_rejets": 0,
+   "taux_faux_rejet": 0.0,
+   "faux_rejets_par_famille": {
+    "A_notice": "0/250",
+    "B_litterature": "0/250",
+    "B_litterature/attribue": "0/205"
+   },
+   "motifs_faux_rejet": {},
+   "exemples_faux_valides": [],
+   "exemples_faux_rejets": [],
+   "pages_ecartees_car_seulement_modales": 2,
+   "graine": 31,
+   "limite": "les énoncés vrais de B sont proches de leur citation. Le banc prouve que la faille (« une citation quelconque valide n'importe quel énoncé ») est fermée et mesure le coût en faux rejets ; il ne mesure pas l'implication sur des paraphrases libres, tâche du contrôle appris (C3)."
+  }
+ ],
+ "total": {
+  "faux_valides": 0,
+  "n_variantes_fausses": 12182,
+  "faux_rejets": 0,
+  "n_enonces_vrais": 3552,
+  "ancien_V1_V2_aurait_accepte": 10932
+ }
+}

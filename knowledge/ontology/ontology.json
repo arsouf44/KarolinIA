@@ -1,0 +1,608 @@
+{
+ "version": 1,
+ "genere_par": "knowledge/ontology/build_ontology.py",
+ "base": "knowledge/karolin.db",
+ "types_entites": {
+  "edition_act": {
+   "colonnes": [
+    "id",
+    "publication_id",
+    "seq",
+    "number",
+    "number_value",
+    "number_check",
+    "page_start",
+    "label_start",
+    "page_end",
+    "label_end",
+    "intitulatio",
+    "place",
+    "dating",
+    "recognition",
+    "header",
+    "apparatus",
+    "text",
+    "chars",
+    "sha256",
+    "end_by",
+    "has_invocation",
+    "quality_json",
+    "provenance"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 2668
+  },
+  "edition_act_link": {
+   "colonnes": [
+    "act_id",
+    "legal_act_id",
+    "witness_id",
+    "strength",
+    "score",
+    "evidence_json",
+    "provenance"
+   ],
+   "cle": null,
+   "lignes": 56
+  },
+  "evidence": {
+   "colonnes": [
+    "proposition_id",
+    "stance",
+    "ref_type",
+    "ref_id",
+    "locator",
+    "quote",
+    "independence_group"
+   ],
+   "cle": [
+    "proposition_id",
+    "stance",
+    "ref_type",
+    "ref_id",
+    "locator"
+   ],
+   "lignes": 13206
+  },
+  "external_link": {
+   "colonnes": [
+    "witness_id",
+    "url",
+    "label"
+   ],
+   "cle": [
+    "witness_id",
+    "url"
+   ],
+   "lignes": 2109
+  },
+  "image": {
+   "colonnes": [
+    "id",
+    "witness_id",
+    "ord",
+    "view",
+    "width",
+    "height",
+    "master_format",
+    "master_key",
+    "master_bytes",
+    "master_md5",
+    "jpg_key",
+    "png_key",
+    "source_cliche",
+    "credit",
+    "caption",
+    "mark_kind",
+    "transcription",
+    "translation_note",
+    "rights_class",
+    "acquisition_status",
+    "raw_json"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 4153
+  },
+  "image_witness": {
+   "colonnes": [
+    "image_id",
+    "witness_id",
+    "ord",
+    "view"
+   ],
+   "cle": [
+    "image_id",
+    "witness_id"
+   ],
+   "lignes": 4223
+  },
+  "legal_act": {
+   "colonnes": [
+    "id",
+    "sovereign_id",
+    "date_text",
+    "year",
+    "place",
+    "analysis",
+    "act_type",
+    "act_type_label",
+    "beneficiary",
+    "provenance"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 2443
+  },
+  "lit_legend_mention": {
+   "colonnes": [
+    "id",
+    "publication_id",
+    "page",
+    "label",
+    "tier",
+    "legend",
+    "normalized",
+    "latin_names",
+    "context_sovereigns",
+    "snippet",
+    "doublon_de"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 1470
+  },
+  "lit_monogram_mention": {
+   "colonnes": [
+    "id",
+    "publication_id",
+    "page",
+    "label",
+    "tier",
+    "sovereigns",
+    "topics",
+    "latin_names",
+    "snippet",
+    "doublon_de"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 3690
+  },
+  "lit_open_question": {
+   "colonnes": [
+    "id",
+    "publication_id",
+    "page",
+    "label",
+    "tier",
+    "cue",
+    "categories",
+    "topics",
+    "sovereigns",
+    "snippet",
+    "doublon_de",
+    "score_pertinence"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 1795
+  },
+  "lit_seal_passage": {
+   "colonnes": [
+    "id",
+    "publication_id",
+    "page",
+    "label",
+    "tier",
+    "sovereigns",
+    "features",
+    "latin_names",
+    "snippet",
+    "doublon_de"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 2446
+  },
+  "literature_page": {
+   "colonnes": [
+    "publication_id",
+    "page",
+    "text",
+    "source",
+    "sha256",
+    "label"
+   ],
+   "cle": [
+    "publication_id",
+    "page"
+   ],
+   "lignes": 240479
+  },
+  "pattern_candidate": {
+   "colonnes": [
+    "id",
+    "kind",
+    "population",
+    "grp",
+    "enonce",
+    "json"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 231
+  },
+  "proposition": {
+   "colonnes": [
+    "id",
+    "statement",
+    "kind",
+    "subject_type",
+    "subject_id",
+    "predicate",
+    "value",
+    "time_scope",
+    "status",
+    "confidence",
+    "provenance",
+    "created_by",
+    "created_at",
+    "notes"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 13206
+  },
+  "proposition_dependency": {
+   "colonnes": [
+    "proposition_id",
+    "depends_on"
+   ],
+   "cle": [
+    "proposition_id",
+    "depends_on"
+   ],
+   "lignes": 0
+  },
+  "publication": {
+   "colonnes": [
+    "id",
+    "title",
+    "authors",
+    "year",
+    "venue",
+    "url",
+    "category",
+    "pages",
+    "access_status",
+    "rights",
+    "raw_json",
+    "provenance"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 6422
+  },
+  "publication_sovereign": {
+   "colonnes": [
+    "publication_id",
+    "sovereign_id"
+   ],
+   "cle": [
+    "publication_id",
+    "sovereign_id"
+   ],
+   "lignes": 4908
+  },
+  "region": {
+   "colonnes": [
+    "id",
+    "image_id",
+    "x0",
+    "y0",
+    "x1",
+    "y1",
+    "kind",
+    "label",
+    "derived_image_id",
+    "method",
+    "confidence",
+    "provenance"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 76
+  },
+  "seal_type": {
+   "colonnes": [
+    "id",
+    "num",
+    "sovereign_id",
+    "person",
+    "type",
+    "years",
+    "form_dim",
+    "description",
+    "legend",
+    "page",
+    "conservation",
+    "note",
+    "raw_json",
+    "provenance"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 96
+  },
+  "source_snapshot": {
+   "colonnes": [
+    "id",
+    "kind",
+    "path",
+    "url",
+    "retrieved",
+    "sha256",
+    "notes"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 1
+  },
+  "sovereign": {
+   "colonnes": [
+    "id",
+    "name",
+    "dynasty",
+    "reign",
+    "birth",
+    "death",
+    "burial",
+    "kind",
+    "bio",
+    "genealogy_json",
+    "fmg_url",
+    "best_seal_witness",
+    "provenance"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 139
+  },
+  "witness": {
+   "colonnes": [
+    "id",
+    "legal_act_id",
+    "shelfmark",
+    "shelfmark_museum",
+    "depository",
+    "depository_full",
+    "sovereign_id",
+    "queen_id",
+    "title",
+    "analysis",
+    "date_text",
+    "year",
+    "place",
+    "tradition",
+    "tradition_class",
+    "is_original",
+    "support",
+    "material",
+    "dimensions",
+    "seal_status",
+    "monogram",
+    "act_type",
+    "act_type_label",
+    "beneficiary",
+    "bibliography",
+    "notes",
+    "commentary",
+    "tardif_json",
+    "siv_url",
+    "siv_museum_url",
+    "links_json",
+    "raw_json",
+    "provenance"
+   ],
+   "cle": [
+    "id"
+   ],
+   "lignes": 2443
+  }
+ },
+ "relations": [
+  {
+   "de": "edition_act",
+   "colonne": "publication_id",
+   "vers": "publication",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "edition_act_link",
+   "colonne": "witness_id",
+   "vers": "witness",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "edition_act_link",
+   "colonne": "legal_act_id",
+   "vers": "legal_act",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "edition_act_link",
+   "colonne": "act_id",
+   "vers": "edition_act",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "evidence",
+   "colonne": "proposition_id",
+   "vers": "proposition",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "external_link",
+   "colonne": "witness_id",
+   "vers": "witness",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "image",
+   "colonne": "witness_id",
+   "vers": "witness",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "image_witness",
+   "colonne": "witness_id",
+   "vers": "witness",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "image_witness",
+   "colonne": "image_id",
+   "vers": "image",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "lit_legend_mention",
+   "colonne": "publication_id",
+   "vers": "publication",
+   "cle_cible": "id",
+   "source": "rattachement par colonne utilisé par le code (clé non déclarée)"
+  },
+  {
+   "de": "lit_monogram_mention",
+   "colonne": "publication_id",
+   "vers": "publication",
+   "cle_cible": "id",
+   "source": "rattachement par colonne utilisé par le code (clé non déclarée)"
+  },
+  {
+   "de": "lit_open_question",
+   "colonne": "publication_id",
+   "vers": "publication",
+   "cle_cible": "id",
+   "source": "rattachement par colonne utilisé par le code (clé non déclarée)"
+  },
+  {
+   "de": "lit_seal_passage",
+   "colonne": "publication_id",
+   "vers": "publication",
+   "cle_cible": "id",
+   "source": "rattachement par colonne utilisé par le code (clé non déclarée)"
+  },
+  {
+   "de": "literature_page",
+   "colonne": "publication_id",
+   "vers": "publication",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "proposition_dependency",
+   "colonne": "depends_on",
+   "vers": "proposition",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "proposition_dependency",
+   "colonne": "proposition_id",
+   "vers": "proposition",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "publication_sovereign",
+   "colonne": "publication_id",
+   "vers": "publication",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "publication_sovereign",
+   "colonne": "sovereign_id",
+   "vers": "sovereign",
+   "cle_cible": "id",
+   "source": "rattachement par colonne utilisé par le code (clé non déclarée)"
+  },
+  {
+   "de": "region",
+   "colonne": "image_id",
+   "vers": "image",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "seal_type",
+   "colonne": "sovereign_id",
+   "vers": "sovereign",
+   "cle_cible": "id",
+   "source": "rattachement par colonne utilisé par le code (clé non déclarée)"
+  },
+  {
+   "de": "witness",
+   "colonne": "legal_act_id",
+   "vers": "legal_act",
+   "cle_cible": "id",
+   "source": "clé étrangère déclarée"
+  },
+  {
+   "de": "witness",
+   "colonne": "sovereign_id",
+   "vers": "sovereign",
+   "cle_cible": "id",
+   "source": "rattachement par colonne utilisé par le code (clé non déclarée)"
+  },
+  {
+   "de": "witness",
+   "colonne": "queen_id",
+   "vers": "sovereign",
+   "cle_cible": "id",
+   "source": "rattachement par colonne utilisé par le code (clé non déclarée)"
+  }
+ ],
+ "types_epistemiques": {
+  "observation_directe": "observation faite sur une image ; V8 exige une région",
+  "information_editoriale": "ce que dit une notice, une édition ou un catalogue",
+  "information_archivistique": "ce que dit un instrument d'archives (cote, inventaire)",
+  "resultat_experimental": "sortie mesurée d'une expérience ; V8 exige un journal d'expérience",
+  "fait_documente": "fait établi par des sources ; V8 exige une source primaire ou une édition, V6 deux sources indépendantes",
+  "interpretation_historiographique": "thèse d'un auteur ; V8 exige une publication",
+  "inference": "déduction à partir de propositions validées",
+  "hypothese": "jamais présentée comme validée",
+  "reconstruction": "jamais présentée comme validée",
+  "inconnu": "jamais présentée comme validée"
+ },
+ "limites": [
+  "ontologie dérivée du schéma : pas encore de types diplomatiques fins (parties du discours, offices, matrices, empreintes, personnes) ; voir registers/REQUIREMENTS_MATRIX.md §7.6",
+  "proposition_dependency est vide : la propagation des retraits n'est pas encore alimentée"
+ ]
+}

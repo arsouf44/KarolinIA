@@ -5,16 +5,20 @@ apporter. Principe : chaque capacité revendiquée = un composant + une tâche d
 mesure contre baseline, sur données sans fuite.
 
 ## Axe 1 — Perception (sceaux, monogrammes, écritures, mise en page)
-1. Mesurer les fondations gelées (E1) : DINOv2-L, DINOv3-L/H+/7B, SigLIP2, HOG.
+1. Mesurer les fondations gelées (E1) : DINOv2-L, DINOv3-L/H+/7B, SigLIP2, HOG. — *fait en partie* : dinov2L,
+   dinov3Hp, siglip2 mesurés (`evaluation/results/e1_baselines.json`) ; dinov3L et 7B non terminés.
 2. Apprendre une géométrie diplomatique (E2a) : KAROLIN-Adapter (SupCon groupé, contraste temporel, inter-vues).
-3. Adapter les fondations (E2b, LoRA) et comparer à E2a.
+   — *fait, retenu* (`evaluation/results/e2a_adapter_dinov3Hp.json`).
+3. Adapter les fondations (E2b, LoRA) et comparer à E2a. — *fait, non retenu* : moins bon qu'E2a
+   (`evaluation/results/e2b_lora.json`).
 4. Preuves localisées (E4) : appariement de jetons + vérification géométrique (même matrice ?).
 5. Reconnaissance ouverte calibrée (E3) : prédiction conforme, abstention mesurée.
 6. Constitution d'étiquettes de matrices (apprentissage actif) à partir de Douët d'Arcq et des empreintes.
 
 ## Axe 2 — Texte (transcription, latin, formulaire)
 1. Inventaire des transcriptions accessibles (Karolin `tr`, CARo, MGH DD, Tardif, Chartes et diplômes).
-2. Alignement ligne ↔ image ; HTR CATMuS/CREMMA évalué (CER) puis affiné.
+2. Alignement ligne ↔ image ; HTR CATMuS/CREMMA évalué (CER) puis affiné. — *évalué* (Kraken CATMuS, CER 3,11 %,
+   `evaluation/results/htr_catmus.json`) ; non affiné ; appliqué à aucune image Karolin.
 3. Segmentation diplomatique (invocation … datation) : étiqueteur entraîné sur éditions.
 4. Latin diplomatique : LLM ouvert adapté (QLoRA) sur corpus légalement entraînables ; évaluation juridique/sémantique.
 
@@ -30,7 +34,12 @@ mesure contre baseline, sur données sans fuite.
    instruction exhaustive sur les transcriptions disponibles.
 3. Dossiers P1–P3, P5 (sceaux à iconographie apparemment féminine, Thierry III / Childebert III,
    achèvement des monogrammes, matrices/titulature/monnaies).
-4. Évaluations adversariales (références inventées, prémisses fausses, citations détournées).
+4. Évaluations adversariales (références inventées, prémisses fausses, citations détournées). — banc de
+   perturbations du vérificateur (`src/karolin/evaluation/perturbation_bench.py`, 2026-12-07).
+
+## Comparaison des architectures (cahier §6)
+Voir `research/ai/ARCHITECTURES_CANDIDATES.md` : quatre architectures candidates, critères du cahier,
+mesures disponibles et ce qui changerait la décision.
 
 ## Budget de calcul (Kaggle, quota réel mesuré par l'API le 2026-12-06 : GPU 6 h/semaine, TPU 20 h/semaine)
 Le GPU est la ressource la plus rare : il ne sert qu'au calcul lourd sur données déjà prêtes

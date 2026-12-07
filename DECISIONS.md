@@ -428,3 +428,44 @@ Résultat : 0 erreur à l'audit, et 500 jetons au plus, pour une fenêtre de 512
 **Garde-fous maintenus :**
 - préflight PRÊT : test fumée du commit soumis, jeux prêts, modèle disponible, quota de 20 h ;
 - aucune autre session TPU en parallèle.
+
+## D-028 — Faille du vérificateur corrigée : V6 exigeant, V7 liaison énoncé–preuve, V8 type contrôlé (2026-12-07)
+
+**Constat (audit du commanditaire).** `verifier.py` contrôlait l'existence d'une citation, jamais qu'elle prouve l'énoncé. Ainsi, « Louis VII scellait ses diplômes d'une bulle d'or à l'effigie de Charlemagne », de type `fait_documente`, avec pour seule preuve la citation « de », était **validé**. Ce vérificateur est exposé à Claude par MCP.
+
+**Correction** (déterministe, sans modèle génératif) :
+- **V6 exigeant.** Un fait documenté exige deux sources indépendantes.
+- **V7, liaison énoncé–preuve.**
+  - *Proposition structurée.* La valeur doit être exactement celle du champ dans la mémoire.
+  - *Énoncé de citation* (`predicate: "cite"`). Il n'affirme rien d'autre que le texte cité.
+  - *Énoncé libre :*
+    - la citation fait au moins 4 mots ;
+    - chaque nom propre, numéro de règne, identifiant et nombre de l'énoncé figure dans les citations, autant de fois. Les nombres ne viennent jamais d'un identifiant technique. L'attribution « Selon <auteur> (<année>) » est reconnue sur la fiche de la publication, mais un prénom isolé ne prouve rien ;
+    - au moins 60 % des mots de contenu sont portés par la preuve ;
+    - une négation exige la même négation, autant de fois, dans une même citation ;
+    - une réfutation (« il n'est pas vrai que ») doit être citée.
+- **V8, type contrôlé.**
+  - Un fait documenté exige une source primaire (témoin, acte d'édition) ou une édition.
+  - Une observation directe exige une région.
+  - Un résultat expérimental exige un journal.
+  - Une interprétation historiographique exige une publication.
+  - Un marqueur modal impose le type hypothèse.
+
+**Mesure** : banc de perturbations (`karolin.evaluation.perturbation_bench`, `evaluation/results/perturbation_bench.json`).
+- *Composition.* 500 énoncés vrais par tirage : 250 champs de notice et 250 phrases de la littérature, dont une forme attribuée. Chacun a 5 variantes fausses : souverain substitué, date déplacée, lieu substitué, négation, citation sans rapport. Chaque variante garde une preuve qui existe réellement.
+- *Résultat, sur 5 tirages* (graines 1364, 7, 2026, 99, 31) :
+  - **0 variante fausse validée sur 12 182** ;
+  - **0 faux rejet sur 3 552 énoncés vrais** ;
+  - l'ancien contrôle (V1–V2) en aurait accepté environ 90 %.
+- *Mise au point.* Quatre itérations ont été nécessaires, et chaque fuite a été corrigée à sa cause :
+  - « non » d'une valeur pris pour la négation de l'énoncé ;
+  - nom élidé ;
+  - nombre accolé à des lettres ;
+  - prénom d'auteur valant pour un nom de souverain ;
+  - nombre trouvé dans un identifiant ;
+  - comptes doublés par la double lecture des césures.
+- *Autres contrôles.* Le banc d'inférence vérifiée est inchangé : 0 affirmation fausse sur 9 911, et B2 donne 3 124 réponses exactes et 1 096 abstentions. 13 tests du vérificateur passent, dont l'attaque de l'audit.
+
+**Limite déclarée.** Les énoncés vrais du banc restent proches de leur citation. Le banc prouve que la faille est fermée, mais il ne mesure pas l'implication sur des paraphrases libres : c'est le rôle du contrôle appris (C3), entraîné sur des paires du domaine avec contre-exemples difficiles. Ce contrôle viendra en second étage, sans jamais affaiblir celui-ci.
+
+Les énoncés du moteur de dossiers deviennent des énoncés de citation, plus honnêtes sur ce qu'ils affirment.
