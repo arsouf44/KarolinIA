@@ -99,6 +99,15 @@ def main():
 
     base = os.environ.get("KAROLIN_BASE") or L.find_base()
     from transformers import AutoModelForCausalLM, AutoTokenizer
+    # L'image CPU de Kaggle embarque torchao 0.10, que PEFT refuse (« versions above 0.16 ») dès qu'il
+    # teste sa présence, même sans quantification. torchao ne sert à rien ici (bf16, CPU) : déclaré absent.
+    import peft.import_utils as _piu
+    _piu.is_torchao_available = lambda: False
+    try:
+        import peft.tuners.lora.torchao as _pt
+        _pt.is_torchao_available = lambda: False
+    except ImportError:
+        pass
     from peft import PeftModel
     tok = AutoTokenizer.from_pretrained(base)
     if tok.pad_token is None:
