@@ -8,6 +8,9 @@
 | Index de similarité `knowledge/index/<clé>/` | construit depuis les plongements | `run_e2a.py --save-model` puis construction d'index (📐) |
 | Poids KAROLIN-Adapter | `models/` (petits poids, < 10 Mo) | produits par E2a ; sha256 dans `registers/ARTIFACTS_MANIFEST.md` |
 | Images | bucket R2 `karolin-images` (lecture seule) | URL publique + MD5 = ETag (manifeste) |
+| Adaptateur L1 (Qwen3-8B, LoRA r = 32) | `models/l1_text_qlora_v1/` (non versionné) ; jeu Kaggle privé `arsenegomez/karolin-l1-adapter-v1` | sortie de `arsenegomez/karolin-l1-text-qlora` v1 ; paquet : `python kaggle/l1_reload/package.py --adapter models/l1_text_qlora_v1/l1_adapter --results models/l1_text_qlora_v1/l1_results.json --out data/kaggle_inputs/karolin-l1-adapter-v1` ; empreintes dans `ADAPTER_MANIFEST.json` et `registers/ARTIFACTS_MANIFEST.md` |
+| Test de rechargement de L1 | noyau Kaggle **CPU** `arsenegomez/karolin-l1-reload` (aucun quota d'accélérateur) | contrôle SHA-256, base Qwen3-8B bf16 + adaptateur, mêmes sondes que l'entraînement, comparaison aux sorties GPU consignées → `l1_reload_results.json` |
+| Corpus texte v1 (pondéré) | `data/training/text_v1/` (non versionné) | `python -m karolin.training.relevance` puis `python -m karolin.training.text_corpus --out data/training/text_v1 --near-dups research/training/near_duplicates.jsonl --relevance data/training/relevance_pages.jsonl --tokenizer Qwen/Qwen3-8B` |
 
 Règle : tout artefact publié est accompagné de son sha256, de la commande qui l'a produit et du
 commit du code.
