@@ -37,3 +37,4 @@ Qwen3, manifeste `research/training/text_v0_manifest.json`) demanderait environ 
 près de 50 semaines de quota GPU à 6 h par semaine. Le CPT intégral ne passe donc ni par ce modèle
 ni par ce matériel. Pistes : TPU (20 h/semaine), modèle plus petit pour le CPT, et corpus pondéré
 par pertinence (v1), où le cœur du domaine passe d'abord.
+| 2026-12-07 | Kaggle `arsenegomez/karolin-l2-train` v1 (L2 v3) | TPU v5e-8 | budget 8,0 h (délai max 45 900 s ; session Kaggle ≤ 9 h) | L2 v3 : Qwen3-8B post-entraîné + LoRA r = 32, gabarit de conversation, mesures avant / mi-parcours / après (17 formes, perplexité par palier), CPT pondéré nettoyé, SFT `karolin-grounded-sft-v3`, LR montée + cosinus, accumulation, points de contrôle 30 min | soumis 23:25 après préflight PRÊT (commit d491b07, quota 20 h) ; la soumission v1 de 18:38 (défauts de l'audit) avait été retirée de la file à 18:40 sans rien consommer |

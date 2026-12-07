@@ -91,8 +91,8 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
   ou reines sans aucune donnée sigillaire dans le corpus lu.
 - HTR : Kraken CATMuS, CER 3,11 % (chartes 3,78 %) ; souscriptions en lettres allongées non lues ; TrOCR (4 modèles)
   comparé sur les mêmes lignes : CER 0,31–0,41, écarté.
-- **L2 (TPU) soumis** le 2026-12-07 à 18:38 : `arsenegomez/karolin-l2-train` v1 (jeu v2, budget 3 h), sur ordre du commanditaire ;
-  la mesure `karolin-l2-tpu`, restée 10 h en file sans jamais tourner, a été supprimée. Historique : mesure de débit `karolin-l2-tpu` en file d'attente Kaggle depuis 08:16 UTC (toujours à
+- **L2 v3 (TPU) soumis** le 2026-12-07 à 23:25 : `arsenegomez/karolin-l2-train` v1 (jeu `karolin-grounded-sft-v3`, budget 8 h,
+  points de contrôle toutes les 30 min, gabarit Qwen3). Historique :
   17:15 ; API Kaggle limitée en débit à partir de 17:26, surveillance ralentie).
 - **Service de L2 sur machine de 15 Go** (`karolin.inference.int8`, `karolin.inference.reader`, outil MCP `ask_model`) :
   LoRA fusionné + int8 par ligne, PyTorch seul ; Qwen3-8B : 8,8 Go, mémoire max 9,9 Go, ~22 s par réponse sur 4 cœurs.
