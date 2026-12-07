@@ -1,11 +1,22 @@
 {
   "estimated_hours": 1.3,
   "smoke": {
-    "command": "KAROLIN_SMOKE=1 KAROLIN_INPUTS=data/kaggle_inputs/karolin-e2b-inputs KAROLIN_PYRAMID=<sortie d0, archive g1024_00> python3 kaggle/e2b_lora/e2b_lora.py (CPU, vit_small dinov3 : cache, adaptateur E2a, LoRA, évaluation pli 0, gains appariés, modèle enregistré)",
-    "passed_commit": "c905155f82517273f14128a2a8f2c89e6c741669f24a23338956c405d4d0be1e",
-    "date": "2026-12-06"
+    "command": "KAROLIN_SMOKE=1 KAROLIN_INPUTS=data/kaggle_inputs/karolin-e2b-inputs KAROLIN_PYRAMID=<sortie d0, archive g1024_00> python3 kaggle/e2b_lora/e2b_lora.py (CPU, vit_small dinov3 : cache, adaptateur E2a, LoRA avec perte d'instance exercée (paires détail-recto), évaluation pli 0, gains appariés, modèle enregistré)",
+    "passed_commit": "5e85a191011058e7fbcd0d54f453219b820514d47cde7b660d917ae3ebd86c84",
+    "date": "2026-12-07"
   },
-  "inputs_ready": ["arsenegomez/karolin-d0-images"],
+  "inputs_ready": [
+    "arsenegomez/karolin-d0-images"
+  ],
   "internet_justification": "poids timm de DINOv3-H+ (Hugging Face, timm/vit_huge_plus_patch16_dinov3.lvd1689m, déjà utilisés par E1) et mise à jour de timm si l'image est antérieure à 1.0.20 ; images et étiquettes montées en entrée (pyramide d0, jeu privé karolin-e2b-inputs)",
-  "budget_note": "KAROLIN_BUDGET_H = 1,2 h ; l'entraînement LoRA s'arrête au budget (réserve 10 min pour l'évaluation et la sauvegarde) ; délai maximal Kaggle = 1,5 × estimation"
+  "budget_note": "KAROLIN_BUDGET_H = 1,2 h ; l'entraînement LoRA s'arrête au budget (réserve 10 min pour l'évaluation et la sauvegarde) ; délai maximal Kaggle = 1,5 × estimation",
+  "previous_runs": [
+    {
+      "date": "2026-12-07",
+      "status": "ERROR après 13 min GPU (0,22 h)",
+      "cause": "adapter.instance_infonce : cible torch.arange créée sur CPU, scores sur CUDA ; invisible au test CPU",
+      "fix": "cible créée sur s.device (commit 523ed37) ; test tests/test_vision_device.py sur l'appareil meta ; sous-ensemble fumée avec paires détail-recto (commit 5e85a1910110)"
+    }
+  ],
+  "inputs_dataset_version_check": "adapter.py téléchargé du jeu karolin-e2b-inputs après versionnement : sha256 1419b293… identique au dépôt"
 }
