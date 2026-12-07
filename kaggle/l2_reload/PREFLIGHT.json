@@ -1,8 +1,8 @@
 {
   "estimated_hours": 2.5,
   "smoke": {
-    "command": "KAROLIN_SMOKE=1 KAROLIN_ADAPTER=<jeu fait par make_adapter_dataset.py depuis les sorties du test fumée de l2_train> KAROLIN_SFT=data/training/grounded_sft KAROLIN_BASE=<instantané HF de Qwen3-0.6B> python -I kaggle/l2_reload/l2_reload.py (9/9 réponses identiques à KerasHub, mêmes exactitude et invention ; étape int8 : construite, rechargée, 9 réponses, 6/9 identiques au fp32 sur ce LoRA de test à peine entraîné)",
-    "passed_commit": "41bbf318cebdb164f1195f25b687d84395c7f3ecc67947b8544139a81988b0a7",
+    "command": "KAROLIN_SMOKE=1 KAROLIN_ADAPTER=<jeu fait par make_adapter_dataset.py depuis les sorties du test fumée de l2_train> KAROLIN_SFT=data/training/grounded_sft_v2 KAROLIN_BASE=<instantané HF de Qwen3-0.6B> python -I kaggle/l2_reload/l2_reload.py (9/9 réponses identiques à KerasHub, mêmes exactitude et invention ; étape int8 : construite, rechargée, 9 réponses, 6/9 identiques au fp32 sur ce LoRA de test à peine entraîné) ; jeu v2 (2026-12-07 18:35) : 12/12 exemples identiques à KerasHub, int8 10/13 identiques",
+    "passed_commit": "7af9622cdc24ada4adb3c9ccc043d04512c0435f683c66da0cba53862ac6df97",
     "date": "2026-12-07"
   },
   "inputs_ready": [],
