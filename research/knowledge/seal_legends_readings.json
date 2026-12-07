@@ -15,8 +15,8 @@
    },
    "context_sovereigns": {
     "charlemagne": 2,
-    "charles2": 2,
-    "pepin": 2
+    "pepin": 2,
+    "charles2": 2
    }
   },
   {
@@ -134,8 +134,8 @@
    },
    "context_sovereigns": {
     "charlemagne": 1,
-    "charles2": 1,
-    "pepin": 1
+    "pepin": 1,
+    "charles2": 1
    }
   },
   {
@@ -331,8 +331,8 @@
     "karolus": 2
    },
    "context_sovereigns": {
-    "charles2": 2,
-    "pepin": 2
+    "pepin": 2,
+    "charles2": 2
    }
   },
   {
@@ -467,8 +467,8 @@
     "hugo": 2
    },
    "context_sovereigns": {
-    "hugues": 2,
-    "charles2": 2
+    "charles2": 2,
+    "hugues": 2
    }
   },
   {
@@ -804,8 +804,8 @@
     "pippinus": 2
    },
    "context_sovereigns": {
-    "l2": 1,
-    "pepin": 1
+    "pepin": 1,
+    "l2": 1
    }
   },
   {
@@ -1077,8 +1077,8 @@
     "otto": 2
    },
    "context_sovereigns": {
-    "conrad1": 1,
-    "louis-enfant": 1
+    "louis-enfant": 1,
+    "conrad1": 1
    }
   },
   {
@@ -2887,8 +2887,8 @@
     "hludowicus": 1
    },
    "context_sovereigns": {
-    "louis7": 1,
-    "l5": 1
+    "l5": 1,
+    "louis7": 1
    }
   },
   {
@@ -5359,10 +5359,10 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
+    "otton2": 1,
     "conrad1": 1,
-    "lothaire2": 1,
     "lothaire1": 1,
-    "otton2": 1
+    "lothaire2": 1
    }
   },
   {
@@ -6831,8 +6831,8 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
-    "charles2": 1,
-    "pepin": 1
+    "pepin": 1,
+    "charles2": 1
    }
   },
   {
@@ -6860,8 +6860,8 @@
     "hugo": 1
    },
    "context_sovereigns": {
-    "hugues": 1,
-    "charles2": 1
+    "charles2": 1,
+    "hugues": 1
    }
   },
   {
@@ -7022,8 +7022,8 @@
     "hugo": 1
    },
    "context_sovereigns": {
-    "hugues": 1,
-    "charles2": 1
+    "charles2": 1,
+    "hugues": 1
    }
   },
   {
@@ -7035,8 +7035,8 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
-    "hugues": 1,
-    "charles2": 1
+    "charles2": 1,
+    "hugues": 1
    }
   },
   {
@@ -7061,8 +7061,8 @@
    "latin_names": {},
    "context_sovereigns": {
     "l4": 1,
-    "l3": 1,
-    "l10": 1
+    "l10": 1,
+    "l3": 1
    }
   },
   {
@@ -7138,9 +7138,9 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
+    "l5": 1,
     "l4": 1,
-    "l3": 1,
-    "l5": 1
+    "l3": 1
    }
   },
   {
@@ -7210,8 +7210,8 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
-    "charles3": 1,
-    "louis2": 1
+    "louis2": 1,
+    "charles3": 1
    }
   },
   {
@@ -7430,9 +7430,9 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
+    "pepin": 1,
     "louis1": 1,
-    "charlemagne": 1,
-    "pepin": 1
+    "charlemagne": 1
    }
   },
   {
@@ -7718,8 +7718,8 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
-    "l4": 1,
-    "l5": 1
+    "l5": 1,
+    "l4": 1
    }
   },
   {
@@ -9261,9 +9261,9 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
-    "l6": 1,
+    "l5": 1,
     "l4": 1,
-    "l5": 1
+    "l6": 1
    }
   },
   {
@@ -10559,8 +10559,8 @@
    },
    "context_sovereigns": {
     "louis1": 1,
-    "lothaire1": 1,
     "charles2": 1,
+    "lothaire1": 1,
     "charlemagne": 1
    }
   },
@@ -10576,8 +10576,8 @@
    },
    "context_sovereigns": {
     "louis1": 1,
-    "lothaire1": 1,
     "charles2": 1,
+    "lothaire1": 1,
     "charlemagne": 1
    }
   },
@@ -10592,10 +10592,10 @@
     "karolus": 1
    },
    "context_sovereigns": {
-    "charles3": 1,
-    "lothaire1": 1,
+    "charlemagne": 1,
     "charles2": 1,
-    "charlemagne": 1
+    "charles3": 1,
+    "lothaire1": 1
    }
   },
   {
@@ -10609,10 +10609,10 @@
     "karolus": 1
    },
    "context_sovereigns": {
-    "charles3": 1,
-    "lothaire1": 1,
+    "charlemagne": 1,
     "charles2": 1,
-    "charlemagne": 1
+    "charles3": 1,
+    "lothaire1": 1
    }
   },
   {
@@ -10685,8 +10685,8 @@
    "pages": 1,
    "latin_names": {},
    "context_sovereigns": {
-    "l6": 1,
-    "jeanne-navarre": 1
+    "jeanne-navarre": 1,
+    "l6": 1
    }
   },
   {
@@ -10826,8 +10826,8 @@
     "karolus": 1
    },
    "context_sovereigns": {
-    "charles3": 1,
     "charles2": 1,
+    "charles3": 1,
     "charlemagne": 1
    }
   },
@@ -10978,11 +10978,11 @@
     "hludowicus": 1
    },
    "context_sovereigns": {
-    "charles-gros": 1,
-    "charlemagne": 1,
     "conrad1": 1,
+    "charlemagne": 1,
     "louis-germ": 1,
-    "louis-enfant": 1
+    "louis-enfant": 1,
+    "charles-gros": 1
    }
   },
   {
@@ -10996,8 +10996,8 @@
     "otto": 1
    },
    "context_sovereigns": {
-    "conrad1": 1,
-    "louis-enfant": 1
+    "louis-enfant": 1,
+    "conrad1": 1
    }
   },
   {

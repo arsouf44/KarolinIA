@@ -70,6 +70,24 @@ LATIN_NAMES = {
     "regina": r"\bREGIN(?:A|E|AE)\b",
 }
 LATIN_RE = {k: re.compile(v) for k, v in LATIN_NAMES.items()}
+SEAL_RE = re.compile(r"\b(?:sceau|sceaux|contre-sceau\w*|siegel\w*|rucksiegel\w*|seal|seals|counterseal\w*|bulle d'or|bulle de plomb|"
+                     r"goldbulle\w*|bleibulle\w*|matrice\w*|typar\w*|empreinte\w*|sigillum|sigillo|anneau sigillaire|siegelring\w*)\b")
+# traits d'observation sigillaire (pour l'atlas) : repérés dans la phrase
+SEAL_FEATURES = {k: re.compile(v) for k, v in {
+    "forme_ronde": r"\b(?:rond|ronde|rund|round|circulaire)\b", "forme_ovale": r"\b(?:ovale|oval)\b",
+    "dimensions": r"\b\d{2,3}\s?(?:mm|mill|millim)",
+    "cire": r"\b(?:cire|wachs\w*|wax)\b", "plomb_or": r"\b(?:plomb|blei\w*|lead|gold\w*|golden|chrysobull\w*)\b|\b(?:en|d') ?or\b",
+    "plaque": r"\bplaqu\w*|aufgedr\w*|applied", "pendant": r"\bpendant\w*|anhang\w*|hanging|lacs|queue",
+    "buste": r"\bbuste\w*|brustbild\w*|bust\b", "trone_majeste": r"\btrone\w*|majeste|thron\w*|throne|majestat\w*",
+    "equestre": r"\bequestre\w*|reiter\w*|equestrian", "couronne": r"\bcouronn\w*|krone\w*|crown\w*|diadem\w*",
+    "sceptre": r"\bsceptre\w*|zepter\w*|scepter\w*", "lys": r"\blys\b|\blis\b|lilie\w*|fleur\w* de l",
+    "globe": r"\bglobe\w*|reichsapfel\w*|\borb\b", "laure": r"\blaur\w*|lorbeer\w*",
+    "intaille_antique": r"\bintaille\w*|gemme\w*|antique\w*|antik\w*|intaglio\w*|camee\w*|cameo\w*",
+    "cristal": r"\bcristal\w*|kristall\w*|crystal\w*", "contre_sceau": r"\bcontre-sceau\w*|rucksiegel\w*|counterseal\w*|revers\w*",
+    "legende": r"\blegende\w*|umschrift\w*|legend\w*|inscription\w*",
+    "faux": r"\bfaux\b|falsch\w*|forg\w*|surmoul\w*|nachgeahmt\w*",
+    "matrice": r"\bmatrice\w*|typar\w*|stempel\w*|matrix",
+}.items()}
 
 
 def clean(text: str) -> str:
@@ -136,6 +154,7 @@ def scan(limit: int | None = None) -> dict:
     fq = (OUT / "open_questions.jsonl").open("w", encoding="utf-8")
     fl = (OUT / "legend_mentions.jsonl").open("w", encoding="utf-8")
     fm = (OUT / "monogram_mentions.jsonl").open("w", encoding="utf-8")
+    fs_ = (OUT / "seal_passages.jsonl").open("w", encoding="utf-8")
     cnt = collections.Counter()
     by_sov = collections.defaultdict(collections.Counter)
     by_topic_q = collections.Counter()
@@ -157,10 +176,11 @@ def scan(limit: int | None = None) -> dict:
         tier = tiers.get((pid, page))
         has_open = tier != "hors_sujet" and OPEN_RE.search(ftext) is not None
         has_mono = "monogram" in ftext or "vollziehungsstrich" in ftext
+        has_seal = bool(SEAL_RE.search(ftext)) and tier != "hors_sujet"
         has_leg = ROYAL_IN_CAPS.search(text) is not None or ("gende" in ftext or "umschrift" in ftext or "legend" in ftext or "inscri" in ftext)
-        if not (has_open or has_mono or has_leg):
+        if not (has_open or has_mono or has_leg or has_seal):
             continue
-        sents = sentences(text) if (has_open or has_mono) else []
+        sents = sentences(text) if (has_open or has_mono or has_seal) else []
         fsents = [fold(s) for s in sents]
         ref = {"publication_id": pid, "page": page, "label": label, "tier": tier}
         if has_open:
@@ -197,6 +217,20 @@ def scan(limit: int | None = None) -> dict:
                 cnt["monogram_mentions"] += 1
                 for sv in sovs:
                     by_sov[sv]["monogram_mentions"] += 1
+        if has_seal:
+            for i, (s, fs) in enumerate(zip(sents, fsents)):
+                if not SEAL_RE.search(fs):
+                    continue
+                sovs = sovereigns_in(" ".join(fsents[max(0, i - 1):i + 1]))
+                if not sovs:
+                    continue
+                feats = [k for k, r in SEAL_FEATURES.items() if r.search(fs)]
+                rec = dict(ref, sovereigns=sorted(sovs), features=feats, latin_names=latin_names(s),
+                           snippet=snippet(s, SEAL_RE.search(fs).start()))
+                fs_.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                cnt["seal_passages"] += 1
+                for sv in sovs:
+                    by_sov[sv]["seal_passages"] += 1
         if has_leg:
             for leg, pos in legends_in(text):
                 ctx = fold(text[max(0, pos - 700):pos + 400])
@@ -222,7 +256,7 @@ def scan(limit: int | None = None) -> dict:
                     by_sov[sv]["legend_mentions"] += 1
         if n % 20000 == 0:
             print(f"{n} pages lues, {dict(cnt)} ({time.time() - t0:.0f}s)", flush=True)
-    for f in (fq, fl, fm):
+    for f in (fq, fl, fm, fs_):
         f.close()
     load_tables(con)
     SUMMARY.mkdir(parents=True, exist_ok=True)
@@ -246,6 +280,9 @@ def scan(limit: int | None = None) -> dict:
 def load_tables(con: sqlite3.Connection) -> None:
     con.executescript("""
     DROP TABLE IF EXISTS lit_open_question; DROP TABLE IF EXISTS lit_legend_mention; DROP TABLE IF EXISTS lit_monogram_mention;
+    DROP TABLE IF EXISTS lit_seal_passage;
+    CREATE TABLE lit_seal_passage (id INTEGER PRIMARY KEY, publication_id TEXT, page INTEGER, label TEXT, tier TEXT,
+        sovereigns TEXT, features TEXT, latin_names TEXT, snippet TEXT);
     CREATE TABLE lit_open_question (id INTEGER PRIMARY KEY, publication_id TEXT, page INTEGER, label TEXT, tier TEXT,
         cue TEXT, categories TEXT, topics TEXT, sovereigns TEXT, snippet TEXT);
     CREATE TABLE lit_legend_mention (id INTEGER PRIMARY KEY, publication_id TEXT, page INTEGER, label TEXT, tier TEXT,
@@ -266,6 +303,9 @@ def load_tables(con: sqlite3.Connection) -> None:
     con.executemany("INSERT INTO lit_monogram_mention (publication_id,page,label,tier,sovereigns,topics,latin_names,snippet) VALUES (?,?,?,?,?,?,?,?)",
                     ((r["publication_id"], r["page"], r["label"], r["tier"], json.dumps(r["sovereigns"]), json.dumps(r["topics"]),
                       json.dumps(r["latin_names"]), r["snippet"]) for r in rows("monogram_mentions.jsonl")))
+    con.executemany("INSERT INTO lit_seal_passage (publication_id,page,label,tier,sovereigns,features,latin_names,snippet) VALUES (?,?,?,?,?,?,?,?)",
+                    ((r["publication_id"], r["page"], r["label"], r["tier"], json.dumps(r["sovereigns"]), json.dumps(r["features"]),
+                      json.dumps(r["latin_names"]), r["snippet"]) for r in rows("seal_passages.jsonl")))
     con.executescript("""
     CREATE INDEX IF NOT EXISTS ix_oq_pub ON lit_open_question(publication_id);
     CREATE INDEX IF NOT EXISTS ix_lm_norm ON lit_legend_mention(normalized);

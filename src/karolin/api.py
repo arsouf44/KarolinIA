@@ -512,6 +512,18 @@ def pattern_candidates(kind: str = "", verdict: str = "", group: str = "", limit
             "qualification": "candidats mesurés, pas des conclusions : relire les actes nommés, chercher les explications ordinaires"}
 
 
+def sovereign_atlas(sovereign: str) -> dict:
+    """Atlas d'un souverain ou d'une reine : sceaux (catalogue, témoins, photographies, légendes lues,
+    passages descriptifs et traits observés, questions ouvertes) et monogrammes, avec les LACUNES."""
+    from karolin.knowledge import atlas
+    con = _con()
+    con.row_factory = sqlite3.Row
+    try:
+        return atlas.build_one(con, sovereign)
+    except sqlite3.OperationalError as e:
+        return {"erreur": f"{e} : lancer python -m karolin.knowledge.scan"}
+
+
 def read_handwriting(image_path: str, line: bool = False) -> dict:
     """Lecture HTR qualifiée (Kraken + CATMuS Medieval) d'une image de ligne ou de page : texte
     graphématique non édité, confiance par ligne, erreur mesurée sur le test CATMuS. Répond

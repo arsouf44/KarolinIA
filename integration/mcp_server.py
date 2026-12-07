@@ -68,6 +68,13 @@ def seal_legends(sovereign: str = "", query: str = "", limit: int = 100) -> dict
     return api.seal_legends(sovereign, query, limit)
 
 
+@server.tool(description="ATLAS d'un souverain ou d'une reine (id, ex. charles2, louis7, l1, judith) : sceaux (types Douët d'Arcq, "
+                         "état des sceaux des témoins, photographies, légendes lues dans la littérature, passages descriptifs "
+                         "et traits observés, questions ouvertes) et monogrammes (passages, traits, notices, images), avec les lacunes.")
+def sovereign_atlas(sovereign: str) -> dict:
+    return api.sovereign_atlas(sovereign)
+
+
 @server.tool(description="MONOGRAMMES : passages de la littérature (par souverain ou mot) et mentions des notices Karolin.")
 def monogram_passages(sovereign: str = "", query: str = "", limit: int = 100) -> dict:
     return api.monogram_passages(sovereign, query, limit)

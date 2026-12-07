@@ -1,9 +1,10 @@
 {
- "built_at": "2026-12-07T12:12:01Z",
+ "built_at": "2026-12-07T12:30:50Z",
  "counts": {
   "pages": 230218,
   "open_questions": 1723,
   "monogram_mentions": 3607,
+  "seal_passages": 2320,
   "legend_mentions": 1210
  },
  "open_questions_by_topic": {
@@ -29,224 +30,317 @@
  "by_sovereign": {
   "charlemagne": {
    "open_questions": 21,
+   "seal_passages": 222,
    "monogram_mentions": 137,
    "legend_mentions": 36
   },
-  "charles2": {
-   "open_questions": 29,
-   "monogram_mentions": 64,
-   "legend_mentions": 26
-  },
-  "louis6": {
-   "monogram_mentions": 69,
-   "legend_mentions": 7,
-   "open_questions": 7
-  },
-  "louis1": {
-   "monogram_mentions": 50,
-   "legend_mentions": 10,
-   "open_questions": 19
-  },
-  "louis7": {
-   "monogram_mentions": 36,
-   "legend_mentions": 19,
-   "open_questions": 6
-  },
-  "l1": {
-   "monogram_mentions": 43,
-   "legend_mentions": 8,
-   "open_questions": 6
-  },
-  "l5": {
-   "legend_mentions": 9,
-   "monogram_mentions": 29,
-   "open_questions": 7
-  },
-  "charles3": {
-   "monogram_mentions": 21,
-   "legend_mentions": 14,
-   "open_questions": 9
-  },
   "l3": {
+   "seal_passages": 338,
    "monogram_mentions": 5,
    "legend_mentions": 17,
    "open_questions": 10
   },
-  "clovis2": {
-   "monogram_mentions": 24,
-   "open_questions": 5
+  "l5": {
+   "seal_passages": 279,
+   "legend_mentions": 9,
+   "monogram_mentions": 29,
+   "open_questions": 7
   },
-  "louis5": {
-   "monogram_mentions": 19,
-   "open_questions": 2,
-   "legend_mentions": 1
+  "louis7": {
+   "monogram_mentions": 36,
+   "seal_passages": 241,
+   "legend_mentions": 19,
+   "open_questions": 6
   },
-  "pepin": {
-   "monogram_mentions": 8,
-   "legend_mentions": 8,
-   "open_questions": 5
+  "louis1": {
+   "seal_passages": 149,
+   "monogram_mentions": 50,
+   "legend_mentions": 10,
+   "open_questions": 19
+  },
+  "charles2": {
+   "open_questions": 29,
+   "seal_passages": 108,
+   "monogram_mentions": 64,
+   "legend_mentions": 26
+  },
+  "louis6": {
+   "seal_passages": 115,
+   "monogram_mentions": 69,
+   "legend_mentions": 7,
+   "open_questions": 7
+  },
+  "l10": {
+   "seal_passages": 180,
+   "open_questions": 5,
+   "legend_mentions": 6
   },
   "l4": {
+   "seal_passages": 150,
    "monogram_mentions": 11,
    "open_questions": 3,
    "legend_mentions": 6
   },
-  "charles-gros": {
-   "monogram_mentions": 7,
-   "legend_mentions": 12
-  },
-  "childeric1": {
-   "legend_mentions": 14,
-   "monogram_mentions": 4
-  },
-  "eudes": {
-   "monogram_mentions": 15,
-   "open_questions": 3
-  },
-  "lothaire": {
-   "monogram_mentions": 12,
+  "l1": {
+   "monogram_mentions": 43,
+   "seal_passages": 74,
+   "legend_mentions": 8,
    "open_questions": 6
   },
-  "hugues": {
-   "monogram_mentions": 9,
-   "legend_mentions": 6,
-   "open_questions": 2
-  },
-  "l2": {
-   "monogram_mentions": 12,
-   "open_questions": 2,
-   "legend_mentions": 3
-  },
-  "louis2": {
-   "monogram_mentions": 8,
-   "legend_mentions": 6
-  },
-  "otton2": {
-   "legend_mentions": 7,
-   "open_questions": 1,
-   "monogram_mentions": 5
-  },
   "l6": {
+   "seal_passages": 87,
    "legend_mentions": 8,
    "monogram_mentions": 3,
    "open_questions": 1
   },
-  "l10": {
-   "open_questions": 5,
-   "legend_mentions": 6
-  },
-  "philippe1": {
-   "monogram_mentions": 7,
-   "open_questions": 3
-  },
-  "clovis4": {
-   "legend_mentions": 6,
-   "monogram_mentions": 4
-  },
-  "clotaire2": {
-   "monogram_mentions": 7,
-   "open_questions": 2
-  },
-  "lothaire1": {
-   "open_questions": 3,
-   "legend_mentions": 6
+  "pepin": {
+   "seal_passages": 77,
+   "monogram_mentions": 8,
+   "legend_mentions": 8,
+   "open_questions": 5
   },
   "l8": {
+   "seal_passages": 83,
    "legend_mentions": 1,
    "monogram_mentions": 6,
    "open_questions": 2
   },
-  "louis4": {
-   "monogram_mentions": 9
+  "l2": {
+   "seal_passages": 75,
+   "monogram_mentions": 12,
+   "open_questions": 2,
+   "legend_mentions": 3
+  },
+  "childebert4": {
+   "seal_passages": 68,
+   "monogram_mentions": 3,
+   "legend_mentions": 2,
+   "open_questions": 2
+  },
+  "charles3": {
+   "monogram_mentions": 21,
+   "legend_mentions": 14,
+   "seal_passages": 25,
+   "open_questions": 9
+  },
+  "charles-gros": {
+   "monogram_mentions": 7,
+   "seal_passages": 48,
+   "legend_mentions": 12
+  },
+  "chilperic2": {
+   "seal_passages": 53,
+   "legend_mentions": 1,
+   "open_questions": 1
+  },
+  "childeric1": {
+   "seal_passages": 36,
+   "legend_mentions": 14,
+   "monogram_mentions": 4
   },
   "louis-germ": {
+   "seal_passages": 41,
    "monogram_mentions": 3,
    "open_questions": 4,
    "legend_mentions": 1
   },
+  "otton2": {
+   "seal_passages": 32,
+   "legend_mentions": 7,
+   "open_questions": 1,
+   "monogram_mentions": 5
+  },
+  "louis5": {
+   "monogram_mentions": 19,
+   "seal_passages": 22,
+   "open_questions": 2,
+   "legend_mentions": 1
+  },
+  "hugues": {
+   "monogram_mentions": 9,
+   "legend_mentions": 6,
+   "seal_passages": 25,
+   "open_questions": 2
+  },
+  "clovis2": {
+   "seal_passages": 7,
+   "monogram_mentions": 24,
+   "open_questions": 5
+  },
+  "louis2": {
+   "seal_passages": 19,
+   "monogram_mentions": 8,
+   "legend_mentions": 6
+  },
+  "clovis4": {
+   "seal_passages": 23,
+   "legend_mentions": 6,
+   "monogram_mentions": 4
+  },
+  "jeanne-navarre": {
+   "seal_passages": 25,
+   "legend_mentions": 2,
+   "monogram_mentions": 2
+  },
   "thierry3": {
+   "seal_passages": 21,
    "monogram_mentions": 4,
    "open_questions": 1,
    "legend_mentions": 2
   },
+  "philippe1": {
+   "monogram_mentions": 7,
+   "seal_passages": 18,
+   "open_questions": 3
+  },
+  "lothaire": {
+   "seal_passages": 9,
+   "monogram_mentions": 12,
+   "open_questions": 6
+  },
+  "l11": {
+   "monogram_mentions": 1,
+   "seal_passages": 19,
+   "legend_mentions": 2,
+   "open_questions": 2
+  },
+  "eudes": {
+   "monogram_mentions": 15,
+   "seal_passages": 5,
+   "open_questions": 3
+  },
+  "louis-enfant": {
+   "seal_passages": 14,
+   "legend_mentions": 4,
+   "monogram_mentions": 1
+  },
+  "robert1": {
+   "monogram_mentions": 2,
+   "seal_passages": 14,
+   "legend_mentions": 1,
+   "open_questions": 1
+  },
+  "lothaire1": {
+   "seal_passages": 9,
+   "open_questions": 3,
+   "legend_mentions": 6
+  },
+  "clotaire2": {
+   "seal_passages": 7,
+   "monogram_mentions": 7,
+   "open_questions": 2
+  },
   "robert2": {
    "monogram_mentions": 6,
+   "seal_passages": 9,
    "open_questions": 1
   },
   "conrad1": {
    "open_questions": 1,
+   "seal_passages": 9,
    "legend_mentions": 5,
    "monogram_mentions": 1
   },
-  "childebert4": {
-   "monogram_mentions": 3,
-   "legend_mentions": 2,
+  "louis4": {
+   "seal_passages": 7,
+   "monogram_mentions": 9
+  },
+  "dagobert1": {
+   "seal_passages": 11,
+   "monogram_mentions": 1,
+   "legend_mentions": 1,
    "open_questions": 2
+  },
+  "childeric3": {
+   "seal_passages": 11,
+   "legend_mentions": 1
+  },
+  "lothaire2": {
+   "seal_passages": 7,
+   "open_questions": 2,
+   "legend_mentions": 2,
+   "monogram_mentions": 1
+  },
+  "childebert1": {
+   "legend_mentions": 3,
+   "seal_passages": 5
+  },
+  "jeanne-evreux": {
+   "seal_passages": 7
+  },
+  "clotaire3": {
+   "seal_passages": 3,
+   "open_questions": 2,
+   "monogram_mentions": 1
+  },
+  "bertrade-laon": {
+   "monogram_mentions": 1,
+   "seal_passages": 4,
+   "open_questions": 1
+  },
+  "zwentibold": {
+   "monogram_mentions": 2,
+   "seal_passages": 3,
+   "legend_mentions": 1
   },
   "raoul": {
    "monogram_mentions": 1,
    "open_questions": 5
   },
-  "l11": {
-   "monogram_mentions": 1,
-   "legend_mentions": 2,
-   "open_questions": 2
+  "blanche-castille": {
+   "seal_passages": 5
   },
-  "lothaire2": {
-   "open_questions": 2,
-   "legend_mentions": 2,
-   "monogram_mentions": 1
+  "carloman2": {
+   "seal_passages": 2,
+   "open_questions": 3
   },
-  "louis-enfant": {
-   "legend_mentions": 4,
-   "monogram_mentions": 1
+  "carloman1": {
+   "seal_passages": 5
   },
-  "dagobert1": {
-   "monogram_mentions": 1,
-   "legend_mentions": 1,
-   "open_questions": 2
+  "l12": {
+   "seal_passages": 4,
+   "legend_mentions": 1
   },
-  "robert1": {
-   "monogram_mentions": 2,
-   "legend_mentions": 1,
+  "louis-jeune": {
+   "seal_passages": 4,
    "open_questions": 1
+  },
+  "marguerite-provence": {
+   "seal_passages": 4
+  },
+  "isabelle-hainaut": {
+   "seal_passages": 3,
+   "legend_mentions": 1
   },
   "henri1": {
    "monogram_mentions": 3,
    "open_questions": 1
   },
-  "jeanne-navarre": {
-   "legend_mentions": 2,
-   "monogram_mentions": 2
-  },
   "judith": {
    "monogram_mentions": 4
   },
-  "childebert1": {
-   "legend_mentions": 3
+  "alienor": {
+   "seal_passages": 4
   },
-  "zwentibold": {
-   "monogram_mentions": 2,
-   "legend_mentions": 1
-  },
-  "clotaire3": {
-   "open_questions": 2,
-   "monogram_mentions": 1
-  },
-  "carloman2": {
-   "open_questions": 3
+  "jeanne-bourbon": {
+   "seal_passages": 3
   },
   "childeric2": {
    "legend_mentions": 1,
    "open_questions": 1
   },
-  "bertrade-laon": {
-   "monogram_mentions": 1,
-   "open_questions": 1
+  "adele-champagne": {
+   "seal_passages": 2
   },
-  "chilperic2": {
-   "legend_mentions": 1,
-   "open_questions": 1
+  "conrad-bg": {
+   "seal_passages": 2
+  },
+  "edgar": {
+   "seal_passages": 2
+  },
+  "clotaire1": {
+   "monogram_mentions": 1,
+   "seal_passages": 1
   },
   "constance-arles": {
    "monogram_mentions": 1
@@ -254,17 +348,14 @@
   "anne-kiev": {
    "monogram_mentions": 1
   },
-  "isabelle-hainaut": {
-   "legend_mentions": 1
+  "arnulf": {
+   "seal_passages": 1
   },
   "bertrade-montfort": {
    "open_questions": 1
   },
-  "childeric3": {
-   "legend_mentions": 1
-  },
-  "l12": {
-   "legend_mentions": 1
+  "louis2-it": {
+   "seal_passages": 1
   },
   "fastrade": {
    "open_questions": 1
@@ -272,14 +363,11 @@
   "offa": {
    "open_questions": 1
   },
-  "clotaire1": {
-   "monogram_mentions": 1
-  },
   "louis3": {
    "open_questions": 1
   },
-  "louis-jeune": {
-   "open_questions": 1
+  "l9": {
+   "seal_passages": 1
   },
   "carloman-bav": {
    "open_questions": 1
