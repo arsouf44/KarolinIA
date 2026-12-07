@@ -86,11 +86,18 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
   ou reines sans aucune donnée sigillaire dans le corpus lu.
 - HTR : Kraken CATMuS, CER 3,11 % (chartes 3,78 %) ; souscriptions en lettres allongées non lues ; TrOCR (4 modèles)
   comparé sur les mêmes lignes : CER 0,31–0,41, écarté.
-- L2 (TPU) : prêt, préflight PRÊT ; mesure de débit `karolin-l2-tpu` en file d'attente Kaggle depuis 08:16 UTC (toujours à 14:13).
+- L2 (TPU) : prêt, préflight PRÊT ; mesure de débit `karolin-l2-tpu` en file d'attente Kaggle depuis 08:16 UTC (toujours à
+  17:15 ; API Kaggle limitée en débit à partir de 17:26, surveillance ralentie).
+- **Service de L2 sur machine de 15 Go** (`karolin.inference.int8`, `karolin.inference.reader`, outil MCP `ask_model`) :
+  LoRA fusionné + int8 par ligne, PyTorch seul ; Qwen3-8B : 8,8 Go, mémoire max 9,9 Go, ~22 s par réponse sur 4 cœurs.
+  Le noyau `kaggle/l2_reload` produit `l2_int8/` après l'entraînement ; le placer et définir `KAROLIN_L2_DIR`.
+  Barrière : une valeur ne sort que si elle est mot pour mot dans la preuve montrée, puis V1–V6.
 
 ## Prochaines commandes
 1. Dès que `arsenegomez/karolin-l2-tpu` est terminé : lire `l2_tpu_results.json`, puis
    `python3 -m karolin.compute.preflight push kaggle/l2_train` (consigne du commanditaire).
+   Après L2 : `make_adapter_dataset.py` → jeu privé `karolin-l2-adapter-v1` → `preflight push kaggle/l2_reload`
+   (CPU) → télécharger `l2_int8/` (≈ 9 Go) → `KAROLIN_L2_DIR=… python -m karolin.inference.reader --eval 64`.
 2. Noyau texte suivant : échantillonnage selon `weight` du corpus v1. Le CPT complet n'est pas
    faisable sur T4 (≈ 290 h) : mesurer d'abord le débit TPU (noyau de mesure testé sur CPU).
 3. Nouveaux dossiers : écrire une spécification dans `research/dossiers/specs/` puis

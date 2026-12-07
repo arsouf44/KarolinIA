@@ -1,10 +1,10 @@
 {
-  "estimated_hours": 2.0,
+  "estimated_hours": 2.5,
   "smoke": {
-    "command": "KAROLIN_SMOKE=1 KAROLIN_ADAPTER=<jeu fait par make_adapter_dataset.py depuis les sorties du test fumée de l2_train> KAROLIN_SFT=data/training/grounded_sft KAROLIN_BASE=<instantané HF de Qwen3-0.6B> python kaggle/l2_reload/l2_reload.py (9/9 réponses identiques à KerasHub, mêmes exactitude et invention)",
-    "passed_commit": "871f60d88677d38043daf6fb46591f6b5260f232a998723559d680f165e1c7e6",
+    "command": "KAROLIN_SMOKE=1 KAROLIN_ADAPTER=<jeu fait par make_adapter_dataset.py depuis les sorties du test fumée de l2_train> KAROLIN_SFT=data/training/grounded_sft KAROLIN_BASE=<instantané HF de Qwen3-0.6B> python -I kaggle/l2_reload/l2_reload.py (9/9 réponses identiques à KerasHub, mêmes exactitude et invention ; étape int8 : construite, rechargée, 9 réponses, 6/9 identiques au fp32 sur ce LoRA de test à peine entraîné)",
+    "passed_commit": "41bbf318cebdb164f1195f25b687d84395c7f3ecc67947b8544139a81988b0a7",
     "date": "2026-12-07"
   },
   "inputs_ready": [],
-  "note": "noyau CPU, aucun quota ; à lancer après karolin-l2-train, une fois le jeu karolin-l2-adapter-v1 publié"
+  "note": "noyau CPU, aucun quota ; à lancer après karolin-l2-train, une fois le jeu karolin-l2-adapter-v1 publié ; sortie ≈ 10 Go (adaptateur PEFT + l2_int8)"
 }

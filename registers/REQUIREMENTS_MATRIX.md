@@ -192,7 +192,7 @@ registre fixe l'écart, poste par poste.
 | Exigence | État | Lacunes |
 |---|---|---|
 | Code, configurations, reproduction | ✅ | dépôt public. Dépendances non verrouillées (pas de lockfile). |
-| Poids publiés + SHA-256 + rechargement depuis un environnement propre | 🧪 | Adaptateur L1 publié en jeu Kaggle **privé** (`karolin-l1-adapter-v1`, SHA-256 au manifeste) ; rechargé dans un conteneur Kaggle neuf : empreintes conformes, tirage reproduit, mais comportement seulement en partie reproduit sur la base bf16 (abstention 71,4 % contre 90,7 %) → servir sur la base NF4 (`evaluation/results/l1_reload.json`). Rien n’est publié sur HF. L2 : conversion exacte vers PEFT et noyau de rechargement CPU prêts (`karolin.training.l2_export`, `kaggle/l2_reload`, test fumée 9/9 identiques) ; L2 pas encore entraîné. |
+| Poids publiés + SHA-256 + rechargement depuis un environnement propre | 🧪 | Adaptateur L1 publié en jeu Kaggle **privé** (`karolin-l1-adapter-v1`, SHA-256 au manifeste) ; rechargé dans un conteneur Kaggle neuf : empreintes conformes, tirage reproduit, mais comportement seulement en partie reproduit sur la base bf16 (abstention 71,4 % contre 90,7 %) → servir sur la base NF4 (`evaluation/results/l1_reload.json`). Rien n’est publié sur HF. L2 : conversion exacte vers PEFT et noyau de rechargement CPU prêts (`karolin.training.l2_export`, `kaggle/l2_reload`, test fumée 9/9 identiques) ; version de service int8 pour machine de 15 Go (`karolin.inference.int8`, 8B de base mesuré : 9,9 Go de mémoire) et outil `ask_model` sous barrière ; L2 pas encore entraîné. |
 | Journaux d'entraînement réels, courbes | 🧪 | E2a seulement. |
 | Carte du modèle, registre des lacunes | 🧪 | Ce registre tient lieu de registre des lacunes. Carte du modèle absente. |
 

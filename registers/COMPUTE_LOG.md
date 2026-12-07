@@ -23,6 +23,7 @@ Toute consommation de quota est consignée ici (date, noyau, accélérateur, dur
 | 2026-12-07 | Claude Code (conteneur) | CPU | ~10 min | OCR du dépôt du commanditaire (Crystal clear EN, 22 feuillets) | lisibilité 0,994 ; D-024 |
 | 2026-12-07 | Claude Code (conteneur) | CPU | 3 × ~4 min | Passe sur toute la littérature (`karolin.knowledge.scan`), atlas, fouille, antériorités | D-025 ; tables `lit_*`, `pattern_candidate` |
 | 2026-12-07 | Kaggle `arsenegomez/karolin-semantic-index-s0` et `-s1` v1 | CPU (aucun quota) | en cours (≤ 10,5 h chacun) | Index sémantique multilingue (e5-base) du corpus v1, deux fragments | soumis après test fumée local |
+| 2026-12-07 | Claude Code (conteneur, 15 Go, 4 cœurs) | CPU | ~15 min | Service int8 de L2 : Qwen3-0.6B + LoRA de test, puis Qwen3-8B de base (téléchargé fragment par fragment, effacé après mesure) | 0.6B : 23/24 réponses gloutonnes identiques au bf16 ; 8B : construction 111 s, 8,8 Go, chargement ~7 s, mémoire max 9,9 Go, 8 questions en 173 s ; barrière : 8/8 sorties du modèle non entraîné rejetées |
 
 Quota réel (API `GetAcceleratorQuotaStatistics`, 2026-12-06 19:40 UTC, avant L1) : GPU 6 h/semaine (0,8 h
 consommées par E1), TPU 20 h/semaine (0 h), renouvellement 2026-12-12. Le 2026-12-07 avant E2b v2 :
