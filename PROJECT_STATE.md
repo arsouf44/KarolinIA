@@ -107,8 +107,8 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
 - L1 n'a consommé que 0,96 M jetons sur 168 M : c'est une mesure de référence, pas l'entraînement
   final. Les dates des notices ne sont pas restituées.
 - Textes latins des actes : extraits (D-020) mais OCR non corrigé, sans variantes ni traduction, alignement
-  faible ; HTR absent ; moteur explicatif R1 en phase pilote
+  faible ; HTR mesuré sur CATMuS (Kraken, CER 3,1 %) mais souscriptions en lettres allongées non lues ; moteur explicatif R1 en phase pilote
   (contrôle de contexte mesuré sur échantillons annotés par l'agent, non validé par un spécialiste).
-- Audit complet exigence par exigence : `registers/REQUIREMENTS_MATRIX.md`.
+- Audit complet exigence par exigence : `registers/REQUIREMENTS_MATRIX.md` ; carte du modèle : `deployment/MODEL_CARD.md`.
 - Aucun poids publié sur Hugging Face (vérifié par API). L1 mesuré ; E2b v2 en attente.
 - HAL : 136 textes mis à l'écart (robots.txt) ; option CORE écrite mais non exécutée (décision du commanditaire).

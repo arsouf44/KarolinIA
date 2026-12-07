@@ -14,10 +14,10 @@ Généré par `python -m karolin.evaluation.competences` depuis `evaluation/resu
 | Compréhension des actes (découpage acte par acte) | partiel | {"bornes_correctes": {"k": 34, "n": 40, "taux": 0.85, "ic95": [0.7093, 0.9294]}} | `acts_extraction.json` | Bornes des actes seulement ; parties du discours non évaluées sur échantillon annoté ; lecteur = l'agent. |
 | Détection des citations incorrectes ou hors contexte | mesuré | {"contexte_tenu_a_l_ecart_v3": {"k": 26, "n": 29, "taux": 0.8966, "ic95": [0.7361, 0.9642]}, "verificateur_V1_V6": "tests adversariaux (tests/test_verifier*.py)"} | `context_classifier_p4.json` | Classe « recognition » seulement ; étiquettes de l'agent. |
 | Recherche exhaustive des sources pertinentes | partiel | {"pages_pertinentes_gardees_test": 1.0, "n_R": 6} | `relevance.json` | Mesure le filtre de pertinence, pas le rappel d'une recherche documentaire. |
+| Lecture des écritures anciennes (HTR) | mesuré | {"CER_test_CATMuS_latin": 0.0311, "n_lignes": 855, "CER_chartes": 0.0378, "n_chartes": 195, "CER_lettres_de_base": 0.0187, "moteur": "Kraken + CATMuS Medieval 1.6.0 (TrOCR comparé : CER 0,31–0,41, écarté)"} | `htr_catmus.json` | Lignes CATMuS latines ≤ XIVe s. tenues à l'écart ; souscriptions en lettres allongées des actes Karolin non lues (essai interrompu après 3 images, non mesuré) ; pas de transcription en masse des images. |
 | Identification de matrices inconnues (ensemble ouvert) | non mesuré | — | `—` | Pas de protocole « souverain inconnu » exécuté. |
 | Sceaux fragmentaires | non mesuré | — | `—` | Pas de jeu de fragments annoté. |
 | Photographies dégradées | non mesuré | — | `—` | Pas de jeu dégradé contrôlé. |
-| Lecture des écritures anciennes (HTR) | non mesuré | — | `—` | CATMuS/CREMMA non évalués ; aucune vérité terrain de transcription. |
 | Traduction de passages complexes | non mesuré | — | `—` | Aucune traduction produite ni évaluée. |
 | Qualité des explications historiques | non mesuré | — | `—` | Dossiers P4, P1 produits ; aucune validation par un spécialiste (non simulée). |
 | Hypothèses nouvelles et vérifiables | non mesuré | — | `—` | Aucune mesure ; pilotes de découverte non évalués. |

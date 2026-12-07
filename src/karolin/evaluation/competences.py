@@ -93,11 +93,20 @@ def build() -> list[dict]:
         row("Recherche exhaustive des sources pertinentes", "partiel",
             {"pages_pertinentes_gardees_test": t["relevant_recall"], "n_R": sum(t["confusion"]["R"].values())},
             "relevance.json", "Mesure le filtre de pertinence, pas le rappel d'une recherche documentaire.")
+    htr = load("htr_catmus.json")
+    if htr:
+        t = htr["runs"]["kraken__catmus-medieval-1.6.0.mlmodel@ink__test__cap60"]
+        doc = t["by_genre"]["documentaire"]
+        row("Lecture des écritures anciennes (HTR)", "mesuré",
+            {"CER_test_CATMuS_latin": t["all"]["cer"], "n_lignes": t["all"]["lines"], "CER_chartes": doc["cer"],
+             "n_chartes": doc["lines"], "CER_lettres_de_base": t["all"]["cer_base"],
+             "moteur": "Kraken + CATMuS Medieval 1.6.0 (TrOCR comparé : CER 0,31–0,41, écarté)"},
+            "htr_catmus.json", "Lignes CATMuS latines ≤ XIVe s. tenues à l'écart ; souscriptions en lettres allongées des "
+            "actes Karolin non lues (essai interrompu après 3 images, non mesuré) ; pas de transcription en masse des images.")
     for comp, why in [
         ("Identification de matrices inconnues (ensemble ouvert)", "Pas de protocole « souverain inconnu » exécuté."),
         ("Sceaux fragmentaires", "Pas de jeu de fragments annoté."),
         ("Photographies dégradées", "Pas de jeu dégradé contrôlé."),
-        ("Lecture des écritures anciennes (HTR)", "CATMuS/CREMMA non évalués ; aucune vérité terrain de transcription."),
         ("Traduction de passages complexes", "Aucune traduction produite ni évaluée."),
         ("Qualité des explications historiques", "Dossiers P4, P1 produits ; aucune validation par un spécialiste (non simulée)."),
         ("Hypothèses nouvelles et vérifiables", "Aucune mesure ; pilotes de découverte non évalués."),

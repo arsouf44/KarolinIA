@@ -339,6 +339,20 @@
   "limite": "Mesure le filtre de pertinence, pas le rappel d'une recherche documentaire."
  },
  {
+  "competence": "Lecture des écritures anciennes (HTR)",
+  "statut": "mesuré",
+  "mesure": {
+   "CER_test_CATMuS_latin": 0.0311,
+   "n_lignes": 855,
+   "CER_chartes": 0.0378,
+   "n_chartes": 195,
+   "CER_lettres_de_base": 0.0187,
+   "moteur": "Kraken + CATMuS Medieval 1.6.0 (TrOCR comparé : CER 0,31–0,41, écarté)"
+  },
+  "source": "htr_catmus.json",
+  "limite": "Lignes CATMuS latines ≤ XIVe s. tenues à l'écart ; souscriptions en lettres allongées des actes Karolin non lues (essai interrompu après 3 images, non mesuré) ; pas de transcription en masse des images."
+ },
+ {
   "competence": "Identification de matrices inconnues (ensemble ouvert)",
   "statut": "non mesuré",
   "mesure": null,
@@ -358,13 +372,6 @@
   "mesure": null,
   "source": "—",
   "limite": "Pas de jeu dégradé contrôlé."
- },
- {
-  "competence": "Lecture des écritures anciennes (HTR)",
-  "statut": "non mesuré",
-  "mesure": null,
-  "source": "—",
-  "limite": "CATMuS/CREMMA non évalués ; aucune vérité terrain de transcription."
  },
  {
   "competence": "Traduction de passages complexes",
