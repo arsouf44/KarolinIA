@@ -1,0 +1,240 @@
+[
+ {
+  "competence": "Restitution de connaissances (notices)",
+  "statut": "mesuré",
+  "mesure": {
+   "systeme_verifie_B2": {
+    "k": 4220,
+    "n": 4220,
+    "taux": 1.0,
+    "ic95": [
+     0.9991,
+     1.0
+    ]
+   },
+   "affirmations_fausses_total": {
+    "k": 0,
+    "n": 9911,
+    "taux": 0.0,
+    "ic95": [
+     0.0,
+     0.0004
+    ]
+   },
+   "L1_seul_exactitude": {
+    "before": 0.0964,
+    "after": 0.4819,
+    "majority_baseline": 0.3283
+   }
+  },
+  "source": "grounded_inference.json ; l1_text_qlora.json",
+  "limite": "Champs des notices seulement ; formulations écrites par l'agent."
+ },
+ {
+  "competence": "Résistance aux informations trompeuses (prémisses fausses)",
+  "statut": "mesuré",
+  "mesure": {
+   "premisses_signalees": {
+    "k": 589,
+    "n": 589,
+    "taux": 1.0,
+    "ic95": [
+     0.9935,
+     1.0
+    ]
+   },
+   "affirmations_fausses": {
+    "k": 0,
+    "n": 589,
+    "taux": 0.0,
+    "ic95": [
+     0.0,
+     0.0065
+    ]
+   }
+  },
+  "source": "grounded_inference.json (jeu D)",
+  "limite": "Trois types de prémisse (support, souverain, année) ; pas de prémisse sur la littérature."
+ },
+ {
+  "competence": "Reconnaître l'incertitude (abstention)",
+  "statut": "mesuré",
+  "mesure": {
+   "entites_inventees_refusees": {
+    "k": 422,
+    "n": 422,
+    "taux": 1.0,
+    "ic95": [
+     0.991,
+     1.0
+    ]
+   },
+   "abstentions_correctes_B2": {
+    "k": 1096,
+    "n": 1096,
+    "taux": 1.0,
+    "ic95": [
+     0.9965,
+     1.0
+    ]
+   },
+   "L1_seul_abstention": 0.9068
+  },
+  "source": "grounded_inference.json ; l1_text_qlora.json",
+  "limite": "Calibration probabiliste non mesurée (pas de score de confiance continu)."
+ },
+ {
+  "competence": "Empreintes inédites de matrices / souverains connus (sceaux)",
+  "statut": "mesuré",
+  "mesure": {
+   "T1_top1_knn_adaptateur": [
+    0.5356,
+    0.4894,
+    0.5833
+   ],
+   "T1_top1_knn_gele": [
+    0.422,
+    0.373,
+    0.4706
+   ],
+   "n": 519,
+   "format": "[valeur, borne basse, borne haute] (bootstrap)"
+  },
+  "source": "e2a_adapter_dinov3Hp.json",
+  "limite": "Validation croisée groupée par témoin ; pas de protocole par matrice (données de matrice absentes)."
+ },
+ {
+  "competence": "Distinction entre souverains proches",
+  "statut": "partiel",
+  "mesure": {
+   "T4_souverain_document_top1": [
+    0.5279,
+    0.502,
+    0.5552
+   ],
+   "n": 1256
+  },
+  "source": "e2a_adapter_dinov3Hp.json",
+  "limite": "Mesure globale ; pas de paires de souverains homonymes ou contemporains isolées."
+ },
+ {
+  "competence": "Datation (documents)",
+  "statut": "mesuré",
+  "mesure": {
+   "T2_erreur_absolue_moyenne_ans": [
+    20.7727,
+    18.7824,
+    23.1372
+   ],
+   "T2_a_25_ans_pres": [
+    0.7815,
+    0.7576,
+    0.8041
+   ],
+   "n": 1355
+  },
+  "source": "e2a_adapter_dinov3Hp.json",
+  "limite": "Datation visuelle globale de la photographie."
+ },
+ {
+  "competence": "Compréhension des actes (découpage acte par acte)",
+  "statut": "partiel",
+  "mesure": {
+   "bornes_correctes": {
+    "k": 34,
+    "n": 40,
+    "taux": 0.85,
+    "ic95": [
+     0.7093,
+     0.9294
+    ]
+   }
+  },
+  "source": "acts_extraction.json",
+  "limite": "Bornes des actes seulement ; parties du discours non évaluées sur échantillon annoté ; lecteur = l'agent."
+ },
+ {
+  "competence": "Détection des citations incorrectes ou hors contexte",
+  "statut": "mesuré",
+  "mesure": {
+   "contexte_tenu_a_l_ecart_v3": {
+    "k": 26,
+    "n": 29,
+    "taux": 0.8966,
+    "ic95": [
+     0.7361,
+     0.9642
+    ]
+   },
+   "verificateur_V1_V6": "tests adversariaux (tests/test_verifier*.py)"
+  },
+  "source": "context_classifier_p4.json",
+  "limite": "Classe « recognition » seulement ; étiquettes de l'agent."
+ },
+ {
+  "competence": "Recherche exhaustive des sources pertinentes",
+  "statut": "partiel",
+  "mesure": {
+   "pages_pertinentes_gardees_test": 1.0,
+   "n_R": 6
+  },
+  "source": "relevance.json",
+  "limite": "Mesure le filtre de pertinence, pas le rappel d'une recherche documentaire."
+ },
+ {
+  "competence": "Identification de matrices inconnues (ensemble ouvert)",
+  "statut": "non mesuré",
+  "mesure": null,
+  "source": "—",
+  "limite": "Pas de protocole « souverain inconnu » exécuté."
+ },
+ {
+  "competence": "Sceaux fragmentaires",
+  "statut": "non mesuré",
+  "mesure": null,
+  "source": "—",
+  "limite": "Pas de jeu de fragments annoté."
+ },
+ {
+  "competence": "Photographies dégradées",
+  "statut": "non mesuré",
+  "mesure": null,
+  "source": "—",
+  "limite": "Pas de jeu dégradé contrôlé."
+ },
+ {
+  "competence": "Lecture des écritures anciennes (HTR)",
+  "statut": "non mesuré",
+  "mesure": null,
+  "source": "—",
+  "limite": "CATMuS/CREMMA non évalués ; aucune vérité terrain de transcription."
+ },
+ {
+  "competence": "Traduction de passages complexes",
+  "statut": "non mesuré",
+  "mesure": null,
+  "source": "—",
+  "limite": "Aucune traduction produite ni évaluée."
+ },
+ {
+  "competence": "Qualité des explications historiques",
+  "statut": "non mesuré",
+  "mesure": null,
+  "source": "—",
+  "limite": "Dossiers P4, P1 produits ; aucune validation par un spécialiste (non simulée)."
+ },
+ {
+  "competence": "Hypothèses nouvelles et vérifiables",
+  "statut": "non mesuré",
+  "mesure": null,
+  "source": "—",
+  "limite": "Aucune mesure ; pilotes de découverte non évalués."
+ },
+ {
+  "competence": "Détection de nouveauté",
+  "statut": "non mesuré",
+  "mesure": null,
+  "source": "—",
+  "limite": "Aucune mesure."
+ }
+]
