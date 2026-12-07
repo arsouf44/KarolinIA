@@ -1,6 +1,6 @@
 {
  "dataset": "karolin-text-v1",
- "built_at": "2026-12-07T11:32:18Z",
+ "built_at": "2026-12-07T11:46:39Z",
  "near_duplicate_groups": 187,
  "db": "/home/user/KarolinIA/knowledge/karolin.db",
  "db_sha256": "93076e7e8ce90ce8110886318bae2b71e2ddf69411b30d09b6cb484ccf116938",
@@ -8,25 +8,25 @@
  "segment_max_words": 1400,
  "files": {
   "train": {
-   "sha256": "70d88aa4e0ab3bc4efc0024784acb3992d99d400f144db2a56265df11ad038ec",
-   "bytes": 729079855
+   "sha256": "e1450dd82808d9d6014e2e6d5c80f39f2b77c4854721690c68b028f5a99062c0",
+   "bytes": 729081564
   },
   "val": {
    "sha256": "00ee5b6f6dedf9d7d04dbfd56193b4202869dc49d97b602d809fbd8d216bd199",
    "bytes": 9376542
   },
   "test": {
-   "sha256": "040c7742a7a55c62bb2dac08ad1a851e2d85ad58af543f37951f1587e658317c",
-   "bytes": 31115145
+   "sha256": "6093776a5438d74d3b770d1e4c85990a94287f116f665086bda838e598a1ba5f",
+   "bytes": 31113437
   }
  },
  "by_split_kind": {
   "test/littérature (priorité 1)": {
-   "segments": 1635,
-   "words": 1567945,
-   "chars": 10583912,
-   "tokens": 4256584,
-   "weighted_words": 1567945
+   "segments": 1634,
+   "words": 1567743,
+   "chars": 10582675,
+   "tokens": 4256206,
+   "weighted_words": 1567743
   },
   "test/littérature (priorité 2)": {
    "segments": 2011,
@@ -71,11 +71,11 @@
    "weighted_words": 347921
   },
   "train/littérature (priorité 1)": {
-   "segments": 26543,
-   "words": 26515351,
-   "chars": 175020610,
-   "tokens": 66730070,
-   "weighted_words": 26515351
+   "segments": 26544,
+   "words": 26515553,
+   "chars": 175021847,
+   "tokens": 66730448,
+   "weighted_words": 26515553
   },
   "train/littérature (priorité 2)": {
    "segments": 24205,
@@ -128,8 +128,8 @@
   }
  },
  "publications_with_text_by_split": {
-  "train": 1558,
-  "test": 31,
+  "train": 1559,
+  "test": 30,
   "val": 25
  },
  "publication_leakage_between_splits": {
@@ -153,5 +153,18 @@
   },
   "priority": "0 fiches, 1 coeur, 2 pertinent, 3 peripherique, 4 hors_sujet (poids 0)"
  },
- "rule": "aucun texte sans droit E = oui ; fiches : champs vides jamais complétés"
+ "rule": "aucun texte sans droit E = oui ; fiches : champs vides jamais complétés ; dépôts du commanditaire toujours en entraînement",
+ "sponsor_deposits_forced_train": [
+  "pub:6d0442b48afa",
+  "pub:depot:186ed1c498c3a34d",
+  "pub:depot:2367f773247c7c1f",
+  "pub:depot:4a53a68cf056efbc",
+  "pub:depot:75c2c0f0a855b2f2",
+  "pub:depot:773fcaee0749788b",
+  "pub:depot:9c228e4b8f325461",
+  "pub:persee:bec_0373-6237_1946_num_106_2_449368",
+  "pub:persee:crai_0065-0536_1988_num_132_1_14575",
+  "pub:seed:le-corpus-des-documents-merovingiens-et-carolingiens-des-arc",
+  "pub:seed:les-sceaux-des-rois-chevelus"
+ ]
 }
