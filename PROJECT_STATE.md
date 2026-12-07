@@ -78,7 +78,8 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
   `pattern_candidate` dans la base.
 - `test_hypothesis` : toute hypothèse de l'étude se confronte aux 2 603 actes des éditions ou aux 2 443 témoins
   (traits nommés ou `re:` sur le latin normalisé ; Fisher ; exceptions nommées ; comparaisons ; nouveauté).
-- Mesures : questions ouvertes précision 0,55 [0,40–0,69] (test tenu à l'écart) ; nouveauté : retrouve comme connu
+- Mesures : questions ouvertes : relevé brut 0,55 [0,40–0,69], filtre appris 0,74 [0,54–0,88] (rappel 0,77) sur 40 extraits
+  de test ; nouveauté : retrouve comme connu
   le titre *Romanorum* d'Otton II (981) ; fouille v2 : 237 candidats, 8 non trouvés dans le corpus lu (connus :
   lacune du corpus allemand) ; années des actes 19/19 justes (tirage tenu à l'écart), émetteurs départagés 271/273.
 - Lacunes majeures : Dalas 1991 (sceaux des rois) et Nielen 2011 (sceaux des reines) non acquis ; 71 souverains

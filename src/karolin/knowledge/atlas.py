@@ -82,7 +82,7 @@ def build_one(con: sqlite3.Connection, sid: str) -> dict:
         p["features"] = _j(p["features"])
     oq = [dict(r) for r in con.execute(
         "SELECT q.publication_id, q.page, q.label, q.cue, q.categories, q.topics, q.snippet, p.title, p.authors, p.year "
-        "FROM lit_open_question q LEFT JOIN publication p ON p.id=q.publication_id WHERE q.sovereigns LIKE ? AND q.doublon_de IS NULL", (like,))]
+        "FROM lit_open_question q LEFT JOIN publication p ON p.id=q.publication_id WHERE q.sovereigns LIKE ? AND q.doublon_de IS NULL AND (q.score_pertinence IS NULL OR q.score_pertinence >= 0.6)", (like,))]
     oq = [q for q in oq if set(_j(q["topics"])) & set(SEAL_TOPICS)]
     mono_rows = [dict(r) for r in con.execute(
         "SELECT m.publication_id, m.page, m.label, m.snippet, m.latin_names, p.title, p.authors, p.year "

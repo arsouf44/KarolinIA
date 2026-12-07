@@ -57,9 +57,11 @@ def novelty_check(claim: str, k: int = 10) -> dict:
 
 @server.tool(description="Questions OUVERTES déclarées par les auteurs : non résolu, débat, anomalie signalée, étude à faire ; "
                          "filtres thème (sceau, legende, monogramme, chancellerie, acte…), souverain (id), catégorie, mot. "
-                         "Précision mesurée 0,55 : passages à examiner.")
-def open_questions(topic: str = "", sovereign: str = "", category: str = "", query: str = "", limit: int = 50) -> dict:
-    return api.open_questions(topic, sovereign, category, query, limit)
+                         "Filtre appris par défaut (précision 0,74, rappel 0,77 sur test ; relevé brut 0,55) ; "
+                         "probables_seulement=false rend tout le relevé. Passages à lire avant usage.")
+def open_questions(topic: str = "", sovereign: str = "", category: str = "", query: str = "", limit: int = 50,
+                   probables_seulement: bool = True) -> dict:
+    return api.open_questions(topic, sovereign, category, query, limit, probables_seulement)
 
 
 @server.tool(description="LÉGENDES SIGILLAIRES : catalogue Douët d'Arcq + toutes les lectures relevées dans la littérature "

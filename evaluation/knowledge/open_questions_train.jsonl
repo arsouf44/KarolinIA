@@ -1,0 +1,120 @@
+{"split": "entrainement", "publication_id": "pub:iavol:recueildesacte00fran", "page": 195, "cue": "aucun autre exemple", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "dbc297a07bdc6ace"}
+{"split": "entrainement", "publication_id": "pub:oa:W2335018588", "page": 142, "cue": "on en ignore", "categories": ["question_ouverte"], "label": "pertinent", "snippet_sha1": "a2962fd5149c5138"}
+{"split": "entrainement", "publication_id": "pub:iavol:Bresslau", "page": 156, "cue": "merkwurdigen", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "6a895141b7c50139"}
+{"split": "entrainement", "publication_id": "pub:oa:W4253490315", "page": 44, "cue": "auffallend", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "ff7117f8529294af"}
+{"split": "entrainement", "publication_id": "pub:oa:W2315422752", "page": 2, "cue": "anomalieen", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "0901cb5edc8cb78d"}
+{"split": "entrainement", "publication_id": "pub:iavol:handbuchderurkun00bresuoft", "page": 150, "cue": "ungewohnlich", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "c5497809b51f362b"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel18sociuoft", "page": 257, "cue": "reste a determiner", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "e9e929118e4b2aa9"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel69sociuoft", "page": 568, "cue": "anomalies", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "df471907fbbe51e7"}
+{"split": "entrainement", "publication_id": "pub:oa:W7161632319", "page": 18, "cue": "singular", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "b631de291bcad6fd"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel52sociuoft", "page": 42, "cue": "reste a determiner", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "926087fb418c04e6"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel74sociuoft", "page": 778, "cue": "mystere", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "eb07578032cca0eb"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel69sociuoft", "page": 567, "cue": "anomalies", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "fd9fb343999bf3e8"}
+{"split": "entrainement", "publication_id": "pub:iavol:bub_gb_sx6GAAAAMAAJ", "page": 120, "cue": "eigenartig", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "f224f8ee1d298bcb"}
+{"split": "entrainement", "publication_id": "pub:iavol:bub_gb_z7K2AAAAIAAJ", "page": 18, "cue": "auffallig", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "6bacd20194c725be"}
+{"split": "entrainement", "publication_id": "pub:iavol:gri_33125008690477", "page": 544, "cue": "unicum", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "3eea293168ab9171"}
+{"split": "entrainement", "publication_id": "pub:oa:W2990616966", "page": 21, "cue": "contested", "categories": ["debat"], "label": "bruit", "snippet_sha1": "f30d35e0418f5cfa"}
+{"split": "entrainement", "publication_id": "pub:768954054bb5", "page": 249, "cue": "nous ne connaissons pas", "categories": ["question_ouverte"], "label": "pertinent", "snippet_sha1": "cee21237bda6a979"}
+{"split": "entrainement", "publication_id": "pub:iavol:revuedhistoirede0018unse", "page": 346, "cue": "remarquable que", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "de1ca2bed3974c93"}
+{"split": "entrainement", "publication_id": "pub:iavol:monumentagediplo03geseuoft", "page": 73, "cue": "merkwurdigen", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "19df08486e8004ce"}
+{"split": "entrainement", "publication_id": "pub:iavol:monumentagediplo03geseuoft", "page": 0, "cue": "lasst sich nicht entscheiden", "categories": ["question_ouverte"], "label": "pertinent", "snippet_sha1": "9ffb18d76695d8de"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel05sociuoft", "page": 152, "cue": "etrange que", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "24161c89befe0fa4"}
+{"split": "entrainement", "publication_id": "pub:oa:W7131311357", "page": 121, "cue": "it is unclear", "categories": ["question_ouverte"], "label": "pertinent", "snippet_sha1": "3087816a8c9708d6"}
+{"split": "entrainement", "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1869_2", "page": 239, "cue": "unicum", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "782c6ba21c80f7e5"}
+{"split": "entrainement", "publication_id": "pub:oa:W7131311357", "page": 188, "cue": "oddly", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "e1aa110a452db9da"}
+{"split": "entrainement", "publication_id": "pub:iavol:recueildesacte00fran", "page": 347, "cue": "insolite", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "fb022cdc8e7ef649"}
+{"split": "entrainement", "publication_id": "pub:oa:W4253490315", "page": 34, "cue": "auffallender", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "3b3a2143a03d8ca1"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel6170sociuoft", "page": 97, "cue": "singularite", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "6074365e9c999f8f"}
+{"split": "entrainement", "publication_id": "pub:oa:W2075165979", "page": 56, "cue": "merkwurdige", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "85be8a94d5b838f6"}
+{"split": "entrainement", "publication_id": "pub:oa:W7149014553", "page": 202, "cue": "insolites", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "4f7852e4b2181801"}
+{"split": "entrainement", "publication_id": "pub:oa:W4401565628", "page": 6, "cue": "einzigartigen", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "9c5477eb47041ab9"}
+{"split": "entrainement", "publication_id": "pub:b19f6a808461", "page": 148, "cue": "insolite", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "4b6a0f651aed66fa"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel05sociuoft", "page": 141, "cue": "on ne connait pas", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "66be95642a2331d3"}
+{"split": "entrainement", "publication_id": "pub:oa:W3118979350", "page": 26, "cue": "nous ignorons", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "7293d6ec6d1c737b"}
+{"split": "entrainement", "publication_id": "pub:5c2c7cb8f0a3", "page": 217, "cue": "nous ne connaissons pas", "categories": ["question_ouverte"], "label": "pertinent", "snippet_sha1": "6ba5fea4af25fa84"}
+{"split": "entrainement", "publication_id": "pub:iavol:biblecoledeschartes82", "page": 101, "cue": "on ignore", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "5bcfcf71529acb9f"}
+{"split": "entrainement", "publication_id": "pub:oa:W2896841549", "page": 20, "cue": "contested", "categories": ["debat"], "label": "bruit", "snippet_sha1": "08077f386da3c500"}
+{"split": "entrainement", "publication_id": "pub:oa:W4210681603", "page": 10, "cue": "anomalie", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "8c98dc2e121fdd70"}
+{"split": "entrainement", "publication_id": "pub:oa:W7131311357", "page": 193, "cue": "unusual", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "2d7f59be0b3027e2"}
+{"split": "entrainement", "publication_id": "pub:oa:W2314587856", "page": 16, "cue": "anomalien", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "bda44107f9ceccdd"}
+{"split": "entrainement", "publication_id": "pub:oa:W7149014553", "page": 427, "cue": "reste sans reponse", "categories": ["question_ouverte"], "label": "pertinent", "snippet_sha1": "85b0c1f9fa101a46"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel46sociuoft", "page": 238, "cue": "n'en deplaise a", "categories": ["debat"], "label": "pertinent", "snippet_sha1": "269a4e26a14219e8"}
+{"split": "entrainement", "publication_id": "pub:iavol:Bresslau", "page": 225, "cue": "merkwurdigerweise", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "6111b09f0eaee3fe"}
+{"split": "entrainement", "publication_id": "pub:5aeaa65d12e3", "page": 766, "cue": "singularites", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "c3e6c15d7854bc0a"}
+{"split": "entrainement", "publication_id": "pub:iavol:bub_gb_BODQAAAAMAAJ", "page": 283, "cue": "anomalies", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "20b385f79d3db5e6"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel02sociuoft", "page": 110, "cue": "seul exemple", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "614540d3e4bf137a"}
+{"split": "entrainement", "publication_id": "pub:oa:W2027541562", "page": 28, "cue": "auffallend", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "9b2cc6ece8cd4ef0"}
+{"split": "entrainement", "publication_id": "pub:iavol:annalesdumidi18univuoft", "page": 20, "cue": "il est remarquable que", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "01d9266c1baedbca"}
+{"split": "entrainement", "publication_id": "pub:oa:W2983531441", "page": 9, "cue": "is uncertain", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "8986d1094c887725"}
+{"split": "entrainement", "publication_id": "pub:oa:W2917492249", "page": 7, "cue": "anomalies", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "e05e21a9d34fd911"}
+{"split": "entrainement", "publication_id": "pub:iavol:monumentagerma02geseuoft", "page": 740, "cue": "singulare", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "b6b4221011bd9cf6"}
+{"split": "entrainement", "publication_id": "pub:27ea50d011f7", "page": 247, "cue": "singulares", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "1c3a531b4a9a5fe8"}
+{"split": "entrainement", "publication_id": "pub:iavol:bub_gb_4OdSAAAAcAAJ", "page": 372, "cue": "auffallenden", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "2a2b3b7d3dd06d07"}
+{"split": "entrainement", "publication_id": "pub:oa:W1846892922", "page": 6, "cue": "singularite", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "f4fc89aa141f1e71"}
+{"split": "entrainement", "publication_id": "pub:iavol:bub_gb_2wgMAAAAYAAJ", "page": 238, "cue": "ungewohnliche", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "416aea016296bc40"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel09sociuoft", "page": 100, "cue": "nous ne savons rien", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "c11f7ca97b76c8f2"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel40sociuoft", "page": 345, "cue": "curieux que", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "cfc1bd1d21132ad6"}
+{"split": "entrainement", "publication_id": "pub:iavol:gri_33125008690477", "page": 176, "cue": "unicum", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "c9f4b0964d7b7db4"}
+{"split": "entrainement", "publication_id": "pub:oa:W3149465289", "page": 14, "cue": "disputed", "categories": ["debat"], "label": "bruit", "snippet_sha1": "218fc0261076481a"}
+{"split": "entrainement", "publication_id": "pub:iavol:nouveautraitdedi05tous", "page": 267, "cue": "remarquable que", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "3f0b8a595524bd1c"}
+{"split": "entrainement", "publication_id": "pub:iavol:dieregestendeska01bhme", "page": 661, "cue": "eigenartige", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "c932ff29317fc9fc"}
+{"split": "entrainement", "publication_id": "pub:oa:W7149014553", "page": 33, "cue": "reste a faire", "categories": ["etude_a_faire"], "label": "pertinent", "snippet_sha1": "5e83c5663e9cd944"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel47sociuoft", "page": 437, "cue": "curieux que", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "057eaafb11bd96fc"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel28sociuoft", "page": 480, "cue": "singulares", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "6ea802dc4f9488ed"}
+{"split": "entrainement", "publication_id": "pub:oa:W4408768938", "page": 14, "cue": "is unknown", "categories": ["question_ouverte"], "label": "pertinent", "snippet_sha1": "d3bd238bd0aaaac2"}
+{"split": "entrainement", "publication_id": "pub:oa:W2332541132", "page": 20, "cue": "auffallend", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "b67e0bd8ada0a0f3"}
+{"split": "entrainement", "publication_id": "pub:92075f1679ac", "page": 49, "cue": "insolite", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "fdc39b4a6c82bc73"}
+{"split": "entrainement", "publication_id": "pub:oa:W2942961886", "page": 32, "cue": "ungewohnlich", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "815672e82fcefa9f"}
+{"split": "entrainement", "publication_id": "pub:a5e6f344fba8", "page": 345, "cue": "singularite", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "756ddbe636b47a8c"}
+{"split": "entrainement", "publication_id": "pub:oa:W7131311357", "page": 219, "cue": "unusual", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "efc5339a2fcb9337"}
+{"split": "entrainement", "publication_id": "pub:iavol:handbuchderurkun01bres", "page": 593, "cue": "auffallend", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "1ff4de2551b0bc21"}
+{"split": "entrainement", "publication_id": "pub:oa:W4287444802", "page": 27, "cue": "demeurent obscurs", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "6a53038cd6a8cf1d"}
+{"split": "entrainement", "publication_id": "pub:oa:W1993881830", "page": 19, "cue": "seul exemple", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "70a2ace663ce016e"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel55sociuoft", "page": 55, "cue": "on ignore", "categories": ["question_ouverte"], "label": "pertinent", "snippet_sha1": "eb8812e748f95b27"}
+{"split": "entrainement", "publication_id": "pub:oa:W2027541562", "page": 92, "cue": "auffallender", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "04101996c634fb31"}
+{"split": "entrainement", "publication_id": "pub:a777e964d0ed", "page": 353, "cue": "singularite", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "b6f21066419dbaa5"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel64sociuoft", "page": 161, "cue": "mystere", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "ba201a78a4520036"}
+{"split": "entrainement", "publication_id": "pub:oa:W2571669708", "page": 25, "cue": "etrange que", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "254af559596cf16c"}
+{"split": "entrainement", "publication_id": "pub:iavol:monumentagerma01geseuoft", "page": 93, "cue": "ungewohnlicher", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "769edb2553749f3b"}
+{"split": "entrainement", "publication_id": "pub:oa:W2322137266", "page": 48, "cue": "auffallig", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "fdecb499694c92e1"}
+{"split": "entrainement", "publication_id": "pub:5c2c7cb8f0a3", "page": 29, "cue": "fait exceptionnel", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "b5c72da2e9e068d1"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel55sociuoft", "page": 62, "cue": "reste a savoir", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "d23e46b3e7debb0a"}
+{"split": "entrainement", "publication_id": "pub:oa:W7209049808", "page": 169, "cue": "ist unklar", "categories": ["question_ouverte"], "label": "pertinent", "snippet_sha1": "d544e8c4a2194258"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel28sociuoft", "page": 475, "cue": "il est singulier que", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "c38f35a09003a37e"}
+{"split": "entrainement", "publication_id": "pub:oa:W2329168040", "page": 30, "cue": "strittigen", "categories": ["debat"], "label": "bruit", "snippet_sha1": "7deaa6bc6a1e3637"}
+{"split": "entrainement", "publication_id": "pub:oa:W7113040834", "page": 25, "cue": "singulare", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "2f2ac77dee34f9ee"}
+{"split": "entrainement", "publication_id": "pub:oa:W2332824886", "page": 6, "cue": "merkwurdig", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "3f40d62421262acc"}
+{"split": "entrainement", "publication_id": "pub:oa:W4231264136", "page": 3, "cue": "insolite", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "4ed042b6edbb2fb5"}
+{"split": "entrainement", "publication_id": "pub:b19f6a808461", "page": 216, "cue": "irregularites", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "d549abb291e09561"}
+{"split": "entrainement", "publication_id": "pub:iavol:monumentagediplo03geseuoft", "page": 139, "cue": "ungewohnliche", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "40ec2d2eb63227d9"}
+{"split": "entrainement", "publication_id": "pub:oa:W1846892922", "page": 5, "cue": "insolites", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "f1639952668ef91e"}
+{"split": "entrainement", "publication_id": "pub:oa:W7208443678", "page": 3, "cue": "controverse", "categories": ["debat"], "label": "pertinent", "snippet_sha1": "c89dd6a54efb0135"}
+{"split": "entrainement", "publication_id": "pub:oa:W3006134457", "page": 333, "cue": "irregularite", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "69094debf41fbde4"}
+{"split": "entrainement", "publication_id": "pub:iavol:handbuchderurkun01bres", "page": 392, "cue": "einzigen fall", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "9f2435b6d55755f2"}
+{"split": "entrainement", "publication_id": "pub:oa:W4402372051", "page": 28, "cue": "disputed", "categories": ["debat"], "label": "bruit", "snippet_sha1": "1a3ce04a99e2eb4a"}
+{"split": "entrainement", "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1870_7", "page": 678, "cue": "irregulariter", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "053b6eaa4ce920d6"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel25sociuoft", "page": 278, "cue": "singularite", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "bac11bb2c2d8e769"}
+{"split": "entrainement", "publication_id": "pub:seed:le-corpus-des-documents-merovingiens-et-carolingiens-des-arc", "page": 3, "cue": "une enigme", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "bf5f9c3e4ff00cb2"}
+{"split": "entrainement", "publication_id": "pub:oa:W7222313612", "page": 465, "cue": "debated", "categories": ["debat"], "label": "bruit", "snippet_sha1": "1c420ba7d38abb50"}
+{"split": "entrainement", "publication_id": "pub:9872f0576709", "page": 301, "cue": "insolite", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "a5c5abc34bc1f228"}
+{"split": "entrainement", "publication_id": "pub:oa:W7149014553", "page": 27, "cue": "on ne connait pas", "categories": ["question_ouverte"], "label": "pertinent", "snippet_sha1": "895b53c1af49923c"}
+{"split": "entrainement", "publication_id": "pub:iavol:handbuchderurkun00bresuoft", "page": 103, "cue": "merkwurdiges", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "c8fcc8c6bf9c1fe3"}
+{"split": "entrainement", "publication_id": "pub:oa:W858314688", "page": 193, "cue": "exceptional", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "5a79bbe7de4247d2"}
+{"split": "entrainement", "publication_id": "pub:oa:W2329438631", "page": 9, "cue": "ungewohnlichen", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "89d65ad4e67f6c6e"}
+{"split": "entrainement", "publication_id": "pub:oa:W2906107845", "page": 6, "cue": "on ignore", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "494b268761949ec9"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel31sociuoft", "page": 328, "cue": "seul cas", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "67f43cda90dd2d27"}
+{"split": "entrainement", "publication_id": "pub:oa:W7222313612", "page": 313, "cue": "we do not know", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "806a5a7eee53950e"}
+{"split": "entrainement", "publication_id": "pub:oa:W7170037379", "page": 125, "cue": "on ne sait pas", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "f96d08a9732107bd"}
+{"split": "entrainement", "publication_id": "pub:oa:W4406782092", "page": 9, "cue": "singularite", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "65bccc3222cf6f4a"}
+{"split": "entrainement", "publication_id": "pub:b19f6a808461", "page": 141, "cue": "irregularites", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "13c902f815cb7af8"}
+{"split": "entrainement", "publication_id": "pub:iavol:monumentagerma02geseuoft", "page": 172, "cue": "lasst sich nicht sagen", "categories": ["question_ouverte"], "label": "pertinent", "snippet_sha1": "1114c8f700c76303"}
+{"split": "entrainement", "publication_id": "pub:iavol:annalesdumidi14univuoft", "page": 165, "cue": "seul exemplaire", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "88a002a6881e91e7"}
+{"split": "entrainement", "publication_id": "pub:iavol:annalesdumidi18univuoft", "page": 18, "cue": "etrange que", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "9611f4e05cbfef8e"}
+{"split": "entrainement", "publication_id": "pub:iavol:sim_academie-des-inscriptions-et-belles-lettres-paris_1871_8", "page": 594, "cue": "insolita", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "683f2987f5c1e6eb"}
+{"split": "entrainement", "publication_id": "pub:iavol:bibliothquedel20sociuoft", "page": 529, "cue": "reste a savoir", "categories": ["question_ouverte"], "label": "bruit", "snippet_sha1": "ae098cb3f7ecbd63"}
+{"split": "entrainement", "publication_id": "pub:oa:W2082154208", "page": 31, "cue": "reste a etudier", "categories": ["etude_a_faire"], "label": "bruit", "snippet_sha1": "99f8f2c36cee7a65"}
+{"split": "entrainement", "publication_id": "pub:oa:W7224499342", "page": 22, "cue": "auffallend", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "d7bfed7c54185816"}
+{"split": "entrainement", "publication_id": "pub:oa:W7131311357", "page": 186, "cue": "unusual", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "86821cee67ea0224"}
+{"split": "entrainement", "publication_id": "pub:iavol:manueldesigillog00roma", "page": 259, "cue": "insolite", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "03d50ca6ca2e49df"}
+{"split": "entrainement", "publication_id": "pub:iavol:bub_gb_z7K2AAAAIAAJ", "page": 31, "cue": "auffalliger", "categories": ["anomalie"], "label": "pertinent", "snippet_sha1": "6a6ccfebbdcf56e4"}
+{"split": "entrainement", "publication_id": "pub:oa:W7143946270", "page": 328, "cue": "remarquable que", "categories": ["anomalie"], "label": "bruit", "snippet_sha1": "4c5ce2522535e187"}

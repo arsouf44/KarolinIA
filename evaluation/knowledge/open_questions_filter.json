@@ -1,0 +1,30 @@
+{
+ "built_at": "2026-12-07T14:40:29Z",
+ "seconds": 0.1,
+ "modele": "régression logistique sur plongements intfloat/multilingual-e5-base (préfixe query)",
+ "C": 30.0,
+ "seuil": 0.6,
+ "choix": "validation croisée à 5 plis sur l'entraînement, critère F0,5",
+ "entrainement": {
+  "n": 146,
+  "pertinents": 84
+ },
+ "test": {
+  "n": 40,
+  "pertinents": 22,
+  "gardes": 23,
+  "justes": 17,
+  "precision": 0.739,
+  "precision_ic95": [
+   0.535,
+   0.875
+  ],
+  "rappel": 0.773,
+  "precision_releve_brut": 0.55
+ },
+ "registre": {
+  "passages": 1795,
+  "probables": 988
+ },
+ "annotation": "extraits annotés par Claude (critère : question, débat ou anomalie du domaine énoncés par l'auteur ; transitions aussitôt résolues, hors-sujet et faux amis latins = bruit) ; non relus par un spécialiste"
+}

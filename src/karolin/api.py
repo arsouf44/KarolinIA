@@ -434,12 +434,17 @@ def _lit_rows(sql: str, args: list) -> list[dict]:
         return [{"erreur": f"{e} : lancer python -m karolin.knowledge.scan"}]
 
 
-def open_questions(topic: str = "", sovereign: str = "", category: str = "", query: str = "", limit: int = 50) -> dict:
+def open_questions(topic: str = "", sovereign: str = "", category: str = "", query: str = "", limit: int = 50,
+                   probables_seulement: bool = True) -> dict:
     """Passages où un auteur déclare une question non résolue, un débat, une anomalie ou une étude à faire.
-    Précision mesurée sur un échantillon tenu à l'écart : 55 % (IC 95 % 40–69 %) : passages à examiner."""
+    Par défaut, seulement les passages que le filtre appris juge probables (précision 0,74 [0,54–0,88], rappel 0,77
+    sur 40 extraits de test ; relevé brut 0,55) ; probables_seulement=False rend tout le relevé."""
     sql = ("SELECT q.publication_id, q.page, q.label, q.cue, q.categories, q.topics, q.sovereigns, q.snippet, "
+           "q.score_pertinence, "
            "p.title, p.authors, p.year FROM lit_open_question q LEFT JOIN publication p ON p.id = q.publication_id "
            "WHERE q.doublon_de IS NULL")
+    if probables_seulement:
+        sql += " AND (q.score_pertinence IS NULL OR q.score_pertinence >= 0.6)"
     args: list = []
     for col, val in (("q.topics", topic), ("q.sovereigns", sovereign), ("q.categories", category)):
         if val:
@@ -448,11 +453,12 @@ def open_questions(topic: str = "", sovereign: str = "", category: str = "", que
     if query:
         sql += " AND q.snippet LIKE ?"
         args.append(f"%{query}%")
-    sql += " ORDER BY (q.tier = 'coeur') DESC, length(q.sovereigns) DESC LIMIT ?"
+    sql += " ORDER BY q.score_pertinence DESC, (q.tier = 'coeur') DESC, length(q.sovereigns) DESC LIMIT ?"
     args.append(int(limit))
     rows = _lit_rows(sql, args)
     return {"n": len(rows), "passages": rows,
-            "qualification": "relevé automatique par indices lexicaux ; précision mesurée 0,55 [0,40–0,69] (evaluation/knowledge)"}
+            "qualification": ("relevé par indices lexicaux puis filtre appris (evaluation/knowledge/open_questions_filter.json) : "
+                              "précision 0,74 [0,54–0,88], rappel 0,77 ; à lire avant usage")}
 
 
 def seal_legends(sovereign: str = "", query: str = "", limit: int = 100) -> dict:

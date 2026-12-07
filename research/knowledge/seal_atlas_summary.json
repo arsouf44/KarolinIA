@@ -217,7 +217,7 @@
     "plaque": 1,
     "contre_sceau": 1
    },
-   "questions_ouvertes_sceaux": 1,
+   "questions_ouvertes_sceaux": 0,
    "passages_monogramme": 15,
    "monogramme_traits": {
     "position": 2,
@@ -787,7 +787,7 @@
     "cristal": 1,
     "forme_ronde": 1
    },
-   "questions_ouvertes_sceaux": 7,
+   "questions_ouvertes_sceaux": 5,
    "passages_monogramme": 124,
    "monogramme_traits": {
     "lettres": 15,
@@ -1341,7 +1341,7 @@
     "plaque": 1,
     "intaille_antique": 1
    },
-   "questions_ouvertes_sceaux": 2,
+   "questions_ouvertes_sceaux": 0,
    "passages_monogramme": 18,
    "monogramme_traits": {
     "faux": 2,
@@ -1398,7 +1398,7 @@
    "legendes_relevees": [],
    "passages": 0,
    "traits_observes": {},
-   "questions_ouvertes_sceaux": 3,
+   "questions_ouvertes_sceaux": 1,
    "passages_monogramme": 1,
    "monogramme_traits": {},
    "monogramme_notices": 0,
@@ -2952,7 +2952,7 @@
     "buste": 1,
     "intaille_antique": 1
    },
-   "questions_ouvertes_sceaux": 2,
+   "questions_ouvertes_sceaux": 0,
    "passages_monogramme": 5,
    "monogramme_traits": {
     "lettres": 1
@@ -3464,7 +3464,7 @@
     "plaque": 2,
     "laure": 1
    },
-   "questions_ouvertes_sceaux": 5,
+   "questions_ouvertes_sceaux": 0,
    "passages_monogramme": 0,
    "monogramme_traits": {},
    "monogramme_notices": 0,
@@ -3535,7 +3535,7 @@
     "contre_sceau": 2,
     "plaque": 1
    },
-   "questions_ouvertes_sceaux": 1,
+   "questions_ouvertes_sceaux": 0,
    "passages_monogramme": 1,
    "monogramme_traits": {},
    "monogramme_notices": 0,
@@ -4087,7 +4087,7 @@
    "legendes_relevees": [],
    "passages": 0,
    "traits_observes": {},
-   "questions_ouvertes_sceaux": 1,
+   "questions_ouvertes_sceaux": 0,
    "passages_monogramme": 0,
    "monogramme_traits": {},
    "monogramme_notices": 0,

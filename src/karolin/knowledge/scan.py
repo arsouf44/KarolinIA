@@ -284,7 +284,7 @@ def load_tables(con: sqlite3.Connection) -> None:
     CREATE TABLE lit_seal_passage (id INTEGER PRIMARY KEY, publication_id TEXT, page INTEGER, label TEXT, tier TEXT,
         sovereigns TEXT, features TEXT, latin_names TEXT, snippet TEXT);
     CREATE TABLE lit_open_question (id INTEGER PRIMARY KEY, publication_id TEXT, page INTEGER, label TEXT, tier TEXT,
-        cue TEXT, categories TEXT, topics TEXT, sovereigns TEXT, snippet TEXT);
+        cue TEXT, categories TEXT, topics TEXT, sovereigns TEXT, snippet TEXT, score_pertinence REAL);
     CREATE TABLE lit_legend_mention (id INTEGER PRIMARY KEY, publication_id TEXT, page INTEGER, label TEXT, tier TEXT,
         legend TEXT, normalized TEXT, latin_names TEXT, context_sovereigns TEXT, snippet TEXT);
     CREATE TABLE lit_monogram_mention (id INTEGER PRIMARY KEY, publication_id TEXT, page INTEGER, label TEXT, tier TEXT,
@@ -313,6 +313,12 @@ def load_tables(con: sqlite3.Connection) -> None:
     con.commit()
     for t in DEDUP_TABLES:
         mark_duplicates(con, t)
+    try:   # filtre appris des questions ouvertes (plongements e5 sur CPU, ~2 min la première fois)
+        from karolin.knowledge.oq_filter import build as build_filter
+        con.commit()
+        build_filter(DB)
+    except Exception as e:  # le relevé reste utilisable sans le filtre (score NULL = non filtré)
+        print(f"filtre des questions ouvertes non construit : {type(e).__name__}: {e}")
 
 
 def _bigrams(text: str) -> set:
