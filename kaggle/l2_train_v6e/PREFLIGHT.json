@@ -1,0 +1,11 @@
+{
+  "estimated_hours": 8.5,
+  "smoke": {
+    "command": "identique au test fumée de kaggle/l2_train (commit d491b07) : l2_train.py copié octet pour octet (sha256 279a53cc28bc609c3283ebb54715de35c1a7b6afa9d962b97a007a2e1984ac84). KAROLIN_SMOKE=1 KAROLIN_MESH=1,2 KAROLIN_BASE=<instantané HF de Qwen3-0.6B> KAROLIN_DATA=data/training/text_v1 KAROLIN_SFT=data/training/grounded_sft_v3 KAROLIN_N_EVAL=17 XLA_FLAGS=--xla_force_host_platform_device_count=2 python -I kaggle/l2_train/l2_train.py (CPU, 2026-12-07 23:30 : gabarit Qwen3, mesures avant sur les 17 formes v3 + perplexité par palier, CPT, mesure mi-parcours, SFT v3, points de contrôle, mesures après, LoRA enregistrée) ; reprise depuis ckpt/ et repli mémoire avec accumulation exercés le même jour sur le même code (jeu v2)",
+    "passed_commit": "56caf3169bb9d69dca04f3bd4bcb768ba3230d02f5b4c2aaf9d0169d70392871",
+    "date": "2026-12-08"
+  },
+  "inputs_ready": [],
+  "internet_justification": "installation de keras-hub 0.34.0 seulement si l'image TPU de Kaggle en fournit une version antérieure (Qwen3) ; modèle de base, corpus v1 et supervision montés en entrée (Kaggle Models qwen-lm/qwen-3/transformers/8b/1, jeux privés karolin-text-v1 et karolin-grounded-sft-v3)",
+  "budget_note": "KAROLIN_BUDGET_H = 8,0 h (session TPU Kaggle ≤ 9 h) : mesures avant (400 questions stratifiées sur 17 formes, perplexité par palier), CPT 35 % et SFT 45 % du temps restant, mesures après ; points de contrôle toutes les 30 min (une interruption ne perd que l'intervalle courant) ; décidé après l'audit du 2026-12-07 (D-027, D-028) ; TPU v6e-8 (8 puces de 32 Go) : même maillage 2×4, plus de mémoire par appareil"
+}
