@@ -135,7 +135,7 @@ PYTHONPATH=src python integration/mcp_server.py   # serveur MCP
 KAROLIN_L2_DIR=<dossier l2_int8> python -m karolin.inference.reader "Où l'acte K-1-7-2 a-t-il été donné ?"
 ```
 
-Suite : <!-- auto:tests -->147 tests<!-- /auto:tests --> ; serveur : <!-- auto:outils -->29 outils<!-- /auto:outils --> (nombres générés par
+Suite : <!-- auto:tests -->149 tests<!-- /auto:tests --> ; serveur : <!-- auto:outils -->29 outils<!-- /auto:outils --> (nombres générés par
 `python -m karolin.docs_sync`).
 
 Les poids non versionnés, leurs SHA-256 et la commande qui les a produits sont listés dans `registers/ARTIFACTS_MANIFEST.md` et `deployment/ARTIFACTS.md`. Rien n'est publié sur Hugging Face.

@@ -19,10 +19,14 @@ Usage :
   python -m karolin.compute.preflight check kaggle/<noyau>
   python -m karolin.compute.preflight push  kaggle/<noyau>     # ne soumet que si tout passe
   python -m karolin.compute.preflight quota
+
+Total déclaré : KAROLIN_GPU_QUOTA_TOTAL_H / KAROLIN_TPU_QUOTA_TOTAL_H remplacent le total renvoyé par
+l'API quand la page du compte affiche autre chose (2026-12-08 : API 6 h, page 30 h pour le GPU).
 """
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -47,7 +51,26 @@ def quota() -> dict:
         q = d.get(k, {})
         used, total = sec(q.get("timeUsed")), sec(q.get("totalTimeAllowed"))
         out[k] = {"used_h": round(used / 3600, 2), "total_h": round(total / 3600, 2),
-                  "remaining_h": round((total - used) / 3600, 2)}
+                  "remaining_h": round((total - used) / 3600, 2), "total_source": "api"}
+    return apply_declared_totals(out)
+
+
+def apply_declared_totals(out: dict, env: dict | None = None) -> dict:
+    """Total hebdomadaire déclaré par l'opérateur, lu sur la page Kaggle.
+
+    Constat du 2026-12-08 : l'API renvoie totalTimeAllowed = 6 h pour le GPU alors que la page
+    du compte affiche 30 h (« 25h 26m available of 30h », avec le même temps consommé). Le temps
+    consommé reste celui de l'API ; seul le total est remplacé, et la source est consignée.
+    """
+    env = os.environ if env is None else env
+    for k, var in (("gpuQuota", "KAROLIN_GPU_QUOTA_TOTAL_H"), ("tpuQuota", "KAROLIN_TPU_QUOTA_TOTAL_H")):
+        v = env.get(var)
+        if v and k in out:
+            total = float(v)
+            out[k]["api_total_h"] = out[k]["total_h"]
+            out[k]["total_h"] = total
+            out[k]["remaining_h"] = round(total - out[k]["used_h"], 2)
+            out[k]["total_source"] = f"déclaré ({var}, page du compte Kaggle)"
     return out
 
 
@@ -133,7 +156,8 @@ def check(kdir: Path, timeout_s: int | None = None) -> tuple[bool, list[str]]:
     if rem < 1.25 * est:
         ok = False; msgs.append(f"ÉCHEC quota : reste {rem} h < 1,25 × {est} h")
     else:
-        msgs.append(f"ok quota : reste {rem} h pour {est} h estimées (renouvellement {q['refresh']})")
+        qk = q["tpuQuota" if meta.get("enable_tpu") else "gpuQuota"]
+        msgs.append(f"ok quota : reste {rem} h pour {est} h estimées (total {qk['total_source']}, renouvellement {q['refresh']})")
     if timeout_s and est > 0 and timeout_s > 1.5 * est * 3600:
         ok = False; msgs.append(f"ÉCHEC : délai maximal {timeout_s} s > 1,5 × estimation")
     return ok, msgs
