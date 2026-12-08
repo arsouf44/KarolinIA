@@ -7,5 +7,7 @@
   },
   "inputs_ready": [],
   "internet_justification": "installation de keras-hub 0.34.0 seulement si l'image TPU de Kaggle en fournit une version antérieure (Qwen3) ; modèle de base, corpus v1 et supervision montés en entrée (Kaggle Models qwen-lm/qwen-3/transformers/8b/1, jeux privés karolin-text-v1 et karolin-grounded-sft-v3)",
-  "budget_note": "KAROLIN_BUDGET_H = 8,0 h (session TPU Kaggle ≤ 9 h) : mesures avant (400 questions stratifiées sur 17 formes, perplexité par palier), CPT 35 % et SFT 45 % du temps restant, mesures après ; points de contrôle toutes les 30 min (une interruption ne perd que l'intervalle courant) ; décidé après l'audit du 2026-12-07 (D-027, D-028)"
+  "budget_note": "KAROLIN_BUDGET_H = 8,0 h (session TPU Kaggle ≤ 9 h) : mesures avant (400 questions stratifiées sur 17 formes, perplexité par palier), CPT 35 % et SFT 45 % du temps restant, mesures après ; points de contrôle toutes les 30 min (une interruption ne perd que l'intervalle courant) ; décidé après l'audit du 2026-12-07 (D-027, D-028)",
+  "max_session_hours": 9.0,
+  "max_session_note": "2026-12-08 : délai de session plafonné à 9 h (plafond TPU Kaggle signalé par des utilisateurs, oct. 2026, non documenté officiellement) ; budget interne 8,0 h + points de contrôle toutes les 30 min."
 }

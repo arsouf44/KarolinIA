@@ -143,6 +143,8 @@ def push(kdir: Path) -> int:
     meta = json.loads((kdir / "kernel-metadata.json").read_text())
     pf = json.loads((kdir / "PREFLIGHT.json").read_text()) if (kdir / "PREFLIGHT.json").exists() else {}
     timeout_s = int(1.5 * float(pf.get("estimated_hours", 0)) * 3600) or None
+    if timeout_s and pf.get("max_session_hours"):   # plafond de session déclaré (TPU Kaggle : ~9 h signalées)
+        timeout_s = min(timeout_s, int(float(pf["max_session_hours"]) * 3600))
     ok, msgs = check(kdir, timeout_s)
     print("\n".join(msgs))
     if not ok:
