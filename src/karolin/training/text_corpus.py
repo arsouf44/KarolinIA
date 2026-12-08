@@ -42,6 +42,8 @@ CARD_RIGHTS = {
     "witness": "oui (données du site Karolin publiées par le commanditaire)",
     "seal_type": "oui (Douët d'Arcq 1863, domaine public)",
     "sovereign": "oui (données du site Karolin publiées par le commanditaire)",
+    "act_text": "oui (textes et traductions du site Karolin, archive du commanditaire ; éditions librement accessibles)",
+    "site_entry": "oui (rubriques du site Karolin publiées par le commanditaire)",
 }
 
 
@@ -229,8 +231,14 @@ def witness_cards(con: sqlite3.Connection):
 
 def seal_cards(con: sqlite3.Connection):
     for s in con.execute("SELECT * FROM seal_type ORDER BY num"):
+        attrib = None
+        if s["sovereign_id"]:
+            nm = con.execute("SELECT name FROM sovereign WHERE id=?", (s["sovereign_id"],)).fetchone()
+            attrib = (nm[0] if nm else s["sovereign_id"]) + (
+                " (attribution corrigée, voir data/corrections/seal_types.json : " + s["provenance"].split("correction:", 1)[1]
+                if "correction:" in (s["provenance"] or "") else "")
         lines = [f"Douët d'Arcq, Collection de sceaux (1863), n° {s['num']}",
-                 _line("Personne", s["person"]), _line("Type", s["type"]), _line("Années", s["years"]),
+                 _line("Personne", s["person"]), _line("Attribution dans la mémoire Karolin", attrib), _line("Type", s["type"]), _line("Années", s["years"]),
                  _line("Forme et dimensions", s["form_dim"]), _line("Description", s["description"]),
                  _line("Légende", s["legend"]), _line("Page de l'inventaire", s["page"]),
                  _line("Conservation", s["conservation"]), _line("Note", s["note"]), _line("Source", s["provenance"])]
@@ -249,6 +257,45 @@ def sovereign_cards(con: sqlite3.Connection):
         yield {"id": f"card:sovereign:{s['id']}", "kind": "fiche souverain", "split": "train",
                "ref": {"sovereign_id": s["id"], "provenance": s["provenance"]},
                "rights_E": CARD_RIGHTS["sovereign"], "text": "\n".join(l for l in lines if l)}
+
+
+def _chunks(words: list[str], n: int = SEG_WORDS) -> list[str]:
+    return [" ".join(words[i:i + n]) for i in range(0, len(words), n)] or [""]
+
+
+def act_text_cards(con: sqlite3.Connection):
+    """Texte latin établi et traduction de chaque acte (archive du site) : un segment par partie si l'acte est long."""
+    if not con.execute("SELECT 1 FROM sqlite_master WHERE name='act_text'").fetchone():
+        return
+    for t in con.execute("SELECT t.*, w.title, w.date_text FROM act_text t LEFT JOIN witness w ON w.id=t.witness_id "
+                         "ORDER BY t.witness_id"):
+        head = [f"Texte de l'acte {t['witness_id']}" + (f" — {t['title']}" if t["title"] else ""),
+                _line("Date", t["date_text"]), _line("Édition suivie", t["edition"]), _line("État du texte", t["state"]),
+                _line("Remarques d'établissement", t["remarks"])]
+        head = "\n".join(l for l in head if l)
+        for lang, col in (("Texte latin", "latin"), ("Traduction française", "french")):
+            if not t[col]:
+                continue
+            parts = _chunks(t[col].split())
+            for i, part in enumerate(parts):
+                suffix = f" (partie {i + 1}/{len(parts)})" if len(parts) > 1 else ""
+                yield {"id": f"card:act_text:{t['witness_id']}:{col}:{i}", "kind": "texte d'acte", "split": "train",
+                       "ref": {"witness_id": t["witness_id"], "lang": col, "provenance": t["provenance"]},
+                       "rights_E": CARD_RIGHTS["act_text"], "text": f"{head}\n{lang}{suffix} :\n{part}"}
+
+
+def site_cards(con: sqlite3.Connection):
+    """Rubriques du site hors notices : trésors, effigies, souscriptions et biographies, articles, éditions."""
+    if not con.execute("SELECT 1 FROM sqlite_master WHERE name='site_entry'").fetchone():
+        return
+    for e in con.execute("SELECT * FROM site_entry ORDER BY id"):
+        parts = _chunks((e["text"] or "").split())
+        for i, part in enumerate(parts):
+            suffix = f" (partie {i + 1}/{len(parts)})" if len(parts) > 1 else ""
+            yield {"id": f"card:site:{e['id']}:{i}", "kind": "fiche du site", "split": "train",
+                   "ref": {"site_entry_id": e["id"], "provenance": e["provenance"]},
+                   "rights_E": CARD_RIGHTS["site_entry"],
+                   "text": f"Site Karolin, {e['kind'].replace('_', ' ')} : {e['title']}{suffix}\n{part}"}
 
 
 def build(db: Path, out: Path, tokenizer: str | None, near_dups: Path | None = None,
@@ -271,7 +318,8 @@ def build(db: Path, out: Path, tokenizer: str | None, near_dups: Path | None = N
     files = {s: (out / f"{s}.jsonl").open("w", encoding="utf-8") for s in ("train", "val", "test")}
     pubs_by_split = collections.defaultdict(set)
     try:
-        for gen in (literature_segments(con, excl, seen, dup_group, relevance, forced), witness_cards(con), seal_cards(con), sovereign_cards(con)):
+        for gen in (literature_segments(con, excl, seen, dup_group, relevance, forced), witness_cards(con), seal_cards(con), sovereign_cards(con),
+                    act_text_cards(con), site_cards(con)):
             for rec in gen:
                 n_tok = len(tok(rec["text"], add_special_tokens=False)["input_ids"]) if tok else None
                 rec["n_words"] = len(rec["text"].split())
