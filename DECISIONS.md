@@ -484,3 +484,20 @@ Les énoncés du moteur de dossiers deviennent des énoncés de citation, plus h
 - Son code est copié octet pour octet de celui testé (sha256 279a53cc…) : 8 appareils, maillage 2×4, aucune hypothèse propre au v5e. Le v6e-8 offre 32 Go par puce, contre 16 pour le v5e-8.
 
 **Repli.** Si le v6e-8 reste lui aussi longtemps en file d'attente, `kaggle/l2_train` (v5e-8) est resoumis : son préflight est inchangé.
+
+## D-030 — L2 v3 ramené sur le TPU v5e-8, délai de session plafonné à 9 h (2026-12-08, 18:02 UTC)
+
+**Constat.** `karolin-l2-train-v6e` est resté 11 h 20 en file sans démarrer. Recherche des signalements publics (sept.–oct.
+2026) : un ticket de kaggle-cli (issue 18 du dépôt TranBaDat2607/claude-code-kaggle-grandmaster) rapporte une réponse
+du personnel Kaggle selon laquelle il n'y a « no v6e capacity » ; le v5e-8 y a démarré après 12 h 49 de file ; un
+plafond de session TPU d'environ 9 h y est mentionné (non documenté officiellement). Le défaut d'image Docker figée
+(issue Kaggle/kaggle-cli 1197, corrigé par la PR 1219) ne nous concerne pas : CLI 2.2.5, `docker_image` vide vérifié.
+
+**Décision.** Suppression de la demande v6e (aucun quota consommé), resoumission de `kaggle/l2_train` (même code,
+sha256 279a53cc…, préflight PRÊT) sur `TpuV5E8`, avec `-t 32400` (nouvelle clé `max_session_hours` du préflight).
+Le budget interne reste 8,0 h et les points de contrôle toutes les 30 min limitent toute perte à l'intervalle courant.
+D-029 est donc révisée : le v6e-8 n'était pas une voie plus rapide.
+
+**Sources.** github.com/TranBaDat2607/claude-code-kaggle-grandmaster/issues/18 ; github.com/Kaggle/kaggle-cli/issues/1197 ;
+github.com/Kaggle/kaggle-cli/pull/1219 (signalements d'utilisateurs, pas une documentation Kaggle).
+

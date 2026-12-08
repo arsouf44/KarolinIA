@@ -93,8 +93,9 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
   comparé sur les mêmes lignes : CER 0,31–0,41, écarté.
 - **L2 v3 (TPU) soumis** le 2026-12-07 à 23:25 : `arsenegomez/karolin-l2-train` v1 (jeu `karolin-grounded-sft-v3`, budget 8 h,
   points de contrôle toutes les 30 min, gabarit Qwen3). Resté en file d'attente v5e-8 jusqu'au 2026-12-08 06:40 UTC
-  (aucun quota consommé) ; **basculé sur TPU v6e-8** (D-029) : `arsenegomez/karolin-l2-train-v6e`
-  (`kaggle/l2_train_v6e`, même code), en file d'attente depuis 06:40 UTC.
+  (aucun quota consommé) ; basculé sur TPU v6e-8 (D-029), resté 11 h 20 en file sans démarrer ;
+  **ramené sur v5e-8** (D-030, pas de capacité v6e signalée) : `arsenegomez/karolin-l2-train` v1 resoumis le 2026-12-08 à
+  18:02 UTC, délai plafonné à 9 h, en file d'attente.
 - **Index sémantique (e5-base, révision figée d1287505…)** : `data/knowledge/sem_index` **complet**, assemblé le
   2026-12-08 (15:40 UTC) à partir de s0/s1 (base, arrêtés par le budget) et c0…c3 (reprise, tous terminés sans arrêt) :
   **493 808 morceaux = 100 % des éligibles** (toutes partitions et tous paliers, vérifié contre le corpus v1),
@@ -110,7 +111,7 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
   nettoyé au chargement ; repli automatique en cas de saturation mémoire du TPU ; outil `ask_model_literature`.
 
 ## Prochaines commandes
-1. Quand `arsenegomez/karolin-l2-train-v6e` est terminé : `kaggle kernels output arsenegomez/karolin-l2-train-v6e -p <dossier>`,
+1. Quand `arsenegomez/karolin-l2-train` est terminé : `kaggle kernels output arsenegomez/karolin-l2-train -p <dossier>`,
    consigner `l2_results.json` (avant/après, débit, `adaptation`) dans `evaluation/results/l2_tpu.json`.
    Après L2 : `make_adapter_dataset.py` → jeu privé `karolin-l2-adapter-v1` → `preflight push kaggle/l2_reload`
    (CPU) → télécharger `l2_int8/` (≈ 9 Go) → `KAROLIN_L2_DIR=… python -m karolin.inference.reader --eval 64`.
