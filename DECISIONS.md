@@ -469,3 +469,18 @@ Résultat : 0 erreur à l'audit, et 500 jetons au plus, pour une fenêtre de 512
 **Limite déclarée.** Les énoncés vrais du banc restent proches de leur citation. Le banc prouve que la faille est fermée, mais il ne mesure pas l'implication sur des paraphrases libres : c'est le rôle du contrôle appris (C3), entraîné sur des paires du domaine avec contre-exemples difficiles. Ce contrôle viendra en second étage, sans jamais affaiblir celui-ci.
 
 Les énoncés du moteur de dossiers deviennent des énoncés de citation, plus honnêtes sur ce qu'ils affirment.
+
+## D-029 — L2 v3 basculé du TPU v5e-8 vers le TPU v6e-8 (2026-12-08, vers 06:40 UTC)
+
+**Constat.**
+- Deux soumissions sur `TpuV5E8` n'ont jamais démarré : la mesure de débit est restée 10 h en file d'attente le 2026-12-07, puis L2 v3 plus de 7 h, de 23:25 à 06:40.
+- Le quota TPU était intact (20 h sur 20), et l'API n'expose ni la position dans la file ni de motif.
+- La documentation officielle de kaggle-cli (`docs/kernels.md`) liste les accélérateurs disponibles depuis septembre 2026, dont `TpuV6E8`.
+- Kaggle n'admet qu'une session TPU en lot à la fois : « Maximum batch TPU session count of 1 reached ».
+
+**Décision.**
+- Sur ordre du commanditaire (« lance l'entraînement TPU, débrouille-toi »), `arsenegomez/karolin-l2-train`, encore en file d'attente (statut vérifié juste avant), a été supprimé, sans aucun quota consommé.
+- Le même noyau a été soumis sous le nom `arsenegomez/karolin-l2-train-v6e` sur `TpuV6E8`.
+- Son code est copié octet pour octet de celui testé (sha256 279a53cc…) : 8 appareils, maillage 2×4, aucune hypothèse propre au v5e. Le v6e-8 offre 32 Go par puce, contre 16 pour le v5e-8.
+
+**Repli.** Si le v6e-8 reste lui aussi longtemps en file d'attente, `kaggle/l2_train` (v5e-8) est resoumis : son préflight est inchangé.
