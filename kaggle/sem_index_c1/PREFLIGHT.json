@@ -1,0 +1,11 @@
+{
+  "estimated_hours": 8.0,
+  "smoke": {
+    "command": "python kaggle/sem_index/package.py && KAROLIN_SMOKE=1 python kaggle/sem_index_c0/sem_index.py (CPU local : 304 morceaux, série c, révision figée) ; partition c0…c3 vérifiée sans encodage (310 123 morceaux, 0 doublon, 0 oubli, fin des préfixes de base retrouvée par les 4 fragments)",
+    "passed_commit": "8a54e6b20a0a78268d0f3594e91150b639233c6164c9c0f54bcf04c76ba4f59a",
+    "date": "2026-12-08"
+  },
+  "inputs_ready": ["arsenegomez/karolin-text-v1"],
+  "internet_justification": "noyau CPU (aucun quota d'accélérateur) : téléchargement du modèle public intfloat/multilingual-e5-base (MIT, révision figée) depuis Hugging Face ; corpus monté depuis le jeu privé ; rien n'est envoyé",
+  "budget_note": "série c, fragment 1/4 : reprise après s0/s1 (arrêtés par le budget) ; environ 77 600 morceaux ; arrêt propre à 10,5 h"
+}
