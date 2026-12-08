@@ -55,7 +55,7 @@ registre fixe l'écart, poste par poste.
 | ARTIFACTS_MANIFEST | 3 lignes ; aucun modèle, corpus ni dossier | adaptateur, corpus v0, quasi-doublons, dossiers, baselines | manifeste complété avec SHA-256 |
 | deployment/ARTIFACTS.md | « publication HF privée prévue » | API HF : **0 modèle, 0 jeu** sous `arsenegomez` | la lacune est déclarée ; le livrable §25 n'est pas commencé |
 | TASKS L1 / E2b | « en cours » | QUEUED, aucun calcul consommé ; L1 soumis à 19:34, E2b à 19:53, toujours en file à 20:46 UTC | précisé « soumis, en file, aucun résultat » |
-| ARCHITECTURE §4, cette matrice §23, PROJECT_STATE, carte du modèle, README d'intégration (2026-12-07) | 13, 17, 27, 28 ou 29 outils MCP ; 67, 119 ou 136 tests | <!-- auto:outils -->29 outils<!-- /auto:outils -->, <!-- auto:tests -->153 tests<!-- /auto:tests --> | nombres générés par `python -m karolin.docs_sync` (vérifiés par `tests/test_docs_sync.py`) |
+| ARCHITECTURE §4, cette matrice §23, PROJECT_STATE, carte du modèle, README d'intégration (2026-12-07) | 13, 17, 27, 28 ou 29 outils MCP ; 67, 119 ou 136 tests | <!-- auto:outils -->30 outils<!-- /auto:outils -->, <!-- auto:tests -->157 tests<!-- /auto:tests --> | nombres générés par `python -m karolin.docs_sync` (vérifiés par `tests/test_docs_sync.py`) |
 | Cette matrice (2026-12-07) | L1 et E2b « en file d'attente » | L1 mesuré (`l1_text_qlora.json`, rechargement `l1_reload.json`) ; E2b v2 mesuré puis écarté (`e2b_lora.json`) | constat global et §20–21 corrigés |
 | ARCHITECTURE §3.3 | E2b présenté comme prévu | mesuré, non retenu | §3.3 réécrit avec les mesures |
 | Registres (2026-12-07 après-midi) | « L2 prêt » | soumission v1 retirée de la file pour défauts ; v3 en préparation | constat global, §20–21, §25 corrigés |
@@ -101,7 +101,7 @@ registre fixe l'écart, poste par poste.
 | Texte intégral, transcription diplomatique, traduction, variantes | `karolin.acts.extract` → `edition_act` + FTS ; `karolin.acts.align` → `edition_act_link` ; API/MCP `search_edition_acts`, `get_edition_act`, `get_witness.edition_texts` | 🧪 | **2 668 actes** de 50 éditions (MGH DD 1–4, Bouquet t. 4–24, Charles III, Louis IV, Lothaire-Louis V, Philippe Ier, Philippe Auguste, Layettes, Pardessus…) ; segmentation 34/40 correcte aux deux bornes sur échantillon tenu à l'écart (version 2), 11/15 pour les 88 actes ajoutés en version 3 (OCR des noms, souscriptions capétiennes) (`evaluation/results/acts_extraction.json`) ; 7 liens forts (cote) + 42 probables (métadonnées, lus) | OCR non corrigé ; texte et apparat séparés seulement pour l'apparat de bas de page ; **pas de variantes entre témoins, pas de traduction** ; Halphen-Lot et Lauer mal couverts (OCR) ; rappel de l'alignement faible. |
 | Formulaire, signes de validation, monogramme, sceau, attaches | `monogram`, `seal_status`, `seal_type` ; `karolin.acts.formulae` | 🧪 | colonnes du site ; parties du discours sur les actes d'édition (2 603 à la version 2) (`research/acts/formulae_stats.json`) | Segmentation par signaux, non évaluée sur échantillon annoté ; monogrammes non décrits structurellement. |
 | Régions des photographies justifiant les observations | table `region` | 🧪 | **76 régions** (souscriptions, d'après le catalogue) | 76 régions pour 4 153 images. Parent « présumé = recto, à vérifier par recalage ». |
-| Recherches lexicale, structurée, chronologique, contradictoire, bibliographique | API + MCP | ✅ | suite de <!-- auto:tests -->153 tests<!-- /auto:tests --> ; outils MCP réels | Recherche sémantique texte absente. Recherche multimodale limitée à `similar_images` (global). |
+| Recherches lexicale, structurée, chronologique, contradictoire, bibliographique | API + MCP | ✅ | suite de <!-- auto:tests -->157 tests<!-- /auto:tests --> ; outils MCP réels | Recherche sémantique texte absente. Recherche multimodale limitée à `similar_images` (global). |
 | Mémoire exacte distincte de la mémoire neuronale | SQLite séparé des poids | ✅ | — | — |
 
 ### §9. Corpus Karolin
@@ -199,7 +199,7 @@ registre fixe l'écart, poste par poste.
 
 | Opération exigée | État |
 |---|---|
-| Rechercher dans la littérature ; rechercher des actes ; dossier d'un acte ; chronologie ; contre-exemples ; statistiques ; vérifier une affirmation ; dossier de preuves ; **répondre de façon vérifiée** | ✅ <!-- auto:outils -->29 outils<!-- /auto:outils --> MCP (`integration/mcp_server.py`, nombre généré par `python -m karolin.docs_sync`) ; 13 testés par un client MCP réel le 2026-12-06, les suivants par l'API et la CLI |
+| Rechercher dans la littérature ; rechercher des actes ; dossier d'un acte ; chronologie ; contre-exemples ; statistiques ; vérifier une affirmation ; dossier de preuves ; **répondre de façon vérifiée** | ✅ <!-- auto:outils -->30 outils<!-- /auto:outils --> MCP (`integration/mcp_server.py`, nombre généré par `python -m karolin.docs_sync`) ; 13 testés par un client MCP réel le 2026-12-06, les suivants par l'API et la CLI |
 | Identifier un sceau ; comparer des sceaux | 🧪 `similar_images` (global, image du corpus seulement ; pas d'image nouvelle) |
 | Empreintes d'une matrice ; reconstitution ; monogrammes ; écriture ; transcription ; traduction ; formulaires ; planches | ❌ |
 

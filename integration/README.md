@@ -17,7 +17,7 @@ Configuration Claude Code — fichier `.mcp.json` à la racine d'un projet :
 }
 ```
 
-Outils exposés (<!-- auto:outils -->29 outils<!-- /auto:outils -->, nombre et liste générés par `python -m karolin.docs_sync`), par usage :
+Outils exposés (<!-- auto:outils -->30 outils<!-- /auto:outils -->, nombre et liste générés par `python -m karolin.docs_sync`), par usage :
 
 - **Étude de la littérature et inédit (D-025)** : `open_questions` (questions, débats, anomalies déclarés par
   les auteurs ; filtre appris, précision 0,74), `novelty_check` (une idée a-t-elle déjà été formulée dans le
@@ -36,7 +36,7 @@ Outils exposés (<!-- auto:outils -->29 outils<!-- /auto:outils -->, nombre et l
 - **Images et écriture** : `similar_images`, `read_handwriting` (Kraken CATMuS, CER 3,1 % ; `available:false`
   si le moteur n'est pas installé).
 
-Liste complète, dans l'ordre du serveur : <!-- auto:liste_outils -->`search_acts`, `answer_question`, `ask_model`, `ask_model_literature`, `novelty_check`, `open_questions`, `seal_legends`, `first_attestations`, `sovereign_atlas`, `monogram_passages`, `pattern_candidates`, `test_hypothesis`, `list_traits`, `read_handwriting`, `get_act_dossier`, `search_edition_acts`, `get_edition_act`, `search_literature`, `search_literature_fulltext`, `get_seal_types`, `build_chronology`, `corpus_statistics`, `find_counterexamples`, `verify_proposition`, `similar_images`, `build_dossier`, `get_dossier`, `list_dossiers`, `coverage_report`<!-- /auto:liste_outils -->.
+Liste complète, dans l'ordre du serveur : <!-- auto:liste_outils -->`search_acts`, `answer_question`, `ask_model`, `ask_model_literature`, `novelty_check`, `open_questions`, `seal_legends`, `first_attestations`, `sovereign_atlas`, `seal_dossier`, `monogram_passages`, `pattern_candidates`, `test_hypothesis`, `list_traits`, `read_handwriting`, `get_act_dossier`, `search_edition_acts`, `get_edition_act`, `search_literature`, `search_literature_fulltext`, `get_seal_types`, `build_chronology`, `corpus_statistics`, `find_counterexamples`, `verify_proposition`, `similar_images`, `build_dossier`, `get_dossier`, `list_dossiers`, `coverage_report`<!-- /auto:liste_outils -->.
 
 Chaque réponse porte ses sources, sa qualification (mesure, limites) et ne présente jamais une capacité
 absente comme disponible.

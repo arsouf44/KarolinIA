@@ -24,7 +24,7 @@ python3 -m karolin.knowledge.anteriority          # antériorités : première a
 python3 -m karolin.knowledge.novelty "énoncé"     # déjà formulé ? passages les plus proches
 python3 -m karolin.sources.deposit <fichier|dossier>   # dépôt du commanditaire (PDF, .docx), toujours en entraînement
 ```
-Suite : <!-- auto:tests -->153 tests<!-- /auto:tests --> ; serveur MCP : <!-- auto:outils -->29 outils<!-- /auto:outils --> (nombres générés : `python -m karolin.docs_sync`).
+Suite : <!-- auto:tests -->157 tests<!-- /auto:tests --> ; serveur MCP : <!-- auto:outils -->30 outils<!-- /auto:outils --> (nombres générés : `python -m karolin.docs_sync`).
 Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare : lecture seule stricte.
 
 ## État réel (vérifié)
@@ -79,7 +79,7 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
 
 ## Connaissance de la littérature pour l'étude (D-025, 2026-12-07)
 - Outils MCP/API pour la session d'étude : `novelty_check`, `open_questions`, `seal_legends`, `monogram_passages`,
-  `pattern_candidates`, `sovereign_atlas`, `test_hypothesis`, `list_traits` (<!-- auto:outils -->29 outils<!-- /auto:outils --> au total). Tables `lit_*`,
+  `pattern_candidates`, `sovereign_atlas`, `test_hypothesis`, `list_traits` (<!-- auto:outils -->30 outils<!-- /auto:outils --> au total). Tables `lit_*`,
   `pattern_candidate` dans la base.
 - `test_hypothesis` : toute hypothèse de l'étude se confronte aux 2 668 actes des éditions, aux 2 443 témoins ou aux 96 types de sceaux
   (traits nommés ou `re:` sur le latin normalisé ; Fisher ; exceptions nommées ; comparaisons ; nouveauté).

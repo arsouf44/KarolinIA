@@ -565,6 +565,17 @@ def sovereign_atlas(sovereign: str) -> dict:
         return {"erreur": f"{e} : lancer python -m karolin.knowledge.scan"}
 
 
+def seal_dossier(sovereign: str) -> dict:
+    """Dossier d'étude approfondie des sceaux d'un souverain : témoins avec état du sceau, vues et localisation
+    du sceau dans l'image entière (coordonnées du maître), types Douët d'Arcq avec corrections argumentées,
+    légendes lues, pages de la littérature filtrées des homonymes, voisins chronologiques et lacunes."""
+    from karolin.knowledge import seal_dossier as sd
+    try:
+        return sd.build(sovereign)
+    except Exception as e:  # base absente ou incomplète : le dire, ne rien inventer
+        return {"erreur": f"{type(e).__name__}: {e}"}
+
+
 def test_hypothesis(si: str, alors: str = "", population: str = "actes", emetteur: str = "", annee_min: int | None = None,
                     annee_max: int | None = None, comparer_emetteur: str = "", coupure_annee: int | None = None,
                     enonce: str = "", edition: str = "", annees_sures: bool = True, max_exceptions: int = 30) -> dict:

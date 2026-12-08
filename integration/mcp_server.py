@@ -103,6 +103,14 @@ def sovereign_atlas(sovereign: str) -> dict:
     return api.sovereign_atlas(sovereign)
 
 
+@server.tool(description="DOSSIER SIGILLAIRE approfondi d'un souverain (id, ex. raoul, carloman2) : chaque témoin et l'état "
+                         "de son sceau, les vues du sceau et leur position dans l'image entière (coordonnées du maître), les types "
+                         "Douët d'Arcq avec corrections argumentées (ex. C-001), les légendes lues, les pages de la littérature "
+                         "classées (homonymes pénalisés), les voisins chronologiques et les lacunes. Pour l'étude d'un sceau précis.")
+def seal_dossier(sovereign: str) -> dict:
+    return api.seal_dossier(sovereign)
+
+
 @server.tool(description="MONOGRAMMES : passages de la littérature (par souverain ou mot) et mentions des notices Karolin.")
 def monogram_passages(sovereign: str = "", query: str = "", limit: int = 100) -> dict:
     return api.monogram_passages(sovereign, query, limit)
