@@ -1,0 +1,185 @@
+{
+ "dataset": "karolin-text-v2",
+ "built_at": "2026-12-08T20:59:41Z",
+ "near_duplicate_groups": 187,
+ "db": "/home/user/KarolinIA/knowledge/karolin.db",
+ "db_sha256": "99c848853a4960b4618dbf761ad9b816742221ecba0a4714d879ad80f8bcd41e",
+ "tokenizer": "Qwen/Qwen3-8B",
+ "segment_max_words": 1400,
+ "files": {
+  "train": {
+   "sha256": "0044b25cbb9874728ba67a5ba2b84a463baee85ffdbae39e139cea3e6053da5b",
+   "bytes": 740993102
+  },
+  "val": {
+   "sha256": "d95a0866d4737eb864bb64acf39e0614e323bb03438166a2384cec97aa49c1c3",
+   "bytes": 9376060
+  },
+  "test": {
+   "sha256": "b0a828a0900174343687b83036f8aab01bfa39f98a0a23d01a7c0b7ec649421e",
+   "bytes": 31113825
+  }
+ },
+ "by_split_kind": {
+  "test/littérature (priorité 1)": {
+   "segments": 1634,
+   "words": 1567743,
+   "chars": 10582675,
+   "tokens": 4256206,
+   "weighted_words": 1567743
+  },
+  "test/littérature (priorité 2)": {
+   "segments": 2013,
+   "words": 1744931,
+   "chars": 11573579,
+   "tokens": 4652534,
+   "weighted_words": 1744931
+  },
+  "test/littérature (priorité 3)": {
+   "segments": 702,
+   "words": 695589,
+   "chars": 4735336,
+   "tokens": 1969825,
+   "weighted_words": 173894
+  },
+  "test/littérature (priorité 4)": {
+   "segments": 231,
+   "words": 249798,
+   "chars": 1608484,
+   "tokens": 670864,
+   "weighted_words": 0
+  },
+  "train/fiche du site (priorité 0)": {
+   "segments": 157,
+   "words": 24763,
+   "chars": 157957,
+   "tokens": 53369,
+   "weighted_words": 24763
+  },
+  "train/fiche souverain (priorité 0)": {
+   "segments": 139,
+   "words": 7664,
+   "chars": 46302,
+   "tokens": 18249,
+   "weighted_words": 7664
+  },
+  "train/fiche type de sceau (priorité 0)": {
+   "segments": 96,
+   "words": 7978,
+   "chars": 47497,
+   "tokens": 17396,
+   "weighted_words": 7978
+  },
+  "train/fiche témoin (priorité 0)": {
+   "segments": 2443,
+   "words": 347921,
+   "chars": 2140117,
+   "tokens": 788201,
+   "weighted_words": 347921
+  },
+  "train/littérature (priorité 1)": {
+   "segments": 27356,
+   "words": 27422137,
+   "chars": 180939481,
+   "tokens": 69238312,
+   "weighted_words": 27422137
+  },
+  "train/littérature (priorité 2)": {
+   "segments": 24673,
+   "words": 21016814,
+   "chars": 134615796,
+   "tokens": 52171171,
+   "weighted_words": 21016814
+  },
+  "train/littérature (priorité 3)": {
+   "segments": 23670,
+   "words": 22774822,
+   "chars": 145839018,
+   "tokens": 56044212,
+   "weighted_words": 5693711
+  },
+  "train/littérature (priorité 4)": {
+   "segments": 29394,
+   "words": 32559213,
+   "chars": 207515015,
+   "tokens": 78866012,
+   "weighted_words": 0
+  },
+  "train/texte d'acte (priorité 0)": {
+   "segments": 647,
+   "words": 345254,
+   "chars": 2238597,
+   "tokens": 699537,
+   "weighted_words": 345254
+  },
+  "val/littérature (priorité 1)": {
+   "segments": 490,
+   "words": 506003,
+   "chars": 3234386,
+   "tokens": 1371491,
+   "weighted_words": 506003
+  },
+  "val/littérature (priorité 2)": {
+   "segments": 317,
+   "words": 278258,
+   "chars": 1803288,
+   "tokens": 847795,
+   "weighted_words": 278258
+  },
+  "val/littérature (priorité 3)": {
+   "segments": 117,
+   "words": 85661,
+   "chars": 462013,
+   "tokens": 154522,
+   "weighted_words": 21419
+  },
+  "val/littérature (priorité 4)": {
+   "segments": 441,
+   "words": 502416,
+   "chars": 2988968,
+   "tokens": 948708,
+   "weighted_words": 0
+  }
+ },
+ "publications_with_text_by_split": {
+  "train": 1567,
+  "test": 30,
+  "val": 25
+ },
+ "publication_leakage_between_splits": {
+  "train∩val": 0,
+  "train∩test": 0,
+  "val∩test": 0
+ },
+ "exclusions": {
+  "pages vides ou quasi vides": 6444,
+  "pages en double (texte identique)": 5862,
+  "pages illisibles (lisibilité < 0,6)": 187
+ },
+ "relevance": {
+  "pages_file": "data/training/relevance_pages.jsonl",
+  "pages_file_sha256": "1bd9a1f28e4f0e8e0432cf3025c1e98d3d4f39eb6f800d71fd9d8d153c3e4b45",
+  "weights": {
+   "coeur": 1.0,
+   "pertinent": 1.0,
+   "peripherique": 0.25,
+   "hors_sujet": 0.0
+  },
+  "priority": "0 fiches, 1 coeur, 2 pertinent, 3 peripherique, 4 hors_sujet (poids 0)"
+ },
+ "rule": "aucun texte sans droit E = oui ; fiches : champs vides jamais complétés ; dépôts du commanditaire toujours en entraînement",
+ "sponsor_deposits_forced_train": [
+  "pub:6d0442b48afa",
+  "pub:depot:186ed1c498c3a34d",
+  "pub:depot:2367f773247c7c1f",
+  "pub:depot:4a53a68cf056efbc",
+  "pub:depot:75c2c0f0a855b2f2",
+  "pub:depot:773fcaee0749788b",
+  "pub:depot:9c228e4b8f325461",
+  "pub:persee:bec_0373-6237_1946_num_106_2_449368",
+  "pub:persee:crai_0065-0536_1988_num_132_1_14575",
+  "pub:seed:le-corpus-des-documents-merovingiens-et-carolingiens-des-arc",
+  "pub:seed:les-sceaux-des-rois-chevelus"
+ ],
+ "sigillary_pages_promoted_to_pertinent": 194
+}

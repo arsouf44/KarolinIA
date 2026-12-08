@@ -535,3 +535,37 @@ reste annoncé par l'API (1,45 h).
 **Pourquoi.** La consigne « tout ce qui peut passer sur les 25 h de GPU passe » appelle deux choses :
 - un chemin GPU qui ne dépende pas de la file TPU ;
 - une garantie de fonctionnement absolue. D'où le test réel court sur GPU avant la session longue.
+
+## D-032 — Tout le contenu du bucket et du site entre dans la mémoire et dans le corpus (2026-12-08, soir)
+
+**Demande.** Le commanditaire exige que chaque sceau, type de sceau, monogramme, acte, formule, souscription, forme et
+biographie soit connu et compris. Il rappelle aussi que toutes les images sont dans le bucket R2.
+
+**Constats.**
+- Le bucket contient 698 objets absents du manifeste :
+  - 44 dossiers d'images sans aucune notice, ni dans l'instantané ni sur le site relu le 2026-12-08 ;
+  - des vues supplémentaires de 9 actes catalogués ;
+  - l'archive complète du site (2026-11-20, 52 Go) ;
+  - une boîte aux lettres, non ouverte.
+- L'archive contient `textes.js` : textes latins établis et traductions françaises de 321 actes, avec édition, état et
+  remarques. Le site en ligne ne le sert plus, et la mémoire n'en avait rien.
+- Les rubriques suivantes de l'instantané n'étaient pas versées dans la mémoire : trésors, effigies, souscriptions de
+  K 2 n° 3 avec biographies, articles, maires du palais, éditions.
+
+**Décisions.**
+1. `kb/act_texts` lit la seule entrée `textes.js` de l'archive par requêtes partielles en lecture (CRC vérifié) et la
+   verse dans la table `act_text`. `kb/site_extras` verse les rubriques du site dans `site_entry`, avec index plein
+   texte ; les cadres des souscriptions deviennent des régions. Nouveaux outils MCP : `act_texts`, `site_knowledge`.
+2. Les images sans notice sont recensées (`research/vision/r2_hors_catalogue.json`), sans attribution inventée.
+3. Corpus v2 = v1, plus :
+   - les textes d'actes et les fiches du site (priorité 0) ;
+   - l'attribution de la mémoire dans les fiches Douët, corrections comprises ;
+   - toute page de la littérature où le balayage trouve un passage sigillaire, une légende ou un monogramme, portée au
+     moins au palier `pertinent` (194 pages).
+   Le L2 en file sur TPU garde le corpus v1 (code et données testés). Le v2 servira à la session suivante.
+4. Examen par cœur (`training/exam_par_coeur`) : sceaux, souverains, souscriptions, textes d'actes, trésors, avec
+   10 % des entités tenues hors supervision. Matrice de couverture par souverain
+   (`research/knowledge/coverage_matrix.json`) : chaque case vide est nommée.
+
+**Limite assumée.** « Compris » ne se mesure pas par un comptage. La matrice dit ce qui est présent. L'examen dit ce
+qui est restitué. Les bancs d'explication et de découverte restent à étendre au symbolisme des sceaux.
