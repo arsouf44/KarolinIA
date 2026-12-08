@@ -92,8 +92,13 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
 - HTR : Kraken CATMuS, CER 3,11 % (chartes 3,78 %) ; souscriptions en lettres allongées non lues ; TrOCR (4 modèles)
   comparé sur les mêmes lignes : CER 0,31–0,41, écarté.
 - **L2 v3 (TPU) soumis** le 2026-12-07 à 23:25 : `arsenegomez/karolin-l2-train` v1 (jeu `karolin-grounded-sft-v3`, budget 8 h,
-  points de contrôle toutes les 30 min, gabarit Qwen3). Historique :
-  17:15 ; API Kaggle limitée en débit à partir de 17:26, surveillance ralentie).
+  points de contrôle toutes les 30 min, gabarit Qwen3). Toujours en file d'attente TPU le 2026-12-08 à 05:14 UTC
+  (≈ 6 h ; aucun quota consommé) ; la veille, une soumission TPU avait attendu 10 h.
+- **Index sémantique (e5-base, révision figée d1287505…)** : `data/knowledge/sem_index` assemblé le 2026-12-08 à partir
+  de s0/s1 : 183 685 morceaux, soit 37 % des 493 808 éligibles (62 % du cœur et 54 % du pertinent de la partition
+  train ; val, test et périphérique absents) — **index partiel**, `semantic_neighbors` ne voit que cette part.
+  Série c (`kaggle/sem_index_c0…c3`, CPU) en cours sur les 310 123 morceaux restants ; à la fin :
+  `python -m karolin.knowledge.semantic --merge <s0> <s1> <c0> <c1> <c2> <c3>`.
 - **Service de L2 sur machine de 15 Go** (`karolin.inference.int8`, `karolin.inference.reader`, outil MCP `ask_model`) :
   LoRA fusionné + int8 par ligne, PyTorch seul ; Qwen3-8B : 8,8 Go, mémoire max 9,9 Go, ~22 s par réponse sur 4 cœurs.
   Le noyau `kaggle/l2_reload` produit `l2_int8/` après l'entraînement ; le placer et définir `KAROLIN_L2_DIR`.
