@@ -18,7 +18,8 @@ import json
 from pathlib import Path
 
 MODEL = "intfloat/multilingual-e5-base"
-MODEL_REVISION = None   # figée à l'exécution (révision relevée dans MANIFEST.json de l'index)
+MODEL_REVISION = "d128750597153bb5987e10b1c3493a34e5a4502a"   # figée le 2026-12-08 : ré-encodage local à cette révision
+# identique (cosinus 1,00000 sur 24 morceaux tirés au hasard) aux vecteurs des fragments s0/s1, calculés sans révision figée
 CHUNK_WORDS = 160
 MAX_TOKENS = 256
 
@@ -131,6 +132,10 @@ def semantic_neighbors(claim: str, k: int = 10) -> dict:
 
 
 # ----------------------------------------------------------------------------- assemblage des tranches Kaggle
+def _order(x):
+    return (x[1].get("series", "base") != "base", x[1]["shard"])
+
+
 def merge_shards(dirs: list[Path], out: Path = INDEX, corpus_sha256: str | None = None, allow_partial: bool = False) -> dict:
     """Réunit les tranches produites par les noyaux `karolin-semantic-index-s{n}` en un seul index local.
     Contrôles : empreintes SHA-256 des fichiers de chaque tranche, même modèle et même découpage, une tranche par
@@ -147,12 +152,17 @@ def merge_shards(dirs: list[Path], out: Path = INDEX, corpus_sha256: str | None 
             if h != m[key]:
                 raise ValueError(f"{d}/{f} : empreinte {h[:12]}… différente du manifeste {m[key][:12]}…")
         mans.append((d, m))
-    shards = sorted(m["shard"] for _, m in mans)
-    nsh = {m["nshards"] for _, m in mans}
-    if len(nsh) != 1 or len(set(shards)) != len(shards):
-        raise ValueError(f"tranches incohérentes : {shards}, nshards {nsh}")
-    if not allow_partial and shards != list(range(nsh.pop())):
-        raise ValueError(f"tranches manquantes : {shards}")
+    # séries : « base » (s0, s1) puis « c » (reprise c0…c3 après les fragments de base) ; chaque série complète
+    series: dict[str, list[dict]] = {}
+    for _, m in mans:
+        series.setdefault(m.get("series", "base"), []).append(m)
+    for name, ms in series.items():
+        shards = sorted(m["shard"] for m in ms)
+        nsh = {m["nshards"] for m in ms}
+        if len(nsh) != 1 or len(set(shards)) != len(shards):
+            raise ValueError(f"série {name} : tranches incohérentes {shards}, nshards {nsh}")
+        if not allow_partial and shards != list(range(nsh.pop())):
+            raise ValueError(f"série {name} : tranches manquantes {shards}")
     for key in ("model", "chunk_words", "max_tokens", "corpus_train_sha256"):
         vals = {m[key] for _, m in mans}
         if len(vals) != 1:
@@ -162,23 +172,31 @@ def merge_shards(dirs: list[Path], out: Path = INDEX, corpus_sha256: str | None 
     out.mkdir(parents=True, exist_ok=True)
     embs, n_chunks = [], 0
     with (out / "chunks.jsonl").open("w", encoding="utf-8") as fo:
-        for d, m in sorted(mans, key=lambda x: x[1]["shard"]):
+        seen: set = set()
+        for d, m in sorted(mans, key=_order):
             e = np.load(d / "emb.npy")
             lines = (d / "chunks.jsonl").read_text(encoding="utf-8").splitlines()
             if e.shape[0] != len(lines) or e.shape[0] != m["chunks"]:
                 raise ValueError(f"{d} : {e.shape[0]} vecteurs pour {len(lines)} morceaux")
+            for line in lines:
+                c = json.loads(line)
+                key = (c["id"], c["k"])
+                if key in seen:
+                    raise ValueError(f"{d} : morceau {key} déjà présent dans une autre tranche")
+                seen.add(key)
             embs.append(e)
             for line in lines:
                 fo.write(line + "\n")
             n_chunks += len(lines)
     emb = np.concatenate(embs)
     np.save(out / "emb.npy", emb)
-    res = {"model": mans[0][1]["model"], "revision": mans[0][1].get("model_revision_used"),
+    res = {"model": mans[0][1]["model"], "revision": next((m.get("model_revision_used") for _, m in mans if m.get("model_revision_used")), None),
            "chunk_words": mans[0][1]["chunk_words"], "max_tokens": mans[0][1]["max_tokens"],
            "corpus_train_sha256": mans[0][1]["corpus_train_sha256"], "chunks": n_chunks, "dim": int(emb.shape[1]),
-           "shards": [{"shard": m["shard"], "chunks": m["chunks"], "stopped": m.get("stopped"), "seconds": m.get("seconds"),
-                       "emb_sha256": m["emb_sha256"]} for _, m in sorted(mans, key=lambda x: x[1]["shard"])],
-           "partiel": any(m.get("stopped") for _, m in mans) or len(mans) < len(shards),
+           "shards": [{"series": m.get("series", "base"), "shard": m["shard"], "chunks": m["chunks"], "stopped": m.get("stopped"),
+                       "seconds": m.get("seconds"), "emb_sha256": m["emb_sha256"]} for _, m in sorted(mans, key=_order)],
+           # base arrêtée par le budget : complétée par la série c ; l'index n'est complet que si toute la série c a fini
+           "partiel": any(m.get("stopped") for m in series["c" if "c" in series else "base"]),
            "emb_sha256": hashlib.sha256((out / "emb.npy").read_bytes()).hexdigest(),
            "chunks_sha256": hashlib.sha256((out / "chunks.jsonl").read_bytes()).hexdigest()}
     (out / "MANIFEST.json").write_text(json.dumps(res, indent=1))

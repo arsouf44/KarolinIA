@@ -91,3 +91,19 @@ def test_semantic_shard_merge(tmp_path):
         merge_shards(dirs[:1], tmp_path / "x")                 # tranche manquante
     with pytest.raises(ValueError):
         merge_shards(dirs, tmp_path / "y", corpus_sha256="zzz")  # autre corpus
+    # série « c » (reprise) : complète une base arrêtée par le budget ; un morceau en double est refusé
+    def series_c(name, ids, shard=0, nshards=1):
+        d = tmp_path / name
+        d.mkdir()
+        np.save(d / "emb.npy", np.zeros((len(ids), 4), dtype=np.float16))
+        (d / "chunks.jsonl").write_text("".join(json.dumps({"id": i, "k": 0, "start": 0}) + "\n" for i in ids))
+        man = {"series": "c", "shard": shard, "nshards": nshards, "model": "m", "chunk_words": 160, "max_tokens": 256,
+               "chunks": len(ids), "corpus_train_sha256": "abc", "stopped": None,
+               "emb_sha256": hashlib.sha256((d / "emb.npy").read_bytes()).hexdigest(),
+               "chunks_sha256": hashlib.sha256((d / "chunks.jsonl").read_bytes()).hexdigest()}
+        (d / "MANIFEST.json").write_text(json.dumps(man))
+        return d
+    r = merge_shards(dirs + [series_c("c0", ["segc1", "segc2"])], tmp_path / "z", corpus_sha256="abc")
+    assert r["chunks"] == 6 and not r["partiel"] and [s["series"] for s in r["shards"]] == ["base", "base", "c"]
+    with pytest.raises(ValueError):
+        merge_shards(dirs + [series_c("cdup", ["seg00"])], tmp_path / "w")   # morceau déjà dans la base

@@ -13,12 +13,29 @@ SMOKE = _os.environ.get("KAROLIN_SMOKE") == "1"
 WORK = Path("/kaggle/working") if Path("/kaggle/working").exists() and not SMOKE else ROOT / "data" / "knowledge" / "sem_index_smoke"
 BUDGET_S = float(_os.environ.get("KAROLIN_BUDGET_H", "10.5")) * 3600
 BATCH = 64
-NSHARDS = 2
+SERIES = _os.environ.get("KAROLIN_SERIES", "__SERIES__")     # remplacé par package.py : "base" (s0, s1) ou "c" (suite c0…c3)
 SHARD = int(_os.environ.get("KAROLIN_SHARD", "__SHARD__"))   # remplacé par package.py dans chaque dossier de noyau
+NSHARDS = {"base": 2, "c": 4}[SERIES]
+# Série « c » : reprise après les fragments de base, arrêtés par le budget le 2026-12-07. Chaque fragment de base a
+# indexé un PRÉFIXE EXACT de sa suite de segments (vérifié localement) ; on saute ce préfixe (jusqu'au dernier
+# segment indexé inclus) et on répartit le reste sur quatre fragments par un hachage salé « c: ».
+BASE_LAST = {0: "lit:pub:iavol:lecomptedesrecet00char:332-332", 1: "lit:pub:iavol:monumentagerma02geseuoft:942-942"}
+_base_passed = {0: False, 1: False}
+
+
+def _h(s: str) -> int:
+    return int(_hashlib.sha1(s.encode()).hexdigest(), 16)
 
 
 def in_shard(seg_id: str) -> bool:
-    return int(_hashlib.sha1(seg_id.encode()).hexdigest(), 16) % NSHARDS == SHARD
+    if SERIES == "base":
+        return _h(seg_id) % NSHARDS == SHARD
+    b = _h(seg_id) % 2
+    if not _base_passed[b]:
+        if seg_id == BASE_LAST[b]:
+            _base_passed[b] = True
+        return False                      # déjà indexé par le fragment de base b
+    return _h("c:" + seg_id) % NSHARDS == SHARD
 
 
 def find_corpus() -> Path:
@@ -78,9 +95,11 @@ def kaggle_main() -> None:
     meta_f.close()
     emb = _np.concatenate(parts) if parts else _np.zeros((0, 768), _np.float16)
     _np.save(WORK / "emb.npy", emb)
-    out = {"shard": SHARD, "nshards": NSHARDS, "model": MODEL, "revision": MODEL_REVISION, "chunk_words": CHUNK_WORDS, "max_tokens": MAX_TOKENS,
+    if SERIES == "c" and not stopped and not all(_base_passed.values()):
+        raise SystemExit(f"reprise impossible : fin des fragments de base non retrouvée {_base_passed}")
+    out = {"series": SERIES, "shard": SHARD, "nshards": NSHARDS, "base_last": BASE_LAST if SERIES == "c" else None, "model": MODEL, "revision": MODEL_REVISION, "chunk_words": CHUNK_WORDS, "max_tokens": MAX_TOKENS,
            "chunks": int(emb.shape[0]), "dim": int(emb.shape[1]) if emb.size else 768,
-           "model_revision_used": getattr(enc.model.config, "_commit_hash", None),
+           "model_revision_used": MODEL_REVISION or getattr(enc.model.config, "_commit_hash", None),
            "corpus_train_sha256": man["files"]["train"]["sha256"], "stopped": stopped,
            "seconds": round(_time.time() - t0, 1),
            "emb_sha256": _hashlib.sha256((WORK / "emb.npy").read_bytes()).hexdigest(),

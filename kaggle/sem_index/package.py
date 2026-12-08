@@ -18,16 +18,17 @@ def main() -> None:
               "# Source : src/karolin/knowledge/semantic.py + kaggle/sem_index/runner.py\n")
     root = "\nROOT = Path.cwd()\n"
     body = header + src + root + (HERE / "runner.py").read_text()
-    (HERE / "sem_index.py").write_text(body.replace('"__SHARD__"', '"0"'))
-    for shard in (0, 1):
-        d = HERE.parent / f"sem_index_s{shard}"
-        d.mkdir(exist_ok=True)
-        (d / "sem_index.py").write_text(body.replace('"__SHARD__"', f'"{shard}"'))
-        meta = json.loads((HERE / "kernel-metadata.json").read_text())
-        meta["id"] = f"arsenegomez/karolin-semantic-index-s{shard}"
-        meta["title"] = f"KAROLIN semantic index s{shard}"
-        (d / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
-        print("écrit", d)
+    (HERE / "sem_index.py").write_text(body.replace('"__SHARD__"', '"0"').replace('"__SERIES__"', '"base"'))
+    for series, prefix, shards in (("base", "s", (0, 1)), ("c", "c", (0, 1, 2, 3))):
+        for shard in shards:
+            d = HERE.parent / f"sem_index_{prefix}{shard}"
+            d.mkdir(exist_ok=True)
+            (d / "sem_index.py").write_text(body.replace('"__SHARD__"', f'"{shard}"').replace('"__SERIES__"', f'"{series}"'))
+            meta = json.loads((HERE / "kernel-metadata.json").read_text())
+            meta["id"] = f"arsenegomez/karolin-semantic-index-{prefix}{shard}"
+            meta["title"] = f"KAROLIN semantic index {prefix}{shard}"
+            (d / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
+            print("écrit", d)
 
 
 if __name__ == "__main__":
