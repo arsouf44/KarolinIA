@@ -15,8 +15,17 @@ for _k, _v in {"KAROLIN_BUDGET_H": "0.3", "KAROLIN_N_EVAL": "16", "KAROLIN_N_MID
 '''
 
 
+FUTURE = "from __future__ import annotations\n"
+
+
 def build() -> str:
-    return HEADER + (HERE / "l2_gpu.py").read_text(encoding="utf-8")
+    """Les réglages sont insérés juste APRÈS `from __future__ import annotations` (qui doit rester en tête du
+    module, docstring mise à part) : la sonde v1 les plaçait avant et échouait à la compilation (2026-12-08)."""
+    src = (HERE / "l2_gpu.py").read_text(encoding="utf-8")
+    i = src.index(FUTURE) + len(FUTURE)
+    out = src[:i] + HEADER + src[i:]
+    compile(out, "l2_gpu_probe.py", "exec")          # refuse tout fichier qui ne compile pas
+    return out
 
 
 if __name__ == "__main__":

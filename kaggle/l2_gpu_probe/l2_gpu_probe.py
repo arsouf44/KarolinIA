@@ -1,7 +1,3 @@
-import os  # sonde GPU courte (générée par kaggle/l2_gpu/make_probe.py ; ne pas modifier à la main)
-for _k, _v in {"KAROLIN_BUDGET_H": "0.3", "KAROLIN_N_EVAL": "16", "KAROLIN_N_MID": "8", "KAROLIN_N_PPL": "4",
-               "KAROLIN_CKPT_MIN": "5", "KAROLIN_N_SEG": "400"}.items():
-    os.environ.setdefault(_k, _v)
 """KAROLIN L2 v3 — variante GPU (T4, PyTorch QLoRA) du protocole TPU `kaggle/l2_train`, avec reprise.
 
 Pourquoi : la demande TPU v5e-8 reste en file sans démarrer (plus de 30 h cumulées, D-029/D-030) ; le GPU T4
@@ -22,6 +18,10 @@ MI-PARCOURS, SFT (perte sur la réponse seulement), mesures APRÈS ; gain décla
 KAROLIN_SMOKE=1 : test CPU (Qwen3-0.6B en float32, quelques pas, reprise) avant toute minute de GPU.
 """
 from __future__ import annotations
+import os  # sonde GPU courte (générée par kaggle/l2_gpu/make_probe.py ; ne pas modifier à la main)
+for _k, _v in {"KAROLIN_BUDGET_H": "0.3", "KAROLIN_N_EVAL": "16", "KAROLIN_N_MID": "8", "KAROLIN_N_PPL": "4",
+               "KAROLIN_CKPT_MIN": "5", "KAROLIN_N_SEG": "400"}.items():
+    os.environ.setdefault(_k, _v)
 
 import glob
 import hashlib
