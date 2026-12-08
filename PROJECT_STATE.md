@@ -95,11 +95,12 @@ Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare :
   points de contrôle toutes les 30 min, gabarit Qwen3). Resté en file d'attente v5e-8 jusqu'au 2026-12-08 06:40 UTC
   (aucun quota consommé) ; **basculé sur TPU v6e-8** (D-029) : `arsenegomez/karolin-l2-train-v6e`
   (`kaggle/l2_train_v6e`, même code), en file d'attente depuis 06:40 UTC.
-- **Index sémantique (e5-base, révision figée d1287505…)** : `data/knowledge/sem_index` assemblé le 2026-12-08 à partir
-  de s0/s1 : 183 685 morceaux, soit 37 % des 493 808 éligibles (62 % du cœur et 54 % du pertinent de la partition
-  train ; val, test et périphérique absents) — **index partiel**, `semantic_neighbors` ne voit que cette part.
-  Série c (`kaggle/sem_index_c0…c3`, CPU) en cours sur les 310 123 morceaux restants ; à la fin :
-  `python -m karolin.knowledge.semantic --merge <s0> <s1> <c0> <c1> <c2> <c3>`.
+- **Index sémantique (e5-base, révision figée d1287505…)** : `data/knowledge/sem_index` **complet**, assemblé le
+  2026-12-08 (15:40 UTC) à partir de s0/s1 (base, arrêtés par le budget) et c0…c3 (reprise, tous terminés sans arrêt) :
+  **493 808 morceaux = 100 % des éligibles** (toutes partitions et tous paliers, vérifié contre le corpus v1),
+  `partiel: false`, empreintes de chaque tranche contrôlées, aucun doublon. Requête témoin (« monogramme complété de
+  la main du roi ») : BEC 1946 (Vollziehungsstrich), Giry, recueil des actes ; un voisin sur cinq est un fragment
+  d'OCR bruité (bruit du corpus, pas de l'index).
 - **Service de L2 sur machine de 15 Go** (`karolin.inference.int8`, `karolin.inference.reader`, outil MCP `ask_model`) :
   LoRA fusionné + int8 par ligne, PyTorch seul ; Qwen3-8B : 8,8 Go, mémoire max 9,9 Go, ~22 s par réponse sur 4 cœurs.
   Le noyau `kaggle/l2_reload` produit `l2_int8/` après l'entraînement ; le placer et définir `KAROLIN_L2_DIR`.
