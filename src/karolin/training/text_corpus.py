@@ -110,6 +110,25 @@ def load_relevance(path: Path) -> dict:
     return rel
 
 
+PROMOTE_TABLES = ("lit_seal_passage", "lit_legend_mention", "lit_monogram_mention")
+
+
+def promote_sigillary_pages(db: Path, relevance: dict) -> int:
+    """Toute page où le balayage a trouvé un passage sigillaire, une légende lue ou une mention de monogramme
+    passe au moins au palier `pertinent` (poids 1) : rien sur les sceaux, légendes et monogrammes n'est sous-pondéré
+    (exigence du commanditaire, 2026-12-08). Renvoie le nombre de pages promues."""
+    con = sqlite3.connect(db)
+    n = 0
+    for t in PROMOTE_TABLES:
+        if not con.execute("SELECT 1 FROM sqlite_master WHERE name=?", (t,)).fetchone():
+            continue
+        for pid, page in con.execute(f"SELECT DISTINCT publication_id, page FROM {t} WHERE doublon_de IS NULL"):
+            if relevance.get((pid, page)) in ("peripherique", "hors_sujet", None):
+                relevance[(pid, page)] = "pertinent"
+                n += 1
+    return n
+
+
 def sponsor_deposits() -> set[str]:
     """Publications déposées par le commanditaire (research/bibliography/coverage_depot.jsonl)."""
     p = ROOT / "research" / "bibliography" / "coverage_depot.jsonl"
@@ -304,6 +323,7 @@ def build(db: Path, out: Path, tokenizer: str | None, near_dups: Path | None = N
     from karolin.training.relevance import TIER_WEIGHT
     dup_group = load_groups(near_dups) if near_dups else {}
     relevance = load_relevance(relevance_path) if relevance_path else None
+    promoted = promote_sigillary_pages(db, relevance) if relevance is not None else 0
     forced = sponsor_deposits()
     con = sqlite3.connect(db)
     con.row_factory = sqlite3.Row
@@ -359,6 +379,7 @@ def build(db: Path, out: Path, tokenizer: str | None, near_dups: Path | None = N
                       if relevance_path else None),
         "rule": "aucun texte sans droit E = oui ; fiches : champs vides jamais complétés ; dépôts du commanditaire toujours en entraînement",
         "sponsor_deposits_forced_train": sorted(forced),
+        "sigillary_pages_promoted_to_pertinent": promoted,
     }
     (out / "MANIFEST.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     reg = ROOT / "research" / "training"
