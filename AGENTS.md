@@ -42,7 +42,7 @@ Lire ensuite, dans l'ordre : `OBJECTIF.md` (objectif mis au clair et chemin), `P
    conteneur. Soumission d'un noyau à accélérateur UNIQUEMENT via
    `python -m karolin.compute.preflight push kaggle/<noyau>` (refuse si non prêt, internet
    ouvert sans justification, ou quota insuffisant). Quota réel du compte (API, 2026-12-06) :
-   **GPU 6 h/semaine, TPU 20 h/semaine** (`python -m karolin.compute.preflight quota`).
+   **TPU 20 h/semaine ; GPU : l'API dit 6 h, la page du compte 30 h** (écart du 2026-12-08 : le total déclaré `KAROLIN_GPU_TOTAL_H` n'est admis qu'avec points de contrôle ≤ 30 min et reprise ; `python -m karolin.compute.preflight quota`).
 9. Les 120 Go d'images, les grands checkpoints et les index lourds ne vont pas dans Git :
    manifestes + empreintes + stockage Hugging Face (`deployment/ARTIFACTS.md`).
 

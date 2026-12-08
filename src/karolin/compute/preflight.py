@@ -13,6 +13,12 @@ Un noyau qui demande un accélérateur doit contenir `PREFLIGHT.json` :
 Contrôles : (1) test CPU réussi sur le commit courant du code du noyau ; (2) toutes les entrées
 montées (`kernel_sources`) sont terminées et déclarées prêtes ; (3) internet désactivé ou justifié ;
 (4) quota restant ≥ 1,25 × durée estimée ; (5) délai maximal (`-t`) ≤ 1,5 × estimation.
+
+Quota GPU (écart constaté le 2026-12-08) : l'API renvoie `totalTimeAllowed` = 6 h alors que la page du compte
+affiche 30 h au commanditaire (temps utilisé identique des deux côtés). Le reste selon l'API fait foi par
+défaut. Un total déclaré (`KAROLIN_GPU_TOTAL_H=30`, lu sur la page du compte) n'est accepté que si le noyau
+se protège d'un arrêt par le quota réel : `PREFLIGHT.json` doit déclarer `"checkpoint_minutes" ≤ 30` et
+`"resumable": true` (au pire 30 min perdues, reprise depuis la sortie).
 Les noyaux CPU passent sans condition (pas de quota d'accélérateur).
 
 Usage :
@@ -49,6 +55,32 @@ def quota() -> dict:
         out[k] = {"used_h": round(used / 3600, 2), "total_h": round(total / 3600, 2),
                   "remaining_h": round((total - used) / 3600, 2)}
     return out
+
+
+def declared_gpu_total_h() -> float | None:
+    """Total GPU hebdomadaire déclaré (page du compte Kaggle), faute d'accord avec l'API."""
+    import os
+    v = os.environ.get("KAROLIN_GPU_TOTAL_H")
+    return float(v) if v else None
+
+
+def quota_ok(qk: dict, est: float, pf: dict, gpu: bool, declared_total_h: float | None = None) -> tuple[bool, str]:
+    """Contrôle (4). Le reste de l'API fait foi ; un total déclaré n'est admis qu'avec reprise sur points de contrôle."""
+    rem = qk["remaining_h"]
+    if rem >= 1.25 * est:
+        return True, f"ok quota : reste {rem} h (API) pour {est} h estimées"
+    if gpu:
+        tot = declared_total_h if declared_total_h is not None else declared_gpu_total_h()
+        if tot:
+            rem_d = round(tot - qk["used_h"], 2)
+            ckpt = pf.get("checkpoint_minutes")
+            safe = bool(pf.get("resumable")) and ckpt is not None and float(ckpt) <= 30
+            if rem_d >= 1.25 * est and safe:
+                return True, (f"ok quota (total déclaré {tot} h, API {qk['total_h']} h) : reste {rem_d} h pour {est} h ; "
+                              f"points de contrôle toutes les {ckpt} min, reprise possible si le quota réel coupe")
+            why = "reste déclaré insuffisant" if rem_d < 1.25 * est else "pas de points de contrôle ≤ 30 min avec reprise"
+            return False, f"ÉCHEC quota : API {rem} h < 1,25 × {est} h ; total déclaré {tot} h refusé ({why})"
+    return False, f"ÉCHEC quota : reste {rem} h < 1,25 × {est} h"
 
 
 def kernel_status(ref: str) -> str:
@@ -129,11 +161,9 @@ def check(kdir: Path, timeout_s: int | None = None) -> tuple[bool, list[str]]:
     if est <= 0:
         ok = False; msgs.append("ÉCHEC : estimated_hours manquant")
     q = quota()
-    rem = q["tpuQuota" if meta.get("enable_tpu") else "gpuQuota"]["remaining_h"]
-    if rem < 1.25 * est:
-        ok = False; msgs.append(f"ÉCHEC quota : reste {rem} h < 1,25 × {est} h")
-    else:
-        msgs.append(f"ok quota : reste {rem} h pour {est} h estimées (renouvellement {q['refresh']})")
+    key = "tpuQuota" if meta.get("enable_tpu") else "gpuQuota"
+    ok_q, m = quota_ok(q[key], est, pf, gpu=key == "gpuQuota")
+    ok &= ok_q; msgs.append(m + f" (renouvellement {q['refresh']})")
     if timeout_s and est > 0 and timeout_s > 1.5 * est * 3600:
         ok = False; msgs.append(f"ÉCHEC : délai maximal {timeout_s} s > 1,5 × estimation")
     return ok, msgs
