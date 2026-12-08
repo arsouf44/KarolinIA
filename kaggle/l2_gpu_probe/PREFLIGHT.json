@@ -1,11 +1,11 @@
 {
   "estimated_hours": 0.6,
   "smoke": {
-    "command": "KAROLIN_SMOKE=1 KAROLIN_BASE=<instantané HF de Qwen3-0.6B> KAROLIN_DATA=<karolin-text-v1> KAROLIN_SFT=<karolin-grounded-sft-v3> python -I kaggle/l2_gpu/l2_gpu.py, en deux temps (CPU, 2026-12-08) : session 1 avec KAROLIN_STOP_AFTER=cpt (mesures avant, CPT, point de contrôle, mesure mi-parcours, arrêt simulé) puis session 2 avec KAROLIN_RESUME=<ckpt de la session 1> (reprise vérifiée par SHA-256 de l'adaptateur, SFT, points de contrôle, perplexité et mesures après, l2_results.json) ; la sonde est le même code (test de parité AST et test de génération)",
-    "passed_commit": "524b7b57c8637e1c20c4ccf92ed0bc0cc5f1b826a190519b5ceaf3952c731f9c",
+    "command": "KAROLIN_SMOKE=1 KAROLIN_BASE=<Qwen3-0.6B> KAROLIN_DATA=<karolin-text-v2> KAROLIN_SFT=<karolin-grounded-sft-v3> python kaggle/l2_gpu/l2_gpu.py (CPU, 2026-12-08 22:2x) : mesures avant, CPT sur v2 (sha256 0044b25c…), mi-parcours, SFT, 10 points de contrôle, mesures après, adaptateur ; reprise testée le même jour sur le même code (arrêt simulé après CPT puis KAROLIN_RESUME) ; fichier de la sonde exécuté lui-même sur CPU (réussi)",
+    "passed_commit": "bc2a194a1e2474fd6cf41ef373315d6a7c2553e0a7ae2fa6bd1bd5f4a49aeb4c",
     "date": "2026-12-08"
   },
   "inputs_ready": [],
-  "internet_justification": "pip install de peft et bitsandbytes seulement si l'image GPU de Kaggle ne les fournit pas ; modèle de base et données montés en entrée (Kaggle Models qwen-lm/qwen-3/transformers/8b/1, jeux privés karolin-text-v1 et karolin-grounded-sft-v3)",
+  "internet_justification": "pip install de peft et bitsandbytes seulement si l'image GPU de Kaggle ne les fournit pas ; modèle de base et données montés en entrée (Kaggle Models qwen-lm/qwen-3/transformers/8b/1, jeux privés karolin-text-v2 et karolin-grounded-sft-v3)",
   "budget_note": "sonde : KAROLIN_BUDGET_H=0,3 (16 questions, 4 segments de perplexité) + chargement 8B en 4 bits et mesures après ; sert à mesurer le débit réel du T4 (jetons/s CPT et SFT, temps de génération) avant la longue session"
 }
