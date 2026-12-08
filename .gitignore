@@ -30,3 +30,6 @@ data/kaggle_inputs/
 models/*/
 data/htr/
 data/knowledge/
+
+# Contexte de passation avec clés : JAMAIS versionné (dépôt public)
+/CONTEXTE_PRIVE_*.md
