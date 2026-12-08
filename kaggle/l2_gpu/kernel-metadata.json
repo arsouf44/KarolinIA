@@ -1,0 +1,16 @@
+{
+  "id": "arsenegomez/karolin-l2-gpu",
+  "title": "karolin-l2-gpu",
+  "code_file": "l2_gpu.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "accelerator": "NvidiaTeslaT4",
+  "dataset_sources": ["arsenegomez/karolin-text-v1", "arsenegomez/karolin-grounded-sft-v3"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": ["qwen-lm/qwen-3/transformers/8b/1"]
+}
