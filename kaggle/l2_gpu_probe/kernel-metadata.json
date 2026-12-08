@@ -10,7 +10,7 @@
   "enable_internet": true,
   "accelerator": "NvidiaTeslaT4",
   "dataset_sources": [
-    "arsenegomez/karolin-text-v1",
+    "arsenegomez/karolin-text-v2",
     "arsenegomez/karolin-grounded-sft-v3"
   ],
   "competition_sources": [],

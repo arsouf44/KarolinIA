@@ -38,6 +38,7 @@ BASE = os.environ.get("KAROLIN_BASE", "")
 DATA = os.environ.get("KAROLIN_DATA", "")
 SFT = os.environ.get("KAROLIN_SFT", "")
 SFT_NAME = os.environ.get("KAROLIN_SFT_NAME", "karolin-grounded-sft-v3")
+TEXT_NAME = os.environ.get("KAROLIN_TEXT_NAME", "karolin-text-v2")   # v2 : v1 + textes d'actes et fiches du site (D-032)
 RESUME = os.environ.get("KAROLIN_RESUME", "")
 BUDGET_H = float(os.environ.get("KAROLIN_BUDGET_H", "0.06" if SMOKE else "7.5"))
 CKPT_MIN = float(os.environ.get("KAROLIN_CKPT_MIN", "0.3" if SMOKE else "20"))
@@ -546,7 +547,7 @@ def main():
     if not SMOKE and not hw["gpus"]:
         raise SystemExit("GPU attendu, absent : arrêt avant tout calcul")
     base = find_base()
-    data, sft = find_dir("karolin-text-v1", DATA), find_dir(SFT_NAME, SFT)
+    data, sft = find_dir(TEXT_NAME, DATA), find_dir(SFT_NAME, SFT)
     man_c, man_s = json.loads((data / "MANIFEST.json").read_text()), json.loads((sft / "MANIFEST.json").read_text())
     for f, h in man_s["files"].items():
         if hashlib.sha256((sft / f"{f}.jsonl").read_bytes()).hexdigest() != h:
