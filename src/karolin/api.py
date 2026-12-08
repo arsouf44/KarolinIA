@@ -100,8 +100,11 @@ def get_witness(witness_id: str) -> dict:
                        (w.get("sovereign_id"),)) if w.get("sovereign_id") else []
     links = _rows("SELECT url, label FROM external_link WHERE witness_id = ?", (witness_id,))
     ed_acts = _edition_acts_for(witness_id, w.get("legal_act_id"))
+    site_text = _rows("SELECT latin, french, edition, edition_url, state, remarks, provenance FROM act_text "
+                      "WHERE witness_id = ?", (witness_id,)) if _has_table("act_text") else []
     return {"witness": w, "legal_act": _rows("SELECT * FROM legal_act WHERE id = ?", (w["legal_act_id"],)),
             "edition_texts": ed_acts,
+            "texte_latin_et_traduction": site_text[0] if site_text else None,
             "sovereign": sov[0] if sov else None, "images": imgs, "editorial_propositions": props,
             "seal_types_of_sovereign_douet": seal_types, "external_links": links,
             "unexamined": {"regions_without_observation": "toutes les régions hors recadrages catalogués",
@@ -574,6 +577,57 @@ def seal_dossier(sovereign: str) -> dict:
         return sd.build(sovereign)
     except Exception as e:  # base absente ou incomplète : le dire, ne rien inventer
         return {"erreur": f"{type(e).__name__}: {e}"}
+
+
+def site_knowledge(query: str = "", kind: str = "", sovereign: str = "", entry_id: str = "", limit: int = 30) -> dict:
+    """Textes du site Karolin absents des notices d'actes : trésors et objets royaux (bagues et matrices
+    sigillaires comprises), effigies, les 52 souscriptions de K 2 n° 3 avec biographie des souscripteurs,
+    articles de synthèse (monogramme royal, chancellerie et cour, derniers Carolingiens…), maires du palais,
+    éditions et corpus de référence. entry_id renvoie une fiche entière (texte et JSON d'origine)."""
+    if not _has_table("site_entry"):
+        return {"erreur": "table site_entry absente : lancer python -m karolin.kb.site_extras"}
+    if entry_id:
+        r = _rows("SELECT * FROM site_entry WHERE id=?", (entry_id,))
+        if not r:
+            return {"erreur": f"fiche inconnue : {entry_id}"}
+        d = dict(r[0]); d["raw"] = json.loads(d.pop("raw_json"))
+        return d
+    where, args = [], []
+    if kind:
+        where.append("e.kind=?"); args.append(kind)
+    if sovereign:
+        where.append("e.sovereign_id=?"); args.append(sovereign)
+    if query:
+        sql = ("SELECT e.id, e.kind, e.sovereign_id, e.act_id, e.title, snippet(fts_site, 3, '[', ']', '…', 40) AS extrait "
+               "FROM fts_site f JOIN site_entry e ON e.id=f.id WHERE fts_site MATCH ?"
+               + "".join(" AND " + w for w in where) + " ORDER BY rank LIMIT ?")
+        rows = _rows(sql, (_fts_query(query), *args, limit))
+    else:
+        sql = ("SELECT e.id, e.kind, e.sovereign_id, e.act_id, e.title, substr(e.text, 1, 300) AS extrait FROM site_entry e"
+               + (" WHERE " + " AND ".join(where) if where else "") + " ORDER BY e.kind, e.id LIMIT ?")
+        rows = _rows(sql, (*args, limit))
+    kinds = dict(_con().execute("SELECT kind, count(*) FROM site_entry GROUP BY 1").fetchall())
+    return {"resultats": [dict(r) for r in rows], "genres_disponibles": kinds}
+
+
+def act_texts(query: str = "", sovereign: str = "", lang: str = "", limit: int = 30) -> dict:
+    """Recherche dans les textes latins établis et les traductions françaises de 321 actes (archive complète du
+    site). lang = latin | french | remarks restreint la colonne. Pour un acte précis : get_witness."""
+    if not _has_table("act_text"):
+        return {"erreur": "table act_text absente : lancer python -m karolin.kb.act_texts fetch puis ingest"}
+    col = {"latin": 1, "french": 2, "remarks": 3}.get(lang, -1)
+    q = _fts_query(query) if query else None
+    if q and lang in ("latin", "french", "remarks"):
+        q = f"{lang} : ({q})"
+    sql = ("SELECT t.witness_id, w.sovereign_id, w.year, t.state, t.edition, "
+           + (f"snippet(fts_act_text, {col}, '[', ']', '…', 30) AS extrait " if q else "substr(t.latin, 1, 200) AS extrait ")
+           + ("FROM fts_act_text f JOIN act_text t ON t.witness_id=f.witness_id " if q else "FROM act_text t ")
+           + "LEFT JOIN witness w ON w.id=t.witness_id WHERE 1=1"
+           + (" AND fts_act_text MATCH ?" if q else "") + (" AND w.sovereign_id=?" if sovereign else "")
+           + (" ORDER BY rank" if q else " ORDER BY w.year") + " LIMIT ?")
+    args = [x for x in (q, sovereign or None) if x] + [limit]
+    n = _con().execute("SELECT count(*) FROM act_text").fetchone()[0]
+    return {"resultats": _rows(sql, tuple(args)), "actes_avec_texte": n}
 
 
 def test_hypothesis(si: str, alors: str = "", population: str = "actes", emetteur: str = "", annee_min: int | None = None,

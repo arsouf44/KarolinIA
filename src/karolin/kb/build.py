@@ -165,6 +165,12 @@ def build(snapshot: Path, images_jsonl: Path, db_path: Path) -> dict:
     stats["images_unique_photographs"] = ni
     stats["image_witness_links"] = con.execute("SELECT count(*) FROM image_witness").fetchone()[0]
     stats["regions"] = nr
+    from karolin.vision.localize import to_regions   # sceaux localisés par recalage (research/vision)
+    stats["regions_localisees"] = to_regions(con)
+    from karolin.kb.site_extras import ingest as ingest_site_extras   # trésors, portraits, souscriptions, articles
+    stats["site_extras"] = ingest_site_extras(con)
+    from karolin.kb.act_texts import ingest as ingest_act_texts   # textes latins et traductions (archive du site)
+    stats["act_texts"] = ingest_act_texts(con)
 
     # Douët d'Arcq
     dou = J("douet")["DOUET"]

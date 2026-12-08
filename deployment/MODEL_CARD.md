@@ -12,7 +12,7 @@ KAROLIN UNIVERSALIS n'est pas un réseau unique. C'est un instrument composé de
 - des **composants appris** (vision, texte) ;
 - un **vérificateur déterministe** V1–V8, qui forme la barrière de sortie (V6 exigeant, V7 liaison énoncé–preuve et
   V8 type contrôlé ajoutés le 2026-12-07 : avant, une citation quelconque pouvait valider un énoncé inventé) ;
-- des **outils** : API, CLI, serveur MCP de <!-- auto:outils -->30 outils<!-- /auto:outils -->, pour Claude.
+- des **outils** : API, CLI, serveur MCP de <!-- auto:outils -->32 outils<!-- /auto:outils -->, pour Claude.
 
 **Principe :** les poids d'un modèle ne sont jamais la source d'un fait. Toute affirmation présentée comme validée cite une source de la mémoire et passe le vérificateur. Voir `ARCHITECTURE.md`, D-022.
 
@@ -135,7 +135,7 @@ PYTHONPATH=src python integration/mcp_server.py   # serveur MCP
 KAROLIN_L2_DIR=<dossier l2_int8> python -m karolin.inference.reader "Où l'acte K-1-7-2 a-t-il été donné ?"
 ```
 
-Suite : <!-- auto:tests -->157 tests<!-- /auto:tests --> ; serveur : <!-- auto:outils -->30 outils<!-- /auto:outils --> (nombres générés par
+Suite : <!-- auto:tests -->165 tests<!-- /auto:tests --> ; serveur : <!-- auto:outils -->32 outils<!-- /auto:outils --> (nombres générés par
 `python -m karolin.docs_sync`).
 
 Les poids non versionnés, leurs SHA-256 et la commande qui les a produits sont listés dans `registers/ARTIFACTS_MANIFEST.md` et `deployment/ARTIFACTS.md`. Rien n'est publié sur Hugging Face.

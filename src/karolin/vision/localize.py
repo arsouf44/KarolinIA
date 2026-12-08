@@ -40,6 +40,7 @@ VERSION = "loc-v2"
 WORK_MAX = 5000          # côté max de la copie de travail du parent (SIFT, points non plafonnés)
 CROP_MAX = 1200          # côté max de la copie de travail de la vue de détail
 MIN_INLIERS = 20
+MIN_BOX = 64          # côté minimal (px du maître) d'une boîte retenue ; vérifié à l'œil sur 8 cas à faible NCC
 NCC_CROP = 0.90
 
 
@@ -215,6 +216,9 @@ def localize(seal: dict, parents: list[dict]) -> dict:
         x0, y0 = q.min(0); x1, y1 = q.max(0)
         mx, my = 0.25 * (x1 - x0), 0.25 * (y1 - y0)
         roi = (int(max(0, x0 - mx)), int(max(0, y0 - my)), int(min(W, x1 + mx)), int(min(H, y1 + my)))
+        if roi[2] - roi[0] < 8 or roi[3] - roi[1] < 8:   # quadrilatère hors de l'image : appariement aberrant
+            cand["rejet"] = "quadrilatère grossier hors de l'image"
+            rec["candidates"].append(cand); continue
         a, fa, org = _prep(pim, 3000, roi)
         kp, dp = features(a)
         m = match(c1, kc1, dc1, a, kp, dp)
@@ -236,6 +240,11 @@ def localize(seal: dict, parents: list[dict]) -> dict:
         rec["candidates"].append(cand)
         if best is None or cand["inliers"] > best["inliers"]:
             best = cand
+    if best is not None:
+        bx = best["box_master"]
+        if min(bx[2] - bx[0], bx[3] - bx[1]) < MIN_BOX:   # boîte dégénérée (Saint-Gall H160 : 5 px) : faux positif
+            best["rejet"] = f"boîte de moins de {MIN_BOX} px dans le maître"
+            best = None
     if best is None:
         rec["status"] = "non_localisé"
     else:
@@ -263,18 +272,30 @@ def run(acts: set[str] | None = None, out: Path = OUT, workers: int = 4) -> coll
     import multiprocessing as mp
     pairs = [(s, ps) for s, ps in plan(load_manifest()) if not acts or s["act_id"] in acts]
     done = set()
-    if out.exists() and not acts:
-        done = {json.loads(l)["image_id"] for l in open(out)}
+    if out.exists() and not acts:      # reprise : les vues déjà traitées sans erreur ne sont pas refaites
+        done = {r["image_id"] for r in map(json.loads, open(out)) if r["status"] != "erreur" and r.get("version") == VERSION}
     todo = [x for x in pairs if x[0]["image_id"] not in done]
     out.parent.mkdir(parents=True, exist_ok=True)
     c = collections.Counter()
-    with open(out, "a" if not acts else "w") as fh, mp.get_context("fork").Pool(workers) as pool:
+    with open(out, "a") as fh, mp.get_context("fork").Pool(workers) as pool:   # jamais d'écrasement
         for i, rec in enumerate(pool.imap_unordered(_one, todo)):
             c[rec["status"]] += 1
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n"); fh.flush()
             if i % 25 == 0:
                 print(i, len(todo), dict(c), flush=True)
+    compact(out)
     return c
+
+
+def compact(out: Path = OUT) -> int:
+    """Garde la dernière ligne de chaque vue (ordre de première apparition) ; renvoie le nombre de vues."""
+    last = {}
+    for r in map(json.loads, open(out)):
+        last[r["image_id"]] = r
+    tmp = out.with_suffix(".tmp")
+    tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in last.values()), encoding="utf-8")
+    tmp.replace(out)
+    return len(last)
 
 
 def main(argv=None):
@@ -293,3 +314,27 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def to_regions(con, path: Path = OUT) -> int:
+    """Verse les sceaux localisés dans la table `region` de la mémoire (coordonnées du maître du parent).
+    Idempotent (INSERT OR REPLACE sur un identifiant stable). Renvoie le nombre de régions écrites."""
+    if not path.exists():
+        return 0
+    n = 0
+    for r in map(json.loads, open(path)):
+        if r["status"] not in ("recadrage", "même_objet_autre_prise"):
+            continue
+        b = r["best"]
+        x0, y0, x1, y1 = b["box_master"]
+        conf = (f"sûre : recadrage (NCC {b['ncc']}, {b['inliers']} appariements)" if r["status"] == "recadrage"
+                else f"probable : autre prise du même objet ({b['inliers']} appariements, étape {b.get('stage')})")
+        con.execute("INSERT OR REPLACE INTO region VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
+            f"reg:loc:{r['image_id']}", b["parent"], x0, y0, x1, y1, r["view"],
+            json.dumps({"quad_master": b["quad_master"], "angle_deg": b["angle_deg"],
+                        "detail_gain": r.get("detail_gain")}, ensure_ascii=False),
+            r["image_id"], f"recalage SIFT {r.get('version')}", conf,
+            f"research/vision/seal_localization.jsonl ({r.get('version')})"))
+        n += 1
+    con.commit()
+    return n

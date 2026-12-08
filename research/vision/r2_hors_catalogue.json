@@ -1,0 +1,2909 @@
+{
+ "about": "Objets du bucket R2 karolin-images absents du catalogue du site (instantané 2026-12-06, identique au site en ligne relu le 2026-12-08). Aucune notice : ni souverain, ni date, ni cote vérifiée. Aucune attribution n'est inventée ; à documenter par le commanditaire ou par l'inventaire (Nielen 2018 pour les K).",
+ "dossiers_hors_catalogue": {
+  "ACSE-160-104-1": [
+   {
+    "key": "images/ACSE-160-104-1/recto.jpg",
+    "bytes": 1892862
+   },
+   {
+    "key": "images/ACSE-160-104-1/recto.png",
+    "bytes": 7305479
+   }
+  ],
+  "AD10-17-H-13-1289": [
+   {
+    "key": "images/AD10-17-H-13-1289/recto.jpg",
+    "bytes": 637257
+   }
+  ],
+  "AD21-PS-155-1300": [
+   {
+    "key": "images/AD21-PS-155-1300/recto.jpg",
+    "bytes": 123439
+   }
+  ],
+  "AD59-B-1582-1297": [
+   {
+    "key": "images/AD59-B-1582-1297/recto.jpg",
+    "bytes": 2093437
+   }
+  ],
+  "AD89-H-789-16-1288": [
+   {
+    "key": "images/AD89-H-789-16-1288/recto.jpg",
+    "bytes": 652681
+   }
+  ],
+  "BNF-COLBERT344-1252": [
+   {
+    "key": "images/BNF-COLBERT344-1252/recto.jpg",
+    "bytes": 239691
+   }
+  ],
+  "BNF-FR-20485": [
+   {
+    "key": "images/BNF-FR-20485/f13.jpg",
+    "bytes": 451133
+   },
+   {
+    "key": "images/BNF-FR-20485/f13.png",
+    "bytes": 3819078
+   },
+   {
+    "key": "images/BNF-FR-20485/f21.jpg",
+    "bytes": 609761
+   },
+   {
+    "key": "images/BNF-FR-20485/f21.png",
+    "bytes": 5066061
+   },
+   {
+    "key": "images/BNF-FR-20485/f27.jpg",
+    "bytes": 485592
+   },
+   {
+    "key": "images/BNF-FR-20485/f27.png",
+    "bytes": 4115426
+   },
+   {
+    "key": "images/BNF-FR-20485/f29.jpg",
+    "bytes": 339814
+   },
+   {
+    "key": "images/BNF-FR-20485/f29.png",
+    "bytes": 2907016
+   },
+   {
+    "key": "images/BNF-FR-20485/f31.jpg",
+    "bytes": 482782
+   },
+   {
+    "key": "images/BNF-FR-20485/f31.png",
+    "bytes": 4086532
+   },
+   {
+    "key": "images/BNF-FR-20485/f33.jpg",
+    "bytes": 408407
+   },
+   {
+    "key": "images/BNF-FR-20485/f33.png",
+    "bytes": 3559240
+   },
+   {
+    "key": "images/BNF-FR-20485/f35.jpg",
+    "bytes": 480661
+   },
+   {
+    "key": "images/BNF-FR-20485/f35.png",
+    "bytes": 3999571
+   },
+   {
+    "key": "images/BNF-FR-20485/f37.jpg",
+    "bytes": 388674
+   },
+   {
+    "key": "images/BNF-FR-20485/f37.png",
+    "bytes": 3265286
+   },
+   {
+    "key": "images/BNF-FR-20485/f39.jpg",
+    "bytes": 418978
+   },
+   {
+    "key": "images/BNF-FR-20485/f39.png",
+    "bytes": 3614313
+   },
+   {
+    "key": "images/BNF-FR-20485/f41.jpg",
+    "bytes": 437197
+   },
+   {
+    "key": "images/BNF-FR-20485/f41.png",
+    "bytes": 3755177
+   },
+   {
+    "key": "images/BNF-FR-20485/f43.jpg",
+    "bytes": 473539
+   },
+   {
+    "key": "images/BNF-FR-20485/f43.png",
+    "bytes": 3849278
+   },
+   {
+    "key": "images/BNF-FR-20485/f45.jpg",
+    "bytes": 502980
+   },
+   {
+    "key": "images/BNF-FR-20485/f45.png",
+    "bytes": 4282716
+   },
+   {
+    "key": "images/BNF-FR-20485/f47.jpg",
+    "bytes": 450584
+   },
+   {
+    "key": "images/BNF-FR-20485/f47.png",
+    "bytes": 3869100
+   },
+   {
+    "key": "images/BNF-FR-20485/f49.jpg",
+    "bytes": 466049
+   },
+   {
+    "key": "images/BNF-FR-20485/f49.png",
+    "bytes": 3911763
+   },
+   {
+    "key": "images/BNF-FR-20485/f51.jpg",
+    "bytes": 467122
+   },
+   {
+    "key": "images/BNF-FR-20485/f51.png",
+    "bytes": 3828739
+   },
+   {
+    "key": "images/BNF-FR-20485/f53.jpg",
+    "bytes": 488916
+   },
+   {
+    "key": "images/BNF-FR-20485/f53.png",
+    "bytes": 4095618
+   },
+   {
+    "key": "images/BNF-FR-20485/f55.jpg",
+    "bytes": 452775
+   },
+   {
+    "key": "images/BNF-FR-20485/f55.png",
+    "bytes": 3784952
+   },
+   {
+    "key": "images/BNF-FR-20485/f57.jpg",
+    "bytes": 435306
+   },
+   {
+    "key": "images/BNF-FR-20485/f57.png",
+    "bytes": 3579317
+   }
+  ],
+  "BNF-FR-25709": [
+   {
+    "key": "images/BNF-FR-25709/f15.jpg",
+    "bytes": 742366
+   },
+   {
+    "key": "images/BNF-FR-25709/f15.png",
+    "bytes": 5826277
+   },
+   {
+    "key": "images/BNF-FR-25709/f17.jpg",
+    "bytes": 513722
+   },
+   {
+    "key": "images/BNF-FR-25709/f17.png",
+    "bytes": 3908585
+   },
+   {
+    "key": "images/BNF-FR-25709/f25.jpg",
+    "bytes": 671176
+   },
+   {
+    "key": "images/BNF-FR-25709/f25.png",
+    "bytes": 5046608
+   },
+   {
+    "key": "images/BNF-FR-25709/f30.jpg",
+    "bytes": 561807
+   },
+   {
+    "key": "images/BNF-FR-25709/f30.png",
+    "bytes": 4195829
+   },
+   {
+    "key": "images/BNF-FR-25709/f32.jpg",
+    "bytes": 620554
+   },
+   {
+    "key": "images/BNF-FR-25709/f32.png",
+    "bytes": 4759753
+   },
+   {
+    "key": "images/BNF-FR-25709/f34.jpg",
+    "bytes": 612766
+   },
+   {
+    "key": "images/BNF-FR-25709/f34.png",
+    "bytes": 4650586
+   },
+   {
+    "key": "images/BNF-FR-25709/f37.jpg",
+    "bytes": 1854460
+   },
+   {
+    "key": "images/BNF-FR-25709/f37.png",
+    "bytes": 14001908
+   },
+   {
+    "key": "images/BNF-FR-25709/f40.jpg",
+    "bytes": 862166
+   },
+   {
+    "key": "images/BNF-FR-25709/f40.png",
+    "bytes": 6470299
+   },
+   {
+    "key": "images/BNF-FR-25709/f43.jpg",
+    "bytes": 616405
+   },
+   {
+    "key": "images/BNF-FR-25709/f43.png",
+    "bytes": 4500718
+   },
+   {
+    "key": "images/BNF-FR-25709/f48.jpg",
+    "bytes": 653707
+   },
+   {
+    "key": "images/BNF-FR-25709/f48.png",
+    "bytes": 4883437
+   },
+   {
+    "key": "images/BNF-FR-25709/f50.jpg",
+    "bytes": 678542
+   },
+   {
+    "key": "images/BNF-FR-25709/f50.png",
+    "bytes": 5034046
+   },
+   {
+    "key": "images/BNF-FR-25709/f52.jpg",
+    "bytes": 738481
+   },
+   {
+    "key": "images/BNF-FR-25709/f52.png",
+    "bytes": 5495961
+   },
+   {
+    "key": "images/BNF-FR-25709/f54.jpg",
+    "bytes": 713966
+   },
+   {
+    "key": "images/BNF-FR-25709/f54.png",
+    "bytes": 5122707
+   },
+   {
+    "key": "images/BNF-FR-25709/f57.jpg",
+    "bytes": 829647
+   },
+   {
+    "key": "images/BNF-FR-25709/f57.png",
+    "bytes": 6365865
+   },
+   {
+    "key": "images/BNF-FR-25709/f66.jpg",
+    "bytes": 895535
+   },
+   {
+    "key": "images/BNF-FR-25709/f66.png",
+    "bytes": 6580086
+   },
+   {
+    "key": "images/BNF-FR-25709/f69.jpg",
+    "bytes": 648335
+   },
+   {
+    "key": "images/BNF-FR-25709/f69.png",
+    "bytes": 4827214
+   },
+   {
+    "key": "images/BNF-FR-25709/f72.jpg",
+    "bytes": 714768
+   },
+   {
+    "key": "images/BNF-FR-25709/f72.png",
+    "bytes": 5217125
+   },
+   {
+    "key": "images/BNF-FR-25709/f77.jpg",
+    "bytes": 471617
+   },
+   {
+    "key": "images/BNF-FR-25709/f77.png",
+    "bytes": 3530621
+   }
+  ],
+  "HHSTA-AUR-30": [
+   {
+    "key": "images/HHSTA-AUR-30/recto.jpg",
+    "bytes": 10652214
+   },
+   {
+    "key": "images/HHSTA-AUR-30/recto.png",
+    "bytes": 99430157
+   },
+   {
+    "key": "images/HHSTA-AUR-30/sceau.jpg",
+    "bytes": 223079
+   },
+   {
+    "key": "images/HHSTA-AUR-30/sceau.png",
+    "bytes": 2120678
+   },
+   {
+    "key": "images/HHSTA-AUR-30/verso.jpg",
+    "bytes": 10344780
+   },
+   {
+    "key": "images/HHSTA-AUR-30/verso.png",
+    "bytes": 97168325
+   }
+  ],
+  "JJ-181-123": [
+   {
+    "key": "images/JJ-181-123/recto.jpg",
+    "bytes": 2950438
+   },
+   {
+    "key": "images/JJ-181-123/recto.png",
+    "bytes": 21585500
+   }
+  ],
+  "K-12-1-B": [
+   {
+    "key": "images/K-12-1-B/recto.jpg",
+    "bytes": 3538924
+   },
+   {
+    "key": "images/K-12-1-B/recto.png",
+    "bytes": 46467172
+   },
+   {
+    "key": "images/K-12-1-B/verso.jpg",
+    "bytes": 3466185
+   },
+   {
+    "key": "images/K-12-1-B/verso.png",
+    "bytes": 40060820
+   }
+  ],
+  "K-12-1-C": [
+   {
+    "key": "images/K-12-1-C/recto.jpg",
+    "bytes": 4083860
+   },
+   {
+    "key": "images/K-12-1-C/recto.png",
+    "bytes": 48345898
+   },
+   {
+    "key": "images/K-12-1-C/verso.jpg",
+    "bytes": 3950489
+   },
+   {
+    "key": "images/K-12-1-C/verso.png",
+    "bytes": 45672381
+   }
+  ],
+  "K-12-2-2": [
+   {
+    "key": "images/K-12-2-2/recto.jpg",
+    "bytes": 2545850
+   },
+   {
+    "key": "images/K-12-2-2/recto.png",
+    "bytes": 32807704
+   },
+   {
+    "key": "images/K-12-2-2/verso.jpg",
+    "bytes": 2789813
+   },
+   {
+    "key": "images/K-12-2-2/verso.png",
+    "bytes": 33437972
+   }
+  ],
+  "K-13-3bis": [
+   {
+    "key": "images/K-13-3bis/recto.jpg",
+    "bytes": 581638
+   },
+   {
+    "key": "images/K-13-3bis/recto.png",
+    "bytes": 6292454
+   },
+   {
+    "key": "images/K-13-3bis/verso.jpg",
+    "bytes": 382505
+   },
+   {
+    "key": "images/K-13-3bis/verso.png",
+    "bytes": 4756799
+   }
+  ],
+  "K-13-8-A": [
+   {
+    "key": "images/K-13-8-A/recto.jpg",
+    "bytes": 2127800
+   },
+   {
+    "key": "images/K-13-8-A/recto.png",
+    "bytes": 26678778
+   },
+   {
+    "key": "images/K-13-8-A/verso.jpg",
+    "bytes": 2268471
+   },
+   {
+    "key": "images/K-13-8-A/verso.png",
+    "bytes": 26953019
+   }
+  ],
+  "K-14-5": [
+   {
+    "key": "images/K-14-5/recto.jpg",
+    "bytes": 1554526
+   },
+   {
+    "key": "images/K-14-5/recto.png",
+    "bytes": 18664847
+   },
+   {
+    "key": "images/K-14-5/verso.jpg",
+    "bytes": 1913806
+   },
+   {
+    "key": "images/K-14-5/verso.png",
+    "bytes": 19717854
+   }
+  ],
+  "K-16-6-A": [
+   {
+    "key": "images/K-16-6-A/recto.jpg",
+    "bytes": 2058807
+   },
+   {
+    "key": "images/K-16-6-A/recto.png",
+    "bytes": 24454974
+   },
+   {
+    "key": "images/K-16-6-A/verso.jpg",
+    "bytes": 2337116
+   },
+   {
+    "key": "images/K-16-6-A/verso.png",
+    "bytes": 26715077
+   }
+  ],
+  "K-16-6-B": [
+   {
+    "key": "images/K-16-6-B/recto.jpg",
+    "bytes": 1880131
+   },
+   {
+    "key": "images/K-16-6-B/recto.png",
+    "bytes": 21281828
+   },
+   {
+    "key": "images/K-16-6-B/verso.jpg",
+    "bytes": 1486151
+   },
+   {
+    "key": "images/K-16-6-B/verso.png",
+    "bytes": 19621048
+   }
+  ],
+  "K-16-7-B": [
+   {
+    "key": "images/K-16-7-B/recto.jpg",
+    "bytes": 3162733
+   },
+   {
+    "key": "images/K-16-7-B/recto.png",
+    "bytes": 38386556
+   },
+   {
+    "key": "images/K-16-7-B/verso.jpg",
+    "bytes": 3692618
+   },
+   {
+    "key": "images/K-16-7-B/verso.png",
+    "bytes": 40118083
+   }
+  ],
+  "K-17-3": [
+   {
+    "key": "images/K-17-3/recto.jpg",
+    "bytes": 1977483
+   },
+   {
+    "key": "images/K-17-3/recto.png",
+    "bytes": 20416351
+   },
+   {
+    "key": "images/K-17-3/sceau.jpg",
+    "bytes": 3319716
+   },
+   {
+    "key": "images/K-17-3/sceau.png",
+    "bytes": 38246845
+   },
+   {
+    "key": "images/K-17-3/verso.jpg",
+    "bytes": 1679523
+   },
+   {
+    "key": "images/K-17-3/verso.png",
+    "bytes": 17395181
+   }
+  ],
+  "K-6-1-B": [
+   {
+    "key": "images/K-6-1-B/recto.jpg",
+    "bytes": 5128274
+   },
+   {
+    "key": "images/K-6-1-B/recto.png",
+    "bytes": 57891837
+   },
+   {
+    "key": "images/K-6-1-B/verso.jpg",
+    "bytes": 5676787
+   },
+   {
+    "key": "images/K-6-1-B/verso.png",
+    "bytes": 57643804
+   }
+  ],
+  "K-7-1-1": [
+   {
+    "key": "images/K-7-1-1/recto.jpg",
+    "bytes": 2394884
+   },
+   {
+    "key": "images/K-7-1-1/recto.png",
+    "bytes": 32665026
+   },
+   {
+    "key": "images/K-7-1-1/verso.jpg",
+    "bytes": 2067360
+   },
+   {
+    "key": "images/K-7-1-1/verso.png",
+    "bytes": 27066998
+   }
+  ],
+  "K-7-1-B": [
+   {
+    "key": "images/K-7-1-B/recto.jpg",
+    "bytes": 3130020
+   },
+   {
+    "key": "images/K-7-1-B/recto.png",
+    "bytes": 40463860
+   },
+   {
+    "key": "images/K-7-1-B/verso.jpg",
+    "bytes": 2443910
+   },
+   {
+    "key": "images/K-7-1-B/verso.png",
+    "bytes": 32197818
+   }
+  ],
+  "K-7-10": [
+   {
+    "key": "images/K-7-10/recto.jpg",
+    "bytes": 2600715
+   },
+   {
+    "key": "images/K-7-10/recto.png",
+    "bytes": 26457419
+   },
+   {
+    "key": "images/K-7-10/sceau.jpg",
+    "bytes": 3842172
+   },
+   {
+    "key": "images/K-7-10/sceau.png",
+    "bytes": 40749000
+   },
+   {
+    "key": "images/K-7-10/verso.jpg",
+    "bytes": 2331693
+   },
+   {
+    "key": "images/K-7-10/verso.png",
+    "bytes": 23733895
+   }
+  ],
+  "K-7-13-A": [
+   {
+    "key": "images/K-7-13-A/recto.jpg",
+    "bytes": 2655125
+   },
+   {
+    "key": "images/K-7-13-A/recto.png",
+    "bytes": 29261633
+   },
+   {
+    "key": "images/K-7-13-A/verso.jpg",
+    "bytes": 2527264
+   },
+   {
+    "key": "images/K-7-13-A/verso.png",
+    "bytes": 28592114
+   }
+  ],
+  "K-7-13-B": [
+   {
+    "key": "images/K-7-13-B/recto.jpg",
+    "bytes": 2257361
+   },
+   {
+    "key": "images/K-7-13-B/recto.png",
+    "bytes": 23130418
+   },
+   {
+    "key": "images/K-7-13-B/verso.jpg",
+    "bytes": 2378346
+   },
+   {
+    "key": "images/K-7-13-B/verso.png",
+    "bytes": 23288831
+   }
+  ],
+  "K-7-17-1": [
+   {
+    "key": "images/K-7-17-1/recto.jpg",
+    "bytes": 2128409
+   },
+   {
+    "key": "images/K-7-17-1/recto.png",
+    "bytes": 26154078
+   },
+   {
+    "key": "images/K-7-17-1/verso.jpg",
+    "bytes": 2020199
+   },
+   {
+    "key": "images/K-7-17-1/verso.png",
+    "bytes": 25415339
+   }
+  ],
+  "K-7-17-3A": [
+   {
+    "key": "images/K-7-17-3A/recto.jpg",
+    "bytes": 2779545
+   },
+   {
+    "key": "images/K-7-17-3A/recto.png",
+    "bytes": 29347917
+   }
+  ],
+  "K-7-17-3B": [
+   {
+    "key": "images/K-7-17-3B/recto.jpg",
+    "bytes": 2750017
+   },
+   {
+    "key": "images/K-7-17-3B/recto.png",
+    "bytes": 30018634
+   }
+  ],
+  "K-7-17-3C": [
+   {
+    "key": "images/K-7-17-3C/recto.jpg",
+    "bytes": 2614856
+   },
+   {
+    "key": "images/K-7-17-3C/recto.png",
+    "bytes": 30487579
+   }
+  ],
+  "K-7-5": [
+   {
+    "key": "images/K-7-5/recto.jpg",
+    "bytes": 3131146
+   },
+   {
+    "key": "images/K-7-5/recto.png",
+    "bytes": 34275109
+   },
+   {
+    "key": "images/K-7-5/verso.jpg",
+    "bytes": 2804797
+   },
+   {
+    "key": "images/K-7-5/verso.png",
+    "bytes": 30871966
+   }
+  ],
+  "K-8-1-B": [
+   {
+    "key": "images/K-8-1-B/recto.jpg",
+    "bytes": 1578556
+   },
+   {
+    "key": "images/K-8-1-B/recto.png",
+    "bytes": 18127095
+   },
+   {
+    "key": "images/K-8-1-B/verso.jpg",
+    "bytes": 1438660
+   },
+   {
+    "key": "images/K-8-1-B/verso.png",
+    "bytes": 16688047
+   }
+  ],
+  "K-8-1bis": [
+   {
+    "key": "images/K-8-1bis/recto.jpg",
+    "bytes": 1276932
+   },
+   {
+    "key": "images/K-8-1bis/recto.png",
+    "bytes": 14782486
+   },
+   {
+    "key": "images/K-8-1bis/verso.jpg",
+    "bytes": 931714
+   },
+   {
+    "key": "images/K-8-1bis/verso.png",
+    "bytes": 12329699
+   }
+  ],
+  "LANRW-W701-KU20B": [
+   {
+    "key": "images/LANRW-W701-KU20B/recto.jpg",
+    "bytes": 1776614
+   },
+   {
+    "key": "images/LANRW-W701-KU20B/recto.png",
+    "bytes": 13895187
+   },
+   {
+    "key": "images/LANRW-W701-KU20B/verso.jpg",
+    "bytes": 1530855
+   },
+   {
+    "key": "images/LANRW-W701-KU20B/verso.png",
+    "bytes": 11345071
+   }
+  ],
+  "MARBURG-75-12": [
+   {
+    "key": "images/MARBURG-75-12/recto.jpg",
+    "bytes": 1723091
+   },
+   {
+    "key": "images/MARBURG-75-12/recto.png",
+    "bytes": 10924891
+   },
+   {
+    "key": "images/MARBURG-75-12/verso.jpg",
+    "bytes": 2050178
+   },
+   {
+    "key": "images/MARBURG-75-12/verso.png",
+    "bytes": 11801324
+   }
+  ],
+  "STAZH-CII2-1B": [
+   {
+    "key": "images/STAZH-CII2-1B/recto.jpg",
+    "bytes": 1925938
+   },
+   {
+    "key": "images/STAZH-CII2-1B/recto.png",
+    "bytes": 8282358
+   },
+   {
+    "key": "images/STAZH-CII2-1B/verso.jpg",
+    "bytes": 1742019
+   },
+   {
+    "key": "images/STAZH-CII2-1B/verso.png",
+    "bytes": 8448902
+   }
+  ],
+  "STGALL-A1-A2": [
+   {
+    "key": "images/STGALL-A1-A2/recto.jpg",
+    "bytes": 15092802
+   },
+   {
+    "key": "images/STGALL-A1-A2/recto.png",
+    "bytes": 75116509
+   },
+   {
+    "key": "images/STGALL-A1-A2/verso.jpg",
+    "bytes": 14298085
+   },
+   {
+    "key": "images/STGALL-A1-A2/verso.png",
+    "bytes": 70262070
+   }
+  ],
+  "STGALL-A1-A8a": [
+   {
+    "key": "images/STGALL-A1-A8a/recto.jpg",
+    "bytes": 7538833
+   },
+   {
+    "key": "images/STGALL-A1-A8a/recto.png",
+    "bytes": 35102705
+   },
+   {
+    "key": "images/STGALL-A1-A8a/verso.jpg",
+    "bytes": 7368530
+   },
+   {
+    "key": "images/STGALL-A1-A8a/verso.png",
+    "bytes": 33773801
+   }
+  ],
+  "STGALL-A4-A3": [
+   {
+    "key": "images/STGALL-A4-A3/recto.jpg",
+    "bytes": 12566166
+   },
+   {
+    "key": "images/STGALL-A4-A3/recto.png",
+    "bytes": 65289939
+   },
+   {
+    "key": "images/STGALL-A4-A3/verso.jpg",
+    "bytes": 13091700
+   },
+   {
+    "key": "images/STGALL-A4-A3/verso.png",
+    "bytes": 63985838
+   }
+  ],
+  "diplomata-karolinorum": [
+   {
+    "key": "images/diplomata-karolinorum/f1-plV.jpg",
+    "bytes": 19079624
+   },
+   {
+    "key": "images/diplomata-karolinorum/f1-plV.png",
+    "bytes": 30753770
+   },
+   {
+    "key": "images/diplomata-karolinorum/f1-plXXXVII.jpg",
+    "bytes": 20924212
+   },
+   {
+    "key": "images/diplomata-karolinorum/f1-plXXXVII.png",
+    "bytes": 32795742
+   },
+   {
+    "key": "images/diplomata-karolinorum/f2-plXXV.jpg",
+    "bytes": 20028634
+   },
+   {
+    "key": "images/diplomata-karolinorum/f2-plXXV.png",
+    "bytes": 31646720
+   },
+   {
+    "key": "images/diplomata-karolinorum/f9-plXIV.jpg",
+    "bytes": 18216030
+   },
+   {
+    "key": "images/diplomata-karolinorum/f9-plXIV.png",
+    "bytes": 29434093
+   },
+   {
+    "key": "images/diplomata-karolinorum/f9-plXXV.jpg",
+    "bytes": 18834713
+   },
+   {
+    "key": "images/diplomata-karolinorum/f9-plXXV.png",
+    "bytes": 30244041
+   }
+  ],
+  "portraits": [
+   {
+    "key": "images/portraits/bible-moralisee-blanche-louis/01.jpg",
+    "bytes": 1857390
+   },
+   {
+    "key": "images/portraits/bible-moralisee-blanche-louis/01.png",
+    "bytes": 10450815
+   },
+   {
+    "key": "images/portraits/bible-vivien-charles-le-chauve/01.jpg",
+    "bytes": 4950805
+   },
+   {
+    "key": "images/portraits/bible-vivien-charles-le-chauve/01.png",
+    "bytes": 30611445
+   },
+   {
+    "key": "images/portraits/charlemagne-statuette-equestre/01.jpg",
+    "bytes": 175857
+   },
+   {
+    "key": "images/portraits/charlemagne-statuette-equestre/01.png",
+    "bytes": 1175886
+   },
+   {
+    "key": "images/portraits/charlemagne-statuette-equestre/02.jpg",
+    "bytes": 187980
+   },
+   {
+    "key": "images/portraits/charlemagne-statuette-equestre/02.png",
+    "bytes": 1442464
+   },
+   {
+    "key": "images/portraits/charlemagne-statuette-equestre/03.jpg",
+    "bytes": 191236
+   },
+   {
+    "key": "images/portraits/charlemagne-statuette-equestre/03.png",
+    "bytes": 1501979
+   },
+   {
+    "key": "images/portraits/charlemagne-statuette-equestre/04.jpg",
+    "bytes": 1251449
+   },
+   {
+    "key": "images/portraits/charlemagne-statuette-equestre/04.png",
+    "bytes": 7423695
+   },
+   {
+    "key": "images/portraits/charlemagne-statuette-equestre/05.jpg",
+    "bytes": 1151004
+   },
+   {
+    "key": "images/portraits/charlemagne-statuette-equestre/05.png",
+    "bytes": 7152634
+   },
+   {
+    "key": "images/portraits/charles-iv-jeanne-evreux-entrailles/01.jpg",
+    "bytes": 170576
+   },
+   {
+    "key": "images/portraits/charles-iv-jeanne-evreux-entrailles/01.png",
+    "bytes": 1116455
+   },
+   {
+    "key": "images/portraits/charles-iv-jeanne-evreux-entrailles/02.jpg",
+    "bytes": 132512
+   },
+   {
+    "key": "images/portraits/charles-iv-jeanne-evreux-entrailles/02.png",
+    "bytes": 980180
+   },
+   {
+    "key": "images/portraits/charles-iv-jeanne-evreux-entrailles/03.jpg",
+    "bytes": 170738
+   },
+   {
+    "key": "images/portraits/charles-iv-jeanne-evreux-entrailles/03.png",
+    "bytes": 1116455
+   },
+   {
+    "key": "images/portraits/charles-v-gisant-entrailles/01.jpg",
+    "bytes": 127942
+   },
+   {
+    "key": "images/portraits/charles-v-gisant-entrailles/01.png",
+    "bytes": 1107741
+   },
+   {
+    "key": "images/portraits/charles-v-gisant-entrailles/02.jpg",
+    "bytes": 77936
+   },
+   {
+    "key": "images/portraits/charles-v-gisant-entrailles/02.png",
+    "bytes": 471227
+   },
+   {
+    "key": "images/portraits/charles-v-jeanne-bourbon-statues/01.jpg",
+    "bytes": 122972
+   },
+   {
+    "key": "images/portraits/charles-v-jeanne-bourbon-statues/01.png",
+    "bytes": 833994
+   },
+   {
+    "key": "images/portraits/charles-v-jeanne-bourbon-statues/02.jpg",
+    "bytes": 288469
+   },
+   {
+    "key": "images/portraits/charles-v-jeanne-bourbon-statues/02.png",
+    "bytes": 2055135
+   },
+   {
+    "key": "images/portraits/charles-v-jeanne-bourbon-statues/03.jpg",
+    "bytes": 125345
+   },
+   {
+    "key": "images/portraits/charles-v-jeanne-bourbon-statues/03.png",
+    "bytes": 816808
+   },
+   {
+    "key": "images/portraits/charles-v-jeanne-bourbon-statues/04.jpg",
+    "bytes": 126788
+   },
+   {
+    "key": "images/portraits/charles-v-jeanne-bourbon-statues/04.png",
+    "bytes": 849183
+   },
+   {
+    "key": "images/portraits/charles-v-jeanne-bourbon-statues/05.jpg",
+    "bytes": 1202341
+   },
+   {
+    "key": "images/portraits/charles-v-jeanne-bourbon-statues/05.png",
+    "bytes": 6880613
+   },
+   {
+    "key": "images/portraits/charles-vii-fouquet/00.jpg",
+    "bytes": 8259817
+   },
+   {
+    "key": "images/portraits/charles-vii-fouquet/00.png",
+    "bytes": 39256057
+   },
+   {
+    "key": "images/portraits/charles-vii-fouquet/01.jpg",
+    "bytes": 273532
+   },
+   {
+    "key": "images/portraits/charles-vii-fouquet/01.png",
+    "bytes": 2149575
+   },
+   {
+    "key": "images/portraits/codex-aureus-charles-le-chauve/01.jpg",
+    "bytes": 959164
+   },
+   {
+    "key": "images/portraits/codex-aureus-charles-le-chauve/01.png",
+    "bytes": 6774064
+   },
+   {
+    "key": "images/portraits/denier-charlemagne/01.jpg",
+    "bytes": 214186
+   },
+   {
+    "key": "images/portraits/denier-charlemagne/01.png",
+    "bytes": 1143222
+   },
+   {
+    "key": "images/portraits/dialogues-pierre-salmon/01.jpg",
+    "bytes": 1383222
+   },
+   {
+    "key": "images/portraits/dialogues-pierre-salmon/01.png",
+    "bytes": 7964341
+   },
+   {
+    "key": "images/portraits/dialogues-pierre-salmon/02.jpg",
+    "bytes": 1212228
+   },
+   {
+    "key": "images/portraits/dialogues-pierre-salmon/02.png",
+    "bytes": 6955369
+   },
+   {
+    "key": "images/portraits/evangeliaire-lothaire/01.jpg",
+    "bytes": 324839
+   },
+   {
+    "key": "images/portraits/evangeliaire-lothaire/01.png",
+    "bytes": 2130621
+   },
+   {
+    "key": "images/portraits/gisant-charles-v-saint-denis/01.jpg",
+    "bytes": 673363
+   },
+   {
+    "key": "images/portraits/gisant-charles-v-saint-denis/01.png",
+    "bytes": 4692766
+   },
+   {
+    "key": "images/portraits/gisant-charles-vi/01.jpg",
+    "bytes": 712937
+   },
+   {
+    "key": "images/portraits/gisant-charles-vi/01.png",
+    "bytes": 4888528
+   },
+   {
+    "key": "images/portraits/heures-etienne-chevalier-mages/01.jpg",
+    "bytes": 399667
+   },
+   {
+    "key": "images/portraits/heures-etienne-chevalier-mages/01.png",
+    "bytes": 2296572
+   },
+   {
+    "key": "images/portraits/isabeau-christine-de-pizan/01.jpg",
+    "bytes": 514756
+   },
+   {
+    "key": "images/portraits/isabeau-christine-de-pizan/01.png",
+    "bytes": 2822159
+   },
+   {
+    "key": "images/portraits/jean-ii-portrait-louvre/00.jpg",
+    "bytes": 6441761
+   },
+   {
+    "key": "images/portraits/jean-ii-portrait-louvre/00.png",
+    "bytes": 38669000
+   },
+   {
+    "key": "images/portraits/jean-ii-portrait-louvre/01.jpg",
+    "bytes": 306750
+   },
+   {
+    "key": "images/portraits/jean-ii-portrait-louvre/01.png",
+    "bytes": 2347708
+   },
+   {
+    "key": "images/portraits/matrice-isabelle-hainaut/01.jpg",
+    "bytes": 648106
+   },
+   {
+    "key": "images/portraits/matrice-isabelle-hainaut/01.png",
+    "bytes": 3981903
+   },
+   {
+    "key": "images/portraits/parement-narbonne/01.jpg",
+    "bytes": 749438
+   },
+   {
+    "key": "images/portraits/parement-narbonne/01.png",
+    "bytes": 4199289
+   },
+   {
+    "key": "images/portraits/parement-narbonne/02.jpg",
+    "bytes": 73034
+   },
+   {
+    "key": "images/portraits/parement-narbonne/02.png",
+    "bytes": 324139
+   },
+   {
+    "key": "images/portraits/parement-narbonne/03.jpg",
+    "bytes": 144354
+   },
+   {
+    "key": "images/portraits/parement-narbonne/03.png",
+    "bytes": 725733
+   },
+   {
+    "key": "images/portraits/parement-narbonne/04.jpg",
+    "bytes": 177612
+   },
+   {
+    "key": "images/portraits/parement-narbonne/04.png",
+    "bytes": 879988
+   },
+   {
+    "key": "images/portraits/philippe-le-bel-famille/01.jpg",
+    "bytes": 955077
+   },
+   {
+    "key": "images/portraits/philippe-le-bel-famille/01.png",
+    "bytes": 5374802
+   },
+   {
+    "key": "images/portraits/psautier-charles-le-chauve/01.jpg",
+    "bytes": 1479018
+   },
+   {
+    "key": "images/portraits/psautier-charles-le-chauve/01.png",
+    "bytes": 7744016
+   },
+   {
+    "key": "images/portraits/psautier-lothaire/01.jpg",
+    "bytes": 1219039
+   },
+   {
+    "key": "images/portraits/psautier-lothaire/01.png",
+    "bytes": 8360053
+   },
+   {
+    "key": "images/portraits/raban-maur-louis-le-pieux/01.jpg",
+    "bytes": 1024114
+   },
+   {
+    "key": "images/portraits/raban-maur-louis-le-pieux/01.png",
+    "bytes": 6847712
+   }
+  ],
+  "signatures": [
+   {
+    "key": "images/signatures/bnf-fr-20485-v13-1.png",
+    "bytes": 56912
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v21-1.png",
+    "bytes": 47474
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v27-1.png",
+    "bytes": 39536
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v27-2.png",
+    "bytes": 31405
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v29-1.png",
+    "bytes": 57254
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v31-1.png",
+    "bytes": 32235
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v31-2.png",
+    "bytes": 23235
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v33-1.png",
+    "bytes": 39146
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v33-2.png",
+    "bytes": 40834
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v35-1.png",
+    "bytes": 38434
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v35-2.png",
+    "bytes": 45470
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v37-1.png",
+    "bytes": 51625
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v39-1.png",
+    "bytes": 44455
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v39-2.png",
+    "bytes": 13913
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v41-1.png",
+    "bytes": 44099
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v41-2.png",
+    "bytes": 14865
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v43-1.png",
+    "bytes": 44868
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v43-2.png",
+    "bytes": 14423
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v45-1.png",
+    "bytes": 11766
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v47-1.png",
+    "bytes": 28427
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v47-2.png",
+    "bytes": 22043
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v49-1.png",
+    "bytes": 70713
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v49-2.png",
+    "bytes": 58964
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v51-1.png",
+    "bytes": 40269
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v51-2.png",
+    "bytes": 27904
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v53-1.png",
+    "bytes": 45947
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v53-2.png",
+    "bytes": 13528
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v55-1.png",
+    "bytes": 44340
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v55-2.png",
+    "bytes": 53196
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v57-1.png",
+    "bytes": 41493
+   },
+   {
+    "key": "images/signatures/bnf-fr-20485-v57-2.png",
+    "bytes": 55425
+   },
+   {
+    "key": "images/signatures/charles5-braque-1372.png",
+    "bytes": 7676
+   },
+   {
+    "key": "images/signatures/eudes.jpg",
+    "bytes": 350479
+   },
+   {
+    "key": "images/signatures/nanthilde-letronne.jpg",
+    "bytes": 59158
+   }
+  ],
+  "souscriptions": [
+   {
+    "key": "images/souscriptions/01.jpg",
+    "bytes": 227172
+   },
+   {
+    "key": "images/souscriptions/01.png",
+    "bytes": 690413
+   },
+   {
+    "key": "images/souscriptions/02.jpg",
+    "bytes": 291308
+   },
+   {
+    "key": "images/souscriptions/02.png",
+    "bytes": 900807
+   },
+   {
+    "key": "images/souscriptions/03.jpg",
+    "bytes": 450267
+   },
+   {
+    "key": "images/souscriptions/03.png",
+    "bytes": 1326058
+   },
+   {
+    "key": "images/souscriptions/04.jpg",
+    "bytes": 208959
+   },
+   {
+    "key": "images/souscriptions/04.png",
+    "bytes": 634011
+   },
+   {
+    "key": "images/souscriptions/05.jpg",
+    "bytes": 299550
+   },
+   {
+    "key": "images/souscriptions/05.png",
+    "bytes": 889216
+   },
+   {
+    "key": "images/souscriptions/06.jpg",
+    "bytes": 452101
+   },
+   {
+    "key": "images/souscriptions/06.png",
+    "bytes": 1387662
+   },
+   {
+    "key": "images/souscriptions/07.jpg",
+    "bytes": 159170
+   },
+   {
+    "key": "images/souscriptions/07.png",
+    "bytes": 492300
+   },
+   {
+    "key": "images/souscriptions/08.jpg",
+    "bytes": 442028
+   },
+   {
+    "key": "images/souscriptions/08.png",
+    "bytes": 1305957
+   },
+   {
+    "key": "images/souscriptions/09.jpg",
+    "bytes": 206053
+   },
+   {
+    "key": "images/souscriptions/09.png",
+    "bytes": 621070
+   },
+   {
+    "key": "images/souscriptions/10.jpg",
+    "bytes": 304555
+   },
+   {
+    "key": "images/souscriptions/10.png",
+    "bytes": 893611
+   },
+   {
+    "key": "images/souscriptions/11.jpg",
+    "bytes": 398915
+   },
+   {
+    "key": "images/souscriptions/11.png",
+    "bytes": 1173029
+   },
+   {
+    "key": "images/souscriptions/12.jpg",
+    "bytes": 265914
+   },
+   {
+    "key": "images/souscriptions/12.png",
+    "bytes": 801963
+   },
+   {
+    "key": "images/souscriptions/13.jpg",
+    "bytes": 316348
+   },
+   {
+    "key": "images/souscriptions/13.png",
+    "bytes": 930282
+   },
+   {
+    "key": "images/souscriptions/14.jpg",
+    "bytes": 486948
+   },
+   {
+    "key": "images/souscriptions/14.png",
+    "bytes": 1441689
+   },
+   {
+    "key": "images/souscriptions/15.jpg",
+    "bytes": 426904
+   },
+   {
+    "key": "images/souscriptions/15.png",
+    "bytes": 1271416
+   },
+   {
+    "key": "images/souscriptions/16.jpg",
+    "bytes": 126240
+   },
+   {
+    "key": "images/souscriptions/16.png",
+    "bytes": 453646
+   },
+   {
+    "key": "images/souscriptions/17.jpg",
+    "bytes": 438625
+   },
+   {
+    "key": "images/souscriptions/17.png",
+    "bytes": 1281190
+   },
+   {
+    "key": "images/souscriptions/18.jpg",
+    "bytes": 206074
+   },
+   {
+    "key": "images/souscriptions/18.png",
+    "bytes": 596291
+   },
+   {
+    "key": "images/souscriptions/19.jpg",
+    "bytes": 160219
+   },
+   {
+    "key": "images/souscriptions/19.png",
+    "bytes": 466740
+   },
+   {
+    "key": "images/souscriptions/20.jpg",
+    "bytes": 307427
+   },
+   {
+    "key": "images/souscriptions/20.png",
+    "bytes": 903204
+   },
+   {
+    "key": "images/souscriptions/21.jpg",
+    "bytes": 307426
+   },
+   {
+    "key": "images/souscriptions/21.png",
+    "bytes": 903401
+   },
+   {
+    "key": "images/souscriptions/22.jpg",
+    "bytes": 366284
+   },
+   {
+    "key": "images/souscriptions/22.png",
+    "bytes": 1081532
+   },
+   {
+    "key": "images/souscriptions/23.jpg",
+    "bytes": 440939
+   },
+   {
+    "key": "images/souscriptions/23.png",
+    "bytes": 1301561
+   },
+   {
+    "key": "images/souscriptions/24.jpg",
+    "bytes": 184419
+   },
+   {
+    "key": "images/souscriptions/24.png",
+    "bytes": 534582
+   },
+   {
+    "key": "images/souscriptions/25.jpg",
+    "bytes": 504783
+   },
+   {
+    "key": "images/souscriptions/25.png",
+    "bytes": 1472782
+   },
+   {
+    "key": "images/souscriptions/26.jpg",
+    "bytes": 315265
+   },
+   {
+    "key": "images/souscriptions/26.png",
+    "bytes": 914781
+   },
+   {
+    "key": "images/souscriptions/27.jpg",
+    "bytes": 348503
+   },
+   {
+    "key": "images/souscriptions/27.png",
+    "bytes": 1095696
+   },
+   {
+    "key": "images/souscriptions/28.jpg",
+    "bytes": 336056
+   },
+   {
+    "key": "images/souscriptions/28.png",
+    "bytes": 1042651
+   },
+   {
+    "key": "images/souscriptions/29.jpg",
+    "bytes": 589185
+   },
+   {
+    "key": "images/souscriptions/29.png",
+    "bytes": 1858156
+   },
+   {
+    "key": "images/souscriptions/30.jpg",
+    "bytes": 390647
+   },
+   {
+    "key": "images/souscriptions/30.png",
+    "bytes": 1237414
+   },
+   {
+    "key": "images/souscriptions/31.jpg",
+    "bytes": 427344
+   },
+   {
+    "key": "images/souscriptions/31.png",
+    "bytes": 1257401
+   },
+   {
+    "key": "images/souscriptions/32.jpg",
+    "bytes": 690522
+   },
+   {
+    "key": "images/souscriptions/32.png",
+    "bytes": 2053421
+   },
+   {
+    "key": "images/souscriptions/33.jpg",
+    "bytes": 347600
+   },
+   {
+    "key": "images/souscriptions/33.png",
+    "bytes": 1020564
+   },
+   {
+    "key": "images/souscriptions/34.jpg",
+    "bytes": 444517
+   },
+   {
+    "key": "images/souscriptions/34.png",
+    "bytes": 1239161
+   },
+   {
+    "key": "images/souscriptions/35.jpg",
+    "bytes": 650953
+   },
+   {
+    "key": "images/souscriptions/35.png",
+    "bytes": 1850110
+   },
+   {
+    "key": "images/souscriptions/36.jpg",
+    "bytes": 373552
+   },
+   {
+    "key": "images/souscriptions/36.png",
+    "bytes": 1044320
+   },
+   {
+    "key": "images/souscriptions/37.jpg",
+    "bytes": 440244
+   },
+   {
+    "key": "images/souscriptions/37.png",
+    "bytes": 1354153
+   },
+   {
+    "key": "images/souscriptions/38.jpg",
+    "bytes": 366873
+   },
+   {
+    "key": "images/souscriptions/38.png",
+    "bytes": 1075789
+   },
+   {
+    "key": "images/souscriptions/39.jpg",
+    "bytes": 502571
+   },
+   {
+    "key": "images/souscriptions/39.png",
+    "bytes": 1468508
+   },
+   {
+    "key": "images/souscriptions/40.jpg",
+    "bytes": 505759
+   },
+   {
+    "key": "images/souscriptions/40.png",
+    "bytes": 1520194
+   },
+   {
+    "key": "images/souscriptions/41.jpg",
+    "bytes": 345646
+   },
+   {
+    "key": "images/souscriptions/41.png",
+    "bytes": 1093347
+   },
+   {
+    "key": "images/souscriptions/42.jpg",
+    "bytes": 342047
+   },
+   {
+    "key": "images/souscriptions/42.png",
+    "bytes": 1005578
+   },
+   {
+    "key": "images/souscriptions/43.jpg",
+    "bytes": 294713
+   },
+   {
+    "key": "images/souscriptions/43.png",
+    "bytes": 867314
+   },
+   {
+    "key": "images/souscriptions/44.jpg",
+    "bytes": 220751
+   },
+   {
+    "key": "images/souscriptions/44.png",
+    "bytes": 649123
+   },
+   {
+    "key": "images/souscriptions/45.jpg",
+    "bytes": 270662
+   },
+   {
+    "key": "images/souscriptions/45.png",
+    "bytes": 802330
+   },
+   {
+    "key": "images/souscriptions/46.jpg",
+    "bytes": 335213
+   },
+   {
+    "key": "images/souscriptions/46.png",
+    "bytes": 962409
+   },
+   {
+    "key": "images/souscriptions/47.jpg",
+    "bytes": 325866
+   },
+   {
+    "key": "images/souscriptions/47.png",
+    "bytes": 921368
+   },
+   {
+    "key": "images/souscriptions/48.jpg",
+    "bytes": 281489
+   },
+   {
+    "key": "images/souscriptions/48.png",
+    "bytes": 877107
+   },
+   {
+    "key": "images/souscriptions/49.jpg",
+    "bytes": 327437
+   },
+   {
+    "key": "images/souscriptions/49.png",
+    "bytes": 1136418
+   },
+   {
+    "key": "images/souscriptions/B.jpg",
+    "bytes": 227829
+   },
+   {
+    "key": "images/souscriptions/B.png",
+    "bytes": 675749
+   },
+   {
+    "key": "images/souscriptions/R.jpg",
+    "bytes": 1033503
+   },
+   {
+    "key": "images/souscriptions/R.png",
+    "bytes": 3037935
+   },
+   {
+    "key": "images/souscriptions/V.jpg",
+    "bytes": 177312
+   },
+   {
+    "key": "images/souscriptions/V.png",
+    "bytes": 544037
+   },
+   {
+    "key": "images/souscriptions/dessin-centre.jpg",
+    "bytes": 147816
+   },
+   {
+    "key": "images/souscriptions/dessin-centre.png",
+    "bytes": 492777
+   },
+   {
+    "key": "images/souscriptions/dessin-droite.jpg",
+    "bytes": 192101
+   },
+   {
+    "key": "images/souscriptions/dessin-droite.png",
+    "bytes": 641655
+   },
+   {
+    "key": "images/souscriptions/dessin-gauche.jpg",
+    "bytes": 190589
+   },
+   {
+    "key": "images/souscriptions/dessin-gauche.png",
+    "bytes": 617407
+   }
+  ],
+  "tresors": [
+   {
+    "key": "images/tresors/anneau-saint-louis/01.jpg",
+    "bytes": 74546
+   },
+   {
+    "key": "images/tresors/anneau-saint-louis/01.png",
+    "bytes": 273375
+   },
+   {
+    "key": "images/tresors/anneau-saint-louis/02.jpg",
+    "bytes": 171909
+   },
+   {
+    "key": "images/tresors/anneau-saint-louis/02.png",
+    "bytes": 1322943
+   },
+   {
+    "key": "images/tresors/anneau-saint-louis/03.jpg",
+    "bytes": 172842
+   },
+   {
+    "key": "images/tresors/anneau-saint-louis/03.png",
+    "bytes": 1339270
+   },
+   {
+    "key": "images/tresors/anneau-saint-louis/04.jpg",
+    "bytes": 114212
+   },
+   {
+    "key": "images/tresors/anneau-saint-louis/04.png",
+    "bytes": 423757
+   },
+   {
+    "key": "images/tresors/aregonde/01.jpg",
+    "bytes": 183784
+   },
+   {
+    "key": "images/tresors/aregonde/01.png",
+    "bytes": 444830
+   },
+   {
+    "key": "images/tresors/aregonde/02.jpg",
+    "bytes": 32076
+   },
+   {
+    "key": "images/tresors/aregonde/02.png",
+    "bytes": 248942
+   },
+   {
+    "key": "images/tresors/aregonde/03.jpg",
+    "bytes": 104962
+   },
+   {
+    "key": "images/tresors/aregonde/03.png",
+    "bytes": 350027
+   },
+   {
+    "key": "images/tresors/aregonde/04.jpg",
+    "bytes": 57353
+   },
+   {
+    "key": "images/tresors/aregonde/04.png",
+    "bytes": 141395
+   },
+   {
+    "key": "images/tresors/aregonde/05.jpg",
+    "bytes": 738792
+   },
+   {
+    "key": "images/tresors/aregonde/05.png",
+    "bytes": 2761671
+   },
+   {
+    "key": "images/tresors/breviaire-jeanne-evreux/01.jpg",
+    "bytes": 1989982
+   },
+   {
+    "key": "images/tresors/breviaire-jeanne-evreux/01.png",
+    "bytes": 13807000
+   },
+   {
+    "key": "images/tresors/breviaire-jeanne-evreux/02.jpg",
+    "bytes": 1716025
+   },
+   {
+    "key": "images/tresors/breviaire-jeanne-evreux/02.png",
+    "bytes": 13155700
+   },
+   {
+    "key": "images/tresors/breviaire-jeanne-evreux/03.jpg",
+    "bytes": 1701274
+   },
+   {
+    "key": "images/tresors/breviaire-jeanne-evreux/03.png",
+    "bytes": 12942900
+   },
+   {
+    "key": "images/tresors/casque-charles-vi/01.jpg",
+    "bytes": 118226
+   },
+   {
+    "key": "images/tresors/casque-charles-vi/01.png",
+    "bytes": 721109
+   },
+   {
+    "key": "images/tresors/chemise-saint-louis/01.jpg",
+    "bytes": 37318
+   },
+   {
+    "key": "images/tresors/chemise-saint-louis/01.png",
+    "bytes": 123552
+   },
+   {
+    "key": "images/tresors/chemise-saint-louis/02.jpg",
+    "bytes": 68587
+   },
+   {
+    "key": "images/tresors/chemise-saint-louis/02.png",
+    "bytes": 229476
+   },
+   {
+    "key": "images/tresors/chemise-saint-louis/03.jpg",
+    "bytes": 36553
+   },
+   {
+    "key": "images/tresors/chemise-saint-louis/03.png",
+    "bytes": 112405
+   },
+   {
+    "key": "images/tresors/chemise-saint-louis/04.jpg",
+    "bytes": 35954
+   },
+   {
+    "key": "images/tresors/chemise-saint-louis/04.png",
+    "bytes": 121651
+   },
+   {
+    "key": "images/tresors/childeric/01.jpg",
+    "bytes": 233832
+   },
+   {
+    "key": "images/tresors/childeric/01.png",
+    "bytes": 1358756
+   },
+   {
+    "key": "images/tresors/childeric/02.jpg",
+    "bytes": 132047
+   },
+   {
+    "key": "images/tresors/childeric/02.png",
+    "bytes": 666958
+   },
+   {
+    "key": "images/tresors/childeric/03.jpg",
+    "bytes": 242329
+   },
+   {
+    "key": "images/tresors/childeric/03.png",
+    "bytes": 1461862
+   },
+   {
+    "key": "images/tresors/childeric/04.jpg",
+    "bytes": 193278
+   },
+   {
+    "key": "images/tresors/childeric/04.png",
+    "bytes": 1116566
+   },
+   {
+    "key": "images/tresors/childeric/05.jpg",
+    "bytes": 235226
+   },
+   {
+    "key": "images/tresors/childeric/05.png",
+    "bytes": 1336013
+   },
+   {
+    "key": "images/tresors/childeric/06.jpg",
+    "bytes": 217754
+   },
+   {
+    "key": "images/tresors/childeric/06.png",
+    "bytes": 1274582
+   },
+   {
+    "key": "images/tresors/childeric/07.jpg",
+    "bytes": 216923
+   },
+   {
+    "key": "images/tresors/childeric/07.png",
+    "bytes": 1185509
+   },
+   {
+    "key": "images/tresors/childeric/08.jpg",
+    "bytes": 240452
+   },
+   {
+    "key": "images/tresors/childeric/08.png",
+    "bytes": 1387374
+   },
+   {
+    "key": "images/tresors/childeric/09.jpg",
+    "bytes": 252827
+   },
+   {
+    "key": "images/tresors/childeric/09.png",
+    "bytes": 1443265
+   },
+   {
+    "key": "images/tresors/childeric/10.jpg",
+    "bytes": 216903
+   },
+   {
+    "key": "images/tresors/childeric/10.png",
+    "bytes": 1278751
+   },
+   {
+    "key": "images/tresors/childeric/11.jpg",
+    "bytes": 259349
+   },
+   {
+    "key": "images/tresors/childeric/11.png",
+    "bytes": 1466420
+   },
+   {
+    "key": "images/tresors/childeric/12.jpg",
+    "bytes": 265978
+   },
+   {
+    "key": "images/tresors/childeric/12.png",
+    "bytes": 1504983
+   },
+   {
+    "key": "images/tresors/childeric/13.jpg",
+    "bytes": 199073
+   },
+   {
+    "key": "images/tresors/childeric/13.png",
+    "bytes": 1197227
+   },
+   {
+    "key": "images/tresors/childeric/14.jpg",
+    "bytes": 278531
+   },
+   {
+    "key": "images/tresors/childeric/14.png",
+    "bytes": 1583110
+   },
+   {
+    "key": "images/tresors/childeric/15.jpg",
+    "bytes": 209555
+   },
+   {
+    "key": "images/tresors/childeric/15.png",
+    "bytes": 1246612
+   },
+   {
+    "key": "images/tresors/childeric/16.jpg",
+    "bytes": 263916
+   },
+   {
+    "key": "images/tresors/childeric/16.png",
+    "bytes": 1495379
+   },
+   {
+    "key": "images/tresors/childeric/17.jpg",
+    "bytes": 183988
+   },
+   {
+    "key": "images/tresors/childeric/17.png",
+    "bytes": 1045000
+   },
+   {
+    "key": "images/tresors/childeric/18.jpg",
+    "bytes": 131115
+   },
+   {
+    "key": "images/tresors/childeric/18.png",
+    "bytes": 701986
+   },
+   {
+    "key": "images/tresors/childeric/19.jpg",
+    "bytes": 18917
+   },
+   {
+    "key": "images/tresors/childeric/19.png",
+    "bytes": 177985
+   },
+   {
+    "key": "images/tresors/childeric/20.jpg",
+    "bytes": 32009
+   },
+   {
+    "key": "images/tresors/childeric/20.png",
+    "bytes": 308325
+   },
+   {
+    "key": "images/tresors/childeric/21.jpg",
+    "bytes": 44080
+   },
+   {
+    "key": "images/tresors/childeric/21.png",
+    "bytes": 398846
+   },
+   {
+    "key": "images/tresors/childeric/22.jpg",
+    "bytes": 17674
+   },
+   {
+    "key": "images/tresors/childeric/22.png",
+    "bytes": 129108
+   },
+   {
+    "key": "images/tresors/childeric/23.jpg",
+    "bytes": 150390
+   },
+   {
+    "key": "images/tresors/childeric/23.png",
+    "bytes": 868727
+   },
+   {
+    "key": "images/tresors/childeric/24.jpg",
+    "bytes": 182986
+   },
+   {
+    "key": "images/tresors/childeric/24.png",
+    "bytes": 1053125
+   },
+   {
+    "key": "images/tresors/childeric/25.jpg",
+    "bytes": 176287
+   },
+   {
+    "key": "images/tresors/childeric/25.png",
+    "bytes": 1036181
+   },
+   {
+    "key": "images/tresors/childeric/26.jpg",
+    "bytes": 211181
+   },
+   {
+    "key": "images/tresors/childeric/26.png",
+    "bytes": 1193467
+   },
+   {
+    "key": "images/tresors/childeric/27.jpg",
+    "bytes": 161121
+   },
+   {
+    "key": "images/tresors/childeric/27.png",
+    "bytes": 1059632
+   },
+   {
+    "key": "images/tresors/childeric/28.jpg",
+    "bytes": 85151
+   },
+   {
+    "key": "images/tresors/childeric/28.png",
+    "bytes": 609402
+   },
+   {
+    "key": "images/tresors/childeric/29.jpg",
+    "bytes": 95799
+   },
+   {
+    "key": "images/tresors/childeric/29.png",
+    "bytes": 758102
+   },
+   {
+    "key": "images/tresors/childeric/30.jpg",
+    "bytes": 108188
+   },
+   {
+    "key": "images/tresors/childeric/30.png",
+    "bytes": 796119
+   },
+   {
+    "key": "images/tresors/childeric/31.jpg",
+    "bytes": 481262
+   },
+   {
+    "key": "images/tresors/childeric/31.png",
+    "bytes": 2142900
+   },
+   {
+    "key": "images/tresors/childeric/32.jpg",
+    "bytes": 490272
+   },
+   {
+    "key": "images/tresors/childeric/32.png",
+    "bytes": 2198952
+   },
+   {
+    "key": "images/tresors/childeric/33.jpg",
+    "bytes": 48052
+   },
+   {
+    "key": "images/tresors/childeric/33.png",
+    "bytes": 413947
+   },
+   {
+    "key": "images/tresors/childeric/34.jpg",
+    "bytes": 303421
+   },
+   {
+    "key": "images/tresors/childeric/34.png",
+    "bytes": 1552161
+   },
+   {
+    "key": "images/tresors/coupe-ptolemees/01.jpg",
+    "bytes": 483161
+   },
+   {
+    "key": "images/tresors/coupe-ptolemees/01.png",
+    "bytes": 2703390
+   },
+   {
+    "key": "images/tresors/coupe-ptolemees/02.jpg",
+    "bytes": 491942
+   },
+   {
+    "key": "images/tresors/coupe-ptolemees/02.png",
+    "bytes": 2788442
+   },
+   {
+    "key": "images/tresors/coupe-ptolemees/03.jpg",
+    "bytes": 462166
+   },
+   {
+    "key": "images/tresors/coupe-ptolemees/03.png",
+    "bytes": 2613161
+   },
+   {
+    "key": "images/tresors/coupe-ptolemees/04.jpg",
+    "bytes": 457235
+   },
+   {
+    "key": "images/tresors/coupe-ptolemees/04.png",
+    "bytes": 2527705
+   },
+   {
+    "key": "images/tresors/couronne-liege/01.jpg",
+    "bytes": 224416
+   },
+   {
+    "key": "images/tresors/couronne-liege/01.png",
+    "bytes": 1607336
+   },
+   {
+    "key": "images/tresors/couronne-liege/02.jpg",
+    "bytes": 115190
+   },
+   {
+    "key": "images/tresors/couronne-liege/02.png",
+    "bytes": 424897
+   },
+   {
+    "key": "images/tresors/couronne-liege/03.jpg",
+    "bytes": 210835
+   },
+   {
+    "key": "images/tresors/couronne-liege/03.png",
+    "bytes": 720631
+   },
+   {
+    "key": "images/tresors/couronne-liege/04.jpg",
+    "bytes": 138954
+   },
+   {
+    "key": "images/tresors/couronne-liege/04.png",
+    "bytes": 324331
+   },
+   {
+    "key": "images/tresors/couronne-liege/05.jpg",
+    "bytes": 53696
+   },
+   {
+    "key": "images/tresors/couronne-liege/05.png",
+    "bytes": 164281
+   },
+   {
+    "key": "images/tresors/heures-jeanne-evreux/01.jpg",
+    "bytes": 2703604
+   },
+   {
+    "key": "images/tresors/heures-jeanne-evreux/01.png",
+    "bytes": 12399389
+   },
+   {
+    "key": "images/tresors/heures-jeanne-evreux/02.jpg",
+    "bytes": 2681448
+   },
+   {
+    "key": "images/tresors/heures-jeanne-evreux/02.png",
+    "bytes": 12274540
+   },
+   {
+    "key": "images/tresors/heures-jeanne-evreux/03.jpg",
+    "bytes": 2771759
+   },
+   {
+    "key": "images/tresors/heures-jeanne-evreux/03.png",
+    "bytes": 12674352
+   },
+   {
+    "key": "images/tresors/heures-jeanne-evreux/04.jpg",
+    "bytes": 2835068
+   },
+   {
+    "key": "images/tresors/heures-jeanne-evreux/04.png",
+    "bytes": 12732700
+   },
+   {
+    "key": "images/tresors/livre-prieres-charles-le-chauve/01.jpg",
+    "bytes": 748217
+   },
+   {
+    "key": "images/tresors/livre-prieres-charles-le-chauve/02.jpg",
+    "bytes": 870965
+   },
+   {
+    "key": "images/tresors/livre-prieres-charles-le-chauve/03.jpg",
+    "bytes": 1714755
+   },
+   {
+    "key": "images/tresors/livre-prieres-charles-le-chauve/04.jpg",
+    "bytes": 1588271
+   },
+   {
+    "key": "images/tresors/livre-prieres-charles-le-chauve/05.jpg",
+    "bytes": 1993618
+   },
+   {
+    "key": "images/tresors/matrice-constance-castille/01.jpg",
+    "bytes": 65200
+   },
+   {
+    "key": "images/tresors/matrice-constance-castille/01.png",
+    "bytes": 475019
+   },
+   {
+    "key": "images/tresors/matrice-constance-castille/02.jpg",
+    "bytes": 42529
+   },
+   {
+    "key": "images/tresors/matrice-constance-castille/02.png",
+    "bytes": 355911
+   },
+   {
+    "key": "images/tresors/patene-serpentine/01.jpg",
+    "bytes": 171912
+   },
+   {
+    "key": "images/tresors/patene-serpentine/02.jpg",
+    "bytes": 184433
+   },
+   {
+    "key": "images/tresors/patene-serpentine/03.jpg",
+    "bytes": 399467
+   },
+   {
+    "key": "images/tresors/patene-serpentine/04.jpg",
+    "bytes": 158492
+   },
+   {
+    "key": "images/tresors/psautier-blanche-castille/01.jpg",
+    "bytes": 4799156
+   },
+   {
+    "key": "images/tresors/psautier-blanche-castille/01.png",
+    "bytes": 34989479
+   },
+   {
+    "key": "images/tresors/psautier-ingeburge/01.jpg",
+    "bytes": 1776367
+   },
+   {
+    "key": "images/tresors/psautier-ingeburge/01.png",
+    "bytes": 12268260
+   },
+   {
+    "key": "images/tresors/psautier-ingeburge/02.jpg",
+    "bytes": 1648235
+   },
+   {
+    "key": "images/tresors/psautier-ingeburge/02.png",
+    "bytes": 12337913
+   },
+   {
+    "key": "images/tresors/psautier-ingeburge/03.jpg",
+    "bytes": 1617139
+   },
+   {
+    "key": "images/tresors/psautier-ingeburge/03.png",
+    "bytes": 12449681
+   },
+   {
+    "key": "images/tresors/psautier-ingeburge/04.jpg",
+    "bytes": 1247159
+   },
+   {
+    "key": "images/tresors/psautier-ingeburge/04.png",
+    "bytes": 10262094
+   },
+   {
+    "key": "images/tresors/psautier-ingeburge/05.jpg",
+    "bytes": 1108092
+   },
+   {
+    "key": "images/tresors/psautier-ingeburge/05.png",
+    "bytes": 8935220
+   },
+   {
+    "key": "images/tresors/psautier-leyde/01.jpg",
+    "bytes": 2254932
+   },
+   {
+    "key": "images/tresors/psautier-leyde/01.png",
+    "bytes": 16609226
+   },
+   {
+    "key": "images/tresors/psautier-leyde/02.jpg",
+    "bytes": 1681118
+   },
+   {
+    "key": "images/tresors/psautier-leyde/02.png",
+    "bytes": 12402600
+   },
+   {
+    "key": "images/tresors/psautier-leyde/03.jpg",
+    "bytes": 1799347
+   },
+   {
+    "key": "images/tresors/psautier-leyde/03.png",
+    "bytes": 13336712
+   },
+   {
+    "key": "images/tresors/psautier-leyde/04.jpg",
+    "bytes": 875061
+   },
+   {
+    "key": "images/tresors/psautier-leyde/04.png",
+    "bytes": 8372692
+   },
+   {
+    "key": "images/tresors/radegonde/01.jpg",
+    "bytes": 107442
+   },
+   {
+    "key": "images/tresors/radegonde/01.png",
+    "bytes": 795719
+   },
+   {
+    "key": "images/tresors/radegonde/02.jpg",
+    "bytes": 74002
+   },
+   {
+    "key": "images/tresors/radegonde/02.png",
+    "bytes": 531383
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/01.jpg",
+    "bytes": 113471
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/01.png",
+    "bytes": 769851
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/02.jpg",
+    "bytes": 130461
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/02.png",
+    "bytes": 882095
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/03.jpg",
+    "bytes": 103186
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/03.png",
+    "bytes": 684896
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/04.jpg",
+    "bytes": 102661
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/04.png",
+    "bytes": 684681
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/05.jpg",
+    "bytes": 125689
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/05.png",
+    "bytes": 825705
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/06.jpg",
+    "bytes": 161427
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/06.png",
+    "bytes": 1162815
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/07.jpg",
+    "bytes": 181392
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/07.png",
+    "bytes": 1301562
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/08.jpg",
+    "bytes": 189403
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/08.png",
+    "bytes": 1367420
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/09.jpg",
+    "bytes": 155546
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/09.png",
+    "bytes": 1098311
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/10.jpg",
+    "bytes": 137460
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/10.png",
+    "bytes": 1053271
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/11.jpg",
+    "bytes": 132264
+   },
+   {
+    "key": "images/tresors/sceptre-charles-v/11.png",
+    "bytes": 1065502
+   },
+   {
+    "key": "images/tresors/vase-alienor/01.jpg",
+    "bytes": 119298
+   },
+   {
+    "key": "images/tresors/vase-alienor/01.png",
+    "bytes": 828845
+   },
+   {
+    "key": "images/tresors/vase-alienor/02.jpg",
+    "bytes": 115147
+   },
+   {
+    "key": "images/tresors/vase-alienor/02.png",
+    "bytes": 797928
+   },
+   {
+    "key": "images/tresors/vase-alienor/03.jpg",
+    "bytes": 115531
+   },
+   {
+    "key": "images/tresors/vase-alienor/03.png",
+    "bytes": 801497
+   },
+   {
+    "key": "images/tresors/vase-alienor/04.jpg",
+    "bytes": 115440
+   },
+   {
+    "key": "images/tresors/vase-alienor/04.png",
+    "bytes": 789234
+   },
+   {
+    "key": "images/tresors/vase-alienor/05.jpg",
+    "bytes": 147487
+   },
+   {
+    "key": "images/tresors/vase-alienor/05.png",
+    "bytes": 994604
+   },
+   {
+    "key": "images/tresors/vase-alienor/06.jpg",
+    "bytes": 214932
+   },
+   {
+    "key": "images/tresors/vase-alienor/06.png",
+    "bytes": 1626504
+   },
+   {
+    "key": "images/tresors/vase-alienor/07.jpg",
+    "bytes": 210253
+   },
+   {
+    "key": "images/tresors/vase-alienor/07.png",
+    "bytes": 1602048
+   },
+   {
+    "key": "images/tresors/vase-alienor/08.jpg",
+    "bytes": 203172
+   },
+   {
+    "key": "images/tresors/vase-alienor/08.png",
+    "bytes": 1553657
+   },
+   {
+    "key": "images/tresors/vase-alienor/09.jpg",
+    "bytes": 203094
+   },
+   {
+    "key": "images/tresors/vase-alienor/09.png",
+    "bytes": 1551191
+   },
+   {
+    "key": "images/tresors/vase-alienor/10.jpg",
+    "bytes": 204231
+   },
+   {
+    "key": "images/tresors/vase-alienor/10.png",
+    "bytes": 1552204
+   },
+   {
+    "key": "images/tresors/vase-alienor/11.jpg",
+    "bytes": 154290
+   },
+   {
+    "key": "images/tresors/vase-alienor/11.png",
+    "bytes": 1167775
+   },
+   {
+    "key": "images/tresors/vase-alienor/12.jpg",
+    "bytes": 130344
+   },
+   {
+    "key": "images/tresors/vase-alienor/12.png",
+    "bytes": 1024934
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/01.jpg",
+    "bytes": 66993
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/01.png",
+    "bytes": 203188
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/02.jpg",
+    "bytes": 101848
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/02.png",
+    "bytes": 332433
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/03.jpg",
+    "bytes": 87997
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/03.png",
+    "bytes": 282999
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/04.jpg",
+    "bytes": 64754
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/04.png",
+    "bytes": 194672
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/05.jpg",
+    "bytes": 56050
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/05.png",
+    "bytes": 161212
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/06.jpg",
+    "bytes": 53895
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/06.png",
+    "bytes": 144666
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/07.jpg",
+    "bytes": 69722
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/07.png",
+    "bytes": 208588
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/08.jpg",
+    "bytes": 196541
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/08.png",
+    "bytes": 665369
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/09.jpg",
+    "bytes": 106358
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/09.png",
+    "bytes": 376444
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/10.jpg",
+    "bytes": 179858
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/10.png",
+    "bytes": 619974
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/11.jpg",
+    "bytes": 201543
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/11.png",
+    "bytes": 678861
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/12.jpg",
+    "bytes": 190668
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/12.png",
+    "bytes": 656374
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/13.jpg",
+    "bytes": 192191
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/13.png",
+    "bytes": 663716
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/14.jpg",
+    "bytes": 221761
+   },
+   {
+    "key": "images/tresors/vierge-jeanne-evreux/14.png",
+    "bytes": 717047
+   }
+  ]
+ },
+ "vues_supplementaires_d_actes_catalogues": {
+  "AD14-H-1837-4-1273": [
+   {
+    "key": "images/AD14-H-1837-4-1273/contre-sceau.jpg",
+    "bytes": 558957
+   },
+   {
+    "key": "images/AD14-H-1837-4-1273/recto.jpg",
+    "bytes": 452245
+   },
+   {
+    "key": "images/AD14-H-1837-4-1273/sceau.jpg",
+    "bytes": 593941
+   },
+   {
+    "key": "images/AD14-H-1837-4-1273/verso.jpg",
+    "bytes": 302286
+   }
+  ],
+  "AD76-55-H-8-a-1313": [
+   {
+    "key": "images/AD76-55-H-8-a-1313/vue-2.jpg",
+    "bytes": 477149
+   },
+   {
+    "key": "images/AD76-55-H-8-a-1313/vue.jpg",
+    "bytes": 475821
+   }
+  ],
+  "BNF-COLBERT352-1347": [
+   {
+    "key": "images/BNF-COLBERT352-1347/recto.jpg",
+    "bytes": 1417188
+   },
+   {
+    "key": "images/BNF-COLBERT352-1347/recto.png",
+    "bytes": 11908279
+   }
+  ],
+  "BNF-COLBERT353-178-1369": [
+   {
+    "key": "images/BNF-COLBERT353-178-1369/recto.jpg",
+    "bytes": 639458
+   },
+   {
+    "key": "images/BNF-COLBERT353-178-1369/recto.png",
+    "bytes": 4786037
+   },
+   {
+    "key": "images/BNF-COLBERT353-178-1369/vue.jpg",
+    "bytes": 1019147
+   },
+   {
+    "key": "images/BNF-COLBERT353-178-1369/vue.png",
+    "bytes": 8154759
+   }
+  ],
+  "BNF-COLBERT355-203-1435": [
+   {
+    "key": "images/BNF-COLBERT355-203-1435/recto.jpg",
+    "bytes": 3615165
+   },
+   {
+    "key": "images/BNF-COLBERT355-203-1435/recto.png",
+    "bytes": 30462933
+   }
+  ],
+  "BNF-COLBERT356-214-1449": [
+   {
+    "key": "images/BNF-COLBERT356-214-1449/recto.jpg",
+    "bytes": 324588
+   },
+   {
+    "key": "images/BNF-COLBERT356-214-1449/recto.png",
+    "bytes": 2363225
+   },
+   {
+    "key": "images/BNF-COLBERT356-214-1449/sceau.jpg",
+    "bytes": 9162
+   },
+   {
+    "key": "images/BNF-COLBERT356-214-1449/sceau.png",
+    "bytes": 45466
+   },
+   {
+    "key": "images/BNF-COLBERT356-214-1449/vue.jpg",
+    "bytes": 1443660
+   },
+   {
+    "key": "images/BNF-COLBERT356-214-1449/vue.png",
+    "bytes": 10257200
+   }
+  ],
+  "J-163-B-59": [
+   {
+    "key": "images/J-163-B-59/recto.jpg",
+    "bytes": 461601
+   }
+  ],
+  "K-5-9": [
+   {
+    "key": "images/K-5-9/verso.jpg",
+    "bytes": 3338804
+   },
+   {
+    "key": "images/K-5-9/verso.png",
+    "bytes": 39475534
+   }
+  ],
+  "VENTE-PH6-1346-ANQUETIL": [
+   {
+    "key": "images/VENTE-PH6-1346-ANQUETIL/recto.jpg",
+    "bytes": 115169
+   }
+  ]
+ },
+ "autres": [
+  {
+   "key": "telechargements/karolin-site-complet.zip",
+   "bytes": 52370746130,
+   "note": "instantané complet du site du 2026-11-20 (5 530 entrées lues par le répertoire central : mêmes images jpg/png que le bucket + vignettes webp + données identiques sauf textes.js)"
+  },
+  {
+   "key": "transfer/d914a70a-1beb-4cd9-a0c0-3e1a50553144/karolin_lot4.mbox",
+   "bytes": 37922627,
+   "note": "boîte aux lettres : non lue (correspondance privée possible), à ouvrir seulement sur instruction"
+  }
+ ]
+}

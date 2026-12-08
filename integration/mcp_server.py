@@ -111,6 +111,22 @@ def seal_dossier(sovereign: str) -> dict:
     return api.seal_dossier(sovereign)
 
 
+@server.tool(description="SITE KAROLIN, rubriques hors notices : trésors et objets royaux (bagues et matrices sigillaires : "
+                         "Childéric, Radegonde, Constance de Castille, saint Louis…), effigies, les 52 souscriptions du diplôme de "
+                         "Clovis II (K 2 n° 3) avec lecture, traduction et biographie de chaque souscripteur, articles (monogramme "
+                         "royal, chancellerie et cour, derniers Carolingiens, testament de Philippe Auguste), maires du palais, "
+                         "éditions de référence. kind = tresor, portrait, souscription, article, personne, maire_du_palais, editions…")
+def site_knowledge(query: str = "", kind: str = "", sovereign: str = "", entry_id: str = "", limit: int = 30) -> dict:
+    return api.site_knowledge(query, kind, sovereign, entry_id, limit)
+
+
+@server.tool(description="TEXTES DES ACTES : texte latin établi et traduction française de 321 actes (formules, invocation, "
+                         "suscription, annonce du sceau, souscriptions, date), avec édition suivie, état (complet/partiel) et "
+                         "remarques. lang = latin | french | remarks. Le texte d'un acte précis est aussi dans get_witness.")
+def act_texts(query: str = "", sovereign: str = "", lang: str = "", limit: int = 30) -> dict:
+    return api.act_texts(query, sovereign, lang, limit)
+
+
 @server.tool(description="MONOGRAMMES : passages de la littérature (par souverain ou mot) et mentions des notices Karolin.")
 def monogram_passages(sovereign: str = "", query: str = "", limit: int = 100) -> dict:
     return api.monogram_passages(sovereign, query, limit)
