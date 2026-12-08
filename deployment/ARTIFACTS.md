@@ -15,3 +15,12 @@
 
 Règle : tout artefact publié est accompagné de son sha256, de la commande qui l'a produit et du
 commit du code.
+
+## Sauvegarde des données lourdes (2026-12-08)
+
+Les données non versionnées du conteneur de travail sont sauvegardées en 5 jeux Kaggle **privés**, chacun avec
+`MANIFEST_SHA256.txt` : `arsenegomez/karolin-backup-knowledge-db` (`knowledge/`), `-sem-index` (`data/knowledge/`),
+`-models` (`models/`), `-data` (`data/training`, `data/htr`, `data/acts`, `data/cache`, `data/kaggle_inputs`),
+`-literature` (`data/literature/`, textes non redistribuables : privé uniquement ; `_quarantaine/hal` exclu de tout
+entraînement, D-013). Restauration : `kaggle datasets download arsenegomez/karolin-backup-<nom> -p <dossier> --unzip`
+puis `sha256sum -c MANIFEST_SHA256.txt`.
