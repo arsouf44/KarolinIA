@@ -140,7 +140,7 @@ après entraînement : `karolin.training.l2_export` (LoRA → PEFT), `karolin.in
 ## 4. Interfaces
 - **API Python** `src/karolin/api.py` (fonctions pures, JSON) ✅
 - **CLI** `python -m karolin.cli …` ✅
-- **Serveur MCP** `integration/mcp_server.py` (stdio, <!-- auto:outils -->29 outils<!-- /auto:outils --> ; nombre généré par
+- **Serveur MCP** `integration/mcp_server.py` (stdio, <!-- auto:outils -->30 outils<!-- /auto:outils --> ; nombre généré par
   `python -m karolin.docs_sync`) ✅ — testé avec un client MCP réel le 2026-12-06 (13 outils à cette date) ;
   les outils ajoutés depuis sont testés par l'API et la CLI. `verify_proposition` expose le vérificateur à Claude :
   d'où l'importance de V6–V8.
