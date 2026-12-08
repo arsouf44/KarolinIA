@@ -501,3 +501,37 @@ D-029 est donc révisée : le v6e-8 n'était pas une voie plus rapide.
 **Sources.** github.com/TranBaDat2607/claude-code-kaggle-grandmaster/issues/18 ; github.com/Kaggle/kaggle-cli/issues/1197 ;
 github.com/Kaggle/kaggle-cli/pull/1219 (signalements d'utilisateurs, pas une documentation Kaggle).
 
+
+## D-031 — Données lourdes restaurées ; règle de quota GPU ; couche de corrections ; L2 en repli GPU (2026-12-08, soir)
+
+**Restauration.** Les cinq jeux privés de sauvegarde (`karolin-backup-{models,sem-index,knowledge-db,data,literature}`)
+ont été téléchargés et leurs empreintes SHA-256 vérifiées. Ils ont été restaurés dans `models/`, `data/` et
+`knowledge/karolin.db`. Les tests passent sur la vraie mémoire.
+
+**Quota GPU.** L'API Kaggle annonce 6 h de GPU par semaine (21 600 s), alors que la page du compte en affiche 30.
+Le préflight retient le reste donné par l'API. Le total déclaré (`KAROLIN_GPU_TOTAL_H`) n'est admis que pour un noyau
+qui remplit les deux conditions suivantes :
+- il déclare `resumable: true` ;
+- il fait des points de contrôle toutes les 30 min au plus.
+
+Si le vrai plafond est celui de l'API, une coupure ne perd alors que l'intervalle courant.
+
+**Corrections.** Le catalogue (instantané du site) n'est jamais modifié. Les corrections d'attribution vivent dans
+`data/corrections/seal_types.json`. Chacune garde la valeur d'origine, la preuve paginée, les objections et ce qui
+reste à vérifier. Elles sont appliquées à la mémoire par `karolin.kb.corrections`, de manière idempotente, avec un
+refus si l'original a changé.
+
+C-001 : le sceau Douët d'Arcq n° 30 (« Rodolphe, roi de Bourgogne », 21 juin 932) est attribué à **Raoul, roi des
+Francs**, et rapproché du témoin BNF-BOURG76-13. Statut : inférence forte, à confirmer dans Dufour 1978 et Dalas 1991.
+
+**L2 en repli GPU.** `kaggle/l2_gpu` reprend le protocole du noyau TPU, avec des fonctions identiques vérifiées par
+test AST. Il entraîne en QLoRA 4 bits sur un T4, avec des points de contrôle toutes les 20 min et une reprise vérifiée
+par l'empreinte de l'adaptateur. Il a été testé sur CPU avec Qwen3-0.6B : arrêt simulé, puis reprise jusqu'aux mesures
+après.
+
+Avant toute longue session, une sonde (`kaggle/l2_gpu_probe`, budget 0,3 h) mesure le débit réel. Elle tient dans le
+reste annoncé par l'API (1,45 h).
+
+**Pourquoi.** La consigne « tout ce qui peut passer sur les 25 h de GPU passe » appelle deux choses :
+- un chemin GPU qui ne dépende pas de la file TPU ;
+- une garantie de fonctionnement absolue. D'où le test réel court sur GPU avant la session longue.
