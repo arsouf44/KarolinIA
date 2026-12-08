@@ -179,6 +179,8 @@ def build(snapshot: Path, images_jsonl: Path, db_path: Path) -> dict:
             sid, x.get("personne"), x.get("type"), x.get("description"), x.get("legende"),
             x.get("note_douet")))
     stats["seal_types_douet"] = len(dou["notices"])
+    from karolin.kb.corrections import apply as apply_corrections   # corrections argumentées (data/corrections)
+    stats["corrections"] = apply_corrections(con)
 
     # Bibliographie
     bib = J("biblio")["BIB"]

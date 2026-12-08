@@ -1,0 +1,32 @@
+{
+ "about": "Corrections argumentées des attributions du catalogue (instantané du site Karolin, jamais modifié). Chaque correction garde la valeur d'origine, la preuve paginée, les objections et ce qui reste à vérifier. Appliquées à la mémoire par `python -m karolin.kb.corrections`.",
+ "corrections": [
+  {
+   "id": "C-001",
+   "date": "2026-12-08",
+   "target": "seal_type:douet:30",
+   "field": "sovereign_id",
+   "original": null,
+   "original_label": "Rodolphe II, roi de Bourgogne (titre imprimé par Douët d'Arcq : « Rodolphe, roi de Bourgogne (932) »)",
+   "value": "raoul",
+   "matched_witness": "BNF-BOURG76-13",
+   "status": "inférence forte (à confirmer dans Dufour 1978 et Dalas 1991, non acquis)",
+   "argument": [
+    "Douët d'Arcq, Collection de sceaux, t. I (1863), n° 30, p. 270 : fragment de sceau ovale, tête laurée tournée à gauche, légende « .ƆDVLFVS GRATIA DI REX », « appendu à un diplôme conservé à la Bibliothèque impériale, daté du 21 juin 932 », Bibl. imp., Cab. des mss.",
+    "Recueil des historiens des Gaules et de la France, t. IX (éd. 1874), p. 576-577, Diplomata Rodulfi n° XV : diplôme pour Cluny, à la prière d'Emma (« nostri imperii consortis »), villa « ad Chivineas » au comté de Mâcon, annonce « sigilli nostri impressione consignamus », « Signum Rodulfi regis gloriosissimi. Readmundus ad vicem Ansusi episcopi recognovit. Actum Ansavilla XI kal. julii, indict. IIII, anno IX regnante Rodulfo rege ».",
+    "Témoin Karolin BNF-BOURG76-13 : original, BnF Bourgogne 76 n° 13, 21 juin 931, Anse, à la prière de la reine Emma, villa « ad Civinias » en Mâconnais, sceau conservé (photographie G. Kornbluth ; recto Gallica btv1b10034065p/f30 où le sceau plaqué est visible à droite du monogramme).",
+    "Même jour (21 juin), même dépôt (Cabinet des manuscrits de la Bibliothèque impériale/nationale), même nom (Rodulfus), sceau conservé sur l'original. Emma est l'épouse de Raoul, roi des Francs (RHF t. IX, index : « Emma, Roberti R. filia, uxor Rodulfi R. » ; « Emma, uxor Rodulfi R, apud ipsum deprecatrix … Cluniacensi Mon. 577 d »). « Ansusus » est Ansegisus (Anseïs), évêque de Troyes (RHF t. IX, p. 728 : « Ansusum sive Ansegisum Episc. Trecensem », à propos des archichanceliers) : la recognition « ad vicem Ansusi » place l'acte dans la chancellerie du roi des Francs."
+   ],
+   "objections": [
+    "Année : Douët d'Arcq imprime 932, la notice Karolin 931. L'indiction IV et l'an IX du règne (compté depuis juillet 923) donnent 931 ; l'écart est un problème de calcul de date, pas d'identité de l'acte (à confirmer : comput de Dufour).",
+    "Mode d'apposition : Douët d'Arcq écrit « appendu », le recto montre un sceau plaqué (incision visible sur le parchemin). Usage lâche du mot ou erreur du catalogue : à vérifier sur l'original.",
+    "Rodolphe II de Bourgogne (912-937) a aussi régné sous le nom de Rodulfus et a des diplômes dans le même volume du RHF ; aucun diplôme de lui daté du 21 juin et conservé à la Bibliothèque nationale n'a été trouvé dans la littérature lue (absence relative au corpus, pas preuve d'inexistence)."
+   ],
+   "to_check": [
+    "J. Dufour, Recueil des actes de Robert Ier et de Raoul (1978), notice de l'acte (description du sceau, renvoi à Douët n° 30).",
+    "M. Dalas, Corpus des sceaux français du Moyen Âge, t. II, Les sceaux des rois et de régence (1991), notice du sceau de Raoul.",
+    "A. Bruel, Recueil des chartes de l'abbaye de Cluny, t. I, n° 396."
+   ]
+  }
+ ]
+}

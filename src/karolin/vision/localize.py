@@ -36,7 +36,7 @@ CACHE = ROOT / "data/cache/images"
 OUT = ROOT / "research/vision/seal_localization.jsonl"
 R2 = "https://pub-1bea0ff585394d3992343619046b13c4.r2.dev/"
 PARENT_VIEWS = ("recto", "verso", "facsimile", "vue", "musee")
-VERSION = "loc-v1"
+VERSION = "loc-v2"
 WORK_MAX = 5000          # côté max de la copie de travail du parent (SIFT, points non plafonnés)
 CROP_MAX = 1200          # côté max de la copie de travail de la vue de détail
 MIN_INLIERS = 20
@@ -128,7 +128,7 @@ def match(crop: np.ndarray, kc, dc, par: np.ndarray, kp, dp) -> dict | None:
     import cv2
     if dc is None or dp is None or len(kc) < 8 or len(kp) < 8:
         return None
-    m = cv2.BFMatcher(cv2.NORM_L2).knnMatch(dc, dp, k=2)
+    m = cv2.FlannBasedMatcher(dict(algorithm=1, trees=4), dict(checks=64)).knnMatch(dc, dp, k=2)
     good = [a for a, *b in m if b and a.distance < 0.75 * b[0].distance]
     if len(good) < MIN_INLIERS:
         return {"inliers": 0, "good": len(good)}
@@ -159,44 +159,90 @@ def match(crop: np.ndarray, kc, dc, par: np.ndarray, kp, dp) -> dict | None:
             "inside": float(valid.mean()), "ncc": ncc}
 
 
+def _read_full(p: Path):
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
+    return Image.open(p).convert("L")
+
+
+def _prep(im, max_side: int, box=None):
+    """Copie de travail (CLAHE) d'une image PIL, éventuellement d'une région ; renvoie (tableau, facteur, origine)."""
+    import cv2
+    from PIL import Image
+    ox = oy = 0
+    if box is not None:
+        ox, oy = box[0], box[1]
+        im = im.crop(box)
+    w, h = im.size
+    f = min(1.0, max_side / max(w, h))
+    if f < 1.0:
+        im = im.resize((max(1, round(w * f)), max(1, round(h * f))), Image.LANCZOS)
+    return cv2.createCLAHE(2.0, (8, 8)).apply(np.asarray(im)), f, (ox, oy)
+
+
+def _to_master(m: dict, f: float, origin) -> np.ndarray:
+    return np.array(m["corners"]) / f + np.array(origin, dtype=float)
+
+
 def localize(seal: dict, parents: list[dict]) -> dict:
+    """Deux étapes : repérage grossier (vue ≤ 600 px, parent ≤ 2 400 puis 4 000 px), puis affinage dans
+    la région trouvée (vue ≤ 1 200 px, région du parent à pleine définition plafonnée à 3 000 px)."""
     t0 = time.time()
     rec = {"image_id": seal["image_id"], "act_id": seal["act_id"], "view": seal["view"], "version": VERSION,
            "seal_size": [seal["width"], seal["height"]], "candidates": []}
-    crop, fc = read_gray(local_path(seal), CROP_MAX)
-    kc, dc = features(crop)
+    sim = _read_full(local_path(seal))
+    c0, fc0, _ = _prep(sim, 600)
+    kc0, dc0 = features(c0)
+    c1, fc1, _ = _prep(sim, CROP_MAX)
+    kc1, dc1 = features(c1)
     best = None
     for p in parents:
         if not local_path(p).exists():
             rec["candidates"].append({"parent": p["image_id"], "inliers": 0, "missing": True}); continue
-        par, fp = read_gray(local_path(p), WORK_MAX)
-        kp, dp = features(par)
-        m = match(crop, kc, dc, par, kp, dp)
-        if not m:
-            rec["candidates"].append({"parent": p["image_id"], "inliers": 0}); continue
-        cand = {"parent": p["image_id"], "parent_view": p["view"], "inliers": m["inliers"], "good": m["good"]}
-        if m["inliers"] >= MIN_INLIERS:
-            # coordonnées dans le repère du master du parent
-            pts = np.array(m["corners"]) / fp
-            x0, y0 = pts.min(0); x1, y1 = pts.max(0)
-            W, H = p["width"], p["height"]
-            cand.update({
-                "box_master": [round(max(0, x0)), round(max(0, y0)), round(min(W, x1)), round(min(H, y1))],
-                "quad_master": [[round(x, 1), round(y, 1)] for x, y in pts],
-                "scale_master": m["scale"] / fp * fc,          # pixels master parent par pixel master détail
-                "angle_deg": round(m["angle"], 2), "ncc": None if m["ncc"] is None else round(m["ncc"], 4),
-                "inside": round(m["inside"], 3), "parent_size": [W, H]})
+        pim = _read_full(local_path(p))
+        W, H = pim.size
+        coarse = None
+        for side in (2400, 4000):
+            a, fa, org = _prep(pim, side)
+            kp, dp = features(a)
+            m = match(c0, kc0, dc0, a, kp, dp)
+            if m and m["inliers"] >= MIN_INLIERS:
+                coarse = (m, fa, org); break
+        cand = {"parent": p["image_id"], "parent_view": p["view"], "inliers": 0}
+        if coarse is None:
+            rec["candidates"].append(cand); continue
+        q = _to_master(*coarse)
+        x0, y0 = q.min(0); x1, y1 = q.max(0)
+        mx, my = 0.25 * (x1 - x0), 0.25 * (y1 - y0)
+        roi = (int(max(0, x0 - mx)), int(max(0, y0 - my)), int(min(W, x1 + mx)), int(min(H, y1 + my)))
+        a, fa, org = _prep(pim, 3000, roi)
+        kp, dp = features(a)
+        m = match(c1, kc1, dc1, a, kp, dp)
+        stage = "affinée"
+        if not m or m["inliers"] < MIN_INLIERS:     # affinage impossible : on garde le repérage grossier
+            m, fa, org = coarse; stage = "grossière"
+            fcs = fc0
+        else:
+            fcs = fc1
+        pts = _to_master(m, fa, org)
+        bx0, by0 = pts.min(0); bx1, by1 = pts.max(0)
+        cand.update({
+            "inliers": m["inliers"], "good": m["good"], "stage": stage,
+            "box_master": [round(max(0, bx0)), round(max(0, by0)), round(min(W, bx1)), round(min(H, by1))],
+            "quad_master": [[round(x, 1), round(y, 1)] for x, y in pts],
+            "scale_master": m["scale"] / fa * fcs,          # pixels master parent par pixel master détail
+            "angle_deg": round(m["angle"], 2), "ncc": None if m["ncc"] is None else round(m["ncc"], 4),
+            "inside": round(m["inside"], 3), "parent_size": [W, H]})
         rec["candidates"].append(cand)
-        if cand["inliers"] >= MIN_INLIERS and (best is None or cand["inliers"] > best["inliers"]):
+        if best is None or cand["inliers"] > best["inliers"]:
             best = cand
     if best is None:
         rec["status"] = "non_localisé"
     else:
-        s = best["scale_master"]
         crop_like = best["ncc"] is not None and best["ncc"] >= NCC_CROP and best["inside"] > 0.95
         rec["status"] = "recadrage" if crop_like else "même_objet_autre_prise"
         rec["best"] = best
-        rec["detail_gain"] = round(s, 3)   # > 1 : le parent montre le sceau en plus haute définition
+        rec["detail_gain"] = round(best["scale_master"], 3)   # > 1 : le parent montre le sceau plus finement
     rec["seconds"] = round(time.time() - t0, 1)
     return rec
 
