@@ -98,6 +98,27 @@ def answers(model, tok, items, total):
     return outs
 
 
+def torchao_guard() -> bool:
+    """Image Kaggle CPU (2026-12-09) : torchao 0.10 préinstallé ; la version de PEFT de l'image exige torchao ≥ 0.16 et
+    lève ImportError au chargement de tout adaptateur LoRA (les versions récentes ne font qu'avertir). torchao ne sert
+    pas ici (ni quantification torchao, ni LoRA sur couches torchao) : sa prise en charge est désactivée dans PEFT."""
+    try:
+        import importlib.metadata as md
+        from packaging import version
+        if version.parse(md.version("torchao")) >= version.parse("0.16.0"):
+            return False
+    except Exception:                                        # torchao absent ou version illisible : rien à faire
+        return False
+    import peft.import_utils as iu
+    iu.is_torchao_available = lambda: False
+    try:
+        import peft.tuners.lora.torchao as t
+        t.is_torchao_available = lambda: False
+    except ImportError:
+        pass
+    return True
+
+
 def main():
     import torch
     from peft import PeftModel
@@ -125,6 +146,8 @@ def main():
         tok.pad_token = tok.eos_token
     dtype = torch.float32 if SMOKE else torch.bfloat16
     model = AutoModelForCausalLM.from_pretrained(base, dtype=dtype)
+    if torchao_guard():
+        log(event="torchao_desactive", raison="torchao < 0.16 dans l'image : prise en charge PEFT désactivée")
     model = PeftModel.from_pretrained(model, str(peft_dir)).eval()
     torch.set_num_threads(os.cpu_count() or 4)
     log(event="model_loaded", base=base, dtype=str(dtype))
