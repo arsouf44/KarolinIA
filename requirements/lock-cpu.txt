@@ -28,5 +28,6 @@ pyarrow==26.0.1
 # calcul sur Kaggle (CLI de soumission, préflight)
 kaggle==2.2.5
 kagglesdk==0.1.39
+six==1.17.0          # importé par kaggle 2.2.5 sans être déclaré (constaté sous Windows, 2026-12-09)
 # tests
 pytest==9.1.1

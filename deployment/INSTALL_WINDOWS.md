@@ -14,13 +14,14 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements\lock-cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu
+pip install six
 $env:PYTHONPATH = "src"
 ```
 Si PowerShell refuse `Activate.ps1` : `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
 ## 2. Accès Kaggle (jeux privés)
 ```powershell
-$env:KAGGLE_API_TOKEN = "<votre jeton Kaggle>"
+$env:KAGGLE_API_TOKEN = "KGAT_xxxxxxxx"   # le jeton seul, sans < >
 ```
 (ou fichier `%USERPROFILE%\.kaggle\kaggle.json`). Ne jamais mettre ce jeton dans le dépôt (public).
 
