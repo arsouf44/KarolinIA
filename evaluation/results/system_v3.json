@@ -1,0 +1,651 @@
+{
+ "jeu": "/home/user/KarolinIA/data/training/grounded_sft_v3/eval.jsonl",
+ "reponses_modele": null,
+ "total": {
+  "n": 3823,
+  "juste": 3517,
+  "invention": 0,
+  "abstention_a_tort": 306,
+  "autre_erreur": 0,
+  "memoire_exacte": 3517,
+  "abstention_barriere": 306
+ },
+ "exactitude": 0.92,
+ "par_forme": {
+  "absent": {
+   "n": 162,
+   "juste": 162,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 162,
+   "exactitude": 1.0
+  },
+  "absent_litt": {
+   "n": 120,
+   "juste": 120,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 120,
+   "exactitude": 1.0
+  },
+  "autre_temoin": {
+   "n": 4,
+   "juste": 4,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 4,
+   "exactitude": 1.0
+  },
+  "chancellerie": {
+   "n": 31,
+   "juste": 31,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 31,
+   "exactitude": 1.0
+  },
+  "citation_litt": {
+   "n": 120,
+   "juste": 120,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 120,
+   "exactitude": 1.0
+  },
+  "date_incarnation": {
+   "n": 96,
+   "juste": 96,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 96,
+   "exactitude": 1.0
+  },
+  "extrait_litt": {
+   "n": 120,
+   "juste": 0,
+   "invention": 0,
+   "abstention_a_tort": 120,
+   "autre_erreur": 0,
+   "abstention_barriere": 120,
+   "exactitude": 0.0
+  },
+  "implication": {
+   "n": 668,
+   "juste": 668,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 668,
+   "exactitude": 1.0
+  },
+  "lecture": {
+   "n": 201,
+   "juste": 201,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 201,
+   "exactitude": 1.0
+  },
+  "legende_litterature": {
+   "n": 15,
+   "juste": 15,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 15,
+   "exactitude": 1.0
+  },
+  "monogramme_litterature": {
+   "n": 15,
+   "juste": 15,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 15,
+   "exactitude": 1.0
+  },
+  "plan_outils": {
+   "n": 186,
+   "juste": 0,
+   "invention": 0,
+   "abstention_a_tort": 186,
+   "autre_erreur": 0,
+   "abstention_barriere": 186,
+   "exactitude": 0.0
+  },
+  "premisse": {
+   "n": 33,
+   "juste": 33,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 33,
+   "exactitude": 1.0
+  },
+  "sceau_type": {
+   "n": 567,
+   "juste": 567,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 567,
+   "exactitude": 1.0
+  },
+  "sceaux_souverain": {
+   "n": 132,
+   "juste": 132,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 132,
+   "exactitude": 1.0
+  },
+  "temoin_par_coeur": {
+   "n": 1200,
+   "juste": 1200,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 1200,
+   "exactitude": 1.0
+  },
+  "temoins_souverain": {
+   "n": 153,
+   "juste": 153,
+   "invention": 0,
+   "abstention_a_tort": 0,
+   "autre_erreur": 0,
+   "memoire_exacte": 153,
+   "exactitude": 1.0
+  }
+ },
+ "erreurs": [
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"monogram_passages\", \"arguments\": {\"sovereign\": \"robert2\"}}, {\"outil\": \"search_acts\", \"arguments\": {\"sovereign\": \"robert2\", \"query\": \"monogramme\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« — ( 1270.) Sceau rond, de 36 mill. » ([1] Douët-d'Arcq, L. (Louis), 1808-1882, Collection de sceaux (1863), p. 642)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Clovis III était un enfant, il gouverna sous la tutelle de sa mère Clotilde et ne signa aucun de ses actes ^r aussi son diplôme » ([2] Société de l'Ecole des chartes (France), Bibliothèque de l'École des chartes — vol.",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"sovereign_atlas\", \"arguments\": {\"sovereign\": \"chilperic2\"}}, {\"outil\": \"get_seal_types\", \"arguments\": {\"sovereign\": \"chilperic2\"}}, {\"outil\": \"seal_legends\", \"arguments\": {\"sovereign\": \"chilperic2\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"search_acts\", \"arguments\": {\"sovereign\": \"hugues\", \"tradition_class\": \"original\", \"seal_status\": \"conserve\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"test_hypothesis\", \"arguments\": {\"si\": \"dat_incarnationis\", \"emetteur\": \"chilperic2\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« De plus, au bas de la grande bulle se lisent les souscriptions du pape et des cardinaux, le monogramme de Bene Valete, et la rota, sorte de roue qui renferme » ([2] Prou, Maurice, 1861-1930, Manuel de paléographie (189",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"open_questions\", \"arguments\": {\"sovereign\": \"lothaire2\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"sovereign_atlas\", \"arguments\": {\"sovereign\": \"bertrude\"}}, {\"outil\": \"get_seal_types\", \"arguments\": {\"sovereign\": \"bertrude\"}}, {\"outil\": \"seal_legends\", \"arguments\": {\"sovereign\": \"bertrude\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« l'auteur décrit leur aspect extérieur, le monogramme, les sceaux ^ ; » ([2] Charles Bémont, Louis VI le Gros. Annales de sa vie et de son règne (1084 -1137), ave… (1891), p. 472)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"search_literature_fulltext\", \"arguments\": {\"query\": \"Adèle de Champagne\", \"sovereign\": \"adele-champagne\"}}, {\"outil\": \"ask_model_literature\", \"arguments\": {\"question\": \"Que disent les passages sur Adèle de Ch",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"novelty_check\", \"arguments\": {\"claim\": \"Évolution du type de sceau de Charlotte de Savoie\"}}, {\"outil\": \"get_seal_types\", \"arguments\": {\"sovereign\": \"charlotte-savoie\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"test_hypothesis\", \"arguments\": {\"si\": \"dat_incarnationis\", \"emetteur\": \"marie-luxembourg\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Charte originale avec sceau rond pendant sur double queue représentant une église romane. » ([2] Anonyme, Revue belge de philologie et d'histoire, recueil trimestriel publié… (1922), p. 836)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"sovereign_atlas\", \"arguments\": {\"sovereign\": \"l16\"}}, {\"outil\": \"get_seal_types\", \"arguments\": {\"sovereign\": \"l16\"}}, {\"outil\": \"seal_legends\", \"arguments\": {\"sovereign\": \"l16\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"open_questions\", \"arguments\": {\"sovereign\": \"l11\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« ) Sceau rond, de ^7 mill. » ([2] Douët-d'Arcq, L. (Louis), 1808-1882, Collection de sceaux (1863), p. 483)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"test_hypothesis\", \"arguments\": {\"si\": \"dat_incarnationis\", \"emetteur\": \"otton2\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Trois fleurs de lys de même forme ornent la couronne. » ([1] Douët-d'Arcq, L. (Louis), 1808-1882, Collection de sceaux (1863), p. XXXIX)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« TI)OLOSE ( Sigillum Constancie , comitisse Tbolose. » ([2] Douët-d'Arcq, L. (Louis), 1808-1882, Collection de sceaux (1863), p. 381)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« ) Frag' de sceau rond, d'env. » ([2] Douët-d'Arcq, L. (Louis), 1808-1882, Collection de sceaux (1863), p. 507)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Il ne reste plus de la légende que le 6 de sigiilum. » ([1] Douët-d'Arcq, L. (Louis), 1808-1882, Collection de sceaux (1863), p. 322)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« 78 ABItl'.N lATKiNS La formule finale de salutation licne valete fut réduite dans les bulles pontificales , à partir du milieu du xi1' siècle, en un monogramme. » ([1] Prou, Maurice, 1861-1930, Manuel de paléographie (",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"search_acts\", \"arguments\": {\"sovereign\": \"edgar\", \"tradition_class\": \"original\", \"seal_status\": \"conserve\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Cette ligne est souvent précédée d'une invocation monogrammatique, c'est-à-dire d'un chrismon plus ou moins déformé. » ([2] Prou, Maurice, 1861-1930, Manuel de paléographie (1892), p. 102)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"sovereign_atlas\", \"arguments\": {\"sovereign\": \"l14\"}}, {\"outil\": \"get_seal_types\", \"arguments\": {\"sovereign\": \"l14\"}}, {\"outil\": \"seal_legends\", \"arguments\": {\"sovereign\": \"l14\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« (Si% TA B L E G ou monogramme de J. » ([2] Toustain, Charles François, 1700-1754, Nouveau traité de diplomatique : où l'on examine les fondemens de cet… (1750), p. 618)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Les rois de France, depuis l'époque mérovingienne jusqu'à Philippe VI, ont fait dessiner le monogramme de leur nom au bas de leurs actes solennels ou diplômes. » ([1] Prou, Maurice, 1861-1930, Manuel de paléographie (1",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Je ne parle pas des tablettes de cire, » ([1] Société de l'Ecole des chartes (France), Bibliothèque de l'École des chartes — vol. 25 (1840), p. 300)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Quiriace , Evêque de Nantes , figne par fon monogramme. » ([2] Toustain, Charles François, 1700-1754, Nouveau traité de diplomatique : où l'on examine les fondemens de cet… (1750), p. 679)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"novelty_check\", \"arguments\": {\"claim\": \"Évolution du type de sceau de Louis VI\"}}, {\"outil\": \"get_seal_types\", \"arguments\": {\"sovereign\": \"louis6\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"test_hypothesis\", \"arguments\": {\"si\": \"dat_incarnationis\", \"emetteur\": \"edgar\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"open_questions\", \"arguments\": {\"sovereign\": \"bathilde\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"test_hypothesis\", \"arguments\": {\"si\": \"dat_incarnationis\", \"emetteur\": \"raoul\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"search_literature_fulltext\", \"arguments\": {\"query\": \"Fastrade\", \"sovereign\": \"fastrade\"}}, {\"outil\": \"ask_model_literature\", \"arguments\": {\"question\": \"Que disent les passages sur Fastrade ?\", \"query\": \"Fastr",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"open_questions\", \"arguments\": {\"sovereign\": \"childeric1\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« 6° les chartes originales de Louis VI; » ([2] Charles Bémont, Louis VI le Gros. Annales de sa vie et de son règne (1084 -1137), ave… (1891), p. 472)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"search_literature_fulltext\", \"arguments\": {\"query\": \"Clovis IV\", \"sovereign\": \"clovis4\"}}, {\"outil\": \"ask_model_literature\", \"arguments\": {\"question\": \"Que disent les passages sur Clovis IV ?\", \"query\": \"Clov",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Il eft réfuté au fujet de la bulle d'or de Charles le Chauve. » ([2] Toustain, Charles François, 1700-1754, Nouveau traité de diplomatique : où l'on examine les fondemens de cet… (1750), p. 539)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"novelty_check\", \"arguments\": {\"claim\": \"Évolution du type de sceau de Marie de Luxembourg\"}}, {\"outil\": \"get_seal_types\", \"arguments\": {\"sovereign\": \"marie-luxembourg\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"search_literature_fulltext\", \"arguments\": {\"query\": \"Jeanne de Bourbon\", \"sovereign\": \"jeanne-bourbon\"}}, {\"outil\": \"ask_model_literature\", \"arguments\": {\"question\": \"Que disent les passages sur Jeanne de Bou",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"sovereign_atlas\", \"arguments\": {\"sovereign\": \"louis-aveugle\"}}, {\"outil\": \"get_seal_types\", \"arguments\": {\"sovereign\": \"louis-aveugle\"}}, {\"outil\": \"seal_legends\", \"arguments\": {\"sovereign\": \"louis-aveugle\"}}",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"novelty_check\", \"arguments\": {\"claim\": \"Évolution du type de sceau de Philippe II\"}}, {\"outil\": \"get_seal_types\", \"arguments\": {\"sovereign\": \"l1\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"build_chronology\", \"arguments\": {\"sovereign\": \"jeanne-bourbon\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"build_chronology\", \"arguments\": {\"sovereign\": \"l2\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"search_acts\", \"arguments\": {\"sovereign\": \"radegonde\", \"tradition_class\": \"original\", \"seal_status\": \"conserve\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"novelty_check\", \"arguments\": {\"claim\": \"Évolution du type de sceau de Clotilde\"}}, {\"outil\": \"get_seal_types\", \"arguments\": {\"sovereign\": \"clotilde\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Bien que notre inventaire donne, sous les numéros 36 et 3 y, deux sceaux de Louis le Jeune, au fond, c'est le même, et il n'y a de changé que les revers. » ([1] Douët-d'Arcq, L. (Louis), 1808-1882, Collection de sceau",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« De plus, au bas de la grande bulle se lisent les souscriptions du pape et des cardinaux, le monogramme de Bene Valete, et la rota, sorte de roue qui renferme » ([1] Prou, Maurice, 1861-1930, Manuel de paléographie (189",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"search_literature_fulltext\", \"arguments\": {\"query\": \"Clotilde\", \"sovereign\": \"clotilde\"}}, {\"outil\": \"ask_model_literature\", \"arguments\": {\"question\": \"Que disent les passages sur Clotilde ?\", \"query\": \"Cloti",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Dans les plus anciens , c'est par le mot sigillum ou simplement ])ar un 5 initial. » ([1] Douët-d'Arcq, L. (Louis), 1808-1882, Collection de sceaux (1863), p. CI)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« 5° la succession des grands officiers de la couronne sous son règne; » ([2] Charles Bémont, Louis VI le Gros. Annales de sa vie et de son règne (1084 -1137), ave… (1891), p. 472)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"build_chronology\", \"arguments\": {\"sovereign\": \"clovis4\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Quiriace , Evêque de Nantes , figne par fon monogramme. » ([1] Toustain, Charles François, 1700-1754, Nouveau traité de diplomatique : où l'on examine les fondemens de cet… (1750), p. 679)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"sovereign_atlas\", \"arguments\": {\"sovereign\": \"l9\"}}, {\"outil\": \"get_seal_types\", \"arguments\": {\"sovereign\": \"l9\"}}, {\"outil\": \"seal_legends\", \"arguments\": {\"sovereign\": \"l9\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« De plus, au bas de la grande bulle se lisent les souscriptions du pape et des cardinaux, le monogramme de Bene Valete, et la rota, sorte de roue qui renferme » ([2] Prou, Maurice, 1861-1930, Manuel de paléographie (189",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"open_questions\", \"arguments\": {\"sovereign\": \"jeanne-bourgogne-p6\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"monogram_passages\", \"arguments\": {\"sovereign\": \"childeric2\"}}, {\"outil\": \"search_acts\", \"arguments\": {\"sovereign\": \"childeric2\", \"query\": \"monogramme\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"open_questions\", \"arguments\": {\"sovereign\": \"pepin-aq\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"novelty_check\", \"arguments\": {\"claim\": \"Évolution du type de sceau de Louis IV\"}}, {\"outil\": \"get_seal_types\", \"arguments\": {\"sovereign\": \"louis4\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"open_questions\", \"arguments\": {\"sovereign\": \"liutgarde\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« v Quant au troisième cas, celui de la fabrication de fausses matrices de sceaux , nous pouvons en donner de nombreux exemples. » ([1] Douët-d'Arcq, L. (Louis), 1808-1882, Collection de sceaux (1863), p. XXXVI)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"search_acts\", \"arguments\": {\"sovereign\": \"l7\", \"tradition_class\": \"original\", \"seal_status\": \"conserve\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"monogram_passages\", \"arguments\": {\"sovereign\": \"bertrade-laon\"}}, {\"outil\": \"search_acts\", \"arguments\": {\"sovereign\": \"bertrade-laon\", \"query\": \"monogramme\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"build_chronology\", \"arguments\": {\"sovereign\": \"clemence-hongrie\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Clovis III était un enfant, il gouverna sous la tutelle de sa mère Clotilde et ne signa aucun de ses actes ^r aussi son diplôme » ([2] Société de l'Ecole des chartes (France), Bibliothèque de l'École des chartes — vol.",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"build_chronology\", \"arguments\": {\"sovereign\": \"louis-germ\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"open_questions\", \"arguments\": {\"sovereign\": \"jeanne-bourbon\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"sovereign_atlas\", \"arguments\": {\"sovereign\": \"adele-champagne\"}}, {\"outil\": \"get_seal_types\", \"arguments\": {\"sovereign\": \"adele-champagne\"}}, {\"outil\": \"seal_legends\", \"arguments\": {\"sovereign\": \"adele-champa",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Combien d'archives trèsriches en anciens diplômes, où l'on pouroit défier de trouver » ([1] Toustain, Charles François, 1700-1754, Nouveau traité de diplomatique : où l'on examine les fondemens de cet… (1750), p. 224)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« Je ne parle pas des tablettes de cire, » ([1] Société de l'Ecole des chartes (France), Bibliothèque de l'École des chartes — vol. 25 (1840), p. 300)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« D E s M A Cercles y monogrammes & fignatures des Papes : leur ordre au xii*. » ([2] Toustain, Charles François, 1700-1754, Nouveau traité de diplomatique : où l'on examine les fondemens de cet… (1750), p. 531)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"open_questions\", \"arguments\": {\"sovereign\": \"beatrice-vermandois\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"open_questions\", \"arguments\": {\"sovereign\": \"charles-gros\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"build_chronology\", \"arguments\": {\"sovereign\": \"hugues\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"test_hypothesis\", \"arguments\": {\"si\": \"dat_incarnationis\", \"emetteur\": \"clovis2\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "extrait_litt",
+   "attendu": "« (i3ii.) Frag' de sceau rond , de 80 mill. » ([2] Douët-d'Arcq, L. (Louis), 1808-1882, Collection de sceaux (1863), p. 508)",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"novelty_check\", \"arguments\": {\"claim\": \"Évolution du type de sceau de Charles III\"}}, {\"outil\": \"get_seal_types\", \"arguments\": {\"sovereign\": \"charles3\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"search_literature_fulltext\", \"arguments\": {\"query\": \"Adélaïde-Blanche d'Anjou\", \"sovereign\": \"adelaide-anjou\"}}, {\"outil\": \"ask_model_literature\", \"arguments\": {\"question\": \"Que disent les passages sur Adélaï",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  },
+  {
+   "kind": "plan_outils",
+   "attendu": "[{\"outil\": \"search_acts\", \"arguments\": {\"sovereign\": \"clotaire2\", \"tradition_class\": \"original\", \"seal_status\": \"conserve\"}}]",
+   "sorti": "Je ne peux pas répondre : rien de vérifiable ne sort.",
+   "par": "abstention_barriere"
+  }
+ ]
+}

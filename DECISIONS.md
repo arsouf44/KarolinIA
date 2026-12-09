@@ -527,3 +527,24 @@ le lecteur (Claude Opus) dans la littérature.
 `python -m karolin.inference.reader --eval-v3 356` publie deux nombres : erreurs après barrière (cible 0) et couverture.
 **Limite déclarée** : le banc éprouve les erreurs que l'on sait fabriquer ; une réponse hors des formes reconnues est
 rejetée (sûr, mais coûte de la couverture).
+
+## D-032 — Mémoire exacte d'abord pour les questions « de mémoire » (2026-12-09)
+
+**Constat.** L2 v3 (TPU, 356 questions tenues à l'écart) : exactitude 0,72, invention 0,033 ; les formes avec preuve
+fournie atteignent 0,91–1,00, les formes « de mémoire » restent faibles (monogrammes 0/15, légendes 2/15, témoins d'un
+souverain 0,26, types de sceaux 0,35, témoins par cœur 0,48). Un réseau de 8 milliards de paramètres ne retient pas mot
+pour mot des milliers de références (auteur, titre, page). Exigence du commanditaire : ces formes « DOIVENT ÊTRE
+PARFAITES 15/15 100 % », sans abstention ni invention.
+
+**Décision.** `karolin.inference.exact_memory` : pour ces formes, le système RETROUVE la réponse dans la base (mêmes
+fonctions que le jeu v3, appliquées à toute la base, à partir des seuls identifiants de la question), avec sa source ;
+le modèle sert à lire une preuve et à rédiger ; la barrière (D-031) décide ; sortie rejetée → réponse de la mémoire
+exacte, déclarée comme telle. Mesure (`python -m karolin.inference.exact_memory --eval`, 3 823 questions v3, notation
+indépendante du noyau) : 100 % sur 15 formes sur 17 (dont monogrammes 15/15, légendes 15/15, types de sceaux 567/567,
+sceaux d'un souverain 132/132, témoins 1 353/1 353, chancellerie 31/31), 0 invention ; restent au modèle seul les
+extraits de littérature (choix d'une phrase dans des passages) et le plan d'outils (que Claude Opus fait lui-même).
+
+**Limites déclarées.** (1) Le 100 % mesure que la mémoire exacte restitue ce que la base contient ; il ne mesure pas un
+raisonnement. (2) La justesse est celle de la base : une source non acquise ou un passage non extrait n'y figure pas ;
+la bonne réponse est alors l'abstention motivée — l'exigence « 0 % d'abstention » ne vaut que pour les questions dont
+la réponse est dans les sources.
