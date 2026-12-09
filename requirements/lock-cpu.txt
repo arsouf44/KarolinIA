@@ -3,7 +3,8 @@
 #   pip install -r requirements/lock-cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu
 # Les plages souples restent dans pyproject.toml ; ce fichier fixe la reproduction exacte.
 numpy==2.5.3
-pillow==13.0.0.post1
+pillow==13.0.0.post1 ; sys_platform == "linux"   # sous Windows (2026-12-09) seul 13.0.0 existe
+pillow==13.0.0 ; sys_platform != "linux"
 # extra « llm » (L2 : export LoRA → PEFT, int8, lecteur)
 torch==2.15.0+cpu
 transformers==5.26.0
