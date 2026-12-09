@@ -30,3 +30,12 @@ def test_wrong_model_sources_never_pass():
     r = resolve(it, raw)
     assert r["barriere"]["decision"] != "verifie"
     assert r["par"] == "memoire_exacte" and "Lot" in r["reponse"] and "Nielen" not in r["reponse"]
+
+
+def test_analysis_question_gets_full_seal_dossier():
+    from karolin.inference.free import understand
+    q = ("Que nous apprennent les sceaux de Childebert IV — type, effigie, légende, mode d'apposition, originaux "
+         "conservés — sur la légitimation du pouvoir royal mérovingien ?")
+    kinds = [(it["kind"], it["fact"].get("aspect") or it["fact"].get("field")) for it in understand(q)]
+    assert ("sceaux_souverain", None) in kinds and ("legende_litterature", None) in kinds
+    assert ("temoins_souverain", "sceau") in kinds and ("temoins_souverain", "best_seal_witness") in kinds

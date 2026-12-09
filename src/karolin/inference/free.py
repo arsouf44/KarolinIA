@@ -203,6 +203,12 @@ def understand(question: str) -> list[dict]:
                     [("monogramme_litterature",), ("temoins_souverain", "monogramme")]
         if chanc:
             want.append(("chancellerie",))
+        analyse = bool(re.search(r"pourquoi|en quoi|que nous apprenn?ent?|distingu|signification|iconograph|represent|"
+                                 r"legitim|analys|compar|effigie|type|mode d'apposition", q))
+        if analyse and (seal or legend):                            # question d'analyse : tout le dossier sigillaire
+            want = [w for w in want if w[0] not in ("sceaux_souverain", "legende_litterature", "meilleur")
+                    and w != ("temoins_souverain", "sceau")]
+            want = [("sceaux_souverain",), ("legende_litterature",), ("temoins_souverain", "sceau"), ("meilleur",)] + want
         if not want and seal:                                       # « le sceau de Raoul » : tout le dossier sigillaire
             want = [("sceaux_souverain",), ("legende_litterature",), ("temoins_souverain", "sceau"), ("meilleur",)]
         if not want:                                                # le souverain seul : tout ce que la mémoire exacte sait
@@ -228,6 +234,23 @@ ABSENT = {"legende_litterature": "la littérature lue par KAROLIN ne rapporte au
           "temoins_souverain": "le site Karolin ne désigne pas de document de référence pour le sceau de {name}"}
 
 
+def all_seal_types(sid: str) -> str | None:
+    """Tous les types de Douët d'Arcq du souverain, sans coupure, chacun avec sa référence."""
+    from karolin.training.sft_v3 import seal_ref
+    with _con() as con:
+        ts = [dict(r) for r in con.execute("SELECT * FROM seal_type WHERE sovereign_id=? ORDER BY CAST(num AS INTEGER)", (sid,))]
+    if not ts:
+        return None
+    parts = []
+    for t in ts:
+        leg = (t["legend"] or "").strip()
+        leg = f"« {leg} »" if leg and not leg.startswith("(") else (leg or "légende non donnée")
+        extra = "; ".join(x for x in [(t["type"] or "").strip(), (t["form_dim"] or "").strip()] if x)
+        parts.append(f"n° {t['num']} ({t['person']}, {t['years']}) : {leg}" + (f" — {extra}" if extra else "")
+                     + f" ({seal_ref(t)})")
+    return f"{len(ts)} type{'s' if len(ts) > 1 else ''} chez Douët d'Arcq — " + " ; ".join(parts) + "."
+
+
 def resolve(item: dict, model_raw: str | None = None) -> dict:
     """Réponse vérifiée pour une question comprise : modèle si la barrière le vérifie, sinon mémoire exacte, sinon abstention."""
     from karolin.inference.exact_memory import system_answer
@@ -237,6 +260,10 @@ def resolve(item: dict, model_raw: str | None = None) -> dict:
         sid = item["fact"].get("sovereign_id") or item["fact"].get("id")
         out = {"answer": DONT_KNOW.format(reason=ABSENT[item["kind"]].format(name=_sovereigns().get(sid, sid))),
                "par": "memoire_exacte", "signalements": []}
+    if out["par"] == "memoire_exacte" and item["kind"] == "sceaux_souverain":
+        full = all_seal_types(item["fact"]["sovereign_id"])          # la forme d'entraînement coupe à 250 caractères
+        if full:
+            out = {**out, "answer": full}
     res = {"label": item["label"], "question_canonique": item["question_canonique"], "reponse": out["answer"],
            "par": out["par"], "signalements": out.get("signalements", [])}
     if model_raw is not None:

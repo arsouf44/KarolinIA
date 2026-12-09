@@ -26,7 +26,7 @@ python3 -m karolin.knowledge.anteriority          # antériorités : première a
 python3 -m karolin.knowledge.novelty "énoncé"     # déjà formulé ? passages les plus proches
 python3 -m karolin.sources.deposit <fichier|dossier>   # dépôt du commanditaire (PDF, .docx), toujours en entraînement
 ```
-Suite : <!-- auto:tests -->159 tests<!-- /auto:tests --> ; serveur MCP : <!-- auto:outils -->29 outils<!-- /auto:outils --> (nombres générés : `python -m karolin.docs_sync`).
+Suite : <!-- auto:tests -->160 tests<!-- /auto:tests --> ; serveur MCP : <!-- auto:outils -->29 outils<!-- /auto:outils --> (nombres générés : `python -m karolin.docs_sync`).
 Secrets : `~/.config/karolin/secrets.env` (hors dépôt, mode 600). Cloudflare : lecture seule stricte.
 
 ## État réel (vérifié)
