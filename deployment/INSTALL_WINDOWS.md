@@ -27,9 +27,9 @@ $env:KAGGLE_API_TOKEN = "KGAT_xxxxxxxx"   # le jeton seul, sans < >
 
 ## 3. Mémoire KAROLIN (obligatoire : barrière, mémoire exacte, outils)
 ```powershell
-kaggle datasets download arsenegomez/karolin-backup-knowledge-db -p knowledge --unzip
+kaggle datasets download arsenegomez/karolin-backup-knowledge-db -p . --unzip
 ```
-Vérifie que `knowledge\karolin.db` existe (≈ 2,5 Go).
+L'archive contient déjà le dossier `knowledge\` : on la décompresse à la racine (`-p .`). Vérifie que `knowledge\karolin.db` existe (≈ 2,5 Go).
 
 ## 4. Le modèle L2 entraîné
 **Voie A — version int8 prête (dès que le jeu `karolin-l2-int8-v1` est publié)** :
