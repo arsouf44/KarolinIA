@@ -1,0 +1,20 @@
+{
+ "id": "arsenegomez/karolin-l2-ask",
+ "title": "KAROLIN L2 ask",
+ "code_file": "l2_ask.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "arsenegomez/karolin-l2-adapter-v1",
+  "arsenegomez/karolin-backup-knowledge-db"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": [
+  "qwen-lm/qwen-3/transformers/8b/1"
+ ]
+}
