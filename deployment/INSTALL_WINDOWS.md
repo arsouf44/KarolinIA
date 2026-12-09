@@ -45,16 +45,27 @@ La voie B télécharge Qwen3-8B (Apache-2.0) fragment par fragment depuis Huggin
 en int8 ; empreintes dans `models\l2_int8\QUANT_MANIFEST.json`. Le dossier `models\qwen3_8b` peut être supprimé ensuite.
 
 ## 5. Utiliser
+**Poser soi-même ses questions au modèle** (au clavier ; ligne vide ou `q` pour sortir) :
 ```powershell
 $env:KAROLIN_L2_DIR = "models\l2_int8"
+python -m karolin.inference.ask
+```
+Chaque réponse affiche la sortie brute du modèle (non vérifiée : une question libre n'a pas d'identifiants que la
+barrière sait recalculer) et, quand les règles KAROLIN traitent la question, leur réponse vérifiée. Une seule question :
+`python -m karolin.inference.ask "De mémoire, quels types de sceaux de Raoul inventorie Douët d'Arcq ?"`.
+Lecture d'un passage : `python -m karolin.inference.ask --preuve passage.txt "Que dit ce passage du sceau ?"`.
+
+Lecteur de notices sous barrière :
+```powershell
 python -m karolin.inference.reader "Où l'acte K-1-7-2 a-t-il été donné ?"
 ```
 Mesure sous barrière universelle (jeu tenu à l'écart v3) :
 ```powershell
 python -m karolin.inference.reader --eval-v3 34
 ```
-Mémoire exacte d'abord (sans modèle, toutes les formes « de mémoire ») :
+Mémoire exacte d'abord (sans modèle, toutes les formes « de mémoire ») ; il faut le jeu tenu à l'écart v3 :
 ```powershell
+kaggle datasets download arsenegomez/karolin-grounded-sft-v3 -p data\training\grounded_sft_v3 --unzip
 python -m karolin.inference.exact_memory --eval
 ```
 Avec Claude (Claude Code ou Claude Desktop), serveur d'outils MCP — fichier `.mcp.json` à la racine du dépôt :
