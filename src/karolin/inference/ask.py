@@ -1,15 +1,15 @@
-"""Poser soi-même des questions libres au modèle L2 (int8, CPU), dans le gabarit exact de son entraînement.
+"""Poser soi-même ses questions au système KAROLIN (modèle L2 int8 + barrière + mémoire exacte), sur CPU.
 
     python -m karolin.inference.ask                       # questions au clavier (ligne vide ou « q » pour sortir)
-    python -m karolin.inference.ask "De mémoire, quels types de sceaux de Raoul inventorie Douët d'Arcq ?"
-    python -m karolin.inference.ask --preuve passage.txt "Que dit ce passage du sceau ?"
+    python -m karolin.inference.ask "Le sceau de Charles III le Simple"
+    python -m karolin.inference.ask --sans-modele "monogramme de Charles le Chauve"   # mémoire exacte seule, instantané
+    python -m karolin.inference.ask --brut "…"            # sortie brute du modèle seule, NON VÉRIFIÉE
+    python -m karolin.inference.ask --preuve passage.txt "Que dit ce passage du sceau ?"   # brut, NON VÉRIFIÉ
 
-Chaque réponse affiche :
-- « modèle » : la sortie brute de L2 (décodage glouton, comme à l'évaluation). Une question libre n'a pas
-  d'identifiants que la barrière universelle saurait recalculer : cette sortie n'est PAS vérifiée ;
-- « règles vérifiées » : la réponse des règles KAROLIN (vérificateur V1–V6) quand elles traitent la question.
-Le modèle s'attend aux tournures de son entraînement (« De mémoire, … », « Récite les types de sceaux de … »,
-« quelles études évoquent le monogramme de … ? Donne les pages. ») ; d'autres tournures sont permises.
+Par défaut (`karolin.inference.free`) : la question est comprise (souverain, témoin, n° Douët d'Arcq, ce qui est
+demandé), reposée au modèle sous la forme de son entraînement, et sa réponse ne sort que si la barrière
+universelle recalcule dans la base chacune de ses affirmations porteuses ; sinon la mémoire exacte répond, avec sa
+source, ou l'abstention motivée. La sortie brute du modèle et le verdict de la barrière sont affichés à côté.
 Dossier du modèle : --model ou la variable KAROLIN_L2_DIR (dossier int8 avec QUANT_MANIFEST.json).
 """
 from __future__ import annotations
@@ -41,50 +41,50 @@ def generate(prompt: str, model, tok, max_new: int = 300) -> str:
     return tok.decode(g[0, enc["input_ids"].shape[1]:], skip_special_tokens=True).strip().split("\n")[0].strip()
 
 
-def rules(question: str) -> str | None:
-    try:
-        from karolin.inference.grounded import answer
-        r = answer(question)
-    except Exception as e:  # la base absente ne doit pas empêcher d'interroger le modèle
-        return f"(règles indisponibles : {e})"
-    if r.get("status") == "question_non_prise_en_charge":
-        return None
-    return r.get("answer")
-
-
-def ask(question: str, model, tok, preuve: str | None = None, max_new: int = 300) -> dict:
+def raw(question: str, model, tok, preuve: str | None = None, max_new: int = 300) -> str:
     t0 = time.time()
-    raw = generate(build_prompt(question, preuve), model, tok, max_new)
-    return {"question": question, "modele": raw, "secondes": round(time.time() - t0, 1),
-            "regles_verifiees": None if preuve else rules(question)}
+    out = generate(build_prompt(question, preuve), model, tok, max_new)
+    return f"\nmodèle brut ({time.time() - t0:.1f} s, NON VÉRIFIÉ) : {out}\n"
 
 
-def show(r: dict) -> None:
-    print(f"\nmodèle ({r['secondes']} s, non vérifié) : {r['modele']}")
-    if r["regles_verifiees"]:
-        print(f"règles vérifiées : {r['regles_verifiees']}")
-    print()
+def verified(question: str, model=None, tok=None, max_new: int = 300) -> str:
+    from karolin.inference.free import answer, show
+    ask_model = (lambda p: generate(p, model, tok, max_new)) if model is not None else None
+    t0 = time.time()
+    res = answer(question, ask_model)
+    return f"\n{show(res)}\n({time.time() - t0:.1f} s)\n"
 
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("question", nargs="*")
     ap.add_argument("--model", help="dossier int8 (sinon KAROLIN_L2_DIR)")
-    ap.add_argument("--preuve", help="fichier texte montré au modèle comme preuve")
+    ap.add_argument("--sans-modele", action="store_true", help="mémoire exacte seule (sans charger le modèle)")
+    ap.add_argument("--brut", action="store_true", help="sortie brute du modèle seule, non vérifiée")
+    ap.add_argument("--preuve", help="fichier texte montré au modèle comme preuve (sortie brute, non vérifiée)")
     ap.add_argument("--max-new", type=int, default=300)
     a = ap.parse_args(argv)
-    from karolin.inference.reader import MODEL_ENV, model_dir
-    d = model_dir(a.model)
-    if d is None:
-        sys.exit(f"Modèle introuvable : donner --model ou la variable {MODEL_ENV} (dossier avec QUANT_MANIFEST.json).")
+    model = tok = None
+    if not a.sans_modele:
+        from karolin.inference.reader import MODEL_ENV, model_dir
+        d = model_dir(a.model)
+        if d is None:
+            sys.exit(f"Modèle introuvable : donner --model ou la variable {MODEL_ENV} (dossier avec QUANT_MANIFEST.json), "
+                     "ou --sans-modele pour la mémoire exacte seule.")
+        from karolin.inference.int8 import load
+        print(f"Chargement du modèle ({d})…", flush=True)
+        t0 = time.time()
+        model, tok = load(d)
+        print(f"Prêt en {time.time() - t0:.0f} s.", flush=True)
     preuve = Path(a.preuve).read_text(encoding="utf-8") if a.preuve else None
-    from karolin.inference.int8 import load
-    print(f"Chargement du modèle ({d})…", flush=True)
-    t0 = time.time()
-    model, tok = load(d)
-    print(f"Prêt en {time.time() - t0:.0f} s.", flush=True)
+
+    def one(q: str) -> str:
+        if (a.brut or preuve) and model is not None:
+            return raw(q, model, tok, preuve, a.max_new)
+        return verified(q, model, tok, a.max_new)
+
     if a.question:
-        show(ask(" ".join(a.question), model, tok, preuve, a.max_new))
+        print(one(" ".join(a.question)))
         return
     while True:
         try:
@@ -93,7 +93,7 @@ def main(argv=None) -> None:
             break
         if not q or q.lower() in ("q", "quit", "exit"):
             break
-        show(ask(q, model, tok, preuve, a.max_new))
+        print(one(q))
 
 
 if __name__ == "__main__":

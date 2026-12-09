@@ -16,8 +16,12 @@
 #   Attention : L2 a été entraîné **sans** réflexion (bloc `<think>` vide) ; ce mode est hors de son entraînement ;
 # - `details=True` : pour chaque jeton produit, sa **probabilité** et les **3 autres jetons** que le modèle envisageait.
 #
-# Rien ici n'est vérifié : c'est la sortie brute du modèle. La vérification (barrière universelle, mémoire exacte,
-# règles) est dans le dépôt KAROLIN (`karolin.inference.exact_memory`, `karolin.inference.reader`, serveur MCP).
+# **Par défaut, chaque question passe par le système KAROLIN complet** (`karolin.inference.free`) : la question est
+# comprise (souverain, témoin, n° Douët d'Arcq, ce qui est demandé), reposée au modèle sous la forme de son
+# entraînement ; sa réponse ne sort que si la barrière universelle recalcule dans la base chacune de ses affirmations
+# porteuses ; sinon c'est la mémoire exacte KAROLIN qui répond, avec sa source. La sortie brute du modèle et le
+# verdict de la barrière sont affichés à côté. Les modes `pensees`, `details` et `brut` montrent la sortie brute
+# du modèle seule : elle n'est PAS vérifiée et peut contenir des références inventées.
 
 # %%
 import glob
@@ -85,6 +89,25 @@ def torchao_guard() -> None:
 
 
 # %%
+# Code et base KAROLIN : dépôt public (accès Internet de la session) et jeu karolin-backup-knowledge-db
+REPO = Path(os.environ.get("KAROLIN_REPO", "/tmp/KarolinIA"))
+BRANCH = "claude/determined-dirac-l2gm82"
+if not (REPO / "src" / "karolin").exists():
+    import subprocess
+    subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", BRANCH, "https://github.com/arsouf44/KarolinIA.git", str(REPO)],
+                   check=True)
+db = REPO / "knowledge" / "karolin.db"
+if not db.exists():
+    import shutil
+    src = (glob.glob("/kaggle/input/**/knowledge/karolin.db", recursive=True) or [None])[0]
+    if src is None:
+        raise SystemExit("base KAROLIN introuvable : ajouter le jeu karolin-backup-knowledge-db dans « Input »")
+    shutil.copyfile(src, db)
+sys.path.insert(0, str(REPO / "src"))
+from karolin.inference.free import answer as karolin_answer, show as karolin_show  # noqa: E402
+print("Code et base KAROLIN prêts :", db, f"{db.stat().st_size / 1e9:.2f} Go")
+
+# %%
 t0 = time.time()
 from transformers import AutoModelForCausalLM, AutoTokenizer, TextStreamer  # noqa: E402
 
@@ -126,9 +149,9 @@ def invite(question: str, preuve: str | None = None, libre: bool = False) -> str
     return f"{MEMOIRE}\n\nQuestion : {q}\nRéponse :"
 
 
-def parle(question: str, pensees: bool = False, preuve: str | None = None, libre: bool = False,
+def brut(question: str, pensees: bool = False, preuve: str | None = None, libre: bool = False,
           details: bool = False, max_jetons: int | None = None) -> str:
-    """Pose une question au modèle et affiche sa réponse en direct.
+    """Sortie BRUTE du modèle, NON VÉRIFIÉE, affichée en direct.
 
     pensees : laisse le modèle réfléchir dans <think>…</think> (hors entraînement de L2).
     preuve  : texte montré au modèle comme preuve (consigne « réponds uniquement à partir de la preuve »).
@@ -159,22 +182,46 @@ def parle(question: str, pensees: bool = False, preuve: str | None = None, libre
     return tok.decode(gen, skip_special_tokens=False)
 
 
+def modele_une_ligne(prompt: str, max_jetons: int = 300) -> str:
+    """Comme à l'évaluation : gabarit d'entraînement, décodage glouton, première ligne."""
+    enc = tok(OUVRE + prompt + SANS_REFLEXION, return_tensors="pt").to(DEVICE)
+    with torch.inference_mode():
+        g = model.generate(**enc, max_new_tokens=max_jetons, do_sample=False, pad_token_id=tok.eos_token_id,
+                           stop_strings=["\n", "<|im_end|>"], tokenizer=tok)
+    return tok.decode(g[0, enc["input_ids"].shape[1]:], skip_special_tokens=True).strip().split("\n")[0].strip()
+
+
+def parle(question: str, max_jetons: int = 300) -> dict:
+    """Réponse KAROLIN vérifiée (modèle sous barrière, sinon mémoire exacte), avec la sortie brute et le verdict."""
+    t = time.time()
+    res = karolin_answer(question, lambda p: modele_une_ligne(p, max_jetons))
+    print(karolin_show(res))
+    print(f"({time.time() - t:.1f} s)")
+    return res
+
+
 # %% [markdown]
 # ## Exemples (modifier la question, puis Maj+Entrée)
-# Les tournures de l'entraînement donnent les meilleures réponses :
+# `parle(…)` : réponse vérifiée ; `brut(…, pensees=True, details=True)` : sortie brute non vérifiée.
+# Nommer le souverain (avec son épithète si le nom est partagé : Charles III le Simple / le Gros), la cote d'un témoin
+# Karolin ou le n° Douët d'Arcq, et ce qui est demandé :
+# - « Le sceau de Raoul » (dossier sigillaire complet)
 # - « De mémoire, quels types de sceaux de Raoul inventorie Douët d'Arcq ? »
 # - « De mémoire, cite les lectures publiées de la légende sigillaire de Carloman II, avec leurs sources. »
 # - « De mémoire, quelles études évoquent le monogramme de Philippe Ier ? Donne les pages. »
 # - « De mémoire, dans quel état est le sceau de l'acte AD14-H-1502-1269 ? »
 
 # %%
-parle("De mémoire, cite les lectures publiées de la légende sigillaire de Charles III, avec leurs sources.",
-      max_jetons=24 if BATCH_RUN else None)
+parle("De mémoire, cite les lectures publiées de la légende sigillaire de Charles III le Simple, avec leurs sources.",
+      max_jetons=24 if BATCH_RUN else 300)
+if BATCH_RUN:                                   # passage de validation : les modes bruts aussi
+    brut("Combien de types de sceaux de Raoul Douët d'Arcq inventorie-t-il ?", pensees=True, details=True, max_jetons=6)
 
 # %% [markdown]
 # ## Conversation libre
-# Taper une question puis Entrée. Préfixes : `!p ` = avec pensées, `!d ` = avec détails des probabilités,
-# `!l ` = question libre sans consigne KAROLIN (combinables : `!p!d `). Ligne vide pour arrêter.
+# Taper une question puis Entrée : réponse KAROLIN vérifiée, sortie brute du modèle et verdict de la barrière.
+# Préfixes (sortie brute seule, NON VÉRIFIÉE) : `!b ` = brute en direct, `!p ` = avec pensées,
+# `!d ` = avec détails des probabilités, `!l ` = sans consigne KAROLIN (combinables : `!p!d `). Ligne vide pour arrêter.
 
 # %%
 if not BATCH_RUN:
@@ -182,8 +229,13 @@ if not BATCH_RUN:
         q = input("Question : ").strip()
         if not q:
             break
-        opts = {"pensees": False, "details": False, "libre": False}
-        while q[:2] in ("!p", "!d", "!l"):
-            opts[{"!p": "pensees", "!d": "details", "!l": "libre"}[q[:2]]] = True
+        opts, raw_mode = {"pensees": False, "details": False, "libre": False}, False
+        while q[:2] in ("!p", "!d", "!l", "!b"):
+            raw_mode = True
+            if q[:2] != "!b":
+                opts[{"!p": "pensees", "!d": "details", "!l": "libre"}[q[:2]]] = True
             q = q[2:].lstrip()
-        parle(q, **opts)
+        if raw_mode:
+            brut(q, **opts)
+        else:
+            parle(q)
