@@ -6,6 +6,8 @@ Dernière mise à jour : 2026-12-07 après-midi (session Claude Code, branche `c
 légendes et monogrammes, pour une étude future (modèle + Claude) qui doit produire des hypothèses NOUVELLES et de
 l'inédit, jamais répéter ce qui est dit. L'analyse visuelle est secondaire.
 
+- **L2 v3 terminé (2026-12-09, TPU v5e-8, 6 h 41)** : sur 356 questions tenues à l'écart, exactitude 0,24 → 0,72, invention sur questions sans réponse 0,53 → 0,03 ; faibles : monogrammes (0/15), légendes (2/15), témoins d'un souverain (0,26), types de sceaux (0,35), plan d'outils (0,39). Résultats `evaluation/results/l2_tpu.json` ; adaptateur `karolin-l2-adapter-v1` ; rechargement CPU + int8 en cours (`karolin-l2-reload-test`), puis mesure sous barrière universelle (D-031).
+
 ## Environnement
 ```
 source ~/.config/karolin/secrets.env && export PYTHONPATH=src
