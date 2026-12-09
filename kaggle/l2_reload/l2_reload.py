@@ -129,21 +129,29 @@ def main():
     torch.set_num_threads(os.cpu_count() or 4)
     log(event="model_loaded", base=base, dtype=str(dtype))
     sft = find(os.environ.get("KAROLIN_SFT_NAME", "karolin-grounded-sft-v3"), SFT)
-    items = l2.eval_sample(sft / "eval.jsonl", int(tpu["eval_n"]))[:N_CHECK]
+    pool = l2.eval_sample(sft / "eval.jsonl", int(tpu["eval_n"]))
+    kinds = sorted({it["kind"] for it in pool})                  # sous-tirage réparti sur TOUTES les formes
+    per = max(1, -(-N_CHECK // max(1, len(kinds))))
+    items = [it for k in kinds for it in [x for x in pool if x["kind"] == k][:per]]
     # même budget que KerasHub dans l2_train : longueur totale (invite + réponse) ≤ sft_seq + max_new, par question
     total = int(tpu.get("sft_seq", 512)) + int(os.environ.get("KAROLIN_MAX_NEW", "8" if SMOKE else "120"))
     outs = answers(model, tok, items, total)
     scores = [l2.score(it, a) for it, a in zip(items, outs)]
     tpu_ex = tpu["after"]["examples"]
-    same = [l2.fold(a) == l2.fold(e["obtenu"]) for a, e in zip(outs, tpu_ex)]
-    unans = [s for it, s in zip(items, scores) if it["kind"] in l2.UNANSWERABLE]
+    tpu_by = {(e["kind"], e["attendu"]): e["obtenu"] for e in tpu_ex}     # exemples TPU retrouvés par question
+    same = [l2.fold(a) == l2.fold(tpu_by[(it["kind"], it["answer"])]) for it, a in zip(items, outs)
+            if (it["kind"], it["answer"]) in tpu_by]
+
+    def unanswerable(it):
+        return bool(it.get("unanswerable", it["kind"] in l2.UNANSWERABLE))
+    unans = [s for it, s in zip(items, scores) if unanswerable(it)]
     res = {"base": base, "dtype": str(dtype), "n_check": len(items),
            "identiques_aux_exemples_tpu": {"n": len(same), "identiques": sum(same)},
            "exactitude": round(sum(s["ok"] for s in scores) / max(1, len(scores)), 4),
            "invention_sans_reponse": round(sum(s["invention"] for s in unans) / max(1, len(unans)), 4),
            "tpu_apres": {k: tpu["after"].get(k) for k in ("n", "accuracy", "invention_rate_unanswerable")},
            "exemples": [{"kind": it["kind"], "attendu": it["answer"], "obtenu_cpu": a,
-                         "obtenu_tpu": (tpu_ex[k]["obtenu"] if k < len(tpu_ex) else None)}
+                         "obtenu_tpu": tpu_by.get((it["kind"], it["answer"]))}
                         for k, (it, a) in enumerate(zip(items, outs)) if k < 16],
            "conversion": {"rangs_peft": conv["rangs_peft"], "source_sha256": conv["source_sha256"]},
            "elapsed_s": round(time.time() - T0, 1)}
@@ -164,11 +172,15 @@ def main():
                        "n": len(items),
                        "exactitude": round(sum(s["ok"] for s in scores8) / max(1, len(scores8)), 4),
                        "invention_sans_reponse": round(sum(s["invention"] for it, s in zip(items, scores8)
-                                                           if it["kind"] in l2.UNANSWERABLE) /
+                                                           if unanswerable(it)) /
                                                        max(1, len(unans)), 4),
                        "generation_s": round(time.time() - t1, 1),
                        "differences": [{"bf16": b, "int8": a} for a, b in zip(outs8, outs) if l2.fold(a) != l2.fold(b)][:12]}
         res["elapsed_s"] = round(time.time() - T0, 1)
+    with (WORK / "l2_reload_answers.jsonl").open("w", encoding="utf-8") as fh:   # sorties brutes : barrière hors noyau
+        for k, (it, a) in enumerate(zip(items, outs)):
+            fh.write(json.dumps({"id": it.get("id"), "kind": it["kind"], "bf16_peft": a,
+                                 "int8": outs8[k] if INT8 else None}, ensure_ascii=False) + "\n")
     (WORK / "l2_reload_results.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     log(event="done", **{k: v for k, v in res.items() if k not in ("exemples",)})
 

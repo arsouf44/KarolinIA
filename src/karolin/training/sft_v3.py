@@ -397,7 +397,9 @@ def phrase_monogram_refs(con, sid: str, name: str, names: dict) -> list[tuple]:
     return out[:3]
 
 
-def literature_atlas(con, rnd: random.Random, n_train: int = 2) -> list[dict]:
+def atlas_sets(con) -> tuple[dict, dict, dict]:
+    """Lectures de légende et références de monogramme attestées, par souverain (listes complètes, non tronquées).
+    Partagé par le jeu v3 et par la barrière (`karolin.inference.fact_gate`)."""
     names = {r[0]: r[1] for r in con.execute("SELECT id, name FROM sovereign")}
     legs, monos = collections.defaultdict(list), collections.defaultdict(list)
     for pid, page, label, legend, ctx, snip in con.execute(
@@ -420,6 +422,11 @@ def literature_atlas(con, rnd: random.Random, n_train: int = 2) -> list[dict]:
             nm = names.get(sid)
             if nm and fold(nm) in fold(snip or "") and ref not in [x[1] for x in monos[sid]]:
                 monos[sid].append((pid, ref, page))
+    return names, legs, monos
+
+
+def literature_atlas(con, rnd: random.Random, n_train: int = 2) -> list[dict]:
+    names, legs, monos = atlas_sets(con)
     out = []
     # aucune abstention « rien dans la littérature lue » : l'absence d'une mention EXTRAITE ne prouve pas l'absence
     # dans le texte intégral (vérifié le 2026-12-07 : passages sur les monogrammes de Raoul et de Carloman présents,
@@ -456,7 +463,9 @@ T_CHANC = {"train": ["Quels notaires ou chanceliers la recognition des actes de 
            "eval": ["De mémoire, quels membres de la chancellerie de {name} les recognitions des éditions font-elles connaître ?"]}
 
 
-def chancery(con, rnd: random.Random, n_train: int = 2, min_acts: int = 2) -> list[dict]:
+def chancery_seen(con) -> tuple[dict, set, dict]:
+    """Formes de noms lues dans les recognitions, par souverain émetteur, avec les actes qui les portent.
+    Partagé par le jeu v3 et par la barrière (`karolin.inference.fact_gate`)."""
     from karolin.knowledge.patterns import acts_population, canon_name
     names = {r[0]: r[1] for r in con.execute("SELECT id, name FROM sovereign")}
     recog = {r[0]: r[1] or "" for r in con.execute("SELECT id, recognition FROM edition_act")}
@@ -475,6 +484,11 @@ def chancery(con, rnd: random.Random, n_train: int = 2, min_acts: int = 2) -> li
                          if canon_name(fold(t)) == who and t[:1].isupper()]
                 if forms:
                     seen[sid][forms[0]].append(a["id"])
+    return names, resolved, seen
+
+
+def chancery(con, rnd: random.Random, n_train: int = 2, min_acts: int = 2) -> list[dict]:
+    names, resolved, seen = chancery_seen(con)
     out = []
     for sid in sorted(resolved):
         name = names[sid]

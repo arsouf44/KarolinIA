@@ -21,7 +21,8 @@ dans la notice. Que ce champ soit celui que l'utilisateur voulait reste un choix
 
 Modèle : dossier int8 (`karolin.inference.int8`) désigné par KAROLIN_L2_DIR, ou argument `model_dir`.
 Usage : python -m karolin.inference.reader "question" [--model DIR]
-        python -m karolin.inference.reader --eval 64 [--model DIR]   # tirage tenu à l'écart
+        python -m karolin.inference.reader --eval 64 [--model DIR]   # tirage tenu à l'écart (lecture fidèle v2)
+        python -m karolin.inference.reader --eval-v3 356 [--model DIR]   # v3, toutes formes, barrière universelle
 """
 from __future__ import annotations
 
@@ -372,13 +373,34 @@ def evaluate(n: int = 64, model_dir_: str | None = None, items_path: str | None 
             "modele": d, "exemples": rows[:16]}
 
 
+def evaluate_v3(n: int = 356, model_dir_: str | None = None, out: str | None = None) -> dict:
+    """Jeu tenu à l'écart v3 (toutes les formes, tirage stratifié du noyau d'entraînement) : le modèle int8 répond,
+    la barrière universelle (`fact_gate`) décide, la notation indépendante du noyau juge. Cible : 0 erreur après
+    barrière ; la couverture est publiée à côté."""
+    from karolin.evaluation.gate_bench import EVAL, _l2_train, score_answers
+    d = model_dir(model_dir_)
+    if d is None:
+        raise SystemExit(f"modèle absent : définir {MODEL_ENV} ou --model")
+    items = _l2_train().eval_sample(EVAL, n)
+    model, tok = _load(d)
+    raws = generate([it["prompt"] for it in items], model, tok, max_new=120)
+    path = Path(out or (Path(DB).parents[1] / "evaluation" / "results" / "l2_answers_v3.jsonl"))
+    with path.open("w", encoding="utf-8") as fh:
+        for it, raw in zip(items, raws):
+            fh.write(json.dumps({"id": it["id"], "kind": it["kind"], "int8": raw}, ensure_ascii=False) + "\n")
+    return score_answers(path, "int8")
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("question", nargs="*")
     ap.add_argument("--model")
     ap.add_argument("--eval", type=int)
+    ap.add_argument("--eval-v3", type=int, help="jeu v3 sous barrière universelle (toutes les formes)")
     a = ap.parse_args(argv)
-    if a.eval:
+    if a.eval_v3:
+        print(json.dumps(evaluate_v3(a.eval_v3, a.model), ensure_ascii=False, indent=1))
+    elif a.eval:
         print(json.dumps(evaluate(a.eval, a.model), ensure_ascii=False, indent=1))
     else:
         print(json.dumps(read(" ".join(a.question), a.model), ensure_ascii=False, indent=1))

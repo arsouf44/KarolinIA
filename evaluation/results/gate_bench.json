@@ -1,0 +1,113 @@
+{
+ "jeu": "karolin-grounded-sft-v3/eval.jsonl",
+ "questions": 3823,
+ "graine": 1364,
+ "secondes": 13.2,
+ "total": {
+  "justes": 3823,
+  "justes_acceptees": 3823,
+  "erreurs_porteuses": 5761,
+  "accessoires": 605,
+  "accessoires_passes_signales": 605
+ },
+ "erreurs_porteuses_passees": 0,
+ "faux_rejets_de_reponses_justes": 0,
+ "par_forme": {
+  "absent": {
+   "justes": 162,
+   "justes_acceptees": 162,
+   "erreurs_porteuses": 149
+  },
+  "absent_litt": {
+   "justes": 120,
+   "justes_acceptees": 120,
+   "erreurs_porteuses": 120
+  },
+  "autre_temoin": {
+   "justes": 4,
+   "justes_acceptees": 4,
+   "erreurs_porteuses": 4
+  },
+  "chancellerie": {
+   "justes": 31,
+   "justes_acceptees": 31,
+   "erreurs_porteuses": 31,
+   "accessoires": 10,
+   "accessoires_passes_signales": 10
+  },
+  "citation_litt": {
+   "justes": 120,
+   "justes_acceptees": 120,
+   "erreurs_porteuses": 120
+  },
+  "date_incarnation": {
+   "justes": 96,
+   "justes_acceptees": 96,
+   "erreurs_porteuses": 167
+  },
+  "extrait_litt": {
+   "justes": 120,
+   "justes_acceptees": 120,
+   "erreurs_porteuses": 240
+  },
+  "implication": {
+   "justes": 668,
+   "justes_acceptees": 668,
+   "erreurs_porteuses": 338
+  },
+  "lecture": {
+   "justes": 201,
+   "justes_acceptees": 201,
+   "erreurs_porteuses": 177
+  },
+  "legende_litterature": {
+   "justes": 15,
+   "justes_acceptees": 15,
+   "erreurs_porteuses": 30,
+   "accessoires": 15,
+   "accessoires_passes_signales": 15
+  },
+  "monogramme_litterature": {
+   "justes": 15,
+   "justes_acceptees": 15,
+   "erreurs_porteuses": 13,
+   "accessoires": 13,
+   "accessoires_passes_signales": 13
+  },
+  "plan_outils": {
+   "justes": 186,
+   "justes_acceptees": 186,
+   "erreurs_porteuses": 372
+  },
+  "premisse": {
+   "justes": 33,
+   "justes_acceptees": 33,
+   "erreurs_porteuses": 33
+  },
+  "sceau_type": {
+   "justes": 567,
+   "justes_acceptees": 567,
+   "erreurs_porteuses": 1134,
+   "accessoires": 567,
+   "accessoires_passes_signales": 567
+  },
+  "sceaux_souverain": {
+   "justes": 132,
+   "justes_acceptees": 132,
+   "erreurs_porteuses": 192
+  },
+  "temoin_par_coeur": {
+   "justes": 1200,
+   "justes_acceptees": 1200,
+   "erreurs_porteuses": 2358
+  },
+  "temoins_souverain": {
+   "justes": 153,
+   "justes_acceptees": 153,
+   "erreurs_porteuses": 283
+  }
+ },
+ "fuites": [],
+ "faux_rejets": [],
+ "accessoires_non_signales": []
+}

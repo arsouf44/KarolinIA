@@ -501,3 +501,29 @@ D-029 est donc révisée : le v6e-8 n'était pas une voie plus rapide.
 **Sources.** github.com/TranBaDat2607/claude-code-kaggle-grandmaster/issues/18 ; github.com/Kaggle/kaggle-cli/issues/1197 ;
 github.com/Kaggle/kaggle-cli/pull/1219 (signalements d'utilisateurs, pas une documentation Kaggle).
 
+
+## D-031 — Barrière universelle à deux niveaux : aucune erreur porteuse ne sort (2026-12-09)
+
+**Exigence du commanditaire.** « Je veux, absolument et impérativement, que le modèle soit TOUJOURS EXACT » ;
+précisée le même jour : « Mieux vaut des abstentions que des erreurs […] il est interdit de faire de grosses erreurs ou
+qui peuvent directement affecter la réponse et la rendre complètement fausse. Une erreur qui ne coûte rien à la réponse
+et qui est petite passe, mais pas les grosses. »
+
+**Constat.** Un réseau seul ne garantit pas l'absence d'erreur (mesure mi-parcours de L2 : 1/112). La barrière du
+lecteur ne couvrait que les formes « preuve fournie » (lecture, absence, autre témoin, prémisse, littérature) ; les formes
+« de mémoire » du jeu v3 (témoin par cœur, types et sceaux de Douët d'Arcq, témoins d'un souverain, légendes, monogrammes,
+chancellerie), les millésimes de l'Incarnation, les implications et les plans d'outils sortaient sans contrôle.
+
+**Décision.** `karolin.inference.fact_gate` : pour chaque forme, la vérité est recalculée dans la mémoire exacte à partir
+des seuls identifiants de la question (jamais de la réponse attendue). Affirmation **porteuse** (valeur, témoin, numéro,
+légende, publication, nom, millésime, nombre annoncé ; implication confirmée par le contrôle déterministe V7) : fausse ou
+invérifiable → rejet, abstention motivée (et réponse de la mémoire exacte proposée à part, déclarée comme telle). Détail
+**accessoire** (page, décompte d'actes d'un notaire, exemple) : la réponse passe, le détail est signalé pour contrôle par
+le lecteur (Claude Opus) dans la littérature.
+
+**Mesure** (`karolin.evaluation.gate_bench`, jeu v3 tenu à l'écart, 3 823 questions, graines 1364, 7, 2026, 99) :
+5 761 réponses fausses porteuses fabriquées à partir de vraies valeurs prises ailleurs → **0 laissée passer** ;
+3 823 réponses justes → **0 faux rejet** ; 605 altérations accessoires → 605 passées avec signalement. Sur le vrai modèle,
+`python -m karolin.inference.reader --eval-v3 356` publie deux nombres : erreurs après barrière (cible 0) et couverture.
+**Limite déclarée** : le banc éprouve les erreurs que l'on sait fabriquer ; une réponse hors des formes reconnues est
+rejetée (sûr, mais coûte de la couverture).
